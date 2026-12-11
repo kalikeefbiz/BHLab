@@ -7,7 +7,12 @@ export default defineConfig({
   build: {
     target: "es2022",
     rollupOptions: {
-      input: { home: "index.html", character: "character/index.html", showcase: "showcase/index.html" },
+      input: {
+        home: "index.html",
+        character: "character/index.html",
+        experimental: "experimental/index.html",
+        showcase: "showcase/index.html",
+      },
       // three.js changes rarely: its own chunk stays cached across lab releases.
       output: { manualChunks: (id) => (id.includes("node_modules/three/") ? "three" : undefined) },
     },

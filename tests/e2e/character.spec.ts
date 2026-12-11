@@ -114,7 +114,7 @@ test("@gl character lab: layout keeps the viewport first and every panel reachab
     await expect(page.locator(".bh-inspector")).toBeVisible();
     expect(stage.width).toBeGreaterThan(vp.width * 0.5);
     await expect(page.locator(".bh-modules a[aria-current=page]")).toHaveText(/Character/);
-    await expect(page.locator(".bh-modules [aria-disabled=true]")).toHaveCount(5);
+    await expect(page.locator(".bh-modules [aria-disabled=true]")).toHaveCount(4);
     // Keyboard: next test, grid on.
     await page.locator(".bh-viewport").focus();
     await page.keyboard.press("ArrowRight");

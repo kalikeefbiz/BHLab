@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { manifestProblems, MANIFEST_FORMAT } from "../../src/providers/manifest";
 import { characterSubjectProblems, type CharacterSubject } from "../../src/labs/character/subject";
+import { experimentalSubjectProblems, type ExperimentalSubject } from "../../src/labs/experimental/subject";
 import { MODULES } from "../../src/platform/modules";
 import { showcaseEligible, type ShowcaseEntry } from "../../src/platform/mode";
 
@@ -40,8 +41,12 @@ describe("registered projects", () => {
       expect(manifestProblems(m), p.id).toEqual([]);
       expect(m.project.id).toBe(p.id);
       expect(m.discipline).toBe(p.discipline);
-      for (const s of m.subjects) expect(characterSubjectProblems(s), `${p.id}/${s.id}`).toEqual([]);
-      for (const f of Object.values<string>(m.skeletons ?? {})) expect(existsSync(new URL(`../../public/projects/${p.id}/${f}`, import.meta.url)), f).toBe(true);
+      if (m.discipline === "character") {
+        for (const s of m.subjects) expect(characterSubjectProblems(s), `${p.id}/${s.id}`).toEqual([]);
+        for (const f of Object.values<string>(m.skeletons ?? {})) expect(existsSync(new URL(`../../public/projects/${p.id}/${f}`, import.meta.url)), f).toBe(true);
+      } else if (m.discipline === "experimental") {
+        for (const s of m.subjects) expect(experimentalSubjectProblems(s as ExperimentalSubject), `${p.id}/${s.id}`).toEqual([]);
+      }
     }
   });
   it("Hood Hero's assets are pinned to the commit the manifest was exported from", () => {
@@ -54,8 +59,8 @@ describe("registered projects", () => {
 });
 
 describe("laboratories", () => {
-  it("only the Character Lab is active, and its page is a build entry", () => {
-    expect(MODULES.filter((m) => m.status === "active").map((m) => m.id)).toEqual(["character"]);
+  it("active labs have build entries", () => {
+    expect(MODULES.filter((m) => m.status === "active").map((m) => m.id)).toEqual(["character", "experimental"]);
     const config = readFileSync(new URL("../../vite.config.ts", import.meta.url), "utf8");
     for (const m of MODULES.filter((x) => x.status === "active")) {
       expect(existsSync(new URL(`../../${m.path}index.html`, import.meta.url))).toBe(true);

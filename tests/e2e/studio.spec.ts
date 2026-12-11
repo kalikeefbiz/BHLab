@@ -7,10 +7,11 @@ test("studio home: six laboratories, one active, the project index and the stand
   await expect(page.locator("h1")).toHaveText("BH Lab");
   await expect(page.locator(".bh-mode")).toHaveText("Studio");
   await expect(page.locator(".home-lab")).toHaveCount(6);
-  await expect(page.locator("a.home-lab.active")).toHaveCount(1);
-  await expect(page.locator("a.home-lab.active")).toHaveAttribute("href", /character\/$/);
-  await expect(page.locator(".home-project")).toContainText("Hood Hero");
-  await expect(page.locator(".home-project")).toContainText("24 subjects");
+  await expect(page.locator("a.home-lab.active")).toHaveCount(2);
+  await expect(page.locator("a.home-lab.active").first()).toHaveAttribute("href", /character\/$/);
+  await expect(page.locator("a.home-lab.active").nth(1)).toHaveAttribute("href", /experimental\/$/);
+  await expect(page.locator(".home-project").first()).toContainText("Hood Hero");
+  await expect(page.locator(".home-project").first()).toContainText("24 subjects");
   await expect(page.locator(".home-standard li")).toHaveCount(9);
   await noHorizontalOverflow(page);
   expect(errors).toEqual([]);

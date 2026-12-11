@@ -1,0 +1,108 @@
+{
+  "format": "bh-lab-subject-manifest",
+  "version": 1,
+  "discipline": "experimental",
+  "project": {
+    "id": "almond-valley",
+    "name": "Almond Valley",
+    "studio": "Black House"
+  },
+  "source": {
+    "repository": "kalikeefbiz/Almond-Valley",
+    "generator": "tools/blender_arch/build_heartwell_bhlab.py"
+  },
+  "assetBase": "./",
+  "groups": [
+    { "id": "heartwell", "label": "Heartwell Extraction Complex" }
+  ],
+  "subjects": [
+    {
+      "id": "heartwell-complex",
+      "label": "Heartwell Complex (Full)",
+      "group": "heartwell",
+      "usedIn": "Valley centerpiece · Carved mini-ravine + 5 modular mechanical systems",
+      "note": "From-scratch multi-material tiling PBR prototype. Use Systems tab to drain/fill the ravine and verify blade-water splash gating, boiler-to-turbine steam drive, Aerth extraction flow and stage 1–3 purification clarity.",
+      "heightM": 19.2,
+      "footprintM": 28.0,
+      "waterRangeM": [-2.95, 0.15],
+      "wheelCenterY": -0.35,
+      "wheelRadiusM": 2.40,
+      "textures": {
+        "M_Concrete": "textures/concrete",
+        "M_Brick": "textures/brick",
+        "M_CanyonRock": "textures/canyon_rock",
+        "M_RivetedSteel": "textures/riveted_steel",
+        "M_HazardArmor": "textures/hazard_armor",
+        "M_BrushedBrass": "textures/brushed_brass",
+        "M_Copper": "textures/copper"
+      },
+      "parts": [
+        { "id": "ravine",  "subsystem": "ravine",   "label": "Carved Ravine",       "model": "models/hw_ravine.glb",        "pos": [0, 0, 0] },
+        { "id": "civil",   "subsystem": "civil",    "label": "Civil Basin",         "model": "models/hw_civil.glb",         "pos": [0, 0, 0] },
+        { "id": "core",    "subsystem": "core",     "label": "Extraction Core",     "model": "models/hw_core.glb",          "pos": [0, 0, 0] },
+        { "id": "crown",   "subsystem": "core",     "label": "Rotary Drill Crown",  "model": "models/hw_crown.glb",         "pos": [0, 10.2, 0], "role": "crown" },
+        { "id": "boilers", "subsystem": "boilers",  "label": "Steam Generators",    "model": "models/hw_boilers.glb",       "pos": [0, 0, 0], "role": "boilers" },
+        { "id": "vaultW",  "subsystem": "turbines", "label": "West Turbine Vault",  "model": "models/hw_turbine_vault.glb", "pos": [-7.2, 0, 0] },
+        { "id": "vaultE",  "subsystem": "turbines", "label": "East Turbine Vault",  "model": "models/hw_turbine_vault.glb", "pos": [7.2, 0, 0] },
+        { "id": "wheelW",  "subsystem": "turbines", "label": "West Hydro-Turbine",  "model": "models/hw_turbine_wheel.glb", "pos": [-7.2, -0.35, 0], "role": "wheel", "spinDir": 1 },
+        { "id": "wheelE",  "subsystem": "turbines", "label": "East Hydro-Turbine",  "model": "models/hw_turbine_wheel.glb", "pos": [7.2, -0.35, 0],  "role": "wheel", "spinDir": -1 },
+        { "id": "silos",   "subsystem": "silos",    "label": "Purification Silos",  "model": "models/hw_silos.glb",         "pos": [0, 0, -7.4] },
+        { "id": "pump",    "subsystem": "pump",     "label": "Hydraulic Pump Ring", "model": "models/hw_pump.glb",          "pos": [4.8, 0, 5.6], "rotY": -0.7854 }
+      ]
+    },
+    {
+      "id": "heartwell-turbines",
+      "label": "Steam-to-Turbine Drive Rig",
+      "group": "heartwell",
+      "usedIn": "Isolated inspection · Boilers → Rear steam headers → Half-submerged wheels",
+      "note": "Isolates the steam generators, insulated rear intake headers, arched turbine vaults and half-submerged hydro-turbine wheels with live water-blade splash physics.",
+      "heightM": 10.5,
+      "footprintM": 20.0,
+      "waterRangeM": [-2.95, 0.15],
+      "wheelCenterY": -0.35,
+      "wheelRadiusM": 2.40,
+      "textures": {
+        "M_Concrete": "textures/concrete",
+        "M_Brick": "textures/brick",
+        "M_CanyonRock": "textures/canyon_rock",
+        "M_RivetedSteel": "textures/riveted_steel",
+        "M_HazardArmor": "textures/hazard_armor",
+        "M_BrushedBrass": "textures/brushed_brass",
+        "M_Copper": "textures/copper"
+      },
+      "parts": [
+        { "id": "boilers", "subsystem": "boilers",  "label": "Steam Generators",   "model": "models/hw_boilers.glb",       "pos": [0, 0, 0], "role": "boilers" },
+        { "id": "vaultW",  "subsystem": "turbines", "label": "West Turbine Vault", "model": "models/hw_turbine_vault.glb", "pos": [-7.2, 0, 0] },
+        { "id": "vaultE",  "subsystem": "turbines", "label": "East Turbine Vault", "model": "models/hw_turbine_vault.glb", "pos": [7.2, 0, 0] },
+        { "id": "wheelW",  "subsystem": "turbines", "label": "West Hydro-Turbine", "model": "models/hw_turbine_wheel.glb", "pos": [-7.2, -0.35, 0], "role": "wheel", "spinDir": 1 },
+        { "id": "wheelE",  "subsystem": "turbines", "label": "East Hydro-Turbine", "model": "models/hw_turbine_wheel.glb", "pos": [7.2, -0.35, 0],  "role": "wheel", "spinDir": -1 }
+      ]
+    },
+    {
+      "id": "heartwell-aerth-purification",
+      "label": "Aerth Extraction → Purification",
+      "group": "heartwell",
+      "usedIn": "Isolated inspection · Extraction Core → Overhead header → 3-Stage Silos",
+      "note": "Isolates the Aerth aquifer extraction column, rotary drill crown, overhead raw-water transfer header and 3-stage filtration sight-glasses (mineral Aerth → crystal spring water).",
+      "heightM": 19.2,
+      "footprintM": 16.0,
+      "waterRangeM": [-2.95, 0.15],
+      "wheelCenterY": -0.35,
+      "wheelRadiusM": 2.40,
+      "textures": {
+        "M_Concrete": "textures/concrete",
+        "M_Brick": "textures/brick",
+        "M_CanyonRock": "textures/canyon_rock",
+        "M_RivetedSteel": "textures/riveted_steel",
+        "M_HazardArmor": "textures/hazard_armor",
+        "M_BrushedBrass": "textures/brushed_brass",
+        "M_Copper": "textures/copper"
+      },
+      "parts": [
+        { "id": "core",  "subsystem": "core",  "label": "Extraction Core",    "model": "models/hw_core.glb",  "pos": [0, 0, 0] },
+        { "id": "crown", "subsystem": "core",  "label": "Rotary Drill Crown", "model": "models/hw_crown.glb", "pos": [0, 10.2, 0], "role": "crown" },
+        { "id": "silos", "subsystem": "silos", "label": "Purification Silos", "model": "models/hw_silos.glb", "pos": [0, 0, -7.4] }
+      ]
+    }
+  ]
+}

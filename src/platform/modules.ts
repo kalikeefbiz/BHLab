@@ -42,8 +42,8 @@ export const MODULES: LabModule[] = [
     scope: "Rendering efficiency, optimisation and device benchmarking.",
   },
   {
-    id: "experimental", name: "Experimental Lab", status: "planned", icon: "experimental",
-    scope: "Emerging technologies and research prototypes.",
+    id: "experimental", name: "Experimental Lab", status: "active", path: "experimental/", icon: "experimental",
+    scope: "Emerging technologies, modular engineering systems and research prototypes.",
   },
 ];
 
