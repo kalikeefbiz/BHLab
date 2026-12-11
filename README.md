@@ -7,7 +7,7 @@ subjects to it through the same manifest interface.
 | Route | What |
 | --- | --- |
 | `/` | Studio home: the laboratories, subject providers and the shared standard (Studio Mode) |
-| `/character/` | **Character Lab**: anatomy, rigging, skinning, deformation, clothing and animation. Eleven-test production gate (Studio Mode) |
+| `/character/` | **Motion Lab** (procedural athlete, [controls and implementation](docs/MOTION.md)). [Validation studio](character/?studio) for anatomy, rigging, skinning, deformation, clothing and animation. Eleven-test production gate (Studio Mode) |
 | `/showcase/` | Curated showcase of validated technology (Showcase Mode, a separate bundle) |
 
 Laboratories:
