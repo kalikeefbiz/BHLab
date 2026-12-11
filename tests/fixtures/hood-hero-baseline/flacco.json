@@ -1,0 +1,731 @@
+{
+  "format": "hood-hero-character-lab-report",
+  "version": 1,
+  "generatedAt": "2026-12-11T13:44:42.087Z",
+  "build": "dev",
+  "device": {
+    "userAgent": "baseline run (headless Chromium, software GL): no frame-rate figures",
+    "pixelRatio": 1,
+    "screen": "390x844",
+    "gpu": "software"
+  },
+  "character": {
+    "id": "flacco",
+    "label": "Flacco",
+    "group": "legacy",
+    "usedIn": "City NPC (characterAssets.ts)",
+    "model": "assets/models/characters/flacco.glb",
+    "rig": "rigify",
+    "bones": 36,
+    "heightM": 1.78,
+    "clips": [
+      "game:idle",
+      "game:walk",
+      "game:run",
+      "Idle",
+      "Run",
+      "Walk"
+    ],
+    "note": "Legacy rig from before the canonical skeleton (AGENTS.md 00C)."
+  },
+  "reviewer": "",
+  "gate": {
+    "complete": false,
+    "failed": [],
+    "unreviewed": [
+      "squat",
+      "bicep",
+      "overhead",
+      "twist",
+      "fist",
+      "idle",
+      "sprint",
+      "stop",
+      "seated",
+      "clothing",
+      "runtime"
+    ]
+  },
+  "weights": [
+    {
+      "key": "maxInfluences",
+      "label": "Max influences per vertex",
+      "value": "4",
+      "raw": 4,
+      "flag": "ok"
+    },
+    {
+      "key": "influenceHistogram",
+      "label": "Vertices by influence count (0/1/2/3/4)",
+      "value": "0 / 16122 / 12964 / 3035 / 4920",
+      "flag": "info"
+    },
+    {
+      "key": "unweighted",
+      "label": "Unweighted vertices (weight sum < 0.5)",
+      "value": "0 of 37041",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "weightSum",
+      "label": "Weight sums off 1 by > 1%",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "stray",
+      "label": "Stray weights (≥ 0.05 from a bone > 30 cm away)",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    }
+  ],
+  "runtime": [
+    {
+      "key": "triangles",
+      "label": "Triangles (character)",
+      "value": "29,982",
+      "raw": 29982,
+      "flag": "ok"
+    },
+    {
+      "key": "drawCalls",
+      "label": "Draw calls (character)",
+      "value": "1",
+      "raw": 1,
+      "flag": "ok"
+    },
+    {
+      "key": "vertices",
+      "label": "Vertices",
+      "value": "37,041",
+      "raw": 37041,
+      "flag": "info"
+    },
+    {
+      "key": "bones",
+      "label": "Bones",
+      "value": "36 (1 skinned meshes)",
+      "raw": 36,
+      "flag": "info"
+    },
+    {
+      "key": "morphTargets",
+      "label": "Morph targets (most on one mesh)",
+      "value": "0",
+      "raw": 0,
+      "flag": "info"
+    },
+    {
+      "key": "textureMemory",
+      "label": "Texture memory (estimate)",
+      "value": "1.3 MB in 1 textures",
+      "raw": 1.3333587646484375,
+      "flag": "ok"
+    }
+  ],
+  "tests": [
+    {
+      "id": "squat",
+      "n": 1,
+      "name": "Deep squat",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-31% (48% of radius, 2024 verts)",
+          "raw": -0.30720595266391826,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-43% (50% of radius, 1858 verts)",
+          "raw": -0.4303188745876654,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-50% (24% of radius, 613 verts)",
+          "raw": -0.49943005362629533,
+          "flag": "high"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-43% (29% of radius, 1093 verts)",
+          "raw": -0.43449826179320494,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.05× … 10.74× (worst: Body at upper_armL, a 24.8 mm edge)",
+          "raw": 19.257950631466837,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.56× … 1.62×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Body 19.3×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "802 / 412 of 61637",
+          "raw": 1214,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "bicep",
+      "n": 2,
+      "name": "Bicep flex",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-36% (22% of radius, 253 verts)",
+          "raw": -0.35613264229808606,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow R",
+          "label": "Volume at elbow R vs rest (thinnest 5% keep)",
+          "value": "-39% (25% of radius, 235 verts)",
+          "raw": -0.385104775198822,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.12× … 3.18× (worst: Body at upper_armL, a 21.0 mm edge)",
+          "raw": 8.097788214211137,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.89× … 1.17×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Body 8.1×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "70 / 55 of 61637",
+          "raw": 125,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "overhead",
+      "n": 3,
+      "name": "Overhead reach",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-30% (50% of radius, 232 verts)",
+          "raw": -0.29632674257558134,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-28% (51% of radius, 243 verts)",
+          "raw": -0.2829686495487037,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.11× … 4.34× (worst: Body at upper_armL, a 38.0 mm edge)",
+          "raw": 8.853347359188092,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.85× … 1.15×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Body 8.9×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "209 / 57 of 61637",
+          "raw": 266,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "n": 4,
+      "name": "Torso rotation",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-10% (91% of radius, 93 verts)",
+          "raw": -0.09894079571876246,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm L",
+          "label": "Volume at forearm L vs rest (thinnest 5% keep)",
+          "value": "-20% (82% of radius, 474 verts)",
+          "raw": -0.20349833422428676,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.forearm R",
+          "label": "Volume at forearm R vs rest (thinnest 5% keep)",
+          "value": "-20% (82% of radius, 449 verts)",
+          "raw": -0.204441685930834,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.25× … 3.24× (worst: Body at upper_armR, a 22.4 mm edge)",
+          "raw": 4.0107162968583285,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.80× … 1.25×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Body 4.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "90 / 31 of 61637",
+          "raw": 121,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "fist",
+      "n": 5,
+      "name": "Closed fist",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose",
+      "status": "not-applicable",
+      "readouts": [
+        {
+          "key": "na",
+          "label": "Not applicable",
+          "value": "the rig has no index_01_l, middle_01_l, middle_03_l (no finger bones)",
+          "flag": "info"
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "n": 6,
+      "name": "Standing idle",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Idle (flacco.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Idle (flacco.glb) · 8.00 s",
+          "flag": "info"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "2.7° (spine006)",
+          "raw": 2.6908252490145936,
+          "flag": "ok"
+        },
+        {
+          "key": "breathing",
+          "label": "Chest movement (breathing proxy)",
+          "value": "9.2°",
+          "raw": 9.22896184863673,
+          "flag": "ok"
+        },
+        {
+          "key": "weightShift",
+          "label": "Pelvis side-to-side / front-back travel",
+          "value": "0.1 / 0.3 cm",
+          "flag": "info"
+        },
+        {
+          "key": "balance",
+          "label": "Pelvis off the centre of the feet (max)",
+          "value": "8.6 cm",
+          "raw": 0.08606332108598065,
+          "flag": "info"
+        },
+        {
+          "key": "feetPlanted",
+          "label": "Foot travel over the idle (x + z)",
+          "value": "4.6 cm",
+          "raw": 0.04619723573370632,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-4% (93% of radius, 613 verts)",
+          "raw": -0.0377615854952692,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-2% (94% of radius, 1093 verts)",
+          "raw": -0.02328957992580949,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.18× … 5.15× (worst: Body at spine004, a 11.5 mm edge)",
+          "raw": 5.412254520365661,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 40 frames: 1st–99th percentile",
+          "value": "0.82× … 1.30×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "Body 5.4×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "232 / 20 of 61637",
+          "raw": 252,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "sprint",
+      "n": 7,
+      "name": "Sprint",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (flacco.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Run (flacco.glb) · 0.73 s",
+          "flag": "info"
+        },
+        {
+          "key": "substitute",
+          "label": "No \"Sprint\" clip",
+          "value": "measured on game:run (the game's top gait)",
+          "flag": "watch"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "27.6° (toeR)",
+          "raw": 27.6214935059295,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-12% (79% of radius, 2024 verts)",
+          "raw": -0.11914570228023857,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-22% (78% of radius, 1858 verts)",
+          "raw": -0.2150304990985129,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-15% (77% of radius, 613 verts)",
+          "raw": -0.1488682914693008,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-14% (77% of radius, 1093 verts)",
+          "raw": -0.1361203862045155,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-16% (62% of radius, 232 verts)",
+          "raw": -0.16046800115196025,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-17% (57% of radius, 243 verts)",
+          "raw": -0.16626846266593287,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 11 frames: edge length vs rest, extremes",
+          "value": "0.05× … 8.17× (worst: Body at forearmR, a 11.3 mm edge)",
+          "raw": 20.33378537658864,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 11 frames: 1st–99th percentile",
+          "value": "0.69× … 1.47×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 11 frames: worst meshes (stretch or squash factor)",
+          "value": "Body 20.3×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 11 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "455 / 147 of 61637",
+          "raw": 602,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "n": 8,
+      "name": "Sudden stop",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "MISSING CLIP",
+      "status": "missing-clip",
+      "readouts": [
+        {
+          "key": "missingClip",
+          "label": "MISSING CLIP",
+          "value": "none of: the game's stop, Stop",
+          "flag": "high"
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "n": 9,
+      "name": "Seated posture",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-38% (45% of radius, 613 verts)",
+          "raw": -0.3814755620254684,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-34% (45% of radius, 1093 verts)",
+          "raw": -0.3401410703273723,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-14% (75% of radius, 2024 verts)",
+          "raw": -0.14147061328187194,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-22% (77% of radius, 1858 verts)",
+          "raw": -0.21950488767054255,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.04× … 8.85× (worst: Body at thighL, a 16.2 mm edge)",
+          "raw": 24.170052287984234,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.64× … 1.50×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Body 24.2×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "586 / 357 of 61637",
+          "raw": 943,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "n": 10,
+      "name": "Clothing",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "pose sequence",
+      "status": "not-applicable",
+      "readouts": [
+        {
+          "key": "na",
+          "label": "Not applicable",
+          "value": "no separate garment meshes on this model (a bare body, or clothes baked into one mesh: judge them by eye in the other tests)",
+          "flag": "info"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "n": 11,
+      "name": "Runtime",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (flacco.glb), live",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "triangles",
+          "label": "Triangles (character)",
+          "value": "29,982",
+          "raw": 29982,
+          "flag": "ok"
+        },
+        {
+          "key": "drawCalls",
+          "label": "Draw calls (character)",
+          "value": "1",
+          "raw": 1,
+          "flag": "ok"
+        },
+        {
+          "key": "vertices",
+          "label": "Vertices",
+          "value": "37,041",
+          "raw": 37041,
+          "flag": "info"
+        },
+        {
+          "key": "bones",
+          "label": "Bones",
+          "value": "36 (1 skinned meshes)",
+          "raw": 36,
+          "flag": "info"
+        },
+        {
+          "key": "morphTargets",
+          "label": "Morph targets (most on one mesh)",
+          "value": "0",
+          "raw": 0,
+          "flag": "info"
+        },
+        {
+          "key": "textureMemory",
+          "label": "Texture memory (estimate)",
+          "value": "1.3 MB in 1 textures",
+          "raw": 1.3333587646484375,
+          "flag": "ok"
+        }
+      ]
+    }
+  ],
+  "selfCheck": {
+    "min": 0.9999999409494646,
+    "max": 1.00000005952843,
+    "probeWorst": 6.661338147750939e-16
+  },
+  "nativeHeightM": 1.7802739171597535
+}

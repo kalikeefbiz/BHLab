@@ -1,0 +1,1080 @@
+{
+  "format": "hood-hero-character-lab-report",
+  "version": 1,
+  "generatedAt": "2026-12-11T13:44:29.460Z",
+  "build": "dev",
+  "device": {
+    "userAgent": "baseline run (headless Chromium, software GL): no frame-rate figures",
+    "pixelRatio": 1,
+    "screen": "390x844",
+    "gpu": "software"
+  },
+  "character": {
+    "id": "justice",
+    "label": "Justice",
+    "group": "npc",
+    "usedIn": "City NPC (characterAssets.ts)",
+    "model": "assets/models/characters/npc/justice.glb",
+    "rig": "canonical",
+    "bones": 82,
+    "heightM": 1.78,
+    "clips": [
+      "game:idle",
+      "game:walk",
+      "game:run",
+      "Idle",
+      "Run",
+      "Walk"
+    ]
+  },
+  "reviewer": "",
+  "gate": {
+    "complete": false,
+    "failed": [],
+    "unreviewed": [
+      "squat",
+      "bicep",
+      "overhead",
+      "twist",
+      "fist",
+      "idle",
+      "sprint",
+      "stop",
+      "seated",
+      "clothing",
+      "runtime"
+    ]
+  },
+  "weights": [
+    {
+      "key": "maxInfluences",
+      "label": "Max influences per vertex",
+      "value": "4",
+      "raw": 4,
+      "flag": "ok"
+    },
+    {
+      "key": "influenceHistogram",
+      "label": "Vertices by influence count (0/1/2/3/4)",
+      "value": "0 / 15215 / 4572 / 2217 / 5959",
+      "flag": "info"
+    },
+    {
+      "key": "unweighted",
+      "label": "Unweighted vertices (weight sum < 0.5)",
+      "value": "0 of 27963",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "weightSum",
+      "label": "Weight sums off 1 by > 1%",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "stray",
+      "label": "Stray weights (≥ 0.05 from a bone > 30 cm away)",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    }
+  ],
+  "runtime": [
+    {
+      "key": "triangles",
+      "label": "Triangles (character)",
+      "value": "29,991",
+      "raw": 29991,
+      "flag": "ok"
+    },
+    {
+      "key": "drawCalls",
+      "label": "Draw calls (character)",
+      "value": "9",
+      "raw": 9,
+      "flag": "ok"
+    },
+    {
+      "key": "vertices",
+      "label": "Vertices",
+      "value": "27,963",
+      "raw": 27963,
+      "flag": "info"
+    },
+    {
+      "key": "bones",
+      "label": "Bones",
+      "value": "82 (9 skinned meshes)",
+      "raw": 82,
+      "flag": "info"
+    },
+    {
+      "key": "morphTargets",
+      "label": "Morph targets (most on one mesh)",
+      "value": "0",
+      "raw": 0,
+      "flag": "info"
+    },
+    {
+      "key": "textureMemory",
+      "label": "Texture memory (estimate)",
+      "value": "8.0 MB in 15 textures",
+      "raw": 8.000381469726562,
+      "flag": "ok"
+    }
+  ],
+  "tests": [
+    {
+      "id": "squat",
+      "n": 1,
+      "name": "Deep squat",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-23% (31% of radius, 192 verts)",
+          "raw": -0.232651147094182,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-23% (32% of radius, 198 verts)",
+          "raw": -0.23329128888427397,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-13% (56% of radius, 300 verts)",
+          "raw": -0.12859019748360578,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-14% (55% of radius, 294 verts)",
+          "raw": -0.13542217734735296,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.72× … 1.60× (worst: justice_Body at neck_01, a 14.3 mm edge)",
+          "raw": 1.6028146209822896,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "1.00× … 1.05×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 1.6×, Mesh_0001 1.4×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "4 / 0 of 28862",
+          "raw": 4,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.05× … 13.70× (worst: justice_Tee at upperarm_l, a 14.6 mm edge)",
+          "raw": 18.28423901341151,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.54× … 1.85×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "justice_Tee 18.3×, justice_BomberJacket 13.7×, justice_CargoPants 7.3×, justice_HighTopRight 3.8×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "473 / 186 of 26352",
+          "raw": 659,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "bicep",
+      "n": 2,
+      "name": "Bicep flex",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-34% (30% of radius, 179 verts)",
+          "raw": -0.34188076809659584,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow R",
+          "label": "Volume at elbow R vs rest (thinnest 5% keep)",
+          "value": "-32% (30% of radius, 193 verts)",
+          "raw": -0.31724645170428767,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.18× … 1.78× (worst: justice_Body at elbow_helper_r, a 13.4 mm edge)",
+          "raw": 5.478034022073517,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.96× … 1.05×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 5.5×, Mesh_0001_1 1.0×, Mesh_0001 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "12 / 6 of 28862",
+          "raw": 18,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.19× … 6.66× (worst: justice_BomberJacket at shoulder_helper_r, a 3.7 mm edge)",
+          "raw": 6.65652002546054,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.84× … 1.22×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "justice_BomberJacket 6.7×, justice_Tee 2.6×, justice_Chain 1.0×, justice_CargoPants 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "90 / 19 of 26352",
+          "raw": 109,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "overhead",
+      "n": 3,
+      "name": "Overhead reach",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-21% (34% of radius, 544 verts)",
+          "raw": -0.20600853345578796,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-20% (29% of radius, 547 verts)",
+          "raw": -0.20130970850244811,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.59× … 2.37× (worst: justice_Body at shoulder_helper_r, a 17.6 mm edge)",
+          "raw": 2.3667313758757422,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.92× … 1.08×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 2.4×, Mesh_0001 1.7×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "26 / 0 of 28862",
+          "raw": 26,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.04× … 40.40× (worst: justice_BomberJacket at shoulder_helper_r, a 3.7 mm edge)",
+          "raw": 40.39970192527683,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.74× … 2.25×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "justice_BomberJacket 40.4×, justice_Tee 13.5×, justice_Chain 1.4×, justice_CargoPants 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "559 / 73 of 26352",
+          "raw": 632,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "n": 4,
+      "name": "Torso rotation",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-6% (96% of radius, 634 verts)",
+          "raw": -0.056976102904438,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm L",
+          "label": "Volume at forearm L vs rest (thinnest 5% keep)",
+          "value": "-20% (82% of radius, 171 verts)",
+          "raw": -0.1980486852702381,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm R",
+          "label": "Volume at forearm R vs rest (thinnest 5% keep)",
+          "value": "-20% (82% of radius, 171 verts)",
+          "raw": -0.19700497221236535,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.69× … 1.25× (worst: justice_Body at lowerarm_twist_r, a 9.2 mm edge)",
+          "raw": 1.4579299016372607,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.98× … 1.04×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 1.5×, Mesh_0001 1.3×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 28862",
+          "raw": 0,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.29× … 2.62× (worst: justice_Tee at pelvis_side_l, a 24.2 mm edge)",
+          "raw": 3.4636733084681763,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.75× … 1.52×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "justice_Tee 3.5×, justice_BomberJacket 3.2×, justice_CargoPants 2.0×, justice_Chain 1.3×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "319 / 22 of 26352",
+          "raw": 341,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "fist",
+      "n": 5,
+      "name": "Closed fist",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.11× … 1.75× (worst: justice_Body at middle_01_r, a 14.9 mm edge)",
+          "raw": 9.31015409584772,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.67× … 1.08×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 9.3×, Mesh_0001_1 1.0×, Mesh_0001 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "9 / 81 of 28862",
+          "raw": 90,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.19× … 4.59× (worst: justice_BomberJacket at shoulder_helper_l, a 8.2 mm edge)",
+          "raw": 5.353358076959799,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.91× … 1.12×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "justice_BomberJacket 5.4×, justice_Tee 4.1×, justice_Chain 1.0×, justice_CargoPants 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "34 / 13 of 26352",
+          "raw": 47,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "n": 6,
+      "name": "Standing idle",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Idle (justice.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Idle (justice.glb) · 8.00 s",
+          "flag": "info"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "5.6° (lowerarm_r)",
+          "raw": 5.629472184303972,
+          "flag": "ok"
+        },
+        {
+          "key": "breathing",
+          "label": "Chest movement (breathing proxy)",
+          "value": "9.9°",
+          "raw": 9.876166949123633,
+          "flag": "ok"
+        },
+        {
+          "key": "weightShift",
+          "label": "Pelvis side-to-side / front-back travel",
+          "value": "10.9 / 11.4 cm",
+          "flag": "info"
+        },
+        {
+          "key": "balance",
+          "label": "Pelvis off the centre of the feet (max)",
+          "value": "14.5 cm",
+          "raw": 0.14513587002756206,
+          "flag": "info"
+        },
+        {
+          "key": "feetPlanted",
+          "label": "Foot travel over the idle (x + z)",
+          "value": "4.2 cm",
+          "raw": 0.04223645488729523,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-4% (93% of radius, 300 verts)",
+          "raw": -0.03668919413251004,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-6% (87% of radius, 294 verts)",
+          "raw": -0.05917881864478314,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.21× … 3.67× (worst: Mesh_0001 at head, a 11.1 mm edge)",
+          "raw": 4.734547896220465,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 40 frames: 1st–99th percentile",
+          "value": "0.78× … 1.17×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 4.7×, justice_Body 2.1×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "76 / 6 of 28862",
+          "raw": 82,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.26× … 9.74× (worst: justice_BomberJacket at shoulder_helper_r, a 3.7 mm edge)",
+          "raw": 9.738792358587434,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 40 frames: 1st–99th percentile",
+          "value": "0.74× … 1.48×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "justice_BomberJacket 9.7×, justice_Tee 3.5×, justice_CargoPants 3.2×, justice_HighTopLeft 2.7×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "205 / 30 of 26352",
+          "raw": 235,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "sprint",
+      "n": 7,
+      "name": "Sprint",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (justice.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Run (justice.glb) · 0.70 s",
+          "flag": "info"
+        },
+        {
+          "key": "substitute",
+          "label": "No \"Sprint\" clip",
+          "value": "measured on game:run (the game's top gait)",
+          "flag": "watch"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "23.2° (calf_r)",
+          "raw": 23.248948251520297,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-6% (50% of radius, 192 verts)",
+          "raw": -0.06230669310190362,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-6% (48% of radius, 198 verts)",
+          "raw": -0.05929649433962014,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-17% (53% of radius, 300 verts)",
+          "raw": -0.1726518551848989,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-19% (50% of radius, 294 verts)",
+          "raw": -0.18677714714877292,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-6% (75% of radius, 544 verts)",
+          "raw": -0.06143623935316145,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-6% (75% of radius, 547 verts)",
+          "raw": -0.05585278020954665,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.11× … 1.67× (worst: justice_Body at elbow_helper_l, a 11.6 mm edge)",
+          "raw": 9.509811460175014,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 10 frames: 1st–99th percentile",
+          "value": "0.74× … 1.06×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 9.5×, Mesh_0001 1.4×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "2 / 40 of 28862",
+          "raw": 42,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.06× … 12.59× (worst: justice_BomberJacket at pelvis, a 9.3 mm edge)",
+          "raw": 17.881368767840584,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 10 frames: 1st–99th percentile",
+          "value": "0.60× … 1.42×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "justice_BomberJacket 17.9×, justice_Tee 13.7×, justice_CargoPants 9.7×, justice_HighTopLeft 5.8×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "164 / 144 of 26352",
+          "raw": 308,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "n": 8,
+      "name": "Sudden stop",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "MISSING CLIP",
+      "status": "missing-clip",
+      "readouts": [
+        {
+          "key": "missingClip",
+          "label": "MISSING CLIP",
+          "value": "none of: the game's stop, Stop",
+          "flag": "high"
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "n": 9,
+      "name": "Seated posture",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-22% (26% of radius, 300 verts)",
+          "raw": -0.22423400063502175,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-23% (26% of radius, 294 verts)",
+          "raw": -0.22910793518134298,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-11% (55% of radius, 192 verts)",
+          "raw": -0.11309048809205369,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-11% (54% of radius, 198 verts)",
+          "raw": -0.1092914240691395,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.23× … 1.29× (worst: justice_Body at elbow_helper_l, a 11.6 mm edge)",
+          "raw": 4.43161644563715,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 4.4×, Mesh_0001 1.0×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 8 of 28862",
+          "raw": 8,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.18× … 8.97× (worst: justice_BomberJacket at shoulder_helper_r, a 3.7 mm edge)",
+          "raw": 8.972785192277392,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.78× … 1.57×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "justice_BomberJacket 9.0×, justice_Tee 5.6×, justice_CargoPants 5.5×, justice_Chain 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "293 / 53 of 26352",
+          "raw": 346,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "n": 10,
+      "name": "Clothing",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "pose sequence: squat, bicep, overhead, twist, seated",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.04× … 40.40× (worst: justice_BomberJacket at shoulder_helper_r, a 3.7 mm edge)",
+          "raw": 40.39970192527683,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst over the sequence: 1st–99th percentile",
+          "value": "0.54× … 2.25×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "justice_BomberJacket 40.4×, justice_Tee 18.3×, justice_CargoPants 7.3×, justice_HighTopRight 3.8×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "559 / 186 of 26352",
+          "raw": 745,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.squat",
+          "label": "Garments in deep squat: extremes",
+          "value": "0.05× … 13.70× (justice_Tee)",
+          "raw": 18.28423901341151,
+          "flag": "high"
+        },
+        {
+          "key": "garments.bicep",
+          "label": "Garments in bicep flex: extremes",
+          "value": "0.19× … 6.66× (justice_BomberJacket)",
+          "raw": 6.65652002546054,
+          "flag": "high"
+        },
+        {
+          "key": "garments.overhead",
+          "label": "Garments in overhead reach: extremes",
+          "value": "0.04× … 40.40× (justice_BomberJacket)",
+          "raw": 40.39970192527683,
+          "flag": "high"
+        },
+        {
+          "key": "garments.twist",
+          "label": "Garments in torso rotation: extremes",
+          "value": "0.29× … 2.62× (justice_Tee)",
+          "raw": 3.4636733084681763,
+          "flag": "high"
+        },
+        {
+          "key": "garments.seated",
+          "label": "Garments in seated posture: extremes",
+          "value": "0.18× … 8.97× (justice_BomberJacket)",
+          "raw": 8.972785192277392,
+          "flag": "high"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.18× … 2.37× (worst: justice_Body at elbow_helper_r, a 13.4 mm edge)",
+          "raw": 5.478034022073517,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst over the sequence: 1st–99th percentile",
+          "value": "0.92× … 1.08×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "justice_Body 5.5×, Mesh_0001 1.7×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "26 / 8 of 28862",
+          "raw": 34,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-23% (31% of radius, 192 verts)",
+          "raw": -0.232651147094182,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-22% (26% of radius, 300 verts)",
+          "raw": -0.22423400063502175,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-34% (30% of radius, 179 verts)",
+          "raw": -0.34188076809659584,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-21% (34% of radius, 544 verts)",
+          "raw": -0.20600853345578796,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-7% (86% of radius, 634 verts)",
+          "raw": -0.0676530124153949,
+          "flag": "ok"
+        },
+        {
+          "key": "pokeThrough",
+          "label": "Skin through garments",
+          "value": "judge by eye (not automated)",
+          "flag": "info"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "n": 11,
+      "name": "Runtime",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (justice.glb), live",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "triangles",
+          "label": "Triangles (character)",
+          "value": "29,991",
+          "raw": 29991,
+          "flag": "ok"
+        },
+        {
+          "key": "drawCalls",
+          "label": "Draw calls (character)",
+          "value": "9",
+          "raw": 9,
+          "flag": "ok"
+        },
+        {
+          "key": "vertices",
+          "label": "Vertices",
+          "value": "27,963",
+          "raw": 27963,
+          "flag": "info"
+        },
+        {
+          "key": "bones",
+          "label": "Bones",
+          "value": "82 (9 skinned meshes)",
+          "raw": 82,
+          "flag": "info"
+        },
+        {
+          "key": "morphTargets",
+          "label": "Morph targets (most on one mesh)",
+          "value": "0",
+          "raw": 0,
+          "flag": "info"
+        },
+        {
+          "key": "textureMemory",
+          "label": "Texture memory (estimate)",
+          "value": "8.0 MB in 15 textures",
+          "raw": 8.000381469726562,
+          "flag": "ok"
+        }
+      ]
+    }
+  ],
+  "selfCheck": {
+    "min": 0.9999999407121484,
+    "max": 1.0000000595611036,
+    "probeWorst": 1.1102230246251565e-15
+  },
+  "nativeHeightM": 1.78843890052969
+}

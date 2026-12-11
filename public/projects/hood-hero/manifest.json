@@ -1,0 +1,452 @@
+{
+  "format": "bh-lab-subject-manifest",
+  "version": 1,
+  "discipline": "character",
+  "project": {
+    "id": "hood-hero",
+    "name": "Hood Hero",
+    "studio": "Black House"
+  },
+  "source": {
+    "repository": "kalikeefbiz/Hood-Hero-Lab",
+    "commit": "a10b104657d14b89d42610e90de5eb38a881e7f2",
+    "registry": "src/strip/lab/characters.ts",
+    "generator": "scripts/export-hood-hero-manifest.mjs"
+  },
+  "assetBase": "https://raw.githubusercontent.com/kalikeefbiz/Hood-Hero-Lab/a10b104657d14b89d42610e90de5eb38a881e7f2/public/",
+  "skeletons": {
+    "humanoid-v1": "humanoid_v1.json"
+  },
+  "groups": [
+    {
+      "id": "player",
+      "label": "Player"
+    },
+    {
+      "id": "npc",
+      "label": "City NPCs (likeness)"
+    },
+    {
+      "id": "legacy",
+      "label": "Legacy rigs"
+    },
+    {
+      "id": "body",
+      "label": "Base bodies"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "mc",
+      "label": "MC (likeness, player)",
+      "group": "player",
+      "usedIn": "The player avatar in strip.html",
+      "model": "assets/models/characters/protagonist-mc/protagonist-mc.glb",
+      "clips": {
+        "idle": "assets/models/characters/protagonist-mc/protagonist-mc.glb#Idle",
+        "walk": "assets/models/characters/protagonist-mc/protagonist-mc.glb#Walk",
+        "run": "assets/models/characters/protagonist-mc/protagonist-mc.glb#Run",
+        "stop": "assets/models/characters/protagonist-mc/protagonist-mc.glb#Stop",
+        "turnL": "assets/models/characters/protagonist-mc/protagonist-mc.glb#TurnLeft",
+        "turnR": "assets/models/characters/protagonist-mc/protagonist-mc.glb#TurnRight"
+      },
+      "heightM": 1.848,
+      "hiddenNodes": [
+        "Law19"
+      ],
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:mc"
+    },
+    {
+      "id": "justice",
+      "label": "Justice",
+      "group": "npc",
+      "usedIn": "City NPC (characterAssets.ts)",
+      "model": "assets/models/characters/npc/justice.glb",
+      "clips": {
+        "idle": "assets/models/characters/npc/justice.glb#Idle",
+        "walk": "assets/models/characters/npc/justice.glb#Walk",
+        "run": "assets/models/characters/npc/justice.glb#Run"
+      },
+      "heightM": 1.78,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:justice"
+    },
+    {
+      "id": "quanny",
+      "label": "Quanny",
+      "group": "npc",
+      "usedIn": "City NPC (characterAssets.ts)",
+      "model": "assets/models/characters/npc/quanny.glb",
+      "clips": {
+        "idle": "assets/models/characters/npc/quanny.glb#Idle",
+        "walk": "assets/models/characters/npc/quanny.glb#Walk",
+        "run": "assets/models/characters/npc/quanny.glb#Run"
+      },
+      "heightM": 1.925,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:quanny"
+    },
+    {
+      "id": "mookie",
+      "label": "Mookie",
+      "group": "npc",
+      "usedIn": "City NPC (characterAssets.ts)",
+      "model": "assets/models/characters/npc/mookie.glb",
+      "clips": {
+        "idle": "assets/models/characters/npc/mookie.glb#Idle",
+        "walk": "assets/models/characters/npc/mookie.glb#Walk",
+        "run": "assets/models/characters/npc/mookie.glb#Run"
+      },
+      "heightM": 1.816,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:mookie"
+    },
+    {
+      "id": "lil-deuce",
+      "label": "Lil Deuce",
+      "group": "npc",
+      "usedIn": "City NPC (characterAssets.ts)",
+      "model": "assets/models/characters/npc/lil-deuce.glb",
+      "clips": {
+        "idle": "assets/models/characters/npc/lil-deuce.glb#Idle",
+        "walk": "assets/models/characters/npc/lil-deuce.glb#Walk",
+        "run": "assets/models/characters/npc/lil-deuce.glb#Run"
+      },
+      "heightM": 1.835,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:lil-deuce"
+    },
+    {
+      "id": "mr-lewis",
+      "label": "Mr. Lewis",
+      "group": "legacy",
+      "usedIn": "City NPC (characterAssets.ts)",
+      "note": "Legacy rig from before the canonical skeleton (AGENTS.md 00C).",
+      "model": "assets/models/characters/mr-lewis.glb",
+      "clips": {
+        "idle": "assets/models/characters/mr-lewis.glb#Idle",
+        "walk": "assets/models/characters/mr-lewis.glb#Walk",
+        "run": "assets/models/characters/mr-lewis.glb#Run"
+      },
+      "heightM": 1.78,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:mr-lewis"
+    },
+    {
+      "id": "flacco",
+      "label": "Flacco",
+      "group": "legacy",
+      "usedIn": "City NPC (characterAssets.ts)",
+      "note": "Legacy rig from before the canonical skeleton (AGENTS.md 00C).",
+      "model": "assets/models/characters/flacco.glb",
+      "clips": {
+        "idle": "assets/models/characters/flacco.glb#Idle",
+        "walk": "assets/models/characters/flacco.glb#Walk",
+        "run": "assets/models/characters/flacco.glb#Run"
+      },
+      "heightM": 1.78,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:flacco"
+    },
+    {
+      "id": "mega",
+      "label": "Mega",
+      "group": "legacy",
+      "usedIn": "City NPC (characterAssets.ts)",
+      "note": "Legacy rig from before the canonical skeleton (AGENTS.md 00C).",
+      "model": "assets/models/characters/mega.glb",
+      "clips": {
+        "walk": "assets/models/characters/mega-walk.glb",
+        "run": "assets/models/characters/mega-run.glb"
+      },
+      "heightM": 1.8,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:mega"
+    },
+    {
+      "id": "mc-dec5",
+      "label": "MC, 5 December (legacy)",
+      "group": "legacy",
+      "usedIn": "strip.html?avatar=mc-dec5 (comparison only)",
+      "note": "Meshy 24-bone rig: no fingers, no twist bones.",
+      "model": "assets/models/characters/protagonist-mc/protagonist-mc-2026-12-05.glb",
+      "clips": {
+        "idle": "assets/models/characters/protagonist-mc/protagonist-mc-2026-12-05.glb#Idle",
+        "walk": "assets/models/characters/protagonist-mc/protagonist-mc-2026-12-05.glb#Walk",
+        "run": "assets/models/characters/protagonist-mc/protagonist-mc-2026-12-05.glb#Run",
+        "stop": "assets/models/characters/protagonist-mc/protagonist-mc-2026-12-05.glb#Stop",
+        "turnL": "assets/models/characters/protagonist-mc/protagonist-mc-2026-12-05.glb#TurnL",
+        "turnR": "assets/models/characters/protagonist-mc/protagonist-mc-2026-12-05.glb#TurnR"
+      },
+      "heightM": 1.83,
+      "hiddenNodes": [
+        "Law19"
+      ],
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:mc-dec5"
+    },
+    {
+      "id": "round5",
+      "label": "Round 5 protagonist (legacy)",
+      "group": "legacy",
+      "usedIn": "strip.html?avatar=round5 (comparison only)",
+      "note": "Shown with head face-01 and no clothes: its wardrobe is dressed from gameplay state, which the Lab doesn't run.",
+      "model": "assets/models/characters/protagonist-male/protagonist-male.glb",
+      "clips": {
+        "idle": "assets/models/characters/protagonist-male/protagonist-male.glb#Idle",
+        "walk": "assets/models/characters/protagonist-male/protagonist-male.glb#Walk",
+        "run": "assets/models/characters/protagonist-male/protagonist-male.glb#Run"
+      },
+      "heightM": 1.78,
+      "head": "assets/models/characters/protagonist-male/heads/face-01.glb",
+      "headMeshName": "avatar-head",
+      "skin": "assets/models/characters/protagonist-male/complexions/complexion-01.ktx2",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:round5"
+    },
+    {
+      "id": "quanny-board",
+      "label": "Quanny, board model (legacy)",
+      "group": "legacy",
+      "usedIn": "The frozen board (src/board/models.ts)",
+      "note": "Shown at 1.8 m; the board draws it at its own scale.",
+      "model": "assets/models/characters/quanny.glb",
+      "clips": {
+        "idle": "assets/models/characters/quanny-idle.glb",
+        "walk": "assets/models/characters/quanny-walk.glb",
+        "run": "assets/models/characters/quanny-run.glb"
+      },
+      "heightM": 1.8,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:quanny-board"
+    },
+    {
+      "id": "temp-avatar",
+      "label": "Stand-in mannequin (legacy)",
+      "group": "legacy",
+      "usedIn": "Former stand-in player avatar (Mega's rig, grey)",
+      "model": "assets/models/characters/mega.glb",
+      "clips": {
+        "walk": "assets/models/characters/mega-walk.glb",
+        "run": "assets/models/characters/mega-run.glb"
+      },
+      "heightM": 1.78,
+      "mannequin": "#8a8f9c",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:temp-avatar"
+    },
+    {
+      "id": "body-male-v1",
+      "label": "Body male v1 (approved base)",
+      "group": "body",
+      "usedIn": "Base body; strip.html?avatar=body-v1",
+      "model": "assets/models/characters/body-male-v1/body_male_v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/body-male-v1/body_male_v1.glb#Idle",
+        "walk": "assets/models/characters/body-male-v1/body_male_v1.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.852,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-v1"
+    },
+    {
+      "id": "body-female-v1",
+      "label": "Body female v1 (approved base)",
+      "group": "body",
+      "usedIn": "Base body (not in the city)",
+      "model": "assets/models/characters/body-female-v1/body_female_v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/body-female-v1/body_female_v1.glb#Idle",
+        "walk": "assets/models/characters/body-female-v1/body_female_v1.glb#Walk",
+        "run": "assets/models/characters/body-female-v1/body_female_v1.glb#Run"
+      },
+      "heightM": 1.7,
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-female-v1"
+    },
+    {
+      "id": "body-male-adult-average",
+      "label": "Library body male-adult-average",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-male-adult-average (developer comparison)",
+      "model": "assets/models/characters/library/body-male-adult-average-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.778,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-adult-average"
+    },
+    {
+      "id": "body-male-adult-lean",
+      "label": "Library body male-adult-lean",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-male-adult-lean (developer comparison)",
+      "model": "assets/models/characters/library/body-male-adult-lean-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.799,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-adult-lean"
+    },
+    {
+      "id": "body-male-adult-heavy",
+      "label": "Library body male-adult-heavy",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-male-adult-heavy (developer comparison)",
+      "model": "assets/models/characters/library/body-male-adult-heavy-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.778,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-adult-heavy"
+    },
+    {
+      "id": "body-male-older-average",
+      "label": "Library body male-older-average",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-male-older-average (developer comparison)",
+      "model": "assets/models/characters/library/body-male-older-average-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.743,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-older-average"
+    },
+    {
+      "id": "body-male-older-heavy",
+      "label": "Library body male-older-heavy",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-male-older-heavy (developer comparison)",
+      "model": "assets/models/characters/library/body-male-older-heavy-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.737,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-older-heavy"
+    },
+    {
+      "id": "body-male-young-lean",
+      "label": "Library body male-young-lean",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-male-young-lean (developer comparison)",
+      "model": "assets/models/characters/library/body-male-young-lean-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.802,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-young-lean"
+    },
+    {
+      "id": "body-male-young-athletic",
+      "label": "Library body male-young-athletic",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-male-young-athletic (developer comparison)",
+      "model": "assets/models/characters/library/body-male-young-athletic-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.841,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-male-young-athletic"
+    },
+    {
+      "id": "body-female-young",
+      "label": "Library body female-young",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-female-young (developer comparison)",
+      "model": "assets/models/characters/library/body-female-young-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.663,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-female-young"
+    },
+    {
+      "id": "body-female-adult-heavy",
+      "label": "Library body female-adult-heavy",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-female-adult-heavy (developer comparison)",
+      "model": "assets/models/characters/library/body-female-adult-heavy-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.662,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-female-adult-heavy"
+    },
+    {
+      "id": "body-female-older",
+      "label": "Library body female-older",
+      "group": "body",
+      "usedIn": "strip.html?avatar=body-female-older (developer comparison)",
+      "model": "assets/models/characters/library/body-female-older-v1.glb",
+      "clips": {
+        "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+        "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+        "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+        "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+        "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+      },
+      "heightM": 1.614,
+      "retarget": "humanoid-v1",
+      "embeddedWardrobe": "mc_wardrobe",
+      "legacyReviewKey": "hh-character-lab-v1:body-female-older"
+    }
+  ]
+}

@@ -1,0 +1,1080 @@
+{
+  "format": "hood-hero-character-lab-report",
+  "version": 1,
+  "generatedAt": "2026-12-11T13:44:35.196Z",
+  "build": "dev",
+  "device": {
+    "userAgent": "baseline run (headless Chromium, software GL): no frame-rate figures",
+    "pixelRatio": 1,
+    "screen": "390x844",
+    "gpu": "software"
+  },
+  "character": {
+    "id": "mookie",
+    "label": "Mookie",
+    "group": "npc",
+    "usedIn": "City NPC (characterAssets.ts)",
+    "model": "assets/models/characters/npc/mookie.glb",
+    "rig": "canonical",
+    "bones": 82,
+    "heightM": 1.816,
+    "clips": [
+      "game:idle",
+      "game:walk",
+      "game:run",
+      "Idle",
+      "Run",
+      "Walk"
+    ]
+  },
+  "reviewer": "",
+  "gate": {
+    "complete": false,
+    "failed": [],
+    "unreviewed": [
+      "squat",
+      "bicep",
+      "overhead",
+      "twist",
+      "fist",
+      "idle",
+      "sprint",
+      "stop",
+      "seated",
+      "clothing",
+      "runtime"
+    ]
+  },
+  "weights": [
+    {
+      "key": "maxInfluences",
+      "label": "Max influences per vertex",
+      "value": "4",
+      "raw": 4,
+      "flag": "ok"
+    },
+    {
+      "key": "influenceHistogram",
+      "label": "Vertices by influence count (0/1/2/3/4)",
+      "value": "0 / 19149 / 2791 / 1582 / 5568",
+      "flag": "info"
+    },
+    {
+      "key": "unweighted",
+      "label": "Unweighted vertices (weight sum < 0.5)",
+      "value": "0 of 29090",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "weightSum",
+      "label": "Weight sums off 1 by > 1%",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "stray",
+      "label": "Stray weights (≥ 0.05 from a bone > 30 cm away)",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    }
+  ],
+  "runtime": [
+    {
+      "key": "triangles",
+      "label": "Triangles (character)",
+      "value": "29,986",
+      "raw": 29986,
+      "flag": "ok"
+    },
+    {
+      "key": "drawCalls",
+      "label": "Draw calls (character)",
+      "value": "8",
+      "raw": 8,
+      "flag": "ok"
+    },
+    {
+      "key": "vertices",
+      "label": "Vertices",
+      "value": "29,090",
+      "raw": 29090,
+      "flag": "info"
+    },
+    {
+      "key": "bones",
+      "label": "Bones",
+      "value": "82 (8 skinned meshes)",
+      "raw": 82,
+      "flag": "info"
+    },
+    {
+      "key": "morphTargets",
+      "label": "Morph targets (most on one mesh)",
+      "value": "0",
+      "raw": 0,
+      "flag": "info"
+    },
+    {
+      "key": "textureMemory",
+      "label": "Texture memory (estimate)",
+      "value": "6.0 MB in 12 textures",
+      "raw": 6.00030517578125,
+      "flag": "ok"
+    }
+  ],
+  "tests": [
+    {
+      "id": "squat",
+      "n": 1,
+      "name": "Deep squat",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-29% (28% of radius, 164 verts)",
+          "raw": -0.28968258472225905,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-27% (31% of radius, 155 verts)",
+          "raw": -0.27095296866975904,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-7% (53% of radius, 233 verts)",
+          "raw": -0.06535741193952282,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-6% (57% of radius, 223 verts)",
+          "raw": -0.058030055195948727,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.61× … 4.06× (worst: Mesh_0001 at neck_02, a 2.2 mm edge)",
+          "raw": 4.061429511998689,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.93× … 1.12×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 4.1×, mookie_Body 1.6×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "26 / 0 of 35435",
+          "raw": 26,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.11× … 6.87× (worst: mookie_CargoPants at knee_helper_l, a 31.6 mm edge)",
+          "raw": 8.93004751418327,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.60× … 1.74×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "mookie_CargoPants 8.9×, mookie_WD_HoodiePullover 7.7×, mookie_Shoe_R 6.9×, mookie_Shoe_L 2.1×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "326 / 82 of 20704",
+          "raw": 408,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "bicep",
+      "n": 2,
+      "name": "Bicep flex",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-34% (27% of radius, 75 verts)",
+          "raw": -0.3366993428853251,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow R",
+          "label": "Volume at elbow R vs rest (thinnest 5% keep)",
+          "value": "-30% (33% of radius, 86 verts)",
+          "raw": -0.29665110195167166,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.86× … 1.30× (worst: mookie_Body at hand_r, a 6.6 mm edge)",
+          "raw": 1.3023280557105934,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "mookie_Body 1.3×, Mesh_0001_1 1.0×, Mesh_0001 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 35435",
+          "raw": 0,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.15× … 2.40× (worst: mookie_WD_HoodiePullover at upperarm_r, a 12.4 mm edge)",
+          "raw": 6.78663547937961,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.89× … 1.12×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "mookie_WD_HoodiePullover 6.8×, mookie_CargoPants 1.0×, mookie_Chain 1.0×, mookie_Shoe_R 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "35 / 9 of 20704",
+          "raw": 44,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "overhead",
+      "n": 3,
+      "name": "Overhead reach",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-26% (37% of radius, 347 verts)",
+          "raw": -0.2630888870317801,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-26% (49% of radius, 323 verts)",
+          "raw": -0.2630204534009465,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.52× … 2.39× (worst: mookie_Body at neck_01, a 14.0 mm edge)",
+          "raw": 2.3868292545401966,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.84× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "mookie_Body 2.4×, Mesh_0001 2.2×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "19 / 0 of 35435",
+          "raw": 19,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.16× … 10.40× (worst: mookie_WD_HoodiePullover at upperarm_r, a 8.8 mm edge)",
+          "raw": 10.403762501134745,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.75× … 1.46×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "mookie_WD_HoodiePullover 10.4×, mookie_Chain 2.3×, mookie_CargoPants 1.0×, mookie_Shoe_R 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "206 / 23 of 20704",
+          "raw": 229,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "n": 4,
+      "name": "Torso rotation",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-5% (96% of radius, 234 verts)",
+          "raw": -0.05358904371530249,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm L",
+          "label": "Volume at forearm L vs rest (thinnest 5% keep)",
+          "value": "-20% (82% of radius, 55 verts)",
+          "raw": -0.19851940139653235,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm R",
+          "label": "Volume at forearm R vs rest (thinnest 5% keep)",
+          "value": "-19% (82% of radius, 60 verts)",
+          "raw": -0.18802851205977644,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.77× … 1.48× (worst: Mesh_0001 at neck_02, a 2.2 mm edge)",
+          "raw": 1.4752754360307234,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.97× … 1.03×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 1.5×, mookie_Body 1.3×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 35435",
+          "raw": 0,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.40× … 2.99× (worst: mookie_WD_HoodiePullover at hip_helper_front_l, a 4.0 mm edge)",
+          "raw": 2.9862007677756517,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.85× … 1.22×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "mookie_WD_HoodiePullover 3.0×, mookie_CargoPants 2.4×, mookie_Chain 1.3×, mookie_Shoe_R 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "69 / 6 of 20704",
+          "raw": 75,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "fist",
+      "n": 5,
+      "name": "Closed fist",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.10× … 1.73× (worst: mookie_Body at middle_01_r, a 16.0 mm edge)",
+          "raw": 9.545348980677419,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.75× … 1.04×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "mookie_Body 9.5×, Mesh_0001_1 1.0×, Mesh_0001 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "12 / 67 of 35435",
+          "raw": 79,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.22× … 1.66× (worst: mookie_WD_HoodiePullover at elbow_helper_l, a 18.7 mm edge)",
+          "raw": 4.639554000733376,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.94× … 1.06×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "mookie_WD_HoodiePullover 4.6×, mookie_CargoPants 1.0×, mookie_Chain 1.0×, mookie_Shoe_R 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "2 / 9 of 20704",
+          "raw": 11,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "n": 6,
+      "name": "Standing idle",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Idle (mookie.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Idle (mookie.glb) · 8.00 s",
+          "flag": "info"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "5.6° (lowerarm_r)",
+          "raw": 5.627967407642672,
+          "flag": "ok"
+        },
+        {
+          "key": "breathing",
+          "label": "Chest movement (breathing proxy)",
+          "value": "9.7°",
+          "raw": 9.706800168937955,
+          "flag": "ok"
+        },
+        {
+          "key": "weightShift",
+          "label": "Pelvis side-to-side / front-back travel",
+          "value": "11.1 / 11.6 cm",
+          "flag": "info"
+        },
+        {
+          "key": "balance",
+          "label": "Pelvis off the centre of the feet (max)",
+          "value": "14.6 cm",
+          "raw": 0.14646556723710558,
+          "flag": "info"
+        },
+        {
+          "key": "feetPlanted",
+          "label": "Foot travel over the idle (x + z)",
+          "value": "4.2 cm",
+          "raw": 0.041556866378628446,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-4% (93% of radius, 233 verts)",
+          "raw": -0.03699100354978646,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-8% (86% of radius, 223 verts)",
+          "raw": -0.07615212340199273,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.40× … 34.50× (worst: Mesh_0001 at neck_02, a 2.2 mm edge)",
+          "raw": 34.502087914293135,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 40 frames: 1st–99th percentile",
+          "value": "0.82× … 1.16×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 34.5×, mookie_Body 2.2×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "157 / 2 of 35435",
+          "raw": 159,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.20× … 3.17× (worst: mookie_CargoPants at hip_helper_r, a 10.7 mm edge)",
+          "raw": 5.067964306560651,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 40 frames: 1st–99th percentile",
+          "value": "0.77× … 1.34×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "mookie_CargoPants 5.1×, mookie_WD_HoodiePullover 4.3×, mookie_Shoe_L 2.6×, mookie_Shoe_R 2.3×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "73 / 13 of 20704",
+          "raw": 86,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "sprint",
+      "n": 7,
+      "name": "Sprint",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (mookie.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Run (mookie.glb) · 0.70 s",
+          "flag": "info"
+        },
+        {
+          "key": "substitute",
+          "label": "No \"Sprint\" clip",
+          "value": "measured on game:run (the game's top gait)",
+          "flag": "watch"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "23.1° (calf_r)",
+          "raw": 23.14287476775557,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-14% (43% of radius, 164 verts)",
+          "raw": -0.13938197403256913,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-11% (46% of radius, 155 verts)",
+          "raw": -0.11458115026336291,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-15% (53% of radius, 233 verts)",
+          "raw": -0.14889953053072136,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-14% (54% of radius, 223 verts)",
+          "raw": -0.13811971443858873,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-1% (86% of radius, 347 verts)",
+          "raw": -0.00991322308916509,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-1% (84% of radius, 323 verts)",
+          "raw": -0.006588051892280622,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.14× … 3.79× (worst: Mesh_0001 at neck_02, a 10.5 mm edge)",
+          "raw": 7.300146075507769,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 10 frames: 1st–99th percentile",
+          "value": "0.80× … 1.05×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 7.3×, mookie_Body 3.7×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "22 / 24 of 35435",
+          "raw": 46,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.12× … 4.76× (worst: mookie_CargoPants at pelvis, a 27.3 mm edge)",
+          "raw": 8.261018127135154,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 10 frames: 1st–99th percentile",
+          "value": "0.64× … 1.38×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "mookie_CargoPants 8.3×, mookie_WD_HoodiePullover 7.5×, mookie_Shoe_R 7.4×, mookie_Shoe_L 7.1×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "100 / 86 of 20704",
+          "raw": 186,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "n": 8,
+      "name": "Sudden stop",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "MISSING CLIP",
+      "status": "missing-clip",
+      "readouts": [
+        {
+          "key": "missingClip",
+          "label": "MISSING CLIP",
+          "value": "none of: the game's stop, Stop",
+          "flag": "high"
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "n": 9,
+      "name": "Seated posture",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-15% (26% of radius, 233 verts)",
+          "raw": -0.1538226029762918,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-14% (31% of radius, 223 verts)",
+          "raw": -0.13938761748919604,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-16% (56% of radius, 164 verts)",
+          "raw": -0.15903715395529416,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-13% (60% of radius, 155 verts)",
+          "raw": -0.13307773975862258,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.90× … 1.05× (worst: mookie_Body at clavicle_r, a 19.9 mm edge)",
+          "raw": 1.1138460235491208,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "mookie_Body 1.1×, Mesh_0001 1.0×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 35435",
+          "raw": 0,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.12× … 5.28× (worst: mookie_WD_HoodiePullover at hip_helper_front_l, a 22.4 mm edge)",
+          "raw": 8.517639936810188,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.70× … 1.49×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "mookie_WD_HoodiePullover 8.5×, mookie_CargoPants 5.5×, mookie_Chain 1.0×, mookie_Shoe_R 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "195 / 46 of 20704",
+          "raw": 241,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "n": 10,
+      "name": "Clothing",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "pose sequence: squat, bicep, overhead, twist, seated",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.11× … 10.40× (worst: mookie_WD_HoodiePullover at upperarm_r, a 8.8 mm edge)",
+          "raw": 10.403762501134745,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst over the sequence: 1st–99th percentile",
+          "value": "0.60× … 1.74×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "mookie_WD_HoodiePullover 10.4×, mookie_CargoPants 8.9×, mookie_Shoe_R 6.9×, mookie_Chain 2.3×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "326 / 82 of 20704",
+          "raw": 408,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.squat",
+          "label": "Garments in deep squat: extremes",
+          "value": "0.11× … 6.87× (mookie_CargoPants)",
+          "raw": 8.93004751418327,
+          "flag": "high"
+        },
+        {
+          "key": "garments.bicep",
+          "label": "Garments in bicep flex: extremes",
+          "value": "0.15× … 2.40× (mookie_WD_HoodiePullover)",
+          "raw": 6.78663547937961,
+          "flag": "high"
+        },
+        {
+          "key": "garments.overhead",
+          "label": "Garments in overhead reach: extremes",
+          "value": "0.16× … 10.40× (mookie_WD_HoodiePullover)",
+          "raw": 10.403762501134745,
+          "flag": "high"
+        },
+        {
+          "key": "garments.twist",
+          "label": "Garments in torso rotation: extremes",
+          "value": "0.40× … 2.99× (mookie_WD_HoodiePullover)",
+          "raw": 2.9862007677756517,
+          "flag": "high"
+        },
+        {
+          "key": "garments.seated",
+          "label": "Garments in seated posture: extremes",
+          "value": "0.12× … 5.28× (mookie_WD_HoodiePullover)",
+          "raw": 8.517639936810188,
+          "flag": "high"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.52× … 4.06× (worst: Mesh_0001 at neck_02, a 2.2 mm edge)",
+          "raw": 4.061429511998689,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst over the sequence: 1st–99th percentile",
+          "value": "0.84× … 1.12×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 4.1×, mookie_Body 2.4×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "26 / 0 of 35435",
+          "raw": 26,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-29% (28% of radius, 164 verts)",
+          "raw": -0.28968258472225905,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-15% (26% of radius, 233 verts)",
+          "raw": -0.1538226029762918,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-34% (27% of radius, 75 verts)",
+          "raw": -0.3366993428853251,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-26% (37% of radius, 347 verts)",
+          "raw": -0.2630888870317801,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-5% (83% of radius, 234 verts)",
+          "raw": -0.05358904371530249,
+          "flag": "ok"
+        },
+        {
+          "key": "pokeThrough",
+          "label": "Skin through garments",
+          "value": "judge by eye (not automated)",
+          "flag": "info"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "n": 11,
+      "name": "Runtime",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (mookie.glb), live",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "triangles",
+          "label": "Triangles (character)",
+          "value": "29,986",
+          "raw": 29986,
+          "flag": "ok"
+        },
+        {
+          "key": "drawCalls",
+          "label": "Draw calls (character)",
+          "value": "8",
+          "raw": 8,
+          "flag": "ok"
+        },
+        {
+          "key": "vertices",
+          "label": "Vertices",
+          "value": "29,090",
+          "raw": 29090,
+          "flag": "info"
+        },
+        {
+          "key": "bones",
+          "label": "Bones",
+          "value": "82 (8 skinned meshes)",
+          "raw": 82,
+          "flag": "info"
+        },
+        {
+          "key": "morphTargets",
+          "label": "Morph targets (most on one mesh)",
+          "value": "0",
+          "raw": 0,
+          "flag": "info"
+        },
+        {
+          "key": "textureMemory",
+          "label": "Texture memory (estimate)",
+          "value": "6.0 MB in 12 textures",
+          "raw": 6.00030517578125,
+          "flag": "ok"
+        }
+      ]
+    }
+  ],
+  "selfCheck": {
+    "min": 0.9999999414278818,
+    "max": 1.000000059013173,
+    "probeWorst": 1.7763568394002505e-15
+  },
+  "nativeHeightM": 1.8219302921921614
+}

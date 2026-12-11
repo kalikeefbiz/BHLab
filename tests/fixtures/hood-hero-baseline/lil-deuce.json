@@ -1,0 +1,1080 @@
+{
+  "format": "hood-hero-character-lab-report",
+  "version": 1,
+  "generatedAt": "2026-12-11T13:44:37.953Z",
+  "build": "dev",
+  "device": {
+    "userAgent": "baseline run (headless Chromium, software GL): no frame-rate figures",
+    "pixelRatio": 1,
+    "screen": "390x844",
+    "gpu": "software"
+  },
+  "character": {
+    "id": "lil-deuce",
+    "label": "Lil Deuce",
+    "group": "npc",
+    "usedIn": "City NPC (characterAssets.ts)",
+    "model": "assets/models/characters/npc/lil-deuce.glb",
+    "rig": "canonical",
+    "bones": 82,
+    "heightM": 1.835,
+    "clips": [
+      "game:idle",
+      "game:walk",
+      "game:run",
+      "Idle",
+      "Run",
+      "Walk"
+    ]
+  },
+  "reviewer": "",
+  "gate": {
+    "complete": false,
+    "failed": [],
+    "unreviewed": [
+      "squat",
+      "bicep",
+      "overhead",
+      "twist",
+      "fist",
+      "idle",
+      "sprint",
+      "stop",
+      "seated",
+      "clothing",
+      "runtime"
+    ]
+  },
+  "weights": [
+    {
+      "key": "maxInfluences",
+      "label": "Max influences per vertex",
+      "value": "4",
+      "raw": 4,
+      "flag": "ok"
+    },
+    {
+      "key": "influenceHistogram",
+      "label": "Vertices by influence count (0/1/2/3/4)",
+      "value": "0 / 16914 / 2675 / 1971 / 7703",
+      "flag": "info"
+    },
+    {
+      "key": "unweighted",
+      "label": "Unweighted vertices (weight sum < 0.5)",
+      "value": "0 of 29263",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "weightSum",
+      "label": "Weight sums off 1 by > 1%",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "stray",
+      "label": "Stray weights (≥ 0.05 from a bone > 31 cm away)",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    }
+  ],
+  "runtime": [
+    {
+      "key": "triangles",
+      "label": "Triangles (character)",
+      "value": "29,955",
+      "raw": 29955,
+      "flag": "ok"
+    },
+    {
+      "key": "drawCalls",
+      "label": "Draw calls (character)",
+      "value": "9",
+      "raw": 9,
+      "flag": "ok"
+    },
+    {
+      "key": "vertices",
+      "label": "Vertices",
+      "value": "29,263",
+      "raw": 29263,
+      "flag": "info"
+    },
+    {
+      "key": "bones",
+      "label": "Bones",
+      "value": "82 (9 skinned meshes)",
+      "raw": 82,
+      "flag": "info"
+    },
+    {
+      "key": "morphTargets",
+      "label": "Morph targets (most on one mesh)",
+      "value": "0",
+      "raw": 0,
+      "flag": "info"
+    },
+    {
+      "key": "textureMemory",
+      "label": "Texture memory (estimate)",
+      "value": "7.0 MB in 15 textures",
+      "raw": 7.0003814697265625,
+      "flag": "ok"
+    }
+  ],
+  "tests": [
+    {
+      "id": "squat",
+      "n": 1,
+      "name": "Deep squat",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-27% (27% of radius, 122 verts)",
+          "raw": -0.2746239173270706,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-28% (29% of radius, 115 verts)",
+          "raw": -0.2753383889527147,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-2% (69% of radius, 252 verts)",
+          "raw": -0.015291761401719617,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-3% (67% of radius, 248 verts)",
+          "raw": -0.02613731419113774,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.17× … 4.04× (worst: Mesh_0001 at neck_02, a 11.0 mm edge)",
+          "raw": 5.782151814589421,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.86× … 1.18×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 5.8×, lil-deuce_Body 1.7×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "27 / 1 of 35280",
+          "raw": 28,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.15× … 5.42× (worst: lil-deuce_Tee at upperarm_r, a 18.9 mm edge)",
+          "raw": 6.685028353743408,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.58× … 1.61×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Tee 6.7×, lil-deuce_Hoodie 5.8×, lil-deuce_BaggyJeans 5.7×, lil-deuce_Shoe_L 3.5×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "319 / 92 of 20606",
+          "raw": 411,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "bicep",
+      "n": 2,
+      "name": "Bicep flex",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-31% (27% of radius, 69 verts)",
+          "raw": -0.308104775200288,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow R",
+          "label": "Volume at elbow R vs rest (thinnest 5% keep)",
+          "value": "-31% (26% of radius, 68 verts)",
+          "raw": -0.31205481025336235,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.86× … 1.30× (worst: lil-deuce_Body at hand_r, a 6.5 mm edge)",
+          "raw": 1.2999915006170322,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Body 1.3×, Mesh_0001_1 1.0×, Mesh_0001 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 35280",
+          "raw": 0,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.35× … 2.33× (worst: lil-deuce_Hoodie at elbow_helper_l, a 45.9 mm edge)",
+          "raw": 2.8494788302436183,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.86× … 1.14×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Hoodie 2.8×, lil-deuce_Tee 2.3×, lil-deuce_Shoe_R 1.0×, lil-deuce_Chain 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "20 / 12 of 20606",
+          "raw": 32,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "overhead",
+      "n": 3,
+      "name": "Overhead reach",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-27% (36% of radius, 528 verts)",
+          "raw": -0.26705453738516305,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-25% (36% of radius, 566 verts)",
+          "raw": -0.254084015726749,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.53× … 2.79× (worst: Mesh_0001 at head, a 2.5 mm edge)",
+          "raw": 2.793709913441468,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.86× … 1.03×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 2.8×, lil-deuce_Body 2.4×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "30 / 0 of 35280",
+          "raw": 30,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.04× … 11.87× (worst: lil-deuce_Hoodie at upperarm_r, a 36.4 mm edge)",
+          "raw": 22.787060910208673,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.67× … 1.77×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Hoodie 22.8×, lil-deuce_Tee 5.9×, lil-deuce_Chain 1.2×, lil-deuce_Shoe_R 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "325 / 54 of 20606",
+          "raw": 379,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "n": 4,
+      "name": "Torso rotation",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-5% (95% of radius, 419 verts)",
+          "raw": -0.05401911001514026,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm L",
+          "label": "Volume at forearm L vs rest (thinnest 5% keep)",
+          "value": "-20% (82% of radius, 52 verts)",
+          "raw": -0.1952052999057382,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm R",
+          "label": "Volume at forearm R vs rest (thinnest 5% keep)",
+          "value": "-17% (82% of radius, 51 verts)",
+          "raw": -0.17093379215736515,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.57× … 2.23× (worst: Mesh_0001 at head, a 2.5 mm edge)",
+          "raw": 2.2314052432481937,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.92× … 1.05×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 2.2×, lil-deuce_Body 1.3×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "3 / 0 of 35280",
+          "raw": 3,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.49× … 2.03× (worst: lil-deuce_Hoodie at spine_01, a 19.6 mm edge)",
+          "raw": 2.0304435920167867,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.81× … 1.40×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Hoodie 2.0×, lil-deuce_Tee 2.0×, lil-deuce_BaggyJeans 1.7×, lil-deuce_Chain 1.3×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "74 / 2 of 20606",
+          "raw": 76,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "fist",
+      "n": 5,
+      "name": "Closed fist",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.12× … 1.81× (worst: lil-deuce_Body at middle_01_r, a 15.7 mm edge)",
+          "raw": 8.617682904572852,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.78× … 1.02×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Body 8.6×, Mesh_0001_1 1.0×, Mesh_0001 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "12 / 53 of 35280",
+          "raw": 65,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.17× … 1.67× (worst: lil-deuce_Hoodie at elbow_helper_r, a 22.2 mm edge)",
+          "raw": 5.911744434613366,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.94× … 1.10×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Hoodie 5.9×, lil-deuce_Tee 1.9×, lil-deuce_Shoe_R 1.0×, lil-deuce_Chain 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "2 / 7 of 20606",
+          "raw": 9,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "n": 6,
+      "name": "Standing idle",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Idle (lil-deuce.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Idle (lil-deuce.glb) · 8.00 s",
+          "flag": "info"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "5.6° (lowerarm_r)",
+          "raw": 5.630355401228191,
+          "flag": "ok"
+        },
+        {
+          "key": "breathing",
+          "label": "Chest movement (breathing proxy)",
+          "value": "9.6°",
+          "raw": 9.625949806092192,
+          "flag": "ok"
+        },
+        {
+          "key": "weightShift",
+          "label": "Pelvis side-to-side / front-back travel",
+          "value": "11.3 / 11.8 cm",
+          "flag": "info"
+        },
+        {
+          "key": "balance",
+          "label": "Pelvis off the centre of the feet (max)",
+          "value": "15.7 cm",
+          "raw": 0.15728764070199103,
+          "flag": "info"
+        },
+        {
+          "key": "feetPlanted",
+          "label": "Foot travel over the idle (x + z)",
+          "value": "4.5 cm",
+          "raw": 0.04536308892807011,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-3% (91% of radius, 252 verts)",
+          "raw": -0.03082860149531841,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-5% (86% of radius, 248 verts)",
+          "raw": -0.052564971810352246,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.27× … 28.91× (worst: Mesh_0001 at head, a 2.5 mm edge)",
+          "raw": 28.909646066099974,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 40 frames: 1st–99th percentile",
+          "value": "0.79× … 1.78×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 28.9×, lil-deuce_Body 2.3×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "475 / 7 of 35280",
+          "raw": 482,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.20× … 4.13× (worst: lil-deuce_Tee at shoulder_helper_l, a 5.7 mm edge)",
+          "raw": 5.017567195974002,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 40 frames: 1st–99th percentile",
+          "value": "0.78× … 1.37×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Tee 5.0×, lil-deuce_Hoodie 4.1×, lil-deuce_BaggyJeans 2.4×, lil-deuce_Shoe_L 2.4×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "94 / 12 of 20606",
+          "raw": 106,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "sprint",
+      "n": 7,
+      "name": "Sprint",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (lil-deuce.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Run (lil-deuce.glb) · 0.70 s",
+          "flag": "info"
+        },
+        {
+          "key": "substitute",
+          "label": "No \"Sprint\" clip",
+          "value": "measured on game:run (the game's top gait)",
+          "flag": "watch"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "23.1° (calf_r)",
+          "raw": 23.07019323971204,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-14% (41% of radius, 122 verts)",
+          "raw": -0.14273513366543655,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-14% (39% of radius, 115 verts)",
+          "raw": -0.1392040625252552,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-19% (42% of radius, 252 verts)",
+          "raw": -0.19456667231627267,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-18% (38% of radius, 248 verts)",
+          "raw": -0.17891537524536527,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-3% (82% of radius, 528 verts)",
+          "raw": -0.030813774173286346,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-3% (83% of radius, 566 verts)",
+          "raw": -0.03377777058422582,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.27× … 3.83× (worst: Mesh_0001 at neck_02, a 2.7 mm edge)",
+          "raw": 3.828162662242463,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 10 frames: 1st–99th percentile",
+          "value": "0.83× … 1.07×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 3.8×, lil-deuce_Body 3.7×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "27 / 18 of 35280",
+          "raw": 45,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.09× … 6.99× (worst: lil-deuce_Shoe_R at ball_r, a 6.5 mm edge)",
+          "raw": 11.030010365241097,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 10 frames: 1st–99th percentile",
+          "value": "0.61× … 1.38×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Shoe_R 11.0×, lil-deuce_Shoe_L 9.2×, lil-deuce_BaggyJeans 7.0×, lil-deuce_Tee 6.1×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "99 / 83 of 20606",
+          "raw": 182,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "n": 8,
+      "name": "Sudden stop",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "MISSING CLIP",
+      "status": "missing-clip",
+      "readouts": [
+        {
+          "key": "missingClip",
+          "label": "MISSING CLIP",
+          "value": "none of: the game's stop, Stop",
+          "flag": "high"
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "n": 9,
+      "name": "Seated posture",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-17% (36% of radius, 252 verts)",
+          "raw": -0.17032420193052844,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-16% (36% of radius, 248 verts)",
+          "raw": -0.16304241257205332,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-19% (54% of radius, 122 verts)",
+          "raw": -0.1856666504308423,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-18% (57% of radius, 115 verts)",
+          "raw": -0.17621902840771442,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.89× … 1.05× (worst: lil-deuce_Body at clavicle_r, a 18.6 mm edge)",
+          "raw": 1.118323880387164,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Body 1.1×, Mesh_0001 1.0×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 35280",
+          "raw": 0,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.16× … 4.15× (worst: lil-deuce_BaggyJeans at knee_helper_l, a 29.3 mm edge)",
+          "raw": 6.283997514768736,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.74× … 1.37×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_BaggyJeans 6.3×, lil-deuce_Hoodie 4.6×, lil-deuce_Tee 4.6×, lil-deuce_Chain 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "189 / 45 of 20606",
+          "raw": 234,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "n": 10,
+      "name": "Clothing",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "pose sequence: squat, bicep, overhead, twist, seated",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.04× … 11.87× (worst: lil-deuce_Hoodie at upperarm_r, a 36.4 mm edge)",
+          "raw": 22.787060910208673,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst over the sequence: 1st–99th percentile",
+          "value": "0.58× … 1.77×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "lil-deuce_Hoodie 22.8×, lil-deuce_Tee 6.7×, lil-deuce_BaggyJeans 6.3×, lil-deuce_Shoe_L 3.5×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "325 / 92 of 20606",
+          "raw": 417,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.squat",
+          "label": "Garments in deep squat: extremes",
+          "value": "0.15× … 5.42× (lil-deuce_Tee)",
+          "raw": 6.685028353743408,
+          "flag": "high"
+        },
+        {
+          "key": "garments.bicep",
+          "label": "Garments in bicep flex: extremes",
+          "value": "0.35× … 2.33× (lil-deuce_Hoodie)",
+          "raw": 2.8494788302436183,
+          "flag": "high"
+        },
+        {
+          "key": "garments.overhead",
+          "label": "Garments in overhead reach: extremes",
+          "value": "0.04× … 11.87× (lil-deuce_Hoodie)",
+          "raw": 22.787060910208673,
+          "flag": "high"
+        },
+        {
+          "key": "garments.twist",
+          "label": "Garments in torso rotation: extremes",
+          "value": "0.49× … 2.03× (lil-deuce_Hoodie)",
+          "raw": 2.0304435920167867,
+          "flag": "high"
+        },
+        {
+          "key": "garments.seated",
+          "label": "Garments in seated posture: extremes",
+          "value": "0.16× … 4.15× (lil-deuce_BaggyJeans)",
+          "raw": 6.283997514768736,
+          "flag": "high"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.17× … 4.04× (worst: Mesh_0001 at neck_02, a 11.0 mm edge)",
+          "raw": 5.782151814589421,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst over the sequence: 1st–99th percentile",
+          "value": "0.86× … 1.18×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "Mesh_0001 5.8×, lil-deuce_Body 2.4×, Mesh_0001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "30 / 1 of 35280",
+          "raw": 31,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-27% (27% of radius, 122 verts)",
+          "raw": -0.2746239173270706,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-17% (36% of radius, 252 verts)",
+          "raw": -0.17032420193052844,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-31% (27% of radius, 69 verts)",
+          "raw": -0.308104775200288,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-27% (36% of radius, 528 verts)",
+          "raw": -0.26705453738516305,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-5% (86% of radius, 419 verts)",
+          "raw": -0.05401911001514026,
+          "flag": "ok"
+        },
+        {
+          "key": "pokeThrough",
+          "label": "Skin through garments",
+          "value": "judge by eye (not automated)",
+          "flag": "info"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "n": 11,
+      "name": "Runtime",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (lil-deuce.glb), live",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "triangles",
+          "label": "Triangles (character)",
+          "value": "29,955",
+          "raw": 29955,
+          "flag": "ok"
+        },
+        {
+          "key": "drawCalls",
+          "label": "Draw calls (character)",
+          "value": "9",
+          "raw": 9,
+          "flag": "ok"
+        },
+        {
+          "key": "vertices",
+          "label": "Vertices",
+          "value": "29,263",
+          "raw": 29263,
+          "flag": "info"
+        },
+        {
+          "key": "bones",
+          "label": "Bones",
+          "value": "82 (9 skinned meshes)",
+          "raw": 82,
+          "flag": "info"
+        },
+        {
+          "key": "morphTargets",
+          "label": "Morph targets (most on one mesh)",
+          "value": "0",
+          "raw": 0,
+          "flag": "info"
+        },
+        {
+          "key": "textureMemory",
+          "label": "Texture memory (estimate)",
+          "value": "7.0 MB in 15 textures",
+          "raw": 7.0003814697265625,
+          "flag": "ok"
+        }
+      ]
+    }
+  ],
+  "selfCheck": {
+    "min": 0.9999999405776838,
+    "max": 1.0000000593866862,
+    "probeWorst": 1.4432899320127035e-15
+  },
+  "nativeHeightM": 1.839408577905001
+}

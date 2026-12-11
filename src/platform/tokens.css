@@ -1,0 +1,106 @@
+/*
+ * BH Lab design tokens. The single source of colour, type, space, line, motion and layout for every
+ * laboratory (docs/DESIGN_SYSTEM.md). A lab never hard-codes a value that exists here.
+ *
+ * Character: a darkened studio. Graphite and matte black surfaces, warm white type, one restrained brass
+ * accent for the active or selected thing, and muted status colours that read as instrument lamps.
+ */
+/* Typefaces (self-hosted, OFL): imported in platform/shell.ts. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest. */
+  --bh-black: #08080a;
+  --bh-surface-0: #0d0e10;   /* page, viewport surround */
+  --bh-surface-1: #131417;   /* panels */
+  --bh-surface-2: #191b1f;   /* raised controls, inputs */
+  --bh-surface-3: #22252a;   /* hover */
+  --bh-surface-4: #2c2f35;   /* pressed, selected neutral */
+  --bh-scrim: rgb(8 8 10 / 0.72);
+  --bh-glass: rgb(16 17 20 / 0.82);
+
+  /* Lines. */
+  --bh-line: #25272c;
+  --bh-line-strong: #34373e;
+  --bh-line-faint: rgb(236 230 218 / 0.06);
+
+  /* Type colour: warm white and its quieter steps. */
+  --bh-text: #ece6da;
+  --bh-text-2: #b4aea3;
+  --bh-text-3: #7f7a71;
+  --bh-text-4: #5b5750;
+
+  /* The accent: muted brass. Used for the current selection, focus and the one primary action in view. */
+  --bh-brass: #b8925a;
+  --bh-brass-strong: #d4ae72;
+  --bh-brass-ink: #16110a;
+  --bh-brass-wash: rgb(184 146 90 / 0.12);
+  --bh-brass-line: rgb(184 146 90 / 0.45);
+
+  /* Status lamps: indicators, never decoration. */
+  --bh-ok: #86a57c;
+  --bh-watch: #cfa24a;
+  --bh-high: #c4644f;
+  --bh-info: #8d96a4;
+  --bh-ok-wash: rgb(134 165 124 / 0.14);
+  --bh-watch-wash: rgb(207 162 74 / 0.14);
+  --bh-high-wash: rgb(196 100 79 / 0.16);
+
+  /* Type. */
+  --bh-font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bh-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --bh-fs-micro: 10.5px;  /* labels in caps */
+  --bh-fs-xs: 11.5px;
+  --bh-fs-sm: 12.5px;
+  --bh-fs-md: 14px;
+  --bh-fs-lg: 17px;
+  --bh-fs-xl: 22px;
+  --bh-fs-display: clamp(30px, 4.4vw, 52px);
+  --bh-tracking-caps: 0.14em;
+  --bh-tracking-tight: -0.015em;
+
+  /* Space: a 4 px grid. */
+  --bh-1: 4px;
+  --bh-2: 8px;
+  --bh-3: 12px;
+  --bh-4: 16px;
+  --bh-5: 20px;
+  --bh-6: 24px;
+  --bh-8: 32px;
+  --bh-10: 40px;
+  --bh-12: 48px;
+
+  /* Shape: near-square. Rounding is a hint, not a style. */
+  --bh-radius-sm: 2px;
+  --bh-radius: 3px;
+  --bh-radius-lg: 5px;
+
+  /* Elevation (panels float over the viewport on small screens). */
+  --bh-shadow: 0 12px 32px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.03) inset;
+
+  /* Motion: brief and purposeful. */
+  --bh-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bh-fast: 120ms;
+  --bh-med: 220ms;
+  --bh-slow: 360ms;
+
+  /* Layout. */
+  --bh-bar-h: 48px;
+  --bh-touch: 44px;    /* minimum touch target */
+  --bh-control-h: 32px; /* desktop control height */
+  --bh-rail-w: 272px;
+  --bh-inspector-w: 368px;
+  --bh-safe-top: env(safe-area-inset-top, 0px);
+  --bh-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bh-safe-left: env(safe-area-inset-left, 0px);
+  --bh-safe-right: env(safe-area-inset-right, 0px);
+}
+
+@media (pointer: coarse) {
+  :root { --bh-control-h: var(--bh-touch); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --bh-fast: 0ms; --bh-med: 0ms; --bh-slow: 0ms; }
+}

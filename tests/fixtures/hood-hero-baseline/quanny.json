@@ -1,0 +1,1080 @@
+{
+  "format": "hood-hero-character-lab-report",
+  "version": 1,
+  "generatedAt": "2026-12-11T13:44:32.433Z",
+  "build": "dev",
+  "device": {
+    "userAgent": "baseline run (headless Chromium, software GL): no frame-rate figures",
+    "pixelRatio": 1,
+    "screen": "390x844",
+    "gpu": "software"
+  },
+  "character": {
+    "id": "quanny",
+    "label": "Quanny",
+    "group": "npc",
+    "usedIn": "City NPC (characterAssets.ts)",
+    "model": "assets/models/characters/npc/quanny.glb",
+    "rig": "canonical",
+    "bones": 82,
+    "heightM": 1.925,
+    "clips": [
+      "game:idle",
+      "game:walk",
+      "game:run",
+      "Idle",
+      "Run",
+      "Walk"
+    ]
+  },
+  "reviewer": "",
+  "gate": {
+    "complete": false,
+    "failed": [],
+    "unreviewed": [
+      "squat",
+      "bicep",
+      "overhead",
+      "twist",
+      "fist",
+      "idle",
+      "sprint",
+      "stop",
+      "seated",
+      "clothing",
+      "runtime"
+    ]
+  },
+  "weights": [
+    {
+      "key": "maxInfluences",
+      "label": "Max influences per vertex",
+      "value": "4",
+      "raw": 4,
+      "flag": "ok"
+    },
+    {
+      "key": "influenceHistogram",
+      "label": "Vertices by influence count (0/1/2/3/4)",
+      "value": "0 / 9587 / 6234 / 3825 / 5134",
+      "flag": "info"
+    },
+    {
+      "key": "unweighted",
+      "label": "Unweighted vertices (weight sum < 0.5)",
+      "value": "0 of 24780",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "weightSum",
+      "label": "Weight sums off 1 by > 1%",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    },
+    {
+      "key": "stray",
+      "label": "Stray weights (≥ 0.05 from a bone > 32 cm away)",
+      "value": "0",
+      "raw": 0,
+      "flag": "ok"
+    }
+  ],
+  "runtime": [
+    {
+      "key": "triangles",
+      "label": "Triangles (character)",
+      "value": "29,094",
+      "raw": 29094,
+      "flag": "ok"
+    },
+    {
+      "key": "drawCalls",
+      "label": "Draw calls (character)",
+      "value": "9",
+      "raw": 9,
+      "flag": "ok"
+    },
+    {
+      "key": "vertices",
+      "label": "Vertices",
+      "value": "24,780",
+      "raw": 24780,
+      "flag": "info"
+    },
+    {
+      "key": "bones",
+      "label": "Bones",
+      "value": "82 (9 skinned meshes)",
+      "raw": 82,
+      "flag": "info"
+    },
+    {
+      "key": "morphTargets",
+      "label": "Morph targets (most on one mesh)",
+      "value": "0",
+      "raw": 0,
+      "flag": "info"
+    },
+    {
+      "key": "textureMemory",
+      "label": "Texture memory (estimate)",
+      "value": "8.0 MB in 15 textures",
+      "raw": 8.000381469726562,
+      "flag": "ok"
+    }
+  ],
+  "tests": [
+    {
+      "id": "squat",
+      "n": 1,
+      "name": "Deep squat",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-27% (31% of radius, 335 verts)",
+          "raw": -0.2735775304710295,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-28% (28% of radius, 326 verts)",
+          "raw": -0.2772372619100395,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "+2% (58% of radius, 774 verts)",
+          "raw": 0.02442308575507801,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "+2% (60% of radius, 778 verts)",
+          "raw": 0.02327450114486118,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.23× … 1.89× (worst: quanny_Body at spine_01, a 15.0 mm edge)",
+          "raw": 4.343829048270816,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.79× … 1.23×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 4.3×, Quanny001 1.8×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "28 / 22 of 27233",
+          "raw": 50,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.08× … 20.36× (worst: quanny_BaggyJeans at hip_helper_l, a 1.0 mm edge)",
+          "raw": 20.35782480352445,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.58× … 2.59×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "quanny_BaggyJeans 20.4×, quanny_WD_Bandana_Pocket 17.4×, quanny_PlaidBoxers 16.8×, quanny_Shoe_R 5.6×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "1052 / 121 of 24617",
+          "raw": 1173,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "bicep",
+      "n": 2,
+      "name": "Bicep flex",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-33% (29% of radius, 154 verts)",
+          "raw": -0.32992481412865315,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow R",
+          "label": "Volume at elbow R vs rest (thinnest 5% keep)",
+          "value": "-34% (29% of radius, 156 verts)",
+          "raw": -0.3372537950289789,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.14× … 1.91× (worst: quanny_Body at lowerarm_r, a 32.7 mm edge)",
+          "raw": 7.096779938182275,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.90× … 1.13×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 7.1×, Quanny001 1.0×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "31 / 15 of 27233",
+          "raw": 46,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "1.00× … 1.00× (worst: quanny_BaggyJeans at calf_twist_r, a 7.8 mm edge)",
+          "raw": 1.0000000590931648,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "quanny_BaggyJeans 1.0×, quanny_Shoe_R 1.0×, quanny_WD_Bandana_Pocket 1.0×, quanny_PlaidBoxers 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 24617",
+          "raw": 0,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "overhead",
+      "n": 3,
+      "name": "Overhead reach",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-14% (52% of radius, 241 verts)",
+          "raw": -0.14099420417640107,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-15% (52% of radius, 252 verts)",
+          "raw": -0.154892940445728,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.16× … 6.32× (worst: quanny_Body at shoulder_helper_l, a 6.1 mm edge)",
+          "raw": 6.323921769650281,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.77× … 1.37×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 6.3×, Quanny001 1.6×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "243 / 30 of 27233",
+          "raw": 273,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "1.00× … 1.00× (worst: quanny_BaggyJeans at calf_twist_r, a 7.8 mm edge)",
+          "raw": 1.0000000590931648,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "quanny_BaggyJeans 1.0×, quanny_Shoe_R 1.0×, quanny_WD_Bandana_Pocket 1.0×, quanny_PlaidBoxers 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 24617",
+          "raw": 0,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "n": 4,
+      "name": "Torso rotation",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-4% (96% of radius, 890 verts)",
+          "raw": -0.04246466805141591,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm L",
+          "label": "Volume at forearm L vs rest (thinnest 5% keep)",
+          "value": "-11% (86% of radius, 83 verts)",
+          "raw": -0.10662719558441092,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.forearm R",
+          "label": "Volume at forearm R vs rest (thinnest 5% keep)",
+          "value": "-11% (86% of radius, 85 verts)",
+          "raw": -0.10834747143365231,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.42× … 1.60× (worst: quanny_Body at spine_01, a 27.8 mm edge)",
+          "raw": 2.393762831856778,
+          "flag": "watch"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.88× … 1.20×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 2.4×, Quanny001 1.2×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "12 / 1 of 27233",
+          "raw": 13,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.28× … 1.96× (worst: quanny_LeatherBelt at pelvis, a 9.4 mm edge)",
+          "raw": 3.527396471150121,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.93× … 1.10×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "quanny_LeatherBelt 3.5×, quanny_BaggyJeans 3.3×, quanny_PlaidBoxers 2.2×, quanny_Shoe_R 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "13 / 11 of 24617",
+          "raw": 24,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "fist",
+      "n": 5,
+      "name": "Closed fist",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.09× … 2.38× (worst: quanny_Body at ring_02_r, a 3.0 mm edge)",
+          "raw": 11.627755675671448,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.54× … 1.20×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 11.6×, Quanny001 1.0×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "20 / 158 of 27233",
+          "raw": 178,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "1.00× … 1.00× (worst: quanny_BaggyJeans at calf_twist_r, a 7.8 mm edge)",
+          "raw": 1.0000000590931648,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "1.00× … 1.00×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "quanny_BaggyJeans 1.0×, quanny_Shoe_R 1.0×, quanny_WD_Bandana_Pocket 1.0×, quanny_PlaidBoxers 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 0 of 24617",
+          "raw": 0,
+          "flag": "ok"
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "n": 6,
+      "name": "Standing idle",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Idle (quanny.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Idle (quanny.glb) · 8.00 s",
+          "flag": "info"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "5.6° (lowerarm_r)",
+          "raw": 5.630356999653154,
+          "flag": "ok"
+        },
+        {
+          "key": "breathing",
+          "label": "Chest movement (breathing proxy)",
+          "value": "9.6°",
+          "raw": 9.625953638707903,
+          "flag": "ok"
+        },
+        {
+          "key": "weightShift",
+          "label": "Pelvis side-to-side / front-back travel",
+          "value": "12.0 / 12.4 cm",
+          "flag": "info"
+        },
+        {
+          "key": "balance",
+          "label": "Pelvis off the centre of the feet (max)",
+          "value": "16.6 cm",
+          "raw": 0.166029290494435,
+          "flag": "info"
+        },
+        {
+          "key": "feetPlanted",
+          "label": "Foot travel over the idle (x + z)",
+          "value": "4.8 cm",
+          "raw": 0.04788419711931064,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-4% (91% of radius, 774 verts)",
+          "raw": -0.043200713590381135,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-9% (83% of radius, 778 verts)",
+          "raw": -0.0914087084466847,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.20× … 19.58× (worst: Quanny001 at head, a 4.1 mm edge)",
+          "raw": 19.58060057827602,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 40 frames: 1st–99th percentile",
+          "value": "0.73× … 2.37×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "Quanny001 19.6×, quanny_Body 5.1×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "618 / 10 of 27233",
+          "raw": 628,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 40 frames: edge length vs rest, extremes",
+          "value": "0.18× … 6.88× (worst: quanny_Shoe_L at foot_l, a 1.3 mm edge)",
+          "raw": 6.879772120825796,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 40 frames: 1st–99th percentile",
+          "value": "0.74× … 1.47×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 40 frames: worst meshes (stretch or squash factor)",
+          "value": "quanny_Shoe_L 6.9×, quanny_BaggyJeans 5.6×, quanny_WD_Bandana_Pocket 4.8×, quanny_Shoe_R 4.2×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 40 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "222 / 35 of 24617",
+          "raw": 257,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "sprint",
+      "n": 7,
+      "name": "Sprint",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (quanny.glb)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "clip",
+          "label": "Clip",
+          "value": "Run (quanny.glb) · 0.70 s",
+          "flag": "info"
+        },
+        {
+          "key": "substitute",
+          "label": "No \"Sprint\" clip",
+          "value": "measured on game:run (the game's top gait)",
+          "flag": "watch"
+        },
+        {
+          "key": "pops",
+          "label": "Largest joint turn between frames (30 fps)",
+          "value": "23.1° (calf_r)",
+          "raw": 23.070195721229222,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-14% (34% of radius, 335 verts)",
+          "raw": -0.14245648082046003,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-14% (35% of radius, 326 verts)",
+          "raw": -0.14419773752418896,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-14% (45% of radius, 774 verts)",
+          "raw": -0.13745491826037104,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-13% (41% of radius, 778 verts)",
+          "raw": -0.1316962351651365,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-8% (82% of radius, 241 verts)",
+          "raw": -0.07789552566353508,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.shoulder R",
+          "label": "Volume at shoulder R vs rest (thinnest 5% keep)",
+          "value": "-7% (83% of radius, 252 verts)",
+          "raw": -0.07427304653186462,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.04× … 2.61× (worst: quanny_Body at elbow_helper_r, a 8.3 mm edge)",
+          "raw": 27.552606063336736,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst of 10 frames: 1st–99th percentile",
+          "value": "0.62× … 1.19×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 27.6×, Quanny001 3.9×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "33 / 95 of 27233",
+          "raw": 128,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst of 10 frames: edge length vs rest, extremes",
+          "value": "0.05× … 18.10× (worst: quanny_Shoe_L at ball_l, a 6.0 mm edge)",
+          "raw": 19.756213809858814,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst of 10 frames: 1st–99th percentile",
+          "value": "0.54× … 1.73×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst of 10 frames: worst meshes (stretch or squash factor)",
+          "value": "quanny_Shoe_L 19.8×, quanny_BaggyJeans 19.5×, quanny_Shoe_R 16.2×, quanny_WD_Bandana_Pocket 16.2×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst of 10 frames: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "362 / 191 of 24617",
+          "raw": 553,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "n": 8,
+      "name": "Sudden stop",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "MISSING CLIP",
+      "status": "missing-clip",
+      "readouts": [
+        {
+          "key": "missingClip",
+          "label": "MISSING CLIP",
+          "value": "none of: the game's stop, Stop",
+          "flag": "high"
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "n": 9,
+      "name": "Seated posture",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "procedural pose (suite.ts)",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-7% (36% of radius, 774 verts)",
+          "raw": -0.06986522188041289,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip R",
+          "label": "Volume at hip R vs rest (thinnest 5% keep)",
+          "value": "-6% (34% of radius, 778 verts)",
+          "raw": -0.06358780522577345,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-18% (53% of radius, 335 verts)",
+          "raw": -0.18486021904892191,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.knee R",
+          "label": "Volume at knee R vs rest (thinnest 5% keep)",
+          "value": "-18% (54% of radius, 326 verts)",
+          "raw": -0.18095671022147253,
+          "flag": "ok"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin: edge length vs rest, extremes",
+          "value": "0.15× … 1.37× (worst: quanny_Body at elbow_helper_r, a 8.3 mm edge)",
+          "raw": 6.65476234489118,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin: 1st–99th percentile",
+          "value": "0.92× … 1.09×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 6.7×, Quanny001_1 1.0×, Quanny001 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "0 / 18 of 27233",
+          "raw": 18,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.stretch",
+          "label": "Garments: edge length vs rest, extremes",
+          "value": "0.11× … 16.25× (worst: quanny_BaggyJeans at hip_helper_l, a 1.0 mm edge)",
+          "raw": 16.252408457022163,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments: 1st–99th percentile",
+          "value": "0.71× … 2.25×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments: worst meshes (stretch or squash factor)",
+          "value": "quanny_BaggyJeans 16.3×, quanny_PlaidBoxers 13.4×, quanny_WD_Bandana_Pocket 12.6×, quanny_Shoe_L 1.1×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "723 / 65 of 24617",
+          "raw": 788,
+          "flag": "watch"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "n": 10,
+      "name": "Clothing",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "pose sequence: squat, bicep, overhead, twist, seated",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "garments.stretch",
+          "label": "Garments, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.08× … 20.36× (worst: quanny_BaggyJeans at hip_helper_l, a 1.0 mm edge)",
+          "raw": 20.35782480352445,
+          "flag": "high"
+        },
+        {
+          "key": "garments.band",
+          "label": "Garments, worst over the sequence: 1st–99th percentile",
+          "value": "0.58× … 2.59×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.meshes",
+          "label": "Garments, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "quanny_BaggyJeans 20.4×, quanny_WD_Bandana_Pocket 17.4×, quanny_PlaidBoxers 16.8×, quanny_Shoe_R 5.6×",
+          "flag": "info"
+        },
+        {
+          "key": "garments.count",
+          "label": "Garments, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "1052 / 121 of 24617",
+          "raw": 1173,
+          "flag": "watch"
+        },
+        {
+          "key": "garments.squat",
+          "label": "Garments in deep squat: extremes",
+          "value": "0.08× … 20.36× (quanny_BaggyJeans)",
+          "raw": 20.35782480352445,
+          "flag": "high"
+        },
+        {
+          "key": "garments.bicep",
+          "label": "Garments in bicep flex: extremes",
+          "value": "1.00× … 1.00× (quanny_BaggyJeans)",
+          "raw": 1.0000000590931648,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.overhead",
+          "label": "Garments in overhead reach: extremes",
+          "value": "1.00× … 1.00× (quanny_BaggyJeans)",
+          "raw": 1.0000000590931648,
+          "flag": "ok"
+        },
+        {
+          "key": "garments.twist",
+          "label": "Garments in torso rotation: extremes",
+          "value": "0.28× … 1.96× (quanny_LeatherBelt)",
+          "raw": 3.527396471150121,
+          "flag": "high"
+        },
+        {
+          "key": "garments.seated",
+          "label": "Garments in seated posture: extremes",
+          "value": "0.11× … 16.25× (quanny_BaggyJeans)",
+          "raw": 16.252408457022163,
+          "flag": "high"
+        },
+        {
+          "key": "skin.stretch",
+          "label": "Skin, worst over the sequence: edge length vs rest, extremes",
+          "value": "0.14× … 6.32× (worst: quanny_Body at lowerarm_r, a 32.7 mm edge)",
+          "raw": 7.096779938182275,
+          "flag": "high"
+        },
+        {
+          "key": "skin.band",
+          "label": "Skin, worst over the sequence: 1st–99th percentile",
+          "value": "0.77× … 1.37×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.meshes",
+          "label": "Skin, worst over the sequence: worst meshes (stretch or squash factor)",
+          "value": "quanny_Body 7.1×, Quanny001 1.8×, Quanny001_1 1.0×",
+          "flag": "info"
+        },
+        {
+          "key": "skin.count",
+          "label": "Skin, worst over the sequence: edges stretched > 1.5× / squashed < 0.5×",
+          "value": "243 / 30 of 27233",
+          "raw": 273,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.knee L",
+          "label": "Volume at knee L vs rest (thinnest 5% keep)",
+          "value": "-27% (31% of radius, 335 verts)",
+          "raw": -0.2735775304710295,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.hip L",
+          "label": "Volume at hip L vs rest (thinnest 5% keep)",
+          "value": "-7% (36% of radius, 774 verts)",
+          "raw": -0.06986522188041289,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.elbow L",
+          "label": "Volume at elbow L vs rest (thinnest 5% keep)",
+          "value": "-33% (29% of radius, 154 verts)",
+          "raw": -0.32992481412865315,
+          "flag": "watch"
+        },
+        {
+          "key": "volume.shoulder L",
+          "label": "Volume at shoulder L vs rest (thinnest 5% keep)",
+          "value": "-14% (52% of radius, 241 verts)",
+          "raw": -0.14099420417640107,
+          "flag": "ok"
+        },
+        {
+          "key": "volume.waist",
+          "label": "Volume at waist vs rest (thinnest 5% keep)",
+          "value": "-4% (83% of radius, 890 verts)",
+          "raw": -0.04300562879701242,
+          "flag": "ok"
+        },
+        {
+          "key": "pokeThrough",
+          "label": "Skin through garments",
+          "value": "judge by eye (not automated)",
+          "flag": "info"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "n": 11,
+      "name": "Runtime",
+      "verdict": null,
+      "note": "",
+      "verdictAt": null,
+      "source": "Run (quanny.glb), live",
+      "status": "measured",
+      "readouts": [
+        {
+          "key": "triangles",
+          "label": "Triangles (character)",
+          "value": "29,094",
+          "raw": 29094,
+          "flag": "ok"
+        },
+        {
+          "key": "drawCalls",
+          "label": "Draw calls (character)",
+          "value": "9",
+          "raw": 9,
+          "flag": "ok"
+        },
+        {
+          "key": "vertices",
+          "label": "Vertices",
+          "value": "24,780",
+          "raw": 24780,
+          "flag": "info"
+        },
+        {
+          "key": "bones",
+          "label": "Bones",
+          "value": "82 (9 skinned meshes)",
+          "raw": 82,
+          "flag": "info"
+        },
+        {
+          "key": "morphTargets",
+          "label": "Morph targets (most on one mesh)",
+          "value": "0",
+          "raw": 0,
+          "flag": "info"
+        },
+        {
+          "key": "textureMemory",
+          "label": "Texture memory (estimate)",
+          "value": "8.0 MB in 15 textures",
+          "raw": 8.000381469726562,
+          "flag": "ok"
+        }
+      ]
+    }
+  ],
+  "selfCheck": {
+    "min": 0.9999999409068386,
+    "max": 1.0000000593139295,
+    "probeWorst": 1.3322676295501878e-15
+  },
+  "nativeHeightM": 1.929905383211731
+}

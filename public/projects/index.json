@@ -1,0 +1,13 @@
+{
+  "format": "bh-lab-projects",
+  "version": 1,
+  "projects": [
+    {
+      "id": "hood-hero",
+      "name": "Hood Hero",
+      "discipline": "character",
+      "manifest": "projects/hood-hero/manifest.json",
+      "summary": "Initial test subjects: the player, likeness NPCs, base bodies and legacy rigs, loaded from Hood Hero's published assets."
+    }
+  ]
+}

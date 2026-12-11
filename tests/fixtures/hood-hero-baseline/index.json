@@ -1,0 +1,317 @@
+{
+  "generatedAt": "2026-12-11T13:45:11.056Z",
+  "characters": [
+    {
+      "id": "mc",
+      "label": "MC (likeness, player)",
+      "group": "player",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999405616488,
+        "max": 1.0000000591454568,
+        "probeWorst": 1.3322676295501878e-15
+      },
+      "errors": [],
+      "seconds": 4
+    },
+    {
+      "id": "justice",
+      "label": "Justice",
+      "group": "npc",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999407121484,
+        "max": 1.0000000595611036,
+        "probeWorst": 1.1102230246251565e-15
+      },
+      "errors": [],
+      "seconds": 3
+    },
+    {
+      "id": "quanny",
+      "label": "Quanny",
+      "group": "npc",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999409068386,
+        "max": 1.0000000593139295,
+        "probeWorst": 1.3322676295501878e-15
+      },
+      "errors": [],
+      "seconds": 3
+    },
+    {
+      "id": "mookie",
+      "label": "Mookie",
+      "group": "npc",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999414278818,
+        "max": 1.000000059013173,
+        "probeWorst": 1.7763568394002505e-15
+      },
+      "errors": [],
+      "seconds": 3
+    },
+    {
+      "id": "lil-deuce",
+      "label": "Lil Deuce",
+      "group": "npc",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999405776838,
+        "max": 1.0000000593866862,
+        "probeWorst": 1.4432899320127035e-15
+      },
+      "errors": [],
+      "seconds": 3
+    },
+    {
+      "id": "mr-lewis",
+      "label": "Mr. Lewis",
+      "group": "legacy",
+      "rig": "rigify",
+      "selfCheck": {
+        "min": 0.999999941084868,
+        "max": 1.0000000592922673,
+        "probeWorst": 2.55351295663786e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "flacco",
+      "label": "Flacco",
+      "group": "legacy",
+      "rig": "rigify",
+      "selfCheck": {
+        "min": 0.9999999409494646,
+        "max": 1.00000005952843,
+        "probeWorst": 6.661338147750939e-16
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "mega",
+      "label": "Mega",
+      "group": "legacy",
+      "rig": "meshy",
+      "selfCheck": {
+        "min": 0.9999999407611764,
+        "max": 1.0000000586783635,
+        "probeWorst": 1.9984014443252818e-15
+      },
+      "errors": [],
+      "seconds": 1
+    },
+    {
+      "id": "mc-dec5",
+      "label": "MC, 5 December (legacy)",
+      "group": "legacy",
+      "rig": "meshy",
+      "selfCheck": {
+        "min": 0.9999999407197429,
+        "max": 1.0000000593424185,
+        "probeWorst": 7.771561172376096e-15
+      },
+      "errors": [],
+      "seconds": 3
+    },
+    {
+      "id": "round5",
+      "label": "Round 5 protagonist (legacy)",
+      "group": "legacy",
+      "rig": "rigify",
+      "selfCheck": {
+        "min": 0.9999999409190802,
+        "max": 1.0000000594466922,
+        "probeWorst": 8.881784197001252e-16
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "quanny-board",
+      "label": "Quanny, board model (legacy)",
+      "group": "legacy",
+      "rig": "legacy-quanny",
+      "selfCheck": {
+        "min": 0.9999999408358666,
+        "max": 1.0000000592938556,
+        "probeWorst": 2.4424906541753444e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "temp-avatar",
+      "label": "Stand-in mannequin (legacy)",
+      "group": "legacy",
+      "rig": "meshy",
+      "selfCheck": {
+        "min": 0.9999999409894651,
+        "max": 1.0000000585861941,
+        "probeWorst": 1.9984014443252818e-15
+      },
+      "errors": [],
+      "seconds": 1
+    },
+    {
+      "id": "body-male-v1",
+      "label": "Body male v1 (approved base)",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999407290201,
+        "max": 1.0000000594172636,
+        "probeWorst": 8.881784197001252e-16
+      },
+      "errors": [],
+      "seconds": 1
+    },
+    {
+      "id": "body-female-v1",
+      "label": "Body female v1 (approved base)",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999409570106,
+        "max": 1.0000000595260758,
+        "probeWorst": 1.3322676295501878e-15
+      },
+      "errors": [],
+      "seconds": 1
+    },
+    {
+      "id": "body-male-adult-average",
+      "label": "Library body male-adult-average",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999404735674,
+        "max": 1.000000059073303,
+        "probeWorst": 9.992007221626409e-16
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-male-adult-lean",
+      "label": "Library body male-adult-lean",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999408368047,
+        "max": 1.0000000587478572,
+        "probeWorst": 1.5543122344752192e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-male-adult-heavy",
+      "label": "Library body male-adult-heavy",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999413723235,
+        "max": 1.0000000587627496,
+        "probeWorst": 9.992007221626409e-16
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-male-older-average",
+      "label": "Library body male-older-average",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.999999940749393,
+        "max": 1.0000000593355662,
+        "probeWorst": 8.881784197001252e-16
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-male-older-heavy",
+      "label": "Library body male-older-heavy",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.999999940770777,
+        "max": 1.0000000589280442,
+        "probeWorst": 1.3322676295501878e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-male-young-lean",
+      "label": "Library body male-young-lean",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.999999940708099,
+        "max": 1.000000059083581,
+        "probeWorst": 1.6653345369377348e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-male-young-athletic",
+      "label": "Library body male-young-athletic",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999408822321,
+        "max": 1.000000059405267,
+        "probeWorst": 1.3322676295501878e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-female-young",
+      "label": "Library body female-young",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999404757356,
+        "max": 1.0000000594258676,
+        "probeWorst": 1.3322676295501878e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-female-adult-heavy",
+      "label": "Library body female-adult-heavy",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.999999940870468,
+        "max": 1.0000000593766785,
+        "probeWorst": 3.1086244689504383e-15
+      },
+      "errors": [],
+      "seconds": 2
+    },
+    {
+      "id": "body-female-older",
+      "label": "Library body female-older",
+      "group": "body",
+      "rig": "canonical",
+      "selfCheck": {
+        "min": 0.9999999406749227,
+        "max": 1.0000000593072766,
+        "probeWorst": 1.6653345369377348e-15
+      },
+      "errors": [],
+      "seconds": 2
+    }
+  ]
+}

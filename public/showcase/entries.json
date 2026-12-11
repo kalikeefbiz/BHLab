@@ -1,0 +1,6 @@
+{
+  "format": "bh-lab-showcase",
+  "version": 1,
+  "note": "Only entries with status \"validated\" and a committed validation record are shown (src/platform/mode.ts). Nothing is published yet.",
+  "entries": []
+}

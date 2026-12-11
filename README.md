@@ -1,0 +1,44 @@
+# BH Lab
+
+**Black House's technology development, validation and demonstration platform.** BH Lab belongs to the
+studio, not to any single game. Each laboratory owns one discipline, and every Black House project supplies
+subjects to it through the same manifest interface.
+
+| Route | What |
+| --- | --- |
+| `/` | Studio home: the laboratories, subject providers and the shared standard (Studio Mode) |
+| `/character/` | **Character Lab**: anatomy, rigging, skinning, deformation, clothing and animation. Eleven-test production gate (Studio Mode) |
+| `/showcase/` | Curated showcase of validated technology (Showcase Mode, a separate bundle) |
+
+Laboratories:
+- **Character:** active.
+- **Vehicle, World, Simulation, Performance, Experimental:** planned, as architectural direction only.
+
+Hood Hero's characters are the first test subjects. They load from Hood Hero's published assets, pinned to a commit.
+
+## Run
+
+Node 22 or newer.
+
+```sh
+npm ci
+npm run dev                 # http://localhost:5173/
+npm run build               # type-check and build to dist/
+npm test                    # unit contracts
+npm run test:e2e            # browser regression (desktop + iPhone 13)
+```
+
+The Character Lab loads subjects over the network, from the asset base in each project's manifest.
+
+## Documentation
+
+- [Architecture and repository decision](docs/ARCHITECTURE.md)
+- [Integrating a project (subject manifests)](docs/INTEGRATION.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Character Lab](docs/CHARACTER_LAB.md)
+- [Testing and parity](docs/TESTING.md)
+
+## Deploy
+
+On `main`, `.github/workflows/deploy.yml` builds with `VITE_BASE_PATH=/<repository>/` and publishes to GitHub
+Pages. For any other static host, upload `dist/` and set `VITE_BASE_PATH` at build time.
