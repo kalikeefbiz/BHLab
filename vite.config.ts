@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
 
 // BH Lab is a multi-page static site: the studio home, one page per active laboratory, and the separate
-// showcase entry. VITE_BASE_PATH sets the subpath it is served under (GitHub Pages: /BH-Lab/).
+// showcase entry. VITE_BASE_PATH sets the subpath it is served under (GitHub Pages: /BHLab/).
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/",
   build: {

@@ -6,7 +6,7 @@ any project's code.
 
 ## 1. Repository decision
 
-**Decision: a dedicated repository, `kalikeefbiz/BH-Lab`, deployed on its own, linked from the official Black
+**Decision: a dedicated repository, `kalikeefbiz/BHLab`, deployed on its own, linked from the official Black
 House website.**
 
 Evaluation of the existing repositories (2026-12-11):
@@ -16,12 +16,12 @@ Evaluation of the existing repositories (2026-12-11):
 | `Hood-Hero-Lab` | Hood Hero's active game repository; hosts today's Character Validation Lab (`character-lab.html`, `src/strip/lab/`). Public; GitHub Pages. | **No.** The Lab there loads through Hood Hero's player `Avatar` and lives inside the game's build, its three-agent ownership rules (AGENTS.md) and its release cadence. A studio platform inside one game's repository is what this assignment exists to end. The Lab stays there, untouched, as Hood Hero's in-game gate until the owner retires it. |
 | `BlackHouse` | The official website (static HTML/CSS/JS, Cloudflare Pages, private). | **No, as the source.** The site has no bundler, no WebGL stack and a publishing-house release gate; a three.js application inside it would couple site releases to lab releases. **Yes, as the front door:** the site links to BH Lab. |
 | `-Crownfall-Arena-Unity`, `Almond-Valley` | Game projects (Unity; web). | No: game-specific, and repurposing them would overwrite game work. |
-| Inactive repos (`Zero-Claim`, `Crossfeed-`, `Centre-Court`, `Ricochet-Zero`, …) | Older prototypes. | Possible with owner approval, but a repurposed repository keeps another project's history, name and Pages URL. Not chosen. |
+| Inactive repos (`Zero-Claim`, `Crossfeed-`, `Centre-Court`, `Ricochet-Zero`, …) | Older prototypes. | Possible with owner approval; the owner chose a new repository instead (`BHLab`, created 2026-12-11). |
 
 Why dedicated:
 - **Independent.** Its own build, tests, CI and deployment. A lab release never waits on a game release, and the reverse.
 - **No game logic.** Nothing in the repository imports a game. Projects reach it only through data: a subject manifest (section 3).
-- **One URL for the studio.** `https://kalikeefbiz.github.io/BH-Lab/` serves the studio home, each lab and the showcase. That is the same origin as Hood Hero's Pages site, so verdicts a reviewer gave in Hood Hero's in-game Lab carry over (`legacyReviewKey`).
+- **One URL for the studio.** `https://kalikeefbiz.github.io/BHLab/` serves the studio home, each lab and the showcase. That is the same origin as Hood Hero's Pages site, so verdicts a reviewer gave in Hood Hero's in-game Lab carry over (`legacyReviewKey`).
 
 Preserved during the migration: Hood Hero's in-game Character Validation Lab is not modified or removed. BH Lab
 ports its suite, rig, measurements and report unchanged. An automated parity check (docs/TESTING.md) proves
