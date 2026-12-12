@@ -10,6 +10,8 @@ subjects to it through the same manifest interface.
 | `/character/` | **Motion Lab** (procedural athlete, [controls and implementation](docs/MOTION.md)). [Validation studio](character/?studio) for anatomy, rigging, skinning, deformation, clothing and animation. Eleven-test production gate (Studio Mode) |
 | `/showcase/` | Curated showcase of validated technology (Showcase Mode, a separate bundle) |
 
+[Motion Lab II](character/2/) adds a physical skeleton, interactive balance trials and replay. See the [experiment guide](docs/MOTION-II.md).
+
 Laboratories:
 - **Character:** active.
 - **Vehicle, World, Simulation, Performance, Experimental:** planned, as architectural direction only.
