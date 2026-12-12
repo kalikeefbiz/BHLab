@@ -1,0 +1,166 @@
+@import "../motion.css";
+nav {
+  position: absolute;
+  right: var(--pad);
+  top: calc(var(--top) + 92px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+nav button {
+  width: auto;
+  border-radius: 24px;
+  padding: 0 18px;
+  gap: 10px;
+}
+nav button:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+nav a {
+  font-weight: 550;
+  text-decoration: none;
+  font-size: 12px;
+  padding: 6px;
+}
+.stage {
+  width: 100%;
+  height: auto;
+  min-height: 46px;
+  float: none;
+  justify-content: space-between;
+  border-radius: 12px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  background: #f2f2f2;
+  padding: 12px;
+}
+.stage span {
+  font-size: 11px;
+  font-weight: 450;
+}
+output {
+  float: right;
+  font-weight: bold;
+}
+article label {
+  margin-top: 12px;
+}
+input {
+  height: 27px;
+}
+@media (max-width: 740px), (max-height: 550px) {
+  nav {
+    top: calc(var(--top) + 63px);
+    gap: 3px;
+  }
+  footer button {
+    padding: 0 10px;
+    min-width: 42px;
+  }
+}
+@media (max-width: 400px) {
+  header {
+    gap: 9px;
+  }
+  header span {
+    font-size: 12px;
+    padding-left: 9px;
+  }
+  footer button {
+    padding: 0 7px;
+  }
+  em {
+    margin: 0;
+  }
+}
+@media (max-height: 550px) {
+  footer {
+    bottom: auto;
+    top: 10px;
+  }
+  header span {
+    display: none;
+  }
+  nav {
+    top: 65px;
+  }
+  section {
+    bottom: 10px;
+  }
+}
+#timeline {
+  position: absolute;
+  bottom: calc(var(--bottom) + 64px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffffe8;
+  border-radius: 20px;
+  width: min(310px, 91vw);
+  padding: 4px 12px;
+  height: 36px;
+}
+#timeline input {
+  width: 73%;
+  margin: 0;
+}
+#timeline output {
+  line-height: 28px;
+  font: 12px/28px monospace;
+}
+@media (max-width: 740px) {
+  body:has(#timeline:not([hidden])) section {
+    bottom: calc(var(--bottom) + 104px);
+  }
+}
+@media (max-height: 550px) {
+  #timeline {
+    bottom: 6px;
+  }
+  body:has(#timeline:not([hidden])) section {
+    bottom: 10px;
+  }
+}
+@media (max-height: 720px) and (orientation: portrait) {
+  main,
+  nav {
+    top: calc(var(--top) + 53px);
+  }
+  h1 {
+    font-size: 26px;
+    margin: 2px 0;
+  }
+  #stick {
+    width: 86px;
+    height: 86px;
+  }
+  section {
+    bottom: calc(var(--bottom) + 57px);
+  }
+  section button {
+    width: 54px;
+    height: 54px;
+  }
+}
+#load {
+  margin-top: 7px;
+  white-space: pre;
+  font: 11px monospace;
+  color: #005e9a;
+}
+header { white-space: nowrap; }
+@media (max-width: 350px) {
+  header span { display: none; }
+}
+@media (max-height: 550px) {
+  body { --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  footer { top: max(8px, env(safe-area-inset-top)); height: 50px; }
+}
+@media (max-height: 550px) and (max-width: 670px) {
+  header .brand { font-size: 0; }
+  footer { left: 45%; }
+}

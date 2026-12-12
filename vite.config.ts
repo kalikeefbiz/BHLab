@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         home: "index.html",
         character: "character/index.html",
+        second: "character/2/index.html",
         somatic: "character/somatic/index.html",
         experimental: "experimental/index.html",
         showcase: "showcase/index.html",
