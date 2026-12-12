@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#19171c" />
+    <title>Heartwell · Ashes × Aether</title>
+    <link rel="icon" href="./seal.svg" />
+    <link rel="stylesheet" href="./stage.css" />
+  </head>
+  <body>
+    <canvas
+      id="viewport"
+      aria-label="Orbit the Heartwell. Drag to rotate, pinch or scroll to zoom and tap a module to inspect it."
+    ></canvas>
+    <div id="frame" aria-hidden="true"></div>
+    <div id="loading" role="status">
+      <img width="60" height="60" src="./seal.svg" alt="" /><span>Assembling Heartwell</span>
+    </div>
+    <div id="interface">
+      <header>
+        <div class="brand">
+          <img src="./seal.svg" alt="" />
+          <div>
+            <small>Ashes × Aether</small>
+            <h1>Heartwell</h1>
+          </div>
+        </div>
+        <div class="actions">
+          <button
+            class="icon"
+            id="scene"
+            data-icon="sun"
+            aria-pressed="false"
+            title="View in Almond Valley"
+          ></button>
+          <button class="icon" id="pause" data-icon="pause" title="Pause motion"></button>
+          <button class="icon" id="download" data-icon="save" title="Download assets"></button>
+          <button class="icon" id="clear" data-icon="expand" title="Hide interface"></button>
+        </div>
+      </header>
+      <nav aria-label="Machine assemblies" id="modules">
+        <small>Inspection</small>
+        <div id="parts"></div>
+      </nav>
+      <section id="tools" aria-label="View controls">
+        <button class="icon" id="spin" data-icon="rotate" title="Auto orbit" aria-pressed="false"></button>
+        <button class="icon" id="plan" data-icon="top" title="Top view"></button>
+        <button class="icon" id="zoomIn" data-icon="plus" title="Zoom in"></button>
+        <button class="icon" id="zoomOut" data-icon="minus" title="Zoom out"></button>
+        <button class="icon" id="reset" data-icon="home" title="Recenter view"></button>
+      </section>
+      <aside id="console" hidden aria-label="Operations preview">
+        <div class="row">
+          <small>Operation preview</small
+          ><button class="icon" id="close" data-icon="close" title="Close controls"></button>
+        </div>
+        <div class="segments" id="tabs">
+          <button data-panel="drive" aria-pressed="true">Operation</button
+          ><button data-panel="wear">Condition</button><button data-panel="upgrade">Upgrades</button
+          ><button data-panel="replay">Replay</button>
+        </div>
+        <section id="drive">
+          <div class="segments preset">
+            <button data-mode="idle">Stop</button><button data-mode="normal" aria-pressed="true">Nominal</button
+            ><button data-mode="boost">Overdrive</button>
+          </div>
+          <div id="loads"></div>
+        </section>
+        <section id="wear" hidden>
+          <p>Lower condition to reveal wear. Trip a unit to check its failure response.</p>
+          <div id="faults"></div>
+          <button class="line-button" id="repair">Repair all</button>
+        </section>
+        <section id="upgrade" hidden>
+          <p>Fit hardware independently. Both turbine housings share a level.</p>
+          <div id="levels"></div>
+        </section>
+        <section id="replay" hidden>
+          <div class="row trace-header"><small>Double Noon</small><output id="traceTime"></output></div>
+          <h2 id="story"></h2>
+          <div class="row">
+            <button id="playTrace" class="icon" data-icon="pause" title="Pause replay"></button>
+            <input id="timeline" type="range" min="0" max="95" value="0" aria-label="Recorded shift" />
+          </div>
+          <dl id="readings"></dl>
+          <p>
+            One day in Almond Valley, recorded at 15-minute intervals with a staged fault. Select Operation to
+            return to manual control.
+          </p>
+        </section>
+        <div class="row foot">
+          <span id="sourceLabel">Local test signals</span><button id="restore">Restore defaults</button>
+        </div>
+      </aside>
+      <footer>
+        <div id="pager">
+          <button class="icon" id="prev" data-icon="back" title="Previous module"></button>
+          <label
+            ><span id="moduleName"></span><span data-icon="down"></span>
+            <select id="select" aria-label="Inspect module"></select>
+          </label>
+          <button class="icon" id="next" data-icon="forward" title="Next module"></button>
+        </div>
+        <div id="help">Drag to orbit · Scroll to zoom · Select a module</div>
+        <div id="strip">
+          <div class="status"><i></i><span id="running">Nominal</span></div>
+          <div class="meters">
+            <div><small>Extraction</small><strong id="lift"></strong></div>
+            <div><small>West</small><strong id="west"></strong></div>
+            <div><small>East</small><strong id="east"></strong></div>
+            <div><small>Reserve</small><strong id="tank"></strong></div>
+          </div>
+          <button id="operate" aria-controls="console" aria-expanded="false">
+            <span data-icon="tune"></span>Controls
+          </button>
+        </div>
+      </footer>
+    </div>
+    <button class="icon" id="reveal" data-icon="collapse" title="Show interface" hidden></button>
+    <dialog id="downloads">
+      <div class="row">
+        <small>Heartwell · Asset library</small
+        ><button class="icon" id="dismiss" data-icon="close" title="Close downloads"></button>
+      </div>
+      <h2>Download assets</h2>
+      <a id="activeGLB" class="file" download
+        ><div><b>Assembly</b><span>GLB · Level I</span></div>
+        <span data-icon="save"></span
+      ></a>
+      <a class="file" href="./kit/Heartwell-kit.zip" download
+        ><div><b>Complete kit</b><span>9 GLBs, materials, runtime and Blender script</span></div>
+        <span data-icon="save"></span
+      ></a>
+      <a
+        class="file"
+        href="https://github.com/kalikeefbiz/BHLab/tree/main/heartwell"
+        target="_blank"
+        rel="noopener"
+        ><div><b>Editable source</b><span>BHLab on GitHub</span></div>
+        <span data-icon="external"></span
+      ></a>
+      <p>
+        GLBs use standard materials and include mechanical clips where applicable. Live fluids, wear and
+        upgrades run in the Three.js kit.
+      </p>
+    </dialog>
+    <noscript
+      >This inspection requires JavaScript.
+      <a href="./kit/Heartwell-kit.zip">Download the Heartwell kit</a>.</noscript
+    >
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

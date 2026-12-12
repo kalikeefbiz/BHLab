@@ -1,0 +1,33 @@
+import { expect, test } from "@playwright/test";
+import { collectErrors, isPhone, noHorizontalOverflow } from "./helpers";
+
+test("@gl Heartwell isolation, independent faults, replay and offline kit", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  await page.goto("heartwell/?paused&q=0");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "all", { timeout: 60000 });
+  await noHorizontalOverflow(page);
+  await page.locator("#operate").click();
+  await page.locator('[data-mode="boost"]').click();
+  await page.locator('[data-panel="wear"]').click();
+  await page.locator("#trip-turA").click();
+  await expect(page.locator("#west")).toHaveText("0%");
+  await expect(page.locator("#east")).toHaveText("135%");
+  await page.locator('[data-panel="upgrade"]').click();
+  await page.locator('[data-level="ext"][value="3"]').click();
+  await page.locator('[data-panel="replay"]').click();
+  await page.locator("#timeline").fill("48");
+  await expect(page.locator("#story")).toHaveText("West turbine repaired");
+  await page.locator("#close").click();
+  if (isPhone(page)) await page.locator("#next").tap();
+  else await page.locator('[data-part="drill"]').click();
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "drill", { timeout: 40000 });
+  await page.locator("#download").click();
+  await expect(page.locator("#activeGLB")).toHaveAttribute("href", "./kit/drill.glb");
+  const manifest = await (await request.get("heartwell/kit/manifest.json")).json();
+  expect(Object.keys(manifest.models)).toHaveLength(9);
+  expect(manifest.models.all.clips).toHaveLength(5);
+  const zip = await request.head("heartwell/kit/Heartwell-kit.zip");
+  expect(zip.ok()).toBe(true);
+  expect(Number(zip.headers()["content-length"])).toBeGreaterThan(100000);
+  expect(errors).toEqual([]);
+});

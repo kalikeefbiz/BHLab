@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: "index.html",
+        heartwell: "heartwell/index.html",
         character: "character/index.html",
         second: "character/2/index.html",
         experimental: "experimental/index.html",
