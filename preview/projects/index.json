@@ -1,0 +1,20 @@
+{
+  "format": "bh-lab-projects",
+  "version": 1,
+  "projects": [
+    {
+      "id": "hood-hero",
+      "name": "Hood Hero",
+      "discipline": "character",
+      "manifest": "projects/hood-hero/manifest.json",
+      "summary": "Initial test subjects: the player, likeness NPCs, base bodies and legacy rigs, loaded from Hood Hero's published assets."
+    },
+    {
+      "id": "almond-valley",
+      "name": "Almond Valley",
+      "discipline": "experimental",
+      "manifest": "projects/almond-valley/manifest.json",
+      "summary": "From-scratch modular Heartwell extraction complex: carved canyon ravine, tiling PBR materials, steam-driven half-submerged turbines, Aerth-to-spring purification silos and live water-level simulation."
+    }
+  ]
+}
