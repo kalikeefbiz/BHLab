@@ -1,0 +1,395 @@
+:root {
+  --bg: #080a0f;
+  --panel: rgba(14, 18, 26, 0.78);
+  --panel-strong: rgba(12, 16, 24, 0.92);
+  --border: rgba(148, 163, 184, 0.2);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.22);
+  --sky: #38bdf8;
+  --danger: #ef4444;
+  --ok: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.k-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.k-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.k-canvas:active {
+  cursor: grabbing;
+}
+
+/* Top Studio Bar */
+.k-topbar {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.k-brand-group,
+.k-quick-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.k-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.k-brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.k-state-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ok);
+}
+
+.k-state-pill[data-tone="warn"] {
+  color: var(--accent);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.k-state-pill[data-tone="danger"] {
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.k-state-pill[data-tone="info"] {
+  color: var(--sky);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.k-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.k-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.k-pill-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #fde68a;
+}
+
+/* Telemetry Compact Strip */
+.k-telemetry-strip {
+  position: fixed;
+  top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(10, 13, 20, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.k-telemetry-strip b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Hint Toast */
+.k-hint {
+  position: fixed;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 136px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(12, 16, 24, 0.72);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 14;
+  opacity: 0.9;
+  transition: opacity 400ms ease;
+}
+
+.k-hint.hidden {
+  opacity: 0;
+}
+
+/* Left Virtual Analog Thumbstick */
+.k-stick-zone {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(30, 41, 59, 0.34), rgba(15, 23, 42, 0.64));
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  touch-action: none;
+}
+
+.k-stick-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(148, 163, 184, 0.2);
+  pointer-events: none;
+}
+
+.k-stick-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(248, 250, 252, 0.9), rgba(148, 163, 184, 0.72));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Right Action Cluster */
+.k-actions {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: repeat(2, 62px);
+  gap: 10px;
+  z-index: 20;
+}
+
+.k-act-btn {
+  appearance: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+  padding: 4px;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 80ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.k-act-btn:active,
+.k-act-btn.active {
+  transform: scale(0.92);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #fde68a;
+}
+
+.k-act-btn.primary {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(245, 158, 11, 0.72);
+  color: #fef3c7;
+}
+
+.k-act-btn.danger {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+}
+
+/* Lab Controls Drawer */
+.k-drawer {
+  position: fixed;
+  top: calc(max(10px, env(safe-area-inset-top)) + 48px);
+  right: max(10px, env(safe-area-inset-right));
+  width: min(320px, calc(100vw - 20px));
+  max-height: calc(100dvh - 210px);
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  touch-action: pan-y;
+}
+
+.k-drawer.closed {
+  display: none;
+}
+
+.k-section-title {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.k-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.k-chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(30, 41, 59, 0.52);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.k-chip:active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.k-chip.accent {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+}
+
+.k-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.k-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.k-slider-head span:last-child {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--text);
+}
+
+.k-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .k-brand span.k-sub {
+    display: none;
+  }
+  .k-telemetry-strip {
+    font-size: 9.5px;
+    gap: 6px;
+  }
+}
