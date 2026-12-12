@@ -87,6 +87,8 @@ const MASS: Record<Seg, number> = {
 export interface JointSpec {
   name: string; parent: Seg; child: Seg; at: V3;
   k: number; d: number;
+  /** Peak muscle torque (N·m) for a 75 kg, strength-1 body. */
+  T: number;
   twist: [number, number]; swingX: [number, number]; swingZ: [number, number];
 }
 
@@ -97,7 +99,7 @@ export class Skeleton {
   /** Bind pose segment origins (centre of mass) in world. */
   bindPos = {} as Record<Seg, V3>;
   /** Base stiffness/damping per joint, before strength and tone scaling. */
-  base = {} as Record<string, { k: number; d: number }>;
+  base = {} as Record<string, { k: number; d: number; T: number }>;
   totalMass = 0;
   /** Global muscle gains (tuning). */
   stiffnessGain = 3; dampingGain = 1.8;
@@ -193,26 +195,26 @@ export class Skeleton {
     bit(B.thighL, LEGL, LEGR | ARML | ARMR);
 
     const specs: JointSpec[] = [
-      { name: "lumbar", parent: "pelvis", child: "abdomen", at: L.lumbar, k: 900, d: 70, twist: [-0.45, 0.45], swingX: [-0.45, 0.8], swingZ: [-0.45, 0.45] },
-      { name: "thoracic", parent: "abdomen", child: "chest", at: L.thoracic, k: 800, d: 60, twist: [-0.5, 0.5], swingX: [-0.35, 0.55], swingZ: [-0.4, 0.4] },
-      { name: "neck", parent: "chest", child: "head", at: L.neck, k: 160, d: 7, twist: [-1.25, 1.25], swingX: [-0.75, 0.85], swingZ: [-0.6, 0.6] },
+      { name: "lumbar", parent: "pelvis", child: "abdomen", at: L.lumbar, k: 900, d: 70, T: 420, twist: [-0.45, 0.45], swingX: [-0.45, 0.8], swingZ: [-0.45, 0.45] },
+      { name: "thoracic", parent: "abdomen", child: "chest", at: L.thoracic, k: 800, d: 60, T: 360, twist: [-0.5, 0.5], swingX: [-0.35, 0.55], swingZ: [-0.4, 0.4] },
+      { name: "neck", parent: "chest", child: "head", at: L.neck, k: 160, d: 7, T: 90, twist: [-1.25, 1.25], swingX: [-0.75, 0.85], swingZ: [-0.6, 0.6] },
     ];
     for (const [i, s, m] of [[0, "L", 1], [1, "R", -1]] as const) {
       const mz = (a: number, b: number): [number, number] => (m > 0 ? [a, b] : [-b, -a]);
       specs.push(
-        { name: `hip${s}`, parent: "pelvis", child: `thigh${s}` as Seg, at: L.hip[i], k: 1100, d: 60, twist: [-0.7, 0.7], swingX: [-2.2, 0.55], swingZ: mz(-0.45, 0.9) },
-        { name: `knee${s}`, parent: `thigh${s}` as Seg, child: `shin${s}` as Seg, at: L.knee[i], k: 1000, d: 35, twist: [-0.2, 0.2], swingX: [-0.02, 2.5], swingZ: [-0.06, 0.06] },
-        { name: `ankle${s}`, parent: `shin${s}` as Seg, child: `foot${s}` as Seg, at: L.ankle[i], k: 500, d: 8, twist: [-0.35, 0.35], swingX: [-0.5, 0.9], swingZ: [-0.4, 0.4] },
-        { name: `shoulder${s}`, parent: "chest", child: `upperArm${s}` as Seg, at: L.shoulder[i], k: 260, d: 14, twist: [-1.4, 1.4], swingX: [-3.0, 1.0], swingZ: mz(-0.9, 2.8) },
-        { name: `elbow${s}`, parent: `upperArm${s}` as Seg, child: `foreArm${s}` as Seg, at: L.elbow[i], k: 160, d: 5, twist: [-1.3, 1.3], swingX: [-2.6, 0.05], swingZ: [-0.08, 0.08] },
-        { name: `wrist${s}`, parent: `foreArm${s}` as Seg, child: `hand${s}` as Seg, at: L.wrist[i], k: 45, d: 0.7, twist: [-0.25, 0.25], swingX: [-1.2, 1.2], swingZ: [-0.5, 0.5] },
+        { name: `hip${s}`, parent: "pelvis", child: `thigh${s}` as Seg, at: L.hip[i], k: 1100, d: 60, T: 480, twist: [-0.7, 0.7], swingX: [-2.2, 0.55], swingZ: mz(-0.45, 0.9) },
+        { name: `knee${s}`, parent: `thigh${s}` as Seg, child: `shin${s}` as Seg, at: L.knee[i], k: 1000, d: 35, T: 440, twist: [-0.2, 0.2], swingX: [-0.02, 2.5], swingZ: [-0.06, 0.06] },
+        { name: `ankle${s}`, parent: `shin${s}` as Seg, child: `foot${s}` as Seg, at: L.ankle[i], k: 500, d: 8, T: 320, twist: [-0.35, 0.35], swingX: [-0.5, 0.9], swingZ: [-0.4, 0.4] },
+        { name: `shoulder${s}`, parent: "chest", child: `upperArm${s}` as Seg, at: L.shoulder[i], k: 260, d: 14, T: 170, twist: [-1.4, 1.4], swingX: [-3.0, 1.0], swingZ: mz(-0.9, 2.8) },
+        { name: `elbow${s}`, parent: `upperArm${s}` as Seg, child: `foreArm${s}` as Seg, at: L.elbow[i], k: 160, d: 5, T: 120, twist: [-1.3, 1.3], swingX: [-2.6, 0.05], swingZ: [-0.08, 0.08] },
+        { name: `wrist${s}`, parent: `foreArm${s}` as Seg, child: `hand${s}` as Seg, at: L.wrist[i], k: 45, d: 0.7, T: 35, twist: [-0.25, 0.25], swingX: [-1.2, 1.2], swingZ: [-0.5, 0.5] },
       );
     }
     for (const sp of specs) {
       const pb = this.bodies[sp.parent], cb = this.bodies[sp.child];
       const j = new Joint(pb, cb, sp.at.clone().sub(pb.pos), sp.at.clone().sub(cb.pos), sp.name);
       j.twist = sp.twist; j.swingX = sp.swingX; j.swingZ = sp.swingZ;
-      this.base[sp.name] = { k: sp.k, d: sp.d };
+      this.base[sp.name] = { k: sp.k, d: sp.d, T: sp.T };
       this.joints.push(j); this.jointBy[sp.name] = j;
       this.world.joints.push(j);
     }
@@ -226,6 +228,8 @@ export class Skeleton {
       const b = this.base[j.name];
       const t = overrides?.[j.name] ?? tone;
       j.stiffness = b.k * this.stiffnessGain * mScale * s * t;
+      // Muscles saturate: peak torque grows with cross-section (mass^(2/3)) and strength, not with tone.
+      j.maxTorque = b.T * Math.pow(mScale, 2 / 3) * s;
       // Passive damping never fully disappears (tissue viscosity).
       j.damping = b.d * this.dampingGain * mScale * (0.25 + 0.75 * Math.sqrt(Math.max(0, t * s)));
     }

@@ -65,6 +65,10 @@ export class MotorController {
   private feet: [Foot, Foot];
   private phase = 0;
   private clockOn = false;
+  private nextSwing: 0 | 1 = 0;
+  private swingDue = false;
+  running = false;
+  private stopping = false;
   private swingFrac = 0.38;
   private cycleRate = 0.9;
   authority = 1;
@@ -239,7 +243,7 @@ export class MotorController {
     const crouchT = intent.crouch ? 1 : 0;
     this.crouch += (crouchT - this.crouch) * approach(6 * pow, dt);
     const mag = Math.min(1, intent.move.len());
-    const walkMax = 1.55 * Math.pow(pow, 0.25), runMax = 4.6 * Math.pow(pow, 0.55);
+    const walkMax = 1.5 * Math.pow(pow, 0.25), runMax = 3.4 * Math.pow(pow, 0.5);
     let topSpeed = intent.run && this.crouch < 0.5 ? runMax : walkMax;
     topSpeed *= lerp(1, 0.5, this.crouch) * (1 - 0.35 * this.exertion * (intent.run ? 1 : 0));
     const vDes = _v1.copy(intent.move).setY(0);
@@ -252,13 +256,13 @@ export class MotorController {
     if (desSpeed > 0.08) headingGoal = Math.atan2(vDes.x, vDes.z);
     const yawErr = wrapAngle(headingGoal - this.heading);
     const spd = Math.hypot(this.vRef.x, this.vRef.z);
-    const maxTurn = (spd > 2.5 ? 3.2 : 5.5) * Math.pow(pow, 0.5);
+    const maxTurn = (spd > 2.3 ? 2.0 : spd > 0.6 ? 2.8 : 3.6) * Math.pow(pow, 0.5);
     const rateGoal = clamp(yawErr * 8, -maxTurn, maxTurn);
     this.headingRate += (rateGoal - this.headingRate) * approach(12, dt);
     this.heading = wrapAngle(this.heading + this.headingRate * dt);
 
     // Velocity reference with acceleration limits (heavier and weaker bodies change speed more slowly).
-    const aMax = (spd > 2 ? 5.5 : 3.4) * pow;
+    const aMax = (vDes.len() < spd ? 3.6 : spd > 1.4 ? 2.2 : 3.0) * pow;
     const dv = _v2.subVectors(vDes, this.vRef);
     const dvl = dv.len();
     if (dvl > aMax * dt) dv.scale((aMax * dt) / dvl);
@@ -279,31 +283,48 @@ export class MotorController {
     }
 
     const moving = desSpeed > 0.05 || spd > 0.2 || Math.abs(yawErr) > 0.45;
+    this.stopping = desSpeed < 0.05 && spd < 0.5;
     // Gait clock.
     const s = spd;
-    const running = s > 2.3;
-    const stepRate = running ? 2.55 + 0.12 * (s - 2.3) : 1.55 + 0.36 * s;
+    // Gait selection with hysteresis: walk→run above 2.3 m/s, run→walk only below 1.6 m/s (a vaulting walk
+    // at running speed would launch the body off the stance leg).
+    if (s > 2.3) this.running = true; else if (s < 1.6) this.running = false;
+    const running = this.running;
+    const stepRate = running ? 2.45 + 0.14 * Math.max(0, s - 1.6) : 1.55 + 0.36 * s;
     this.cycleRate = (stepRate / 2) * lerp(1, 0.8, this.crouch);
-    this.swingFrac = lerp(0.37, 0.62, smooth((s - 1.9) / 1.0));
+    this.swingFrac = running ? lerp(0.5, 0.62, smooth((s - 1.6) / 1.5)) : 0.37;
 
     if (moving && !this.clockOn) this.startClock(vDes);
     if (this.clockOn) {
       const prev = this.phase;
       this.phase = (this.phase + this.cycleRate * dt) % 1;
       const crossed = (a: number) => (prev <= this.phase ? prev < a && this.phase >= a : prev < a || this.phase >= a);
-      // Each foot lifts at its slot; it may only lift if it is planted and the other foot has load (or running).
-      if (crossed(0) && this.feet[0].planted) this.lift(this.feet[0], this.swingFrac / this.cycleRate, false);
-      if (crossed(0.5) && this.feet[1].planted) this.lift(this.feet[1], this.swingFrac / this.cycleRate, false);
-      if (!moving && this.feet[0].planted && this.feet[1].planted && this.stanceSettled()) { this.clockOn = false; }
+      // Feet strictly alternate: at each half-cycle slot the foot whose turn it is lifts (if the other foot is
+      // down, or we're running). A disturbed gait therefore never steps twice with the same foot.
+      if (crossed(0) || crossed(0.5)) this.swingDue = true;
+      if (this.swingDue) {
+        // A slot missed because the other foot was still in the air stays pending until it can be taken,
+        // after a short double support; the clock is re-synchronised to the step actually taken.
+        const f = this.feet[this.nextSwing], o = this.feet[1 - f.side];
+        const ds = running ? 0 : 0.05;
+        if (f.planted && ((o.planted && this.time - o.lastLand >= ds) || running)) {
+          this.lift(f, this.swingFrac / this.cycleRate, false);
+          this.phase = f.side === 0 ? 0.001 : 0.501;
+          this.swingDue = false;
+        }
+      }
+      if (!moving && this.feet[0].planted && this.feet[1].planted && (this.stanceSettled(0.09) || (this.stanceUsable() && outside <= 0))) { this.clockOn = false; }
     }
     // Balance stepping when standing (or when the gait isn't coping).
-    const threatStep = this.clockOn ? outside > 0.12 : outside > 0.025 + 0.01 * (1 - this.threat);
+    // Walking: the COM is legitimately outside single-foot support; only unplanned momentum is a threat.
+    const threatStep = this.clockOn ? vErrL > 0.75 : outside > 0.025 + 0.01 * (1 - this.threat);
     if (threatStep && this.feet[0].planted && this.feet[1].planted) {
-      const f = this.pickRecoveryFoot();
+      const f = this.clockOn ? this.feet[this.nextSwing] : this.pickRecoveryFoot();
+      if (this.clockOn) this.phase = f.side === 0 ? 0.001 : 0.501; // re-sync the clock to the step taken
       const urgency = clamp(outside * 4, 0, 1);
       this.lift(f, lerp(0.34, 0.22, urgency) / Math.sqrt(Math.max(0.4, pow)), true);
       this.recoverySteps++;
-    } else if (!moving && !this.clockOn && this.feet[0].planted && this.feet[1].planted && this.modeTime > 0.3 && !this.stanceSettled(0.11)) {
+    } else if (!moving && !this.clockOn && this.feet[0].planted && this.feet[1].planted && this.modeTime > 0.3 && !this.stanceSettled(0.11) && !this.stanceUsable()) {
       // Tidy-up step: bring the feet back to a comfortable stance after recovering or stopping.
       const f = this.worstFoot();
       if (f && this.time - Math.max(this.feet[0].lastLand, this.feet[1].lastLand) > 0.25) this.lift(f, 0.42, false);
@@ -316,8 +337,10 @@ export class MotorController {
     // Fall decision: capture point beyond any step the leg could take, or the trunk is already gone.
     const chestUp = _v5.set(0, 1, 0).applyQ(sk.bodies.chest.rot).y;
     const reachMax = this.legLen * (0.95 + 0.25 * pow);
-    const nearest = this.nearestPlanted(this.capture);
-    const far = nearest ? Math.hypot(this.capture.x - nearest.x, this.capture.z - nearest.z) : 0;
+    // Judge the unplanned capture point while walking; a swinging foot counts at its landing target.
+    const cp = this.clockOn ? xi : this.capture;
+    let far = Infinity;
+    for (const f of this.feet) { const q = f.planted ? f.ground : f.to; far = Math.min(far, Math.hypot(cp.x - q.x, cp.z - q.z)); }
     const pelvisH = sk.bodies.pelvis.pos.y - this.groundUnder(sk.bodies.pelvis.pos);
     if (far > reachMax * 1.35 || chestUp < Math.cos(0.85) || pelvisH < this.standH * 0.45 || this.recoverySteps > 5) {
       this.startFall(far > reachMax ? clamp((far - reachMax) / reachMax, 0, 1) : 0.4);
@@ -368,6 +391,8 @@ export class MotorController {
     const dir = vDes.lenSq() > 1e-4 ? _v4.copy(vDes).normalize() : _v4.set(Math.sin(this.heading), 0, Math.cos(this.heading));
     const a = this.feet[0].ground.dot(dir) - this.feet[0].load * 0.05, b = this.feet[1].ground.dot(dir) - this.feet[1].load * 0.05;
     this.phase = a < b ? 0.999 : 0.499;
+    this.nextSwing = a < b ? 0 : 1;
+    this.swingDue = false;
   }
 
   private stanceSettled(tol = 0.07) {
@@ -376,6 +401,15 @@ export class MotorController {
     const e1 = Math.hypot(m.x - this.feet[1].ground.x, m.z - this.feet[1].ground.z);
     const y0 = Math.abs(wrapAngle(this.feet[0].yaw - this.heading)), y1 = Math.abs(wrapAngle(this.feet[1].yaw - this.heading));
     return e0 < tol * 1.6 && e1 < tol * 1.6 && e0 + e1 < tol * 2 && y0 < 0.45 && y1 < 0.45;
+  }
+  /** Feet side by side at a usable width, whatever the COM is doing: good enough to stop stepping. */
+  private stanceUsable() {
+    const a = this.feet[0].ground, b = this.feet[1].ground;
+    const c = Math.cos(this.heading), s = Math.sin(this.heading);
+    const dx = a.x - b.x, dz = a.z - b.z;
+    const lat = dx * c - dz * s, fwd = dx * s + dz * c;
+    const y0 = Math.abs(wrapAngle(this.feet[0].yaw - this.heading)), y1 = Math.abs(wrapAngle(this.feet[1].yaw - this.heading));
+    return Math.abs(fwd) < 0.24 && lat > 0.1 && lat < 0.5 && y0 < 0.5 && y1 < 0.5;
   }
   private worstFoot() {
     const e = this.feet.map((f) => { const n = this.nominalFoot(f.side, _v5); return Math.hypot(n.x - f.ground.x, n.z - f.ground.z) + 0.1 * Math.abs(wrapAngle(f.yaw - this.heading)); });
@@ -386,11 +420,6 @@ export class MotorController {
     const L = this.sk.lm, lat = (side === 0 ? 1 : -1) * (Math.abs(L.ankle[0].x) + 0.012 + this.crouch * 0.05);
     const c = Math.cos(this.heading), s = Math.sin(this.heading);
     return out.set(this.com.x + c * lat - s * 0.015, 0, this.com.z - s * lat - c * 0.015);
-  }
-  private nearestPlanted(p: V3) {
-    let best: V3 | null = null, bd = Infinity;
-    for (const f of this.feet) { if (!f.planted) continue; const d = Math.hypot(p.x - f.ground.x, p.z - f.ground.z); if (d < bd) { bd = d; best = f.ground; } }
-    return best;
   }
   private pickRecoveryFoot() {
     const d = _v4.subVectors(this.capture, this.com).setY(0);
@@ -410,6 +439,7 @@ export class MotorController {
     const other = this.feet[1 - f.side];
     if (!other.planted && !recovery && this.cycleRate < 1.2) return; // walking keeps one foot down
     f.planted = false; f.t = 0; f.dur = clamp(dur, 0.16, 0.7); f.recovery = recovery;
+    this.nextSwing = (1 - f.side) as 0 | 1;
     f.from.copy(f.ground); f.fromYaw = f.yaw;
     f.to.copy(f.ground); f.toYaw = f.yaw;
     const spd = Math.hypot(this.vRef.x, this.vRef.z);
@@ -433,12 +463,14 @@ export class MotorController {
       const half = 0.5 / (2 * this.cycleRate);
       let tx = cx + this.vRef.x * half + ex / this.omega * (f.recovery ? 1.15 : 0.8);
       let tz = cz + this.vRef.z * half + ez / this.omega * (f.recovery ? 1.15 : 0.8);
-      if (!this.clockOn && !f.recovery) { const n = this.nominalFoot(f.side, _v4); tx = n.x; tz = n.z; }
       // Lateral placement relative to heading; never cross more than slightly over the stance foot.
       const c = Math.cos(this.heading), s = Math.sin(this.heading);
       const side = f.side === 0 ? 1 : -1;
-      const halfW = Math.abs(L.ankle[0].x) * (running ? 0.35 : 0.9) + this.crouch * 0.05;
-      tx += c * side * halfW; tz += -s * side * halfW;
+      if ((!this.clockOn || this.stopping) && !f.recovery) { const n = this.nominalFoot(f.side, _v4); tx = n.x; tz = n.z; }
+      else {
+        const halfW = Math.abs(L.ankle[0].x) * (running ? 0.35 : 0.9) + this.crouch * 0.05;
+        tx += c * side * halfW; tz += -s * side * halfW;
+      }
       const other = this.feet[1 - f.side];
       const relLat = (tx - other.ground.x) * c - (tz - other.ground.z) * s;
       const minLat = running ? 0.04 : 0.1;
@@ -468,7 +500,11 @@ export class MotorController {
     f.pitch = t < 0.3 ? lerp(0.35, 0.05, t / 0.3) : lerp(0.05, heelStrike, smooth((t - 0.3) / 0.6));
     // Touchdown: real contact after mid-swing, or swing time over.
     const b = this.sk.bodies[f.seg];
-    if ((t > 0.55 && b.touching && b.contactNormal.y > 0.5) || t >= 1.08) this.land(f);
+    // Early scuffs (the heel brushing the floor mid-swing) don't end the swing; the low swing friction lets
+    // the foot carry on to its target.
+    const sd = f.side === 0 ? "L" : "R";
+    this.toneMap["hip" + sd] = 1.35; this.toneMap["knee" + sd] = 1.3;
+    if ((t > (f.recovery ? 0.6 : 0.8) && b.touching && b.contactNormal.y > 0.5) || f.t >= 1.08) this.land(f);
   }
 
   private land(f: Foot) {
@@ -648,8 +684,6 @@ export class MotorController {
     this.braceRelease = 0.7;
   }
   private braceRelease = 0;
-  dbg = { fx: 0, fy: 0, fz: 0, insideF: 0 };
-  dbgNoTorque = false; dbgNoForce = false;
   /** How far inside the support the (unplanned) capture point is; negative = outside. Bounds the balance reserve. */
   private supportMargin = 0.05;
   releaseGrip() {
@@ -663,42 +697,89 @@ export class MotorController {
     this.tone = lerp(0.12, 0.3, smooth(this.modeTime / 1.5));
     this.toneMap = { neck: 0.5 };
     const wait = 0.9 + this.severity * 1.4;
-    if (this.modeTime > wait && this.comVel.len() < 0.6) {
-      const chestFwd = _v4.set(0, 0, 1).applyQ(this.sk.bodies.chest.rot);
-      this.getupKind = chestFwd.y < 0 ? "prone" : "supine";
-      // Face the way the body lies (head direction projected), so the rise has a natural heading.
-      const up = _v5.set(0, 1, 0).applyQ(this.sk.bodies.chest.rot).setY(0);
-      const pf = _v6.set(0, 0, 1).applyQ(this.sk.bodies.pelvis.rot).setY(0);
-      const dir = this.getupKind === "prone" ? up : pf.lenSq() > 0.05 ? pf : up;
-      this.getupYaw = Math.atan2(dir.x, dir.z);
-      this.setMode("getup");
-    }
+    if (this.modeTime > wait && this.comVel.len() < 0.6) this.beginGetup();
   }
 
+  private beginGetup() {
+    const chestFwd = _v4.set(0, 0, 1).applyQ(this.sk.bodies.chest.rot);
+    this.getupKind = chestFwd.y < -0.2 ? "prone" : "supine";
+    this.getupRoll = this.getupKind === "supine" ? 0 : -1;
+    // Which way to roll: toward the side the chest already faces.
+    const left = _v5.set(1, 0, 0).applyQ(this.sk.bodies.chest.rot);
+    this.rollSign = left.y > 0 ? 1 : -1;
+    this.anchorGetup();
+    this.setMode("getup");
+  }
+  /** Fix the rise's heading (toward the head) and anchor (where the pelvis is) from the lying body. */
+  private anchorGetup() {
+    const up = _v5.set(0, 1, 0).applyQ(this.sk.bodies.chest.rot).setY(0);
+    if (up.lenSq() < 1e-4) up.set(Math.sin(this.heading), 0, Math.cos(this.heading));
+    this.getupYaw = Math.atan2(up.x, up.z);
+    const p = this.sk.bodies.pelvis.pos, c = this.sk.bodies.chest.pos;
+    this.getupAnchor.set(p.x, this.groundUnder(p), p.z);
+    this.getupStart.pelvisY = p.y - this.getupAnchor.y;
+    this.getupStart.chestY = c.y - this.getupAnchor.y;
+    this.getupU = 0; this.getupT = 0;
+  }
+  private getupRoll = -1;
+  private rollSign = 1;
+  private getupT = 0;
+  private getupAnchor = new V3();
+  private getupStart = { pelvisY: 0.15, chestY: 0.15 };
+
+  /**
+   * Getting up is a staged, force-bounded guide rather than a playback: supine bodies first roll onto their
+   * front, then push up to hands and knees, kneel on one knee, and rise through the front leg. Pelvis and
+   * chest are led along the rise by bounded forces (the stand-in for the arms and legs pushing), while the
+   * joints drive the limbs into the supporting shapes, so the result still responds to collisions and pushes.
+   */
   private updateGetup(dt: number) {
-    const T = this.modeTime;
     const pow = this.power;
-    const dur = 2.6 / Math.sqrt(Math.max(0.4, pow));
-    const u = clamp(T / dur, 0, 1);
     this.label = "Getting up";
-    this.tone = lerp(0.5, 1, smooth(u * 2));
     this.toneMap = {};
-    // Authority builds as muscles organise; position/orientation targets lead the body through the rise.
-    this.authTarget = lerp(0.35, 1, smooth(u * 1.4));
+    this.authTarget = 1;
     this.heading = this.getupYaw;
-    if (u >= 1) {
+    if (this.getupRoll >= 0) {
+      this.label = "Rolling over";
+      this.getupRoll += dt;
+      this.tone = 0.5;
+      this.toneMap = { hipL: 0.4, hipR: 0.4, kneeL: 0.4, kneeR: 0.4 };
+      const chestFwd = _v4.set(0, 0, 1).applyQ(this.sk.bodies.chest.rot);
+      if (chestFwd.y < -0.6 || this.getupRoll > 1.6) { this.getupRoll = -1; this.getupKind = "prone"; this.anchorGetup(); }
+      return;
+    }
+    const dur = 3.0 / Math.sqrt(Math.max(0.4, pow)) * (1 + 0.3 * this.exertion);
+    this.getupT += dt;
+    const u = clamp(this.getupT / dur, 0, 1);
+    this.getupU = u;
+    this.tone = lerp(0.6, 1, smooth(u * 2));
+    // Legs and spine comply with the rise (they are being pushed through it); the guide leads.
+    const lt = lerp(0.3, 0.6, smooth((u - 0.6) / 0.4));
+    this.toneMap = { hipL: lt, hipR: lt, kneeL: lt + 0.15, kneeR: lt + 0.15, ankleL: 0.5, ankleR: 0.5, lumbar: 0.6, thoracic: 0.6 };
+    // Rear foot slides in as the body rises through the front leg.
+    this.sk.bodies.footR.friction = u > 0.62 && u < 0.97 ? 0.15 : 1;
+    const upright = _v4.set(0, 1, 0).applyQ(this.sk.bodies.chest.rot).y > 0.9 && _v5.set(0, 1, 0).applyQ(this.sk.bodies.pelvis.rot).y > 0.9;
+    if (u >= 1 && (upright || this.getupT > dur + 1.2)) {
+      this.sk.bodies.footR.friction = 1;
       this.placeFeetFromBody();
-      this.vRef.set(0, 0, 0); this.comRef.copy(this.com);
+      this.vRef.set(0, 0, 0); this.sk.com(this.comRef);
       this.recoverySteps = 0; this.threat = 0.2;
       this.setMode("stand");
       return;
     }
-    this.getupU = u;
-    // Feet: kneel → crouch → stand, joint space; poseLegs uses IK once high enough.
-    if (u > 0.62) {
-      if (!this.feet[0].planted) this.placeFeetFromBody();
-      this.poseLegs(dt, false);
-    }
+    // A big disturbance during the rise sends the body back down.
+    if (this.comVel.len() > 2.2) { this.startFall(0.5); }
+  }
+  /** Guide pose at rise progress u: pelvis height above ground, trunk pitch, pelvis travel along the heading. */
+  private getupGuide(u: number) {
+    const H = this.sk.lm.H / 1.8;
+    const quad = { h: 0.47 * H, th: 1.4, d: 0 };
+    const kneel = { h: 0.5 * H, th: 0.25, d: 0.1 * H };
+    const stand = { h: this.standH, th: 0.04, d: 0.2 * H };
+    const st = { h: this.getupStart.pelvisY, th: 1.5, d: 0 };
+    const k1 = smooth(u / 0.32), k2 = smooth((u - 0.32) / 0.3), k3 = smooth((u - 0.62) / 0.38);
+    const mix = (a: number, b: number, c: number, d: number) => lerp(lerp(lerp(a, b, k1), c, k2), d, k3);
+    return { h: mix(st.h, quad.h, kneel.h, stand.h), th: mix(st.th, quad.th, kneel.th, stand.th), d: mix(st.d, quad.d, kneel.d, stand.d), k1, k2, k3 };
   }
   private getupU = 0;
   private shift = new V3();
@@ -804,7 +885,21 @@ export class MotorController {
     void dt;
   }
 
+  /** Pelvis height reference, rate-limited so the legs never get a step command (which would launch the body). */
   private pelvisHeightRef(running: boolean) {
+    const raw = this.pelvisHeightRaw(running);
+    const now = this.time;
+    if (now !== this.hRefTime) {
+      const dt = Math.min(0.05, now - this.hRefTime);
+      this.hRefTime = now;
+      if (!(this.hRefSm > -1e3) || dt <= 0) this.hRefSm = raw;
+      else this.hRefSm += clamp(raw - this.hRefSm, -1.2 * dt, 0.45 * dt);
+    }
+    return Math.min(this.hRefSm, raw + 0.03);
+  }
+  private hRefSm = NaN;
+  private hRefTime = -1;
+  private pelvisHeightRaw(running: boolean) {
     const g = (this.feet[0].planted || this.feet[1].planted) ? this.supportHeight() : this.groundUnder(this.com);
     const H = this.sk.lm.H / 1.8;
     let h = g + this.standH - this.crouch * 0.3 * H - this.landDip;
@@ -816,6 +911,18 @@ export class MotorController {
     }
     // Idle: weight on one leg drops the hip slightly; breathing lifts it imperceptibly.
     h -= Math.abs(this.weightSide) * 0.008 * H;
+    // Never ask for a pelvis higher than the planted legs can reach (a wide stance lowers the hips);
+    // straining legs past full extension would only launch the body.
+    const L = this.sk.lm, pel = this.sk.bodies.pelvis.pos;
+    const reach = 0.975 * this.legLen, hipDrop = this.sk.bindPos.pelvis.y - L.hip[0].y;
+    const c = Math.cos(this.heading), sn = Math.sin(this.heading);
+    for (const f of this.feet) {
+      if (!f.planted || this.clockOn) continue;
+      const lat = (f.side === 0 ? 1 : -1) * Math.abs(L.hip[0].x);
+      const dx = pel.x + c * lat - f.ground.x, dz = pel.z - sn * lat - f.ground.z;
+      const v = Math.sqrt(Math.max(0, reach * reach - dx * dx - dz * dz));
+      h = Math.min(h, f.ground.y + L.ankle[0].y + v + hipDrop);
+    }
     return h;
   }
   private supportHeight() {
@@ -834,11 +941,11 @@ export class MotorController {
     if (this.clockOn) {
       yaw += (running ? 0.12 : 0.07 * Math.min(1, spd)) * Math.cos(ph);
       roll += (running ? 0.03 : 0.045) * Math.sin(2 * ph - 0.4);
-      pitch += running ? 0.12 : 0.03 * spd;
+      pitch += running ? 0.05 : 0.02 * spd;
     }
     // Lean with acceleration and into turns.
     const accF = this.forwardAccel();
-    pitch += clamp(accF * 0.035, -0.12, 0.2);
+    pitch += clamp(accF * 0.025, -0.08, 0.08);
     roll += clamp(-spd * this.headingRate * 0.06, -0.35, 0.35);
     roll += this.weightSide * 0.06;
     return out.setEulerYXZ(pitch, yaw, roll);
@@ -854,7 +961,7 @@ export class MotorController {
     this.accel.lerp(a, approach(6, dt));
     this.lastV.copy(this.vRef);
     const spd = Math.hypot(this.vRef.x, this.vRef.z);
-    const running = spd > 2.3;
+    const running = this.running;
     const ph = this.phase * 2 * Math.PI;
     const gait = this.clockOn ? 1 : 0;
     const accF = this.forwardAccel();
@@ -867,7 +974,7 @@ export class MotorController {
     }
 
     // Spine: lumbar and thoracic share lean, twist counters the pelvis; breathing extends the thorax.
-    let lean = 0.02 + (running ? 0.16 : 0.04 * spd) + clamp(accF * 0.04, -0.1, 0.18) + this.crouch * 0.25 + this.exertion * 0.06;
+    let lean = 0.02 + (running ? 0.09 : 0.03 * spd) + clamp(accF * 0.03, -0.08, 0.1) + this.crouch * 0.25 + this.exertion * 0.06;
     let twist = gait * -(running ? 0.22 : 0.1 * Math.min(1, spd)) * Math.cos(ph);
     let side = -this.weightSide * 0.03;
     if (this.mode === "fall") { lean = 0.35; twist = 0; side = 0; }
@@ -938,13 +1045,20 @@ export class MotorController {
       return { p, pole: this.fallDir.clone().scale(-1).addScaled(UP, -0.5) };
     }
     if (this.mode === "stand" && this.grip && this.gripHand === i) return { p: this.grip.localB.clone(), pole: new V3(0, -1, 0) };
-    if (this.mode === "getup" && this.getupU < 0.55) {
+    if (this.mode === "getup" && this.getupRoll >= 0 && i === (this.rollSign > 0 ? 1 : 0)) {
+      // Rolling: the far arm reaches across the body to the ground and pulls the roll through.
+      const lat = new V3(1, 0, 0).applyQ(chest.rot).setY(0).normalize().scale(this.rollSign * 0.35);
+      const p = chest.pos.clone().add(lat);
+      p.y = this.groundUnder(chest.pos) + 0.04;
+      return { p, pole: new V3(0, 1, 0) };
+    }
+    if (this.mode === "getup" && this.getupRoll < 0 && this.getupU < 0.45) {
       // Hands planted under the shoulders, pushing the chest up.
       const fwd = new V3(Math.sin(this.getupYaw), 0, Math.cos(this.getupYaw));
-      const lat = new V3(Math.cos(this.getupYaw), 0, -Math.sin(this.getupYaw)).scale(i === 0 ? 0.2 : -0.2);
-      const p = chest.pos.clone().add(lat).addScaled(fwd, this.getupKind === "prone" ? 0.1 : -0.25);
+      const lat = new V3(Math.cos(this.getupYaw), 0, -Math.sin(this.getupYaw)).scale(i === 0 ? 0.17 : -0.17);
+      const p = chest.pos.clone().add(lat).addScaled(fwd, 0.16 * this.sk.lm.H / 1.8);
       p.y = this.groundUnder(chest.pos) + 0.03;
-      return { p, pole: fwd.clone().scale(this.getupKind === "prone" ? -1 : 1).addScaled(UP, 0.3).add(lat) };
+      return { p, pole: fwd.clone().scale(-1).addScaled(UP, 0.2) };
     }
     return null;
   }
@@ -979,14 +1093,30 @@ export class MotorController {
     this.rel.lumbar.setEulerYXZ(0.05, 0, 0); this.rel.thoracic.setEulerYXZ(0.05 - this.breath * 0.03, 0, 0);
   }
   private getupPose() {
-    const u = this.getupU;
-    if (u > 0.62) return; // standing IK takes over
-    // Prone: push up, knees under, crouch. Supine: sit up, knees up, turn over onto the hands.
-    const k1 = smooth((u - 0.05) / 0.35), k2 = smooth((u - 0.35) / 0.27);
-    const hip = -lerp(lerp(0.1, 1.7, k1), 1.5, k2), knee = lerp(lerp(0.2, 2.3, k1), 2.0, k2), ank = lerp(0.6, 0.2, k2);
-    for (const i of [0, 1] as const) this.relLeg(i, hip + (i ? 0.1 : -0.1) * (1 - k2), knee, ank);
-    this.rel.lumbar.setEulerYXZ(lerp(0.2, 0.45, k1), 0, 0);
-    this.rel.thoracic.setEulerYXZ(lerp(0.1, 0.3, k1), 0, 0);
+    if (this.getupRoll >= 0) {
+      // Roll: near leg straight, far leg flexes and crosses to drive the roll.
+      const far = this.rollSign > 0 ? 1 : 0;
+      this.relLeg(far as 0 | 1, -0.5, 0.8, 0.3);
+      this.relLeg((1 - far) as 0 | 1, -0.1, 0.2, 0.2);
+      this.rel.lumbar.setEulerYXZ(0.2, this.rollSign * 0.3, 0);
+      this.rel.thoracic.setEulerYXZ(0.1, this.rollSign * 0.3, 0);
+      return;
+    }
+    const g = this.getupGuide(this.getupU);
+    // Hands and knees → kneel on the right knee with the left foot forward → stand.
+    const L = { hip: lerp(lerp(lerp(-0.4, -1.55, g.k1), -1.45, g.k2), -0.04, g.k3), knee: lerp(lerp(lerp(0.6, 1.65, g.k1), 1.45, g.k2), 0.08, g.k3), ank: lerp(lerp(0.5, 0.45, g.k1), 0.05, g.k2) };
+    const R = { hip: lerp(lerp(lerp(-0.4, -1.55, g.k1), -0.15, g.k2), -0.04, g.k3), knee: lerp(lerp(lerp(0.6, 1.65, g.k1), 1.5, g.k2), 0.08, g.k3), ank: lerp(lerp(0.5, 0.45, g.k1), 0.55, g.k2) * (1 - g.k3) };
+    this.relLeg(0, L.hip, L.knee, L.ank);
+    this.relLeg(1, R.hip, R.knee, R.ank);
+    this.rel.lumbar.setEulerYXZ(lerp(0.1, 0.05, g.k2), 0, 0);
+    this.rel.thoracic.setEulerYXZ(lerp(0.05, 0.03, g.k2), 0, 0);
+    if (this.getupU >= 0.45) {
+      // Kneeling and rising: hands come off the floor, one onto the front knee.
+      for (const i of [0, 1] as const) {
+        this.rel[i === 0 ? "shoulderL" : "shoulderR"].setEulerYXZ(i === 0 ? -0.5 * (1 - g.k3) : -0.15, 0, (i === 0 ? 1 : -1) * 0.12);
+        this.rel[i === 0 ? "elbowL" : "elbowR"].setEulerYXZ(-0.4, 0, 0);
+      }
+    }
   }
   private relLeg(i: 0 | 1, hip: number, knee: number, ankle: number) {
     this.rel[i === 0 ? "hipL" : "hipR"].setEulerYXZ(hip, 0, (i === 0 ? 1 : -1) * 0.06);
@@ -1014,48 +1144,70 @@ export class MotorController {
   // ───────────────────────────────────────────────────────────── balance reserve (virtual forces)
   private applyAssist(h: number) {
     void h;
+    this.stanceHipTorque();
     const A = this.authority;
     if (A < 0.01) return;
     const sk = this.sk, M = this.m, pow = this.power;
     const pelvis = sk.bodies.pelvis, chest = sk.bodies.chest;
     // Horizontal: COM toward plan (position and velocity), bounded by what feet can transmit.
+    if (this.mode === "getup") { this.getupAssist(); return; }
     const com = this.com, v = this.comVel;
-    const getup = this.mode === "getup";
-    const kp = getup ? 30 : 25, kd = getup ? 10 : 9;
-    let fx = M * (kp * (this.comRef.x - com.x) + kd * (this.vRef.x - v.x));
-    let fz = M * (kp * (this.comRef.z - com.z) + kd * (this.vRef.z - v.z));
-    if (getup) { fx = M * kd * -v.x; fz = M * kd * -v.z; }
-    const insideF = getup ? 1 : clamp(0.5 + this.supportMargin / 0.06, 0, 1);
+    let fx = M * (25 * (this.comRef.x - com.x) + 9 * (this.vRef.x - v.x));
+    let fz = M * (25 * (this.comRef.z - com.z) + 9 * (this.vRef.z - v.z));
+    const insideF = clamp(0.5 + this.supportMargin / 0.06, 0, 1);
     const cap = A * M * 9.81 * (0.1 + 0.25 * insideF) * (0.7 + 0.3 * pow);
     const fl = Math.hypot(fx, fz);
     if (fl > cap) { fx *= cap / fl; fz *= cap / fl; }
     // Vertical: carry part of the weight on the reference height (the legs carry the rest).
-    let target = getup ? this.getupHeight() : this.pelvisHeightRef(Math.hypot(this.vRef.x, this.vRef.z) > 2.3);
-    if (this.mode === "air") target = pelvis.pos.y;
+    const target = this.mode === "air" ? pelvis.pos.y : this.pelvisHeightRef(this.running);
     let fy = M * (90 * (target - pelvis.pos.y) - 14 * pelvis.vel.y);
-    fy = clamp(fy, -0.3 * M * 9.81 * A, (getup ? 1.05 : 0.55) * M * 9.81 * A);
+    fy = clamp(fy, -0.3 * M * 9.81 * A, 0.55 * M * 9.81 * A);
     // Weight support acts along the line from the feet to the hips, as a leg would push: it never props up
     // a body whose centre of mass has left its base (that is what makes toppling and stepping necessary).
     let px = 0, pz = 0, pw = 0;
     for (const f of this.feet) if (f.planted) { const w = 0.2 + f.load; px += f.ground.x * w; pz += f.ground.z * w; pw += w; }
-    if (pw > 0 && !getup) {
+    if (pw > 0) {
       px /= pw; pz /= pw;
       const dx = pelvis.pos.x - px, dz = pelvis.pos.z - pz, dy = Math.max(0.3, pelvis.pos.y - this.supportHeight());
       const k = fy / dy;
       fx += dx * k; fz += dz * k;
-    } else if (pw === 0 && !getup) fy = 0;
-    this.dbg.fx = fx; this.dbg.fy = fy; this.dbg.fz = fz; this.dbg.insideF = insideF;
-    if (this.dbgNoForce) { fx = fy = fz = 0; }
+    } else fy = 0;
     pelvis.sForce.x += fx * 0.55; pelvis.sForce.z += fz * 0.55; pelvis.sForce.y += fy * 0.7;
     chest.sForce.x += fx * 0.45; chest.sForce.z += fz * 0.45; chest.sForce.y += fy * 0.3;
-    // Orientation: pelvis and chest upright toward the reference.
-    const pDes = getup ? this.getupPelvisRot(_q2) : this.des.pelvis;
-    // Torque the feet can supply about the COM is bounded by how far the centre of pressure can travel.
-    const tq = getup ? 8 : 9.81 * (0.05 + 0.12 * insideF);
-    if (this.dbgNoTorque) return;
+    // Orientation: pelvis and chest upright toward the reference. The torque the feet can supply about the
+    // COM is bounded by how far the centre of pressure can travel.
+    const pDes = this.des.pelvis;
+    const tq = 9.81 * (0.05 + 0.12 * insideF);
     this.uprightTorque(pelvis, pDes, A * M * tq * (0.6 + 0.4 * pow), M * 16, M * 1.4);
     const cDes = _q3.copy(pDes).mul(this.rel.lumbar).mul(this.rel.thoracic);
     this.uprightTorque(chest, cDes, A * M * tq * 0.5 * (0.6 + 0.4 * pow), M * 8, M * 0.8);
+  }
+  /**
+   * Stance-hip torso control (as in SIMBICON): the pelvis is servoed to its world-space reference by the hip
+   * muscles of the loaded leg(s). The reaction goes into the stance thigh, so this is an internal torque: it
+   * keeps the trunk upright without adding any momentum to the body; foot placement has to do the balancing.
+   */
+  private stanceHipTorque() {
+    if (this.mode !== "stand" && this.mode !== "move") return;
+    const sk = this.sk, M = this.m;
+    let wl = 0, wr = 0;
+    const fl = this.feet[0], fr = this.feet[1];
+    if (fl.planted) wl = 0.15 + fl.load;
+    if (fr.planted) wr = 0.15 + fr.load;
+    const W = wl + wr;
+    if (W <= 0) return;
+    const pelvis = sk.bodies.pelvis;
+    const err = _q1.mulQ(this.des.pelvis, _q2.copy(pelvis.rot).conj()).toRotVec(_v1);
+    // Turning is led by the feet; the hips only follow, so yaw must not starve pitch/roll of torque.
+    err.y = clamp(err.y, -0.25, 0.25);
+    const str = sk.physique.strength * this.tone;
+    const t = _v2.copy(err).scale(M * 22 * str).addScaled(pelvis.angVel, -M * 2.2 * str);
+    const cap = M * 3.5 * str;
+    const tl = t.len();
+    if (tl > cap) t.scale(cap / tl);
+    pelvis.sTorque.add(t);
+    if (wl > 0) sk.bodies.thighL.sTorque.addScaled(t, -wl / W);
+    if (wr > 0) sk.bodies.thighR.sTorque.addScaled(t, -wr / W);
   }
   private uprightTorque(b: Body, des: Q, cap: number, kp: number, kd: number) {
     const err = _q1.mulQ(des, _q2.copy(b.rot).conj()).toRotVec(_v1);
@@ -1064,19 +1216,49 @@ export class MotorController {
     if (tl > cap) t.scale(cap / tl);
     b.sTorque.add(t);
   }
-  private getupHeight() {
-    const u = this.getupU;
-    const g = this.groundUnder(this.sk.bodies.pelvis.pos);
-    const H = this.sk.lm.H / 1.8;
-    if (u < 0.35) return g + lerp(0.18, 0.45, smooth(u / 0.35)) * H;
-    if (u < 0.62) return g + lerp(0.45, 0.62, smooth((u - 0.35) / 0.27)) * H;
-    return g + lerp(0.62 * H, this.standH, smooth((u - 0.62) / 0.38));
-  }
-  private getupPelvisRot(out: Q) {
-    const u = this.getupU;
-    // Prone/kneel: pelvis pitched forward; rising: upright.
-    const pitch = u < 0.62 ? lerp(this.getupKind === "prone" ? 1.3 : -0.6, 0.9, smooth(u / 0.4)) : lerp(0.9, 0.03, smooth((u - 0.62) / 0.3));
-    return out.setEulerYXZ(pitch, this.getupYaw, 0);
+  /** Bounded guide forces for the rise (see updateGetup). */
+  private getupAssist() {
+    const sk = this.sk, M = this.m, A = this.authority, pow = this.power;
+    const pelvis = sk.bodies.pelvis, chest = sk.bodies.chest;
+    if (this.getupRoll >= 0) {
+      // Roll torque about the body's long axis, bounded.
+      const axis = _v1.set(0, 1, 0).applyQ(chest.rot);
+      const t = _v2.copy(axis).scale(-this.rollSign * M * 0.85 * A);
+      t.addScaled(chest.angVel, -M * 0.3);
+      chest.sTorque.add(t); pelvis.sTorque.addScaled(t, 0.6);
+      return;
+    }
+    const g = this.getupGuide(this.getupU);
+    const fwd = _v3.set(Math.sin(this.getupYaw), 0, Math.cos(this.getupYaw));
+    const base = this.getupAnchor;
+    const pT = _v4.set(base.x + fwd.x * g.d, base.y + g.h, base.z + fwd.z * g.d);
+    // Rising: the pelvis comes up over the feet, wherever they ended up.
+    const kf = smooth((this.getupU - 0.5) / 0.3);
+    if (kf > 0) {
+      const fl = sk.bodies.footL.pos, fr = sk.bodies.footR.pos;
+      pT.x = lerp(pT.x, (fl.x + fr.x) / 2 + fwd.x * 0.03, kf);
+      pT.z = lerp(pT.z, (fl.z + fr.z) / 2 + fwd.z * 0.03, kf);
+    }
+    const trunk = 0.3 * sk.lm.H / 1.8;
+    const cT = _v5.set(pT.x + fwd.x * Math.sin(g.th) * trunk, pT.y + Math.cos(g.th) * trunk, pT.z + fwd.z * Math.sin(g.th) * trunk);
+    // Limbs on the ground carry part of the weight; the guide supplies what the pushing arms and legs would.
+    const comp = lerp(0.55, 0.9, g.k3);
+    const cap = A * M * 9.81 * 0.75 * (0.7 + 0.3 * pow);
+    const drive = (b: Body, T: V3, share: number) => {
+      const m = M * share;
+      const f = _v6.set(
+        m * (40 * (T.x - b.pos.x) - 9 * b.vel.x),
+        m * (60 * (T.y - b.pos.y) - 11 * b.vel.y + 9.81 * comp),
+        m * (40 * (T.z - b.pos.z) - 9 * b.vel.z));
+      const l = f.len();
+      if (l > cap * share * 1.6) f.scale((cap * share * 1.6) / l);
+      b.sForce.add(f);
+    };
+    drive(pelvis, pT, 0.5);
+    drive(chest, cT, 0.5);
+    const q = _q2.setEulerYXZ(g.th * 0.85, this.getupYaw, 0);
+    this.uprightTorque(pelvis, q, A * M * 11, M * 22, M * 2.2);
+    this.uprightTorque(chest, _q3.setEulerYXZ(g.th, this.getupYaw, 0), A * M * 8, M * 16, M * 1.5);
   }
 
   telemetry(): Telemetry {

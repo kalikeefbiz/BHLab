@@ -111,6 +111,8 @@ export class Joint {
   target = new Q();
   /** Drive stiffness (N·m/rad); 0 disables the drive. */
   stiffness = 0;
+  /** Peak drive torque (N·m): a muscle can only pull so hard, however far its target is. */
+  maxTorque = Infinity;
   /** Relative angular velocity damping (N·m·s/rad). */
   damping = 0;
   /** Twist about the frame's Y axis, swing about X and Z; radians. */
@@ -346,7 +348,7 @@ export class World {
         const des = _q1.mulQ(a.rot, j.target);
         const err = _q2.mulQ(des, _q3.copy(b.rot).conj());
         const rv = err.toRotVec(_t7);
-        const dl = this.angular(b, a, rv, 1 / j.stiffness, h);
+        const dl = this.angular(b, a, rv, 1 / j.stiffness, h, j.maxTorque * h * h);
         j.addEffort(dl, h);
       }
       if (j.twist || j.swingX || j.swingZ) this.solveLimit(j, h);
