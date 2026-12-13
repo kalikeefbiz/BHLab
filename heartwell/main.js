@@ -47,7 +47,7 @@ function fail(error) {
   console.error(error);
   el("loading").hidden = false;
   el("loading").innerHTML =
-    '<span>3D view unavailable. Enable WebGL 2 and reload, or <a href="./kit/Heartwell-kit.zip">download the full kit</a>.</span>';
+    '<span>3D view unavailable. Enable WebGL 2 and reload, or <a href="../heartwell/kit/Heartwell-kit.zip">download the full kit</a>.</span>';
 }
 function wake() {
   dirty = true;
@@ -81,14 +81,14 @@ function install(id) {
   for (let btn of el("parts").children) btn.setAttribute("aria-current", btn.dataset.part === id);
   el("select").value = id;
   el("moduleName").textContent = catalogue[id][0];
-  el("activeGLB").href = "./kit/" + (id === "all" ? "Heartwell" : id) + ".glb";
+  el("activeGLB").href = (location.pathname.includes("/experimental/") ? "../heartwell/kit/" : "./kit/") + (id === "all" ? "Heartwell" : id) + ".glb";
   el("activeGLB").querySelector("b").textContent = catalogue[id][0];
   el("help").textContent = touch
     ? "Drag to orbit · Pinch to zoom"
     : id === "all"
       ? "Drag to orbit · Scroll to zoom · Select a module"
       : "Drag to orbit · Scroll to zoom · Right-drag to pan";
-  document.title = catalogue[id][0] + " · Heartwell";
+  document.title = catalogue[id][0] + " · Heartwell · BH Lab";
   changeView(false);
   last = 0;
 }

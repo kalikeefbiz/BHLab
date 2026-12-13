@@ -1,9 +1,21 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 
 // BH Lab is a multi-page static site: the studio home, one page per active laboratory, and the separate
 // showcase entry. VITE_BASE_PATH sets the subpath it is served under (GitHub Pages: /BHLab/).
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/",
+  plugins: [{
+    name: "bh-experimental-entry",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, context) {
+        if (!context.filename.endsWith("/experimental/index.html")) return html;
+        return readFileSync("heartwell/index.html", "utf8")
+          .replaceAll('"./', '"../heartwell/');
+      },
+    },
+  }],
   build: {
     target: "es2022",
     rollupOptions: {
@@ -13,6 +25,7 @@ export default defineConfig({
         character: "character/index.html",
         second: "character/2/index.html",
         experimental: "experimental/index.html",
+        prototype: "experimental/v3/index.html",
         showcase: "showcase/index.html",
       },
       // three.js changes rarely: its own chunk stays cached across lab releases.

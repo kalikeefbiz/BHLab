@@ -11,7 +11,7 @@ import { HeartwellRig, type HeartwellControlsState, type HeartwellTelemetry } fr
 
 const shell = labShell({
   module: "experimental",
-  crumb: "Experimental Lab",
+  crumb: "Heartwell V3 Prototype",
   railTitle: "Prototypes",
   canvasLabel: "Experimental Lab 3D viewport",
   tabs: [
@@ -21,6 +21,7 @@ const shell = labShell({
   ],
 });
 
+shell.hudTools.prepend(el("a", { class: "bh-btn", href: BASE + "experimental/" }, "← Heartwell"));
 const studio = new StudioViewport(shell.canvas);
 // Expand camera clipping & orbit envelope for architectural / ravine-scale prototypes
 studio.camera.near = 0.1;

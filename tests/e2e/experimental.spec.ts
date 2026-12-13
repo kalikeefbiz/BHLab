@@ -3,7 +3,10 @@ import { collectErrors, noHorizontalOverflow } from "./helpers";
 
 test("@gl experimental lab: loads modular Heartwell complex, verifies live water-blade splash gating and zero console errors", async ({ page }) => {
   const errors = collectErrors(page);
-  await page.goto("experimental/");
+  await page.goto("experimental/?paused&q=0");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "all", {timeout:60000});
+  await page.getByRole("link", {name:/V3 Prototype/}).click();
+  await expect(page).toHaveURL(/experimental\/v3\//);
   await expect(page.locator(".bh-mode")).toHaveText("Studio");
   await expect(page.locator(".bh-state")).toBeHidden({ timeout: 25_000 });
   await expect(page.locator(".bh-hud-title")).toContainText("Heartwell Complex");

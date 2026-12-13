@@ -825,3 +825,20 @@ body.configuring #frame {
     --edge: 11px;
   }
 }
+
+.prototype {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--gold);
+  font: 12px var(--mono);
+}
+@media (max-width: 710px) and (orientation: portrait) {
+  .status { left: auto; right: var(--edge); transform: none; justify-content: flex-end; }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .status { top: 97px; }
+}
