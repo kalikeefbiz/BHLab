@@ -1,0 +1,17 @@
+{
+  "A01 | Study": [
+    30002,
+    60000
+  ],
+  "A01 | Field": [
+    12497,
+    24990
+  ],
+  "blender": "4.3.2",
+  "actions": 19,
+  "bones": 68,
+  "joint_checks": 6460,
+  "max_error_m": 2.9035859905293857e-06,
+  "max_weight_error": 4.470348358154297e-08,
+  "max_morph_error": 0.0
+}

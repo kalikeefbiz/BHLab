@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Astra · Clip integration</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0d1318;
+        color: #f5f6f7;
+        font: 15px system-ui;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100dvh;
+      }
+      form {
+        position: absolute;
+        left: 1rem;
+        top: 1rem;
+        background: #111922ed;
+        border: 1px solid #ffffff25;
+        border-radius: 6px;
+        display: grid;
+        gap: 14px;
+        padding: 16px;
+      }
+      select,
+      input {
+        font: inherit;
+        accent-color: #eabc72;
+      }
+      select {
+        background: #222d38;
+        color: white;
+        padding: 8px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <form>
+      <strong>Astra · Action player</strong
+      ><select id="clip" aria-label="Action"></select>
+      <label><input type="checkbox" checked id="inplace" /> In place</label>
+      <label><input type="checkbox" id="overlay" /> Layer guard</label>
+      <label>Rate <input type="range" min=".05" max="1.5" step=".05" value="1" id="rate" /></label>
+    </form>
+    <script type="module" src="./example.js"></script>
+  </body>
+</html>

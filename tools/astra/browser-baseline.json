@@ -1,0 +1,59 @@
+{
+  "chromium": "156.0.8078.79",
+  "renderer": "SwiftShader",
+  "testURL": "http://localhost:4331/BHLab/character/3/",
+  "measurements": [
+    {
+      "label": "phone",
+      "viewport": [
+        390,
+        664
+      ],
+      "buffer": [
+        803,
+        1368
+      ],
+      "level": "field",
+      "intervalMs": {
+        "count": 207,
+        "mean": 1018.1545893719813,
+        "median": 833.3,
+        "p95": 2666.6
+      },
+      "effectiveFps": 0.9821691228802697,
+      "poseBatchMs": {
+        "count": 207,
+        "mean": 3.9164251207729484,
+        "median": 1.6,
+        "p95": 10.6
+      },
+      "slow": 195
+    },
+    {
+      "label": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "buffer": [
+        1440,
+        900
+      ],
+      "level": "study",
+      "intervalMs": {
+        "count": 102,
+        "mean": 963.5225490196078,
+        "median": 866.6,
+        "p95": 1916.6
+      },
+      "effectiveFps": 1.0378584300050977,
+      "poseBatchMs": {
+        "count": 102,
+        "mean": 2.211764705882353,
+        "median": 1.1,
+        "p95": 5.6
+      },
+      "slow": 94
+    }
+  ]
+}

@@ -24,6 +24,7 @@ export default defineConfig({
         heartwell: "heartwell/index.html",
         character: "character/index.html",
         second: "character/2/index.html",
+        third: "character/3/index.html",
         experimental: "experimental/index.html",
         prototype: "experimental/v3/index.html",
         showcase: "showcase/index.html",

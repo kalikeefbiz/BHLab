@@ -56,3 +56,12 @@ a.home-project:hover { border-color: var(--bh-brass-line); }
 }
 @media (min-width: 900px) and (max-width: 1100px) { .home-labs { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 420px) { .home-standard { grid-template-columns: 1fr; } }
+
+.home-motion { display: flex; align-items: center; gap: var(--bh-5); padding: var(--bh-5); color: var(--bh-text-2); text-decoration: none; border-left: 2px solid var(--bh-brass); background: var(--bh-surface-1); }
+.home-motion strong { color: var(--bh-text); font-size: var(--bh-fs-lg); }
+.home-motion .home-open { margin: 0 0 0 auto; }
+.home-motion:hover { background: var(--bh-surface-2); }
+@media (max-width: 760px) {
+  .home-motion { display: grid; gap: var(--bh-2); }
+  .home-motion .home-open { margin: var(--bh-2) 0 0; }
+}

@@ -12,6 +12,7 @@ subjects to it through the same manifest interface.
 | [`/heartwell/`](https://kalikeefbiz.github.io/BHLab/heartwell/) | **Heartwell** inspection, operational replay and [reusable game assets](heartwell/README.md) |
 
 [Motion Lab II](character/2/) adds a physical skeleton, interactive balance trials and replay. See the [experiment guide](docs/MOTION-II.md).
+[Motion Lab III](character/3/) is the independent Astra human foundation. See the [integration guide](docs/MOTION-III.md), [validation record](public/astra/REPORT.md) and [complete package](https://kalikeefbiz.github.io/BHLab/astra/Astra.zip).
 
 Laboratories:
 - **Character:** active.

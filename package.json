@@ -8,13 +8,16 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build && npm run heartwell:kit && node scripts/build-info.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:astra",
     "test:e2e": "playwright test",
     "heartwell:kit": "node heartwell/export.mjs",
     "heartwell:capture": "node heartwell/capture.mjs",
     "manifest:hood-hero": "node scripts/export-hood-hero-manifest.mjs",
     "parity": "node scripts/character-baseline.mjs http://127.0.0.1:4310/ hood-hero baseline/hood-hero && node scripts/parity.mjs tests/fixtures/hood-hero-baseline baseline/hood-hero",
-    "baseline": "node scripts/character-baseline.mjs"
+    "baseline": "node scripts/character-baseline.mjs",
+    "test:astra": "node --test tools/astra/contracts.mjs",
+    "astra:measure": "node tools/astra/measure.mjs",
+    "astra:kit": "python3 tools/astra/package.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

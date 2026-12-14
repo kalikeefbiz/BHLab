@@ -1,0 +1,23 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "records": {
+    "field.glb": {
+      "size": 934996,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0
+    },
+    "study.glb": {
+      "size": 2216912,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0
+    },
+    "Astra.glb": {
+      "size": 2406068,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0
+    }
+  }
+}

@@ -17,8 +17,15 @@ const hero = el("header", { class: "home-hero" },
   el("p", { class: "home-lede" }, "Where Black House develops, tests and demonstrates its technology on its own terms, with no finished game required. Each laboratory owns one discipline. Every project supplies subjects through the same interface."),
 );
 
+const motion = el("a", {class:"home-motion", href: BASE + "character/3/"},
+  el("span", {class:"bh-caps"}, "Character Lab"),
+  el("strong", {}, "Motion Lab III"),
+  el("span", {}, "The Human Standard"),
+  el("span", {class:"home-open"}, "Open showroom", icon("arrow")),
+);
+
 const labs = el("section", { class: "home-section", "aria-labelledby": "labs-h" },
-  el("div", { class: "home-section-h" }, el("h2", { id: "labs-h" }, "Laboratories"), el("p", { class: "bh-prose" }, "One active laboratory. The others set the architectural direction and share its shell, viewport and validation model.")));
+  el("div", { class: "home-section-h" }, el("h2", { id: "labs-h" }, "Laboratories"), el("p", { class: "bh-prose" }, "Two active laboratories. The others set the architectural direction and share its shell, viewport and validation model.")));
 const grid = el("div", { class: "home-labs" });
 for (const m of MODULES) {
   const active = m.status === "active" && m.path;
@@ -59,7 +66,7 @@ const footer = el("footer", { class: "home-footer" },
   el("span", { class: "bh-mono", id: "build" }, ""),
 );
 
-document.body.append(bar, el("main", { class: "home", id: "main" }, hero, labs, projects, standard), footer);
+document.body.append(bar, el("main", { class: "home", id: "main" }, hero, motion, labs, projects, standard), footer);
 
 fetch(`${BASE}build-info.json`).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.commit) document.getElementById("build")!.textContent = `build ${String(j.commit).slice(0, 7)}`; }).catch(() => {});
 
