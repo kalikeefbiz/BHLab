@@ -236,6 +236,7 @@ function select(id) {
   focusYaw = focusPitch = 0
   m = new Motion(area)
   stage.enter(m.world)
+  accumulator = 0
   path = new Replay(m.world)
   path.record(m)
   strafe = false
@@ -252,6 +253,17 @@ function sync() {
 }
 function live() {
   paused = replaying = false
+  sync()
+}
+// Keep a one-tick display buffer. Smooth slow motion and high-refresh
+// screens never change the fixed controller step or the recorded poses.
+function displayedTick() {
+  return Math.max(0, path.last - 1 + accumulator * path.hz)
+}
+function stepTick(direction) {
+  if (!replaying) path.cursor = displayedTick()
+  path.step(direction)
+  paused = replaying = true
   sync()
 }
 function act(id) {
@@ -362,7 +374,7 @@ function help() {
     '</button><h2>Lab controls</h2>' +
     '<h3>Move</h3><p>Use the thumbstick, WASD or arrow keys. Select a gait or hold Shift to sprint. Space jumps, E crosses an obstacle and R resets the area. Hold Alt to strafe. F applies a disturbance in any area. H hides the controls.</p>' +
     '<h3>Inspect</h3><p>Drag to orbit. Pinch or scroll to zoom. Pan with two fingers or the right mouse button. Use the camera menu to follow a hand or inspect footwork. In Aim, drag to steer the tracker. Orbit with two fingers or Shift-drag.</p>' +
-    '<h3>Review</h3><p>Press P to pause, scrub the last ten seconds or use Replay. Go live resumes the original pose. Green rings indicate ankles close to the floor, orange marks the pelvis projection. Timings can be exported from Settings.</p>' +
+    '<h3>Review</h3><p>Press P to pause, scrub the last ten seconds or use Replay. Use the speed menu or the comma and period keys to step by 1/60 second. The paused counter shows the frame in this recording. Go live resumes the original pose. </p><h3>Contact diagnostics</h3><p>The orange dot estimates body mass center. Its line projects to the floor. Green outlines the sole support area. Rings mark the lowest sample on each foot. Red indicates over 5 mm penetration, green indicates contact and grey indicates clearance. R and L show signed gaps in millimetres. Edge is the projection’s distance inside (+) or outside (−) the contact perimeter. A negative value is common during motion. Hands and props are excluded. Timings can be exported from Settings.</p>' +
     '<h3>Character files</h3><a download href="' +
     import.meta.env.BASE_URL +
     'astra/field.glb">' +
@@ -385,7 +397,13 @@ function help() {
     'Source, clips and documentation · ZIP</a>' +
     '<a href="' +
     import.meta.env.BASE_URL +
-    'astra/REPORT.md">Validation report</a>' +
+    'astra/guide.html">Integration guide</a>' +
+    '<a href="' +
+    import.meta.env.BASE_URL +
+    'astra/report.html">Validation report</a>' +
+    '<a href="' +
+    import.meta.env.BASE_URL +
+    'astra/index.html">Milestone archive</a>' +
     '<a href="../../">Black House Lab home</a>'
   dialog.querySelector('button').onclick = () => dialog.close()
   dialog.showModal()
@@ -453,7 +471,7 @@ function init() {
       'low',
     ),
   )
-  on('rate', () =>
+  on('rate', () => {
     panel(
       'rate',
       'Playback speed',
@@ -466,8 +484,20 @@ function init() {
         n === rate,
       ]),
       'rate',
-    ),
-  )
+    )
+    if (sheet.hidden) return
+    const steps = document.createElement('div')
+    steps.className = 'pills'
+    steps.setAttribute('aria-label', 'Step through recorded ticks')
+    for (const sign of [-1, 1]) {
+      const button = document.createElement('button')
+      button.textContent = sign < 0 ? '−1 frame' : '+1 frame'
+      button.id = sign < 0 ? 'prevTick' : 'nextTick'
+      button.onclick = () => stepTick(sign)
+      steps.append(button)
+    }
+    sheet.append(steps)
+  })
   on('pause', () => {
     if (paused && replaying && path.cursor >= path.last) path.seek(0)
     paused = !paused
@@ -501,6 +531,11 @@ function init() {
       e.target.tagName !== 'INPUT'
     )
       e.preventDefault()
+    if (e.code === 'Comma' || e.code === 'Period') {
+      e.preventDefault()
+      stepTick(e.code === 'Comma' ? -1 : 1)
+      return
+    }
     if (e.repeat) return
     keys.add(e.code)
     if (e.code === 'Escape') {
@@ -665,7 +700,7 @@ function loop(now) {
     }
   }
   const poseMs = performance.now() - start
-  const source = replaying ? path.frame : m
+  const source = replaying ? path.frame : path.sample(displayedTick())
   if (!paused && stage.budget.observe(raw)) stage.resize()
   stage.render(source, dt)
   if (raw > 0) {
@@ -687,7 +722,7 @@ function loop(now) {
     frames++
     total += raw
   }
-  if (now - lastReport > 500 && frames) {
+  if (now - lastReport > 500 && frames > 1) {
     const fps = (1000 * frames) / total
     $('fps').textContent = Math.round(fps) + ' FPS'
     graph.push(fps)
@@ -700,7 +735,9 @@ function loop(now) {
     lastReport = now
   }
   const ix = replaying ? path.cursor : path.last
-  const currentTime = (ix / path.hz).toFixed(1) + ' s'
+  const currentTime = paused
+    ? 'f ' + (replaying ? ix : displayedTick()).toFixed(1)
+    : (ix / path.hz).toFixed(1) + ' s'
   if ($('clock').textContent !== currentTime) $('clock').textContent = currentTime
   const progress = Math.round((1000 * ix) / maxOne(path.last))
   if (+$('timeline').value !== progress) {
@@ -708,14 +745,32 @@ function loop(now) {
     $('timeline').style.setProperty('--progress', progress / 10 + '%')
   }
   if (stage.diagnostic && (Math.floor(now / 66) !== Math.floor((now - raw) / 66) || raw <= 0)) {
+    const { feet, margin, com } = stage.probe
+    const signed = (value) =>
+      value === null
+        ? '—'
+        : Math.abs(value) < 0.00005
+          ? '0.0'
+          : (value > 0 ? '+' : '') + (value * 1000).toFixed(1)
     $('readout').innerHTML =
       '<b>' +
       source.status +
       '</b><br>' +
       source.speed.toFixed(2) +
-      ' m/s<br>' +
-      source.rig.b.pelvis.p.y.toFixed(3) +
-      ' m hip<br>' +
+      ' m/s' +
+      '<br>CoM ' +
+      com.y.toFixed(3) +
+      ' m' +
+      '<br>R ' +
+      signed(feet[0].gap) +
+      ' mm' +
+      '<br>L ' +
+      signed(feet[1].gap) +
+      ' mm' +
+      '<br>Edge ' +
+      signed(margin) +
+      (margin === null ? '' : ' mm') +
+      '<br>' +
       stage.renderer.info.render.calls +
       ' draws'
   }

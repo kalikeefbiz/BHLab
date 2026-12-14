@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { PixelBudget } from './budget.js'
+import { SoleProbe } from './balance.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { V, sides, suffix, damp, clamp, names, parent, rot } from './rig.js'
@@ -332,6 +333,39 @@ export class Stage {
         scene,
       ),
     )
+    this.contactGuide = new T.Group()
+    this.contactGuide.visible = false
+    scene.add(this.contactGuide)
+    for (const mark of this.markers) {
+      mark.rotation.x = -Math.PI / 2
+      mark.renderOrder = 15
+      mark.material.depthWrite = false
+      this.contactGuide.add(mark)
+    }
+    const line = (ctor, color, size, opacity) => {
+      const geometry = new T.BufferGeometry()
+      geometry.setAttribute(
+        'position',
+        new T.BufferAttribute(new Float32Array(size * 3), 3).setUsage(T.DynamicDrawUsage),
+      )
+      const item = new ctor(
+        geometry,
+        new T.LineBasicMaterial({ color, opacity, transparent: true, depthTest: false, depthWrite: false }),
+      )
+      item.frustumCulled = false
+      item.renderOrder = 14
+      this.contactGuide.add(item)
+      return item
+    }
+    this.outline = line(T.LineLoop, 0x70f8c2, 256, 0.9)
+    this.gravity = line(T.Line, 0xffb452, 2, 0.85)
+    const mass = (this.mass = mesh(
+      new T.SphereGeometry(0.016, 12, 8),
+      basic(0xffb452, { transparent: true, depthTest: false, depthWrite: false }),
+      V(),
+      this.contactGuide,
+    ))
+    mass.renderOrder = 16
     this.focus = 'body'
     this.clean = false
     this.diagnostic = false
@@ -363,6 +397,7 @@ export class Stage {
       shadow.map = null
       shadow.mapSize.set(map, map)
     }
+    this.probe = null
     this.body = next
     this.scene.add(next)
     this.resize()
@@ -400,6 +435,34 @@ export class Stage {
     this.course = buildCourse(world)
     this.decal.visible = world.id !== 1 && world.id !== 2
     this.scene.add(this.course)
+  }
+
+  drawContacts(source) {
+    const probe = (this.probe ??= new SoleProbe(this.body.geometry))
+    const { feet, com, hull } = probe.sample(source)
+    this.mass.position.copy(com)
+    const vertical = this.gravity.geometry.attributes.position
+    const base = this.markers[2].position.copy(com)
+    base.y = source.world.height(com.x, com.z) + 0.008
+    com.toArray(vertical.array, 0)
+    base.toArray(vertical.array, 3)
+    vertical.needsUpdate = true
+    feet.forEach((foot, i) => {
+      const ring = this.markers[i]
+      ring.position.copy(foot.low)
+      ring.position.y += 0.008
+      ring.material.color.set(foot.gap < -0.005 ? 0xff6448 : foot.contacts ? 0x70f8c2 : 0x94a3be)
+    })
+    const geometry = this.outline.geometry
+    const curve = geometry.attributes.position
+    const count = Math.min(curve.count, hull.length)
+    this.outline.visible = count >= 3
+    geometry.setDrawRange(0, count)
+    for (let i = 0; i < count; i++) {
+      const p = hull[Math.floor((i * hull.length) / count)]
+      curve.setXYZ(i, p.x, p.y + 0.01, p.z)
+    }
+    curve.needsUpdate = true
   }
   render(m, dt) {
     const { rig: b, object: o } = m
@@ -445,12 +508,9 @@ export class Stage {
         shadow.rotation.y = new T.Euler().setFromQuaternion(p.q, 'YXZ').y
       }
       shadow.material.opacity = i ? clamp(0.85 - (p.p.y - floor - 0.084) * 5, 0, 0.85) : 0.38
-      const mark = this.markers[(i + 2) % 3]
-      mark.visible = this.diagnostic
-      mark.position.copy(shadow.position)
-      mark.rotation.x = -Math.PI / 2
-      if (i) mark.material.color.set(p.p.y - floor < 0.118 ? 0x70f8c2 : 0xe17049)
     }
+    this.contactGuide.visible = this.diagnostic
+    if (this.diagnostic) this.drawContacts(m)
     const point =
       this.focus === 'body'
         ? V(centre.x, Math.max(0.49, centre.y * 0.7 + 0.3 * m.floor + 0.28), centre.z)
@@ -470,6 +530,10 @@ export class Stage {
             ? 1.21
             : 1)
     if (compact && this.focus === 'body') look.y -= clamp(0.13 + (844 - innerHeight) * 0.0012, 0.13, 0.46)
+    // Reserve the band occupied by the gait and playback controls in
+    // short portrait viewports. Close-ups and a clean view stay centered.
+    if (mobile && m.world.id === 0 && !this.clean && this.focus === 'body')
+      look.y -= clamp((780 - innerHeight) * 0.00074, 0, 0.125)
     const cam = this.camera
     cam.position.copy(look).add(V(0, 0, d).applyQuaternion(rot(-this.el, this.az)))
     cam.lookAt(look)

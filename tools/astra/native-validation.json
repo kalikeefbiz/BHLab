@@ -11,7 +11,7 @@
   "actions": 19,
   "bones": 68,
   "joint_checks": 6460,
-  "max_error_m": 2.9035859905293857e-06,
+  "max_error_m": 1.1246243583707345e-06,
   "max_weight_error": 4.470348358154297e-08,
   "max_morph_error": 0.0
 }

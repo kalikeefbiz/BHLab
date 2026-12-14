@@ -57,6 +57,7 @@ class Foot {
     this.yaw = s * 0.105
     this.pitch = 0
     this.toe = 0
+    this.rollAngle = 0
     this.q = rot(0, this.yaw)
     this.swing = null
     this.age = 0
@@ -84,7 +85,9 @@ class Foot {
       vertical(target, world, yaw)
       if (!sw.goal) {
         sw.goal = target
-        sw.angle = yaw
+        // Track one continuous turn arc through +/- pi. Re-wrapping
+        // its endpoint midway through a swing can reverse the whole foot.
+        sw.angle = sw.yaw + wrap(yaw - sw.yaw)
       }
       const correction = damp(35, dt) * (1 - smooth(0.47, 0.93, t))
       sw.goal.lerp(target, correction)
@@ -101,7 +104,10 @@ class Foot {
       // A rising step lifts before advecting; a descending step delays lowering.
       this.p.lerpVectors(sw.from, goal, u)
       this.p.y = mix(sw.from.y, goal.y, delta > 0 ? smooth(0.01, 0.58, t) : smooth(0.38, 1, t)) + rise
-      this.yaw = sw.yaw + wrap(sw.angle - sw.yaw) * u
+      const planned = mix(sw.yaw, sw.angle, u)
+      const lag = wrap(yaw - planned)
+      const desired = planned + lag - clamp(lag, -0.46, 0.46)
+      this.yaw += clamp(wrap(desired - this.yaw), -dt * 10, dt * 10)
       this.pitch = mix(sw.pitch, newPitch, u) + arc * (0.48 + 0.84 * run) * Math.cos(t * Math.PI * 0.75)
       this.toe = 0.12 * arc
       if (t >= 1) {
@@ -113,7 +119,24 @@ class Foot {
         this.swing = null
         this.toe = 0
       }
-    } else this.age += dt
+    } else {
+      this.age += dt
+      // Unwind about the loaded forefoot when a rapid turn exceeds
+      // comfortable hip rotation. Preserve the existing ball contact.
+      const lag = wrap(yaw - this.yaw)
+      if (Math.abs(lag) > 0.38) {
+        const d = clamp(lag - clamp(lag, -0.38, 0.38), -8.3 * dt, 8.3 * dt)
+        const pivot = V(this.s * 0.001, -0.056, 0.131).applyQuaternion(this.q)
+        const pos = this.p.clone().add(pivot).sub(pivot.applyAxisAngle(Y, d))
+        const next = vertical(pos, world, this.yaw + d)
+        if (Math.abs(pos.y - this.p.y) < 0.037) {
+          this.p.copy(pos)
+          this.yaw += d
+          this.pitch = next
+          this.ground = pos.y - 0.084
+        }
+      }
+    }
     this.q.setFromAxisAngle(Y, this.yaw).multiply(rot(this.pitch))
   }
 }
@@ -124,6 +147,7 @@ export class Gait {
     this.next = 0
     this.until = 0
     this.phase = 0
+    this.phaseError = 0
     this.lastSpeed = 0
     this.power = 0
     this.run = 0
@@ -153,7 +177,15 @@ export class Gait {
           blocks: ctx.world.blocks,
           height: (x, z) => {
             const value = ctx.world.height(x, z)
-            return Math.abs(value - ctx.floor) > 0.26 ? ctx.floor : value
+            // At toe-off the leading foot can already be two treads
+            // ahead of the pelvis. Check intervening heights before
+            // treating a predicted landing as an inaccessible wall.
+            if (Math.abs(value - ctx.floor) <= 0.26) return value
+            if (ctx.world.id === 1 && Math.abs(value - ctx.floor) < 0.46) {
+              const mid = ctx.world.height(0.5 * (x + pos.x), 0.5 * (z + pos.z))
+              if (Math.abs(mid - ctx.floor) <= 0.23 && Math.abs(value - mid) <= 0.23) return value
+            }
+            return ctx.floor
           },
         }
       : ctx.world
@@ -206,10 +238,19 @@ export class Gait {
         this.feet[pick].lift(speed < 0.14 ? 0.27 : period)
         this.until = speed < 0.14 ? 0.3 : beat + Math.max(-dt, this.until)
         this.next = 1 - pick
-        this.phase = pick * 0.5
+        // Re-time the oscillator over a step when the scheduler has
+        // to change support. Snapping phase also snaps the hands and hips.
+        this.phaseError = wrap((pick * 0.5 - this.phase) * TAU) / TAU
+        if (this.power < 0.06) {
+          this.phase = pick * 0.5
+          this.phaseError = 0
+        }
       }
     }
-    this.phase += dt * freq * 0.5
+    const advance = dt * freq * 0.5
+    const adjust = clamp(this.phaseError * damp(15, dt), -advance * 0.86, advance * 0.65)
+    this.phase = (this.phase + advance + adjust) % 1
+    this.phaseError -= adjust
     for (let i = 0; i < 2; i++) {
       const f = this.feet[i]
       const left = f.swing ? Math.max(0, f.swing.time - f.swing.age - dt) : 0

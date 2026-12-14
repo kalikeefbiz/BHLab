@@ -1,0 +1,167 @@
+{
+  "tickHz": 60,
+  "scope": "Seven-area device route. No area boundary deltas or pre-roll. The 40-degree screen is a regression indicator. It does not establish anatomical validity.",
+  "rows": [
+    {
+      "name": "Locomotion",
+      "comparisons": 540,
+      "changesOver40": 0,
+      "rotation": {
+        "deg": 30.655,
+        "joint": "upperArm.L",
+        "tick": 161,
+        "status": "roll"
+      },
+      "translation": {
+        "mm": 324.005,
+        "joint": "ring3.L",
+        "tick": 161,
+        "status": "roll"
+      },
+      "pelvis": {
+        "mm": 136.635,
+        "tick": 104,
+        "status": "Jump"
+      }
+    },
+    {
+      "name": "Terrain",
+      "comparisons": 599,
+      "changesOver40": 0,
+      "rotation": {
+        "deg": 26.266,
+        "joint": "shin.L",
+        "tick": 749,
+        "status": "Walk"
+      },
+      "translation": {
+        "mm": 120.27,
+        "joint": "shin.L",
+        "tick": 749,
+        "status": "Walk"
+      },
+      "pelvis": {
+        "mm": 36.229,
+        "tick": 1084,
+        "status": "Walk"
+      }
+    },
+    {
+      "name": "Traversal",
+      "comparisons": 419,
+      "changesOver40": 0,
+      "rotation": {
+        "deg": 34.583,
+        "joint": "shin.R",
+        "tick": 1182,
+        "status": "vault"
+      },
+      "translation": {
+        "mm": 259.372,
+        "joint": "tip.R",
+        "tick": 1183,
+        "status": "vault"
+      },
+      "pelvis": {
+        "mm": 84.651,
+        "tick": 1163,
+        "status": "vault"
+      }
+    },
+    {
+      "name": "Balance",
+      "comparisons": 479,
+      "changesOver40": 0,
+      "rotation": {
+        "deg": 31.333,
+        "joint": "foot.L",
+        "tick": 1783,
+        "status": "recover"
+      },
+      "translation": {
+        "mm": 160.224,
+        "joint": "middle4.L",
+        "tick": 1571,
+        "status": "Brace"
+      },
+      "pelvis": {
+        "mm": 50.467,
+        "tick": 1859,
+        "status": "fall"
+      }
+    },
+    {
+      "name": "Handling",
+      "comparisons": 479,
+      "changesOver40": 0,
+      "rotation": {
+        "deg": 19.333,
+        "joint": "shin.L",
+        "tick": 2369,
+        "status": "Carry"
+      },
+      "translation": {
+        "mm": 119.237,
+        "joint": "middle4.L",
+        "tick": 2473,
+        "status": "Idle"
+      },
+      "pelvis": {
+        "mm": 29.572,
+        "tick": 2366,
+        "status": "Carry"
+      }
+    },
+    {
+      "name": "Combat",
+      "comparisons": 539,
+      "changesOver40": 0,
+      "rotation": {
+        "deg": 27.237,
+        "joint": "thumb2.L",
+        "tick": 2528,
+        "status": "ready"
+      },
+      "translation": {
+        "mm": 226.482,
+        "joint": "middle4.L",
+        "tick": 2527,
+        "status": "ready"
+      },
+      "pelvis": {
+        "mm": 36.707,
+        "tick": 2701,
+        "status": "aim"
+      }
+    },
+    {
+      "name": "Anatomy",
+      "comparisons": 539,
+      "changesOver40": 0,
+      "rotation": {
+        "deg": 21.694,
+        "joint": "forearm.R",
+        "tick": 3491,
+        "status": "Idle"
+      },
+      "translation": {
+        "mm": 151.092,
+        "joint": "middle4.R",
+        "tick": 3168,
+        "status": "Reach"
+      },
+      "pelvis": {
+        "mm": 30.363,
+        "tick": 3240,
+        "status": "Squat"
+      }
+    }
+  ],
+  "slow": {
+    "intervals": 300,
+    "fromTick": 81,
+    "increment": 0.1,
+    "stationary": 0,
+    "peakDisplacementMm": 7.318
+  }
+}

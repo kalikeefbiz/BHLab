@@ -1,18 +1,35 @@
-# Motion Lab III · Milestone 01
+# Motion Lab III · Milestone 02
 
 Black House Lab • Astra A01 • 14 December 2026 • Independent development build
 
 [Open the showroom](https://kalikeefbiz.github.io/BHLab/character/3/) · [Download the kit](https://kalikeefbiz.github.io/BHLab/astra/Astra.zip)
 
-**Acceptance remains open.** This first public build lets an animator inspect the body, interrupt the controller, compare contact behavior and take the assets into Blender. The strongest evidence so far concerns asset integrity and controlled contact cases. Production animation quality and sustained performance on a physical iPhone 13 have yet to be demonstrated.
+**Production acceptance remains open.** This build improves changes of direction, rising steps, release timing and close inspection. It retains seven directly controllable areas, the 68-node body, two mesh densities, 13 shape corrections and 19 motion clips. The Blender source and clips were regenerated with this controller.
 
-## What changed
+## What improved
 
-The new character has an independently generated continuous body, a 68-node hierarchy, two skinned densities, 13 driven shape corrections and 19 portable motion clips. A fixed-step controller runs seven directly controllable test areas with replay, slow motion, orbit and close-up inspection. Labs I and II keep their own entries and content.
+| Measured on the same input | 01 | 02 |
+| --- | ---: | ---: |
+| Largest terrain joint change in one tick | 114.44° | 26.27° |
+| Largest handling joint change in one tick | 28.80° | 19.33° |
+| Largest combat joint change in one tick | 43.44° | 27.24° |
+| Joint changes exceeding 40° during the 60-second route | 8 across 7 ticks | 0 |
+| Repeated pelvis positions in 300 intervals at 0.1× | 270 | 0 |
+| Largest displacement between those replay samples | 73.25 mm | 7.32 mm |
 
-Try a sprint reversal, run up and down the steps, interrupt a mantle with F, compare a shove against the support wall with one in open space, carry and tilt the two-handed case, or inspect individual digits in Anatomy. Use the inert tracker to test upper-body layers. The help panel links the runtime assets and editable Blender scene. The kit includes a separate minimal clip player and source.
+The turn correction keeps one angle arc while crossing ±180°. The gait planner checks intermediate risers and begins heel lift before full leg extension. Phase changes now ease across steps so hand and hip motion follow a rescheduled support foot. Grip release starts opening the fingers as the object detaches.
 
-Contact measurements guided revisions during development. Correcting vertical travel at step-off reduced a sampled one-tick pelvis jump from 2.249 m to 81.35 mm on the ledge descent. Revised grip alignment reduced the worst observed moving handle overlap from about 32 mm to 1.10 mm in the test sequences. Rebalancing muscle corrections reduced whole-body volume change in the kick pose from +4.46% to +2.70%. These are specific regression cases. General collision handling, responsive side impacts and animation quality still warrant work.
+The repeatable trial measures local quaternion changes at 60 Hz. Area changes and warm-up are excluded. A separate playback test samples a running segment at tenth-tick increments. The 40° check flags abrupt movement. It cannot establish that the remaining angles are natural. See the [original sample](evidence/02/continuity-M01.json) and [new sample](evidence/02/continuity-validation.json).
+
+## Inspect the evidence
+
+Use the pulse control to inspect the signed sole gaps and estimated center of mass during movement or replay. The speed menu steps by single simulation frames. A direct browser check on the phone layout advanced from frame 149 to frame 150. The diagnostic results on both densities were checked against an independent vertex evaluator using 82 samples per density across ground contact, stairs and flight. Agreement was within 0.0025 mm. The floor and stability models themselves remain approximations.
+
+Each sheet shows twelve equally spaced frames from the WebGL room. Ticks are labeled from the start of their own sequence. These runs use the mobile mesh. Free inspection remains available from every angle in the showroom.
+
+[Walk](evidence/02/walk.jpg) · [Sprint](evidence/02/sprint.jpg) · [Stairs](evidence/02/stairs.jpg) · [Vault](evidence/02/vault.jpg) · [Climb](evidence/02/climb.jpg) · [Landing roll](evidence/02/roll.jpg)
+
+**Review findings.** The rear hand approaches the hip closely during the sprint. The vault holds a tight leg tuck for too long. The roll still has a fast hand approach. The greatest sampled non-root landmark travel was about 324 mm within a single tick in the roll. Contact and pacing through those phases need additional work. The handling regression checks caught 17.59 mm penetration in a rejected case-release revision. The corrected release was rechecked against both meshes.
 
 ## Asset validation
 
@@ -22,9 +39,9 @@ Contact measurements guided revisions during development. Correcting vertical tr
 | Study | 30,002 vertices, 60,000 triangles, 2,216,912 bytes in the bind GLB |
 | Animated GLB | 19 actions, 2,406,068 bytes |
 | Khronos glTF Validator | Zero errors, warnings or informational issues across all three files |
-| Reopened Blender 4.3.2 scene | Two meshes, 68 bones, 19 actions, 6,460 sampled joint checks, maximum position error 0.00291 mm |
+| Reopened Blender 4.3.2 scene | Two meshes, 68 bones, 19 actions, 6,460 sampled joint checks, maximum position error 0.00113 mm |
 | Weight normalization | Maximum absolute error below 0.000000045 |
-| Runtime contracts | 18 passed including seeded interruptions, traversal in both directions, retargeting and the seven-area trial |
+| Runtime contracts | 23 passed including seeded interruptions, traversal in both directions, retargeting and the seven-area trial |
 
 ## Contact and deformation
 
@@ -36,21 +53,29 @@ A CPU reproduction of the dual-quaternion skin evaluates the Field surface at 60
 | Sprint reversal | 2.86 mm |
 | Stairs to ramp / descent | 2.66 / 2.43 mm |
 | Uneven lane | 8.12 mm |
-| Forward / backward fall | 0 / 1.02 mm |
+| Forward / backward fall | 0 / 1.01 mm |
 | Vault / standard climb | 7.33 / 0 mm |
-| Interrupted vault / pull-up / mantle | 9.29 / 0 / 8.33 mm |
+| Interrupted vault / pull-up / mantle | 9.39 / 0 / 8.33 mm |
 | Ledge descent | 2.43 mm |
 | Sprint jump to roll and forward travel | 3.86 mm |
 
 The measured locked forefoot marker had less than 0.01 mm of consecutive-tick drift in each flat forward gait. This measures a contact anchor. The rest of the sole can still pivot or slip. Minimum head clearance during the sprint jump and roll sequence was 93.32 mm. The handling test sampled 165 ticks for each prop on each mesh. Peak overlaps against the modeled handles were 1.10 mm for Rod, 0.29 mm for Drum, 0.62 mm for Case and 0.52 mm for Tracker. Geometry outside those proxies and arbitrary object orientations need further tests.
 
-Signed triangle volume in the bind pose was 82.84 L. Sampled changes were +0.22% idle, +2.18% squat, +0.38% arms raised, +2.07% flex, +2.70% kick, +1.88% fall and −2.08% during traversal. Local collapse and self-intersection can occur even when overall volume changes little.
+Signed triangle volume in the bind pose was 82.84 L. Sampled changes were +0.26% idle, +2.34% squat, +0.41% arms raised, +2.11% flex, +2.70% kick, +1.88% fall and −2.08% during traversal. Local collapse and self-intersection can occur even when overall volume changes little.
+
+[Surface and grip data](evidence/02/surface-validation.json) · [Blender comparison](evidence/02/native-validation.json) · [GLB checks](evidence/02/glb-validation.json)
 
 ## Performance
 
-A pre-publication browser pilot used Chromium 156.0.8078.79 on Linux with SwiftShader software graphics and Playwright's iPhone 13 layout at 390 × 664 CSS pixels, DPR 3. The Field mesh, shadows and adaptive resolution were enabled. Across seven areas, 3,600 fixed steps produced 681 frame intervals over 165.41 wall seconds. Effective rate was **4.12 frames/s**, median 233.3 ms, p95 516.6 ms. Median CPU time for a batch of simulation and recording was 1.0 ms, p95 7.0 ms. The cap on catch-up steps slows simulation during long frames. The pilot predates final shader and corrective changes.
+No iPhone 13 or physical iOS device was available. The 30 FPS minimum and sustained 60 FPS goal remain unverified. A layout emulation cannot establish iPhone performance.
 
-**Physical iPhone 13 validation is outstanding.** These Linux software-renderer measurements fall below the 30 FPS floor and do not predict Safari or Apple GPU performance. No 30 or 60 FPS device acceptance is claimed. In Settings, run the built-in device test, save the frame record and note the device model, iOS version, power mode and thermal conditions. Use the longer trial for sustained performance.
+**Browser field test.** The frozen 01 release ran Chromium 156.0.8078.79 on Linux with SwiftShader software graphics, 390 × 664 CSS pixels at DPR 3, the Field mesh, shadows and adaptive resolution. After warm-up, 3,600 fixed steps across all seven areas generated 654 frame intervals over 230.824 wall seconds. Effective rate was **2.83 FPS**, median 316.7 ms, p95 683.3 ms. Median simulation and recording time per batch was 1.5 ms, p95 9.2 ms. The earlier 4.12 FPS pilot preceded final shader changes. Neither achieved 30 FPS in this software environment. Frame time above 100 ms slows simulation. [Download the browser summary](evidence/device-M01.json).
+
+**Isolated rendering.** A development measurement synchronized a fixed-pose 390 × 664 drawing buffer after each render. Median time on SwiftShader was 303.5 ms complete, 282.4 ms with cast shadows off, 102.4 ms for the room alone and 186.1 ms for the actor alone. Disabling multisampling reduced the full median to 260.0 ms. The production preset retained multisampling and shadows. These serialized readback measurements exclude browser composition.
+
+**Controller only.** On Node 24.22.3, Intel Xeon Platinum 8573C, two-core CPU quota, an early 02 candidate ran one and four actors after a full warm-up lap. For one actor, 10,800 updates measured 0.0478 ms median and 0.657 ms p95. For four actors, 7,200 group updates measured 0.1737 ms median and 1.9051 ms p95. The worst four-actor update reached 47.3056 ms. These timings include the pose ring and palette. They exclude rendering and do not measure displayed frame rate. [Read the full distributions](evidence/02/controller-validation.json).
+
+On a physical device, run Settings → Device test. Save the frame samples and note model, OS, power mode and thermal conditions. Use 15 laps to assess sustained performance.
 
 ## Remaining risks
 

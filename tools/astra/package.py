@@ -25,13 +25,21 @@ with tempfile.TemporaryDirectory(prefix='astra-export-') as folder:
         elif src.is_file():copy(src,pack/'tools/astra'/src.name)
     for rel in ['Astra.glb','Astra.blend','field.glb','study.glb','REPORT.md']:
         copy(ROOT/'public/astra'/rel,pack/'public/astra'/rel)
+    online='https://kalikeefbiz.github.io/BHLab/astra/'
+    for rel in ['guide.html','report.html']:
+        text=(ROOT/'public/astra'/rel).read_text()
+        text=text.replace('href="index.html"',f'href="{online}"')
+        text=text.replace('href="Astra.zip">Source kit','href="../example/">Clip player')
+        text=text.replace('src="evidence/',f'src="{online}evidence/')
+        text=text.replace('href="evidence/',f'href="{online}evidence/')
+        put(pack/'public/astra'/rel,text)
     copy(ROOT/'docs/MOTION-III.md',pack/'README.md')
     for rel in ['three','@fontsource-variable/inter','@fontsource/ibm-plex-mono']:
         copy(ROOT/'node_modules'/rel/'LICENSE',pack/'licenses'/(rel.split('/')[-1]+'.txt'))
     put(pack/'requirements.txt','numpy==2.3.5\nscipy==1.17.0\nscikit-image==0.26.0\nfast-simplification==0.2.0\n')
     put(pack/'package.json',json.dumps({
         'name':'black-house-astra','private':True,'version':'1.0.0','type':'module',
-        'scripts':{'build':'vite build','test':'node --test tools/astra/contracts.mjs',
+        'scripts':{'dev':'vite --port 4345','build':'vite build','test':'node --test tools/astra/contracts.mjs',
                    'measure':'node tools/astra/measure.mjs','clips':'node tools/astra/bake.mjs',
                    'start':'python3 -m http.server 7070 --bind 127.0.0.1 --directory public'},
         'engines':{'node':'>=22.12.0'},
@@ -58,6 +66,8 @@ with tempfile.TemporaryDirectory(prefix='astra-export-') as folder:
     script=script.replace('Black House Lab home','Return to the showroom')
     # Use an ordinary link for the example.
     script=re.sub(r'(<a )download (href=[^<]{0,175}example/)',r'\1\2',script)
+    script=script.replace('astra/index.html','astra/archive.html')
+    put(pack/'public/astra/archive.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Motion Lab III releases</title><a href="'+online+'">Visit the online milestone archive</a></html>')
     put(js,script)
     # Vite resolves the current checkout for compilation only.
     (pack/'node_modules').symlink_to(ROOT/'node_modules',target_is_directory=True)

@@ -438,3 +438,141 @@ test('the device test runs the same motion evaluator across all seven areas', as
   assert.equal(report.overall.count, lapTicks)
   assert.equal(report.overall.effectiveFps, 50)
 })
+
+test('slow playback resolves 0.1× subframes and step selects the exact adjacent tick across a wrap', () => {
+  const m = new Motion(),
+    r = new Replay(m.world, 1)
+  for (let i = 0; i < 120; i++) {
+    m.tick(step, { move: V(0, 0, 1), speed: 4.35 })
+    r.record(m)
+  }
+  const before = new Float32Array(r.data)
+  const p = r.seek(21).rig.b.pelvis.p.clone()
+  for (let i = 1; i <= 300; i++) {
+    const f = r.seek(21 + i / 10),
+      d = f.rig.b.pelvis.p.distanceTo(p)
+    assert.ok(d > 0.001 && d < 0.008, String(d))
+    p.copy(f.rig.b.pelvis.p)
+    check(f)
+  }
+  assert.deepEqual(before, r.data)
+  r.seek(25.6)
+  r.step(-1)
+  assert.equal(r.cursor, 25)
+  r.step(1)
+  assert.equal(r.cursor, 26)
+  r.seek(0)
+  r.step(-1)
+  assert.equal(r.cursor, 0)
+  r.seek(r.last)
+  r.step(1)
+  assert.equal(r.cursor, r.last)
+  const live = r.sample(42.1)
+  assert.ok(live.rig.b.pelvis.p.z < m.rig.b.pelvis.p.z)
+  assert.equal(r.cursor, r.last)
+})
+test('subframe sampling follows short rotation arcs, morphs and prop releases, never a prop teleport', () => {
+  const m = new Motion(4),
+    r = new Replay(m.world, 2 / 60)
+  m.yaw = Math.PI - 0.1
+  m.rig.b.head.local.copy(rot(0, m.yaw))
+  m.rig.morph[1] = 0
+  m.object.p.set(0, 0, 0)
+  m.object.q.copy(rot(0, m.yaw))
+  r.record(m)
+  m.yaw = -Math.PI + 0.1
+  m.rig.b.head.local.copy(rot(0, m.yaw))
+  m.rig.morph[1] = 1
+  m.object.p.x = 0.1
+  m.object.q.copy(rot(0, m.yaw))
+  r.record(m)
+  let f = r.seek(0.5)
+  assert.ok(Math.abs(f.yaw - Math.PI) < 1e-5)
+  assert.ok(f.rig.b.head.local.angleTo(rot(0, Math.PI)) < 1e-5)
+  assert.equal(f.rig.morph[1], 0.5)
+  assert.ok(f.object.q.angleTo(rot(0, Math.PI)) < 1e-5)
+  assert.ok(Math.abs(f.object.p.x - 0.05) < 1e-6)
+  m.prop++
+  m.object.p.x = 0.2
+  r.record(m)
+  f = r.seek(0.8)
+  assert.ok(Math.abs(f.object.p.x - 0.1) < 1e-6)
+  assert.equal(f.prop, m.prop - 1)
+  m.object.p.x = 6
+  r.record(m)
+  f = r.seek(0.99)
+  assert.ok(Math.abs(f.object.p.x - 0.2) < 1e-6)
+  assert.equal(r.seek(1).object.p.x, 6)
+})
+
+test('mass projection transforms with the body and the foot perimeter has a signed edge distance', async () => {
+  const { centreOfMass, perimeter, supportMargin } = await import('../../character/3/balance.js')
+  const rig = new Rig()
+  const center = centreOfMass(rig)
+  assert.ok(center.y > 0.96 && center.y < 1.09)
+  assert.ok(Math.abs(center.x) < 1e-8)
+  rig.root.set(2, 1, -3)
+  const q = rot(0.59, -0.7, 0.8)
+  rig.b.root.local.copy(q)
+  rig.fk()
+  assert.ok(centreOfMass(rig).distanceTo(center.applyQuaternion(q).add(rig.root)) < 1e-6)
+  const hull = perimeter([V(2), V(), V(0, 0, 2), V(2, 0, 2), V(1, 0, 1), V(2)])
+  assert.equal(hull.length, 4)
+  assert.equal(supportMargin(V(0.5, 0, 1), hull), 0.5)
+  assert.equal(supportMargin(V(-1, 0, 0), hull), -1)
+  assert.equal(supportMargin(V(5, 0, 6), hull), -5)
+  assert.equal(supportMargin(V(), []), null)
+})
+test('live diagnostics agree with independently skinned sole vertices on both LODs and resolve flight', async () => {
+  const { SoleProbe } = await import('../../character/3/balance.js')
+  const { createBody } = await import('../../character/3/skin.js')
+  for (const level of ['field', 'study']) {
+    const bytes = readFileSync('public/astra/' + level + '.glb')
+    const gltf = await new GLTFLoader().parseAsync(
+      bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length),
+      '',
+    )
+    const m = new Motion(1),
+      g = geometry(level)
+    const probe = new SoleProbe(createBody(gltf, m.rig).geometry)
+    const soles = g.filter((p) => p.y < 0.13)
+    const counts = [0, 0]
+    const point = V()
+    let worst = 0
+    for (let i = 0; i < 245; i++) {
+      if (i === 152) m.do('jump')
+      m.tick(step, { move: V(0, 0, 1), speed: i > 18 ? 1.36 : 0 })
+      if (i % 3) continue
+      m.rig.skin()
+      const result = probe.sample(m)
+      const low = [Infinity, Infinity]
+      for (const j of soles) {
+        g.vertex(j, m.rig, point)
+        const k = +(g.v[j * 3] > 0)
+        low[k] = Math.min(low[k], point.y - m.world.height(point.x, point.z))
+      }
+      for (let k = 0; k < 2; k++) worst = Math.max(worst, Math.abs(result.feet[k].gap - low[k]))
+      if (i < 16) assert.ok(result.margin > 0 && result.margin < 0.19)
+      if (result.margin === null) counts[0]++
+      else counts[1]++
+    }
+    assert.ok(worst < 0.0000025, level + ' gap error ' + worst)
+    assert.ok(counts[0] >= 4 && counts[1] > 20)
+  }
+})
+
+test('terrain contacts and 180° turn keep every local foot and knee update under 30 degrees at 60 Hz', () => {
+  const m = new Motion(1),
+    prior = new Rig()
+  for (let i = 0; i < 620; i++) {
+    prior.copy(m.rig)
+    m.tick(step, { move: V(0, 0, i < 520 ? 1 : -1), speed: 1.36 })
+    for (const suffix of ['.L', '.R'])
+      for (const link of ['thigh', 'shin', 'foot', 'toe']) {
+        const name = link + suffix
+        const q = m.rig.b[name].local
+        assert.ok(prior.b[name].local.angleTo(q) < Math.PI / 6, name + ' at ' + i)
+        if (link === 'foot') assert.ok(q.angleTo(Q()) < 1.1, name + ' exceeds 63° at ' + i)
+      }
+  }
+})

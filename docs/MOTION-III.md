@@ -172,3 +172,20 @@ The body field, landmark hierarchy, weights, motions, contacts, prop geometry, m
 In Anatomy, open Fingers and select the left hand, right hand or both. Each side exposes independent values in `actor.fingers.L` and `actor.fingers.R`. Use the hand camera for close inspection. In the renderer the sparse position deltas become signed micrometre scalars along the bind normals, packed into 16-bit attributes.
 
 In Settings use the device test for a repeatable route through all seven areas. The short trial measures 3,600 fixed updates after warmup. The sustained trial repeats the route 15 times. Keep the tab visible. Save the result while it is displayed and record model, OS, browser, power and temperature separately. See `public/astra/REPORT.md` for observed results and caveats.
+
+## Milestone 02 · Inspecting contact in motion
+
+In the showroom use the pulse icon to enable contact diagnostics. Pause with P, open the playback speed menu, then use −1 frame and +1 frame. Comma and period provide the same controls on a keyboard. A paused counter such as `f 61.5` means halfway from the 62nd to 63rd pose in the current ring. Frames are indexed from zero. The live renderer maintains one tick of visual history so it can interpolate high-refresh frames, slow playback and timeline scrubs. Simulation, baking and recorded contacts keep their original rates.
+
+Each replay sample blends local rotations on the shortest quaternion arc and interpolates translation, pose corrections and continuous prop motion. Object changes and teleports remain discrete. `path.seek(index)` updates the review cursor. `path.sample(index)` leaves the cursor in place. Both return the same reused display object. Calling either overwrites the previous sample. Copy its Rig for persistent inspection.
+
+The contact view samples every vertex below 130 mm in the loaded bind mesh. Its CPU calculation uses the same quantized shape attributes and palette as the visible character. R and L show the minimum height over the collision surface in millimetres. A red ring marks a depth greater than 5 mm, grey indicates clearance and green indicates a near-surface sample. Signed values are rounded to 0.1 mm. Edge measures the projected center of mass against a horizontal convex hull of sole samples between −15 mm and +8 mm. Negative values are outside. No perimeter is reported when fewer than three independent support points are available.
+
+The orange point is an estimate. Normalized segment mass fractions follow the male reference in P. de Leva, 1996, [Adjustments to Zatsiorsky-Seluyanov’s segment inertia parameters](https://doi.org/10.1016/0021-9290(95)00178-6). Torso distribution, anatomical reference points and segment offsets are model-specific approximations. Hand and obstacle support, carried mass, contact forces and momentum are excluded from this static projection. A sprint can show a negative margin or no support.
+
+### Reproducible checks
+
+- Run `node tools/astra/continuity.mjs` for angular changes and a fixed 0.1× replay sample. Run the same file in an older extracted kit to compare controllers.
+- Use `node tools/astra/controller.mjs` for synchronous CPU measurements of one and four evaluators, including the pose ring. This excludes GPU work.
+- Run the development server on port 4345. `node tools/astra/sheets.mjs http://127.0.0.1:4345/character/3/ /tmp/astra-motion` exports profile sheets from that site. `node tools/astra/render.mjs` isolates rendering components with a single-pixel synchronization read. Use a production build and `device.mjs` for actual browser intervals.
+- Browser scripts use Playwright with Chromium. Set `PW_CHROMIUM` to a compatible executable. Their iPhone layout uses Chromium and SwiftShader, including when the emulated user agent mentions Safari. Use the built-in trial directly on an iPhone for hardware evidence.

@@ -56,7 +56,14 @@ with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
             shutil.copyfile(dist/item, out/item)
     for src in (dist/'astra').iterdir():
         if src.is_file() and src.suffix in ('.zip','.glb','.blend','.html','.md','.css','.json'):
-            shutil.copyfile(src, out/'astra'/src.name)
+            if src.name=='index.html':
+                (out/'astra'/src.name).write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../../"><title>Motion Lab III</title><a href="../../../">Milestones</a></html>\n')
+            elif src.suffix=='.html':
+                text=src.read_text().replace('href="../character/3/"','href="../"')
+                text=text.replace('href="evidence/','href="../../../evidence/').replace('src="evidence/','src="../../../evidence/')
+                (out/'astra'/src.name).write_text(text)
+            else:
+                shutil.copyfile(src, out/'astra'/src.name)
     with zipfile.ZipFile(out/'astra/Astra.zip') as z:
         for name in ('field.glb', 'study.glb', 'Astra.glb', 'Astra.blend', 'REPORT.md'):
             if z.read('Astra/public/astra/'+name) != (out/'astra'/name).read_bytes():

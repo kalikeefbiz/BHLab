@@ -1,0 +1,510 @@
+{
+  "tickHz": 60,
+  "tests": {
+    "Walk": {
+      "frames": 353,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 9.53,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Jog": {
+      "frames": 182,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 19.32,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Run": {
+      "frames": 113,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 13.36,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Sprint": {
+      "frames": 73,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 12.22,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Stairs to ramp": {
+      "frames": 535,
+      "depthMm": 2.66,
+      "interiorDepthMm": 2.66,
+      "worstSample": [
+        209,
+        "toe.L"
+      ],
+      "peakHipDeltaMm": 24.11,
+      "maxGapMm": 3.17,
+      "maxLockedFootGapMm": 3.17,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Stairs down": {
+      "frames": 265,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 27.36,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Uneven": {
+      "frames": 457,
+      "depthMm": 8.12,
+      "interiorDepthMm": 7.96,
+      "worstSample": [
+        350,
+        "toe.L"
+      ],
+      "peakHipDeltaMm": 22,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Curb": {
+      "frames": 368,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 22,
+      "maxGapMm": 0.09,
+      "maxLockedFootGapMm": 0.09,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Reverse": {
+      "frames": 220,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 22,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Strafe": {
+      "frames": 220,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 22,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Sprint reversal": {
+      "frames": 220,
+      "depthMm": 2.86,
+      "interiorDepthMm": 2.86,
+      "worstSample": [
+        199,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 30.25,
+      "maxGapMm": 0,
+      "maxLockedFootGapMm": 0,
+      "maxBallDriftMm": 0,
+      "p95BallDriftMm": 0
+    },
+    "Forward fall": {
+      "frames": 196,
+      "depthMm": 0,
+      "interiorDepthMm": 0,
+      "worstSample": [
+        195,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 44.54
+    },
+    "Backward fall": {
+      "frames": 196,
+      "depthMm": 1.01,
+      "interiorDepthMm": 1.01,
+      "worstSample": [
+        2,
+        "foot.R"
+      ],
+      "peakHipDeltaMm": 45.12
+    },
+    "Brace": {
+      "frames": 100,
+      "depthMm": 2.84,
+      "interiorDepthMm": 2.84,
+      "worstSample": [
+        29,
+        "toe.L"
+      ],
+      "peakHipDeltaMm": 4.62
+    },
+    "Jump": {
+      "frames": 98,
+      "depthMm": 0,
+      "interiorDepthMm": 0,
+      "worstSample": [
+        76,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 64.83
+    },
+    "Vault": {
+      "frames": 91,
+      "depthMm": 7.33,
+      "interiorDepthMm": 7.33,
+      "worstSample": [
+        41,
+        "thumb3.L"
+      ],
+      "peakHipDeltaMm": 38.2
+    },
+    "Climb": {
+      "frames": 122,
+      "depthMm": 0,
+      "interiorDepthMm": 0,
+      "worstSample": [
+        111,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 41.66
+    },
+    "Reverse climb": {
+      "frames": 124,
+      "depthMm": 0.07,
+      "interiorDepthMm": 0.07,
+      "worstSample": [
+        0,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 41.66
+    },
+    "Short climb": {
+      "frames": 128,
+      "depthMm": 0.1,
+      "interiorDepthMm": 0.1,
+      "worstSample": [
+        0,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 29.3
+    },
+    "Wall-side fall": {
+      "frames": 203,
+      "depthMm": 0,
+      "interiorDepthMm": 0,
+      "worstSample": [
+        202,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 44.54
+    },
+    "High wall miss": {
+      "frames": 258,
+      "depthMm": 0.2,
+      "interiorDepthMm": 0.2,
+      "worstSample": [
+        1,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 63.66
+    },
+    "Squat": {
+      "frames": 61,
+      "depthMm": 0,
+      "interiorDepthMm": 0,
+      "worstSample": [
+        31,
+        "foot.R"
+      ],
+      "peakHipDeltaMm": 28.33
+    },
+    "Kick": {
+      "frames": 64,
+      "depthMm": 2.84,
+      "interiorDepthMm": 2.84,
+      "worstSample": [
+        59,
+        "toe.L"
+      ],
+      "peakHipDeltaMm": 5.84,
+      "maxSupportGapMm": 0
+    },
+    "Roll": {
+      "frames": 49,
+      "depthMm": 3.81,
+      "interiorDepthMm": 3.81,
+      "worstSample": [
+        25,
+        "spine"
+      ],
+      "peakHipDeltaMm": 78.28,
+      "minHeadClearanceMm": 98.08,
+      "maxRollGapMm": 27.54
+    },
+    "Interrupted vault": {
+      "frames": 262,
+      "depthMm": 9.39,
+      "interiorDepthMm": 7.33,
+      "worstSample": [
+        55,
+        "shin.L"
+      ],
+      "peakHipDeltaMm": 61.31
+    },
+    "Interrupted pull-up": {
+      "frames": 259,
+      "depthMm": 0,
+      "interiorDepthMm": 0,
+      "worstSample": [
+        258,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 92.82
+    },
+    "Interrupted mantle": {
+      "frames": 279,
+      "depthMm": 8.33,
+      "interiorDepthMm": 8.33,
+      "worstSample": [
+        73,
+        "toe.L"
+      ],
+      "peakHipDeltaMm": 92.51
+    },
+    "Ledge descent": {
+      "frames": 135,
+      "depthMm": 2.43,
+      "interiorDepthMm": 2.43,
+      "worstSample": [
+        6,
+        "toe.R"
+      ],
+      "peakHipDeltaMm": 80.63
+    },
+    "Sprint jump roll exit": {
+      "frames": 191,
+      "depthMm": 3.86,
+      "interiorDepthMm": 3.86,
+      "worstSample": [
+        129,
+        "spine"
+      ],
+      "peakHipDeltaMm": 82.45,
+      "minHeadClearanceMm": 93.32,
+      "maxRollGapMm": 27.53
+    }
+  },
+  "hands": {
+    "field Rod": {
+      "minimumClearanceMm": {
+        "middle": 1.06,
+        "ring": 1.63,
+        "index": 1.31,
+        "little": 0.45,
+        "hand": -0.65,
+        "thumb": -0.35
+      },
+      "maxWristErrorMm": 0
+    },
+    "field Drum": {
+      "minimumClearanceMm": {
+        "middle": 0.79,
+        "ring": 0.24,
+        "index": -0.04,
+        "little": 0.31,
+        "hand": 1.02,
+        "thumb": 0.18
+      },
+      "maxWristErrorMm": 0
+    },
+    "field Case": {
+      "minimumClearanceMm": {
+        "middle": 1.14,
+        "ring": 1.36,
+        "index": 1.39,
+        "little": 0.4,
+        "hand": -0.48,
+        "thumb": -0.57
+      },
+      "maxWristErrorMm": 0
+    },
+    "field Tracker": {
+      "minimumClearanceMm": {
+        "middle": 1.24,
+        "ring": 1.46,
+        "index": 1.48,
+        "little": 0.46,
+        "hand": 0.17,
+        "thumb": -0.52
+      },
+      "maxWristErrorMm": 0
+    },
+    "study Rod": {
+      "minimumClearanceMm": {
+        "middle": 0.86,
+        "ring": 0.85,
+        "index": 0.6,
+        "little": -0.22,
+        "hand": -0.91,
+        "thumb": -0.6
+      },
+      "maxWristErrorMm": 0
+    },
+    "study Drum": {
+      "minimumClearanceMm": {
+        "middle": 0.16,
+        "ring": -0.16,
+        "index": -0.29,
+        "little": -0.21,
+        "hand": 0.49,
+        "thumb": -0.13
+      },
+      "maxWristErrorMm": 0
+    },
+    "study Case": {
+      "minimumClearanceMm": {
+        "middle": 0.48,
+        "ring": 0.68,
+        "index": 0.56,
+        "little": -0.16,
+        "hand": -0.57,
+        "thumb": -0.56
+      },
+      "maxWristErrorMm": 0
+    },
+    "study Tracker": {
+      "minimumClearanceMm": {
+        "middle": 0.45,
+        "ring": 0.63,
+        "index": 0.53,
+        "little": -0.1,
+        "hand": 0.11,
+        "thumb": -0.43
+      },
+      "maxWristErrorMm": 0
+    }
+  },
+  "gripSequences": {
+    "field Rod": {
+      "frames": 165,
+      "maxHandleDepthMm": 1.02,
+      "worstFrame": 25,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    },
+    "field Drum": {
+      "frames": 165,
+      "maxHandleDepthMm": 0.04,
+      "worstFrame": 95,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    },
+    "field Case": {
+      "frames": 165,
+      "maxHandleDepthMm": 0.57,
+      "worstFrame": 115,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    },
+    "field Tracker": {
+      "frames": 165,
+      "maxHandleDepthMm": 0.52,
+      "worstFrame": 158,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    },
+    "study Rod": {
+      "frames": 165,
+      "maxHandleDepthMm": 1.1,
+      "worstFrame": 25,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    },
+    "study Drum": {
+      "frames": 165,
+      "maxHandleDepthMm": 0.29,
+      "worstFrame": 112,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    },
+    "study Case": {
+      "frames": 165,
+      "maxHandleDepthMm": 0.62,
+      "worstFrame": 25,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    },
+    "study Tracker": {
+      "frames": 165,
+      "maxHandleDepthMm": 0.43,
+      "worstFrame": 158,
+      "standDepthMm": 0,
+      "maxHeldGapMm": 0,
+      "maxHeldWristErrorMm": 0
+    }
+  },
+  "volume": {
+    "bindL": 82.83770196758347,
+    "idle": 0.258,
+    "squat": 2.335,
+    "raise": 0.412,
+    "flex": 2.109,
+    "kick": 2.704,
+    "fall": 1.881,
+    "traverse": -2.082
+  }
+}

@@ -99,6 +99,9 @@ vec3 finish(vec3 P){
 `
 export async function loadBody(level, rig) {
   const gltf = await new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'astra/' + level + '.glb')
+  return createBody(gltf, rig)
+}
+export function createBody(gltf, rig) {
   let skin
   gltf.scene.traverse((m) => {
     if (m.isSkinnedMesh) skin = m

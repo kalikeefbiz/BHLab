@@ -18,7 +18,7 @@ import {
   Y,
   Z,
 } from './rig.js'
-import { Gait } from './gait.js'
+import { Gait, clearance } from './gait.js'
 import { world, radius } from './world.js'
 import { props, wristFor, fingers, propExtent } from './grip.js'
 const { sin, cos, PI, abs, max, min } = Math
@@ -536,7 +536,8 @@ export class Motion {
     const ease = (key, target, rate = 8) => (this[key] += damp(rate, dt) * (target - this[key]))
     ease('stance', +(this.style === 'guard'), 5.2)
     ease('aim', +(this.style === 'aim'))
-    ease('ready', +['ready', 'aim'].includes(this.style))
+    if (['ready', 'aim'].includes(this.style)) ease('ready', 1)
+    else this.ready = max(0, this.ready - min(dt * 1.92, this.ready * damp(8, dt)))
     ease('look', clamp(input.look || 0, -1.08, 1.08), 12)
     ease('elevation', clamp(input.elevation || 0, -0.57, 0.57), 10)
     ease('tiltAmount', +(this.tiltProp && this.holding), 6)
@@ -863,13 +864,16 @@ export class Motion {
       // Roll about the distal metatarsal during terminal stance. The ball
       // stays put while the ankle leaves the floor.
       const hip = along(centre, V(s * 0.094, 0, 0), rootQ)
-      if (f.lock && !this.action && this.air <= 0) {
+      if (!this.action && this.air <= 0 && (f.lock || f.rollAngle)) {
         const stretch = hip.distanceTo(p) - 0.844
         const behind = V()
           .subVectors(hip, p)
           .dot(forward(r, 0, 0, 1))
-        const angle =
-          clamp(stretch * 6, 0, 0.96) * smooth(0.04, 0.29, behind) * (this.world.id === 1 ? 0.22 : 1)
+        const pushOff = max(stretch * 6, (behind - 0.21) * 1.15 * run)
+        const target = f.lock
+          ? clamp(pushOff, 0, 0.96) * smooth(0.04, 0.29, behind) * (this.world.id === 1 ? 0.22 : 1)
+          : 0
+        const angle = (f.rollAngle += clamp(target - f.rollAngle, -dt * 7.5, dt * 12.4))
         if (angle > 0) {
           const pivot = V(s * 0.001, -0.056, 0.131)
           const before = pivot.clone().applyQuaternion(r)
@@ -910,6 +914,10 @@ export class Motion {
         side = suffix(s),
         { p, r, toe } = targets[i]
       const ref = tiltFrame.clone().multiply(rot(tilt, 0.155 * s + hipTurn, roll))
+      if (this.canMove && this.air <= 0 && !chamber) {
+        const align = wrap(g.feet[i].yaw - this.yaw)
+        ref.multiply(rot(0, clamp(align * 0.52, -0.37, 0.37)))
+      }
       const pole = forward(ref, 0.09 * s, 0, 1)
       if (chamber && s < 0) pole.lerp(forward(q, -0.114, 1, 0.246), chamber)
       if (grounded) {
@@ -944,6 +952,42 @@ export class Motion {
       )
       const ankle = rig.b['foot' + side]
       rig.world('foot' + side, r)
+      // During a high swing, let the toes follow the shin. Constrain the
+      // added ankle pitch by clearance at the heel and both toe edges.
+      const footPlan = g.feet[i]
+      if (this.canMove && !footPlan.lock && this.air <= 0 && !chamber) {
+        const flex = wrap(2 * Math.atan2(ankle.local.x, ankle.local.w))
+        let limit = clamp(-0.48 - flex, 0, 0.98)
+        if (limit > 0) {
+          const pitch = footPlan.pitch + footPlan.rollAngle
+          const margin = ankle.p.y - 0.008 - 0.074 * Math.max(0, toe)
+          // The toe may move towards a riser as the foot points down.
+          // Bound its entire sweep, including the corners between samples.
+          let top = -Infinity
+          if (this.world.id === 1)
+            for (const b of this.world.blocks) {
+              if (b.rise) continue
+              const dx = max(0, abs(ankle.p.x - b.x) - b.w / 2)
+              const dz = max(0, abs(ankle.p.z - b.z) - b.d / 2)
+              if (dx * dx + dz * dz < 0.233 ** 2) top = max(top, b.h)
+            }
+          const safe = (delta) => {
+            const theta = pitch + delta
+            const edge = top + 0.085 * cos(theta) + max(0.213 * sin(theta), -0.078 * sin(theta))
+            return edge <= margin && clearance(ankle.p, this.world, footPlan.yaw, theta, 0.018) <= margin
+          }
+          if (!safe(limit)) {
+            let low = 0
+            for (let k = 0; k < 7; k++) {
+              const mid = (limit + low) * 0.5
+              if (safe(mid)) low = mid
+              else limit = mid
+            }
+            limit = low
+          }
+          rig.world('foot' + side, r.multiply(rot(limit)))
+        }
+      }
       if (
         (rolling || vault || climb || (chamber > 0 && s === -1) || grounded) &&
         ankle.local.angleTo(Q()) > 1.24
@@ -963,7 +1007,7 @@ export class Motion {
     const handling = this.world.id === 4
     const phase = handling ? this.grip : this.ready
     const carry = smooth(0, 0.612, phase)
-    const close = smooth(0.611, 0.819, phase)
+    const close = smooth(0.611, handling && o.free ? 0.995 : 0.819, phase)
     const opposition = smooth(0.19, 0.47, phase)
     const propQ = q
       .clone()

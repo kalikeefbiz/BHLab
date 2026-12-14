@@ -313,3 +313,23 @@ for (const [k, id, n] of [
 }
 console.log(out.volume)
 writeFileSync(new URL('surface-validation.json', import.meta.url), JSON.stringify(out, null, 2) + '\n')
+// Regression thresholds track independently observed sequences. They are
+// engineering guardrails, not a declaration of production readiness.
+for (const [key, depth] of Object.entries({
+  Walk: 3,
+  Jog: 3,
+  Run: 3,
+  Sprint: 3,
+  'Stairs to ramp': 4,
+  'Stairs down': 4,
+  Uneven: 9,
+  'Sprint reversal': 4,
+  'Interrupted vault': 10,
+})) {
+  assert.ok(out.tests[key].depthMm <= depth, key + ' exceeds measured depth ' + depth + ' mm')
+}
+for (const [key, sequence] of Object.entries(out.gripSequences)) {
+  assert.ok(sequence.maxHandleDepthMm <= 1.5, key + ' exceeds 1.5 mm handle overlap')
+  assert.ok(sequence.maxHeldWristErrorMm <= 1, key + ' loses its wrist target')
+  assert.ok(sequence.standDepthMm <= 1, key + ' intersects the stand')
+}

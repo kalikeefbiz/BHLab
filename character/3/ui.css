@@ -508,7 +508,7 @@ input[type='range'] {
   top: auto;
   right: calc(50% - 194px);
   bottom: calc(75px + var(--bottom));
-  width: 175px;
+  width: 184px;
 }
 #sheet button,
 #modal a {
@@ -1228,4 +1228,34 @@ body.testing #view {
   text-align: right;
   color: var(--gold);
   font: 13px var(--bh-mono);
+}
+
+#sheet.rate .pills {
+  padding: 1px;
+  margin: 5px 0 0;
+}
+#sheet.rate .pills button {
+  white-space: nowrap;
+  font-size: 12px;
+}
+#sheet.rate .pills button:active {
+  color: var(--gold);
+}
+
+#readout {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+@media (max-width: 740px) and (min-height: 541px) {
+  #readout {
+    top: calc(var(--top) + 154px);
+    left: var(--gutter);
+    right: auto;
+    padding: 8px;
+    max-width: calc(50vw - 52px);
+    font-size: 10px;
+  }
+  #readout b {
+    overflow-wrap: anywhere;
+  }
 }
