@@ -1,0 +1,31 @@
+{
+  "milestone": "01",
+  "commit": "8a11b1b9699cae28a752eab653632db98d0564c8",
+  "sha256": {
+    "assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+    "assets/ibm-plex-mono-latin-400-normal-VQZwGNOI.woff": "57650dc92f3665d38e6090ee3bd94d083add53a2e8f54eb7d7c89bad63b2c578",
+    "assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+    "assets/ibm-plex-mono-latin-500-normal-DRBRHyJt.woff": "5a90daec44ba4c0fe4577115fcfcd480a4fee8c9f19945db8fca7d11217d9ce6",
+    "assets/icons-BZwwbNeP.css": "3ee5b59064cf3e7ff8b38b37b1042fbc4adeae3ce721fff96f9c74534146b0ad",
+    "assets/icons-MCljRkUH.js": "8825680e9c58619590fa8587b105179386c812f6fba7f9db36eb61d8db953550",
+    "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+    "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+    "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+    "assets/inter-greek-wght-normal-CkhJZR-_.woff2": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+    "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "assets/inter-latin-wght-normal-Dx4kXJAl.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+    "assets/modulepreload-polyfill-B5Qt9EMX.js": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0",
+    "assets/third-CMOv4a2W.js": "b5a0fa7740947572c3fa5a87b006947741507d0a2927ff2e9e1482a830f5707f",
+    "assets/third-CaLtI9nD.css": "406b89f408a9acf8bf99856e48c892b80dd308ec6310c428eab79a4cfc0498c7",
+    "assets/three-C7ehfVYc.js": "d7887992bf2b4a293ab8b13461b66392c9af7ed8df37364e95a297ea7a9eddfb",
+    "astra/Astra.blend": "d476fb1ab37b9eab4cfdb5fc043cec78f117f171632375c83677179e93916324",
+    "astra/Astra.glb": "4dd932cbac4430b00cf0e722550c9243c10ee8a54edc2587aac1159c2f141dec",
+    "astra/Astra.zip": "2f409878949ef4ad20cd24366d15e086e6680e4f06606ce64f55ed324d56c6fe",
+    "astra/REPORT.md": "2134089cb69b3da299f7ca8d43f33dd9fc2d1db13d5a0e64141837e4f322feb0",
+    "astra/field.glb": "5f68c8181a115e76ab7b5eb4c5736c2947854e5fce8011c47b54b390a5469c2e",
+    "astra/study.glb": "d42bef5e2f1a2d83a71b38230a7f88e61c96d6ef08d4ad81cb579f34f63ebf79",
+    "favicon.svg": "261e0f358b67adacc12dbaeacf47468f01f7d7c805f0acc0d493a3d161655424",
+    "index.html": "e9a4f368028f42f07bb129dd5c0271ffb4295aa713ea408571561e41f4bbb26a"
+  }
+}

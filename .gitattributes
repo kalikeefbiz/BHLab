@@ -1,0 +1,2 @@
+# Freeze Vite output exactly, including third-party GLSL template whitespace.
+public/astra/releases/*/assets/* -text -diff linguist-generated
