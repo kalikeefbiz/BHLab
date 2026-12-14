@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integration · Motion Lab III · Black House Lab</title><style>
+:root{color-scheme:dark;--gold:#ffbc60;--muted:#aab6c0;--line:#30404e}
+*{box-sizing:border-box}html{background:#0d1116;color:#e6edf4;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0}main,nav,footer{width:min(100% - 40px,860px);margin:auto}
+header{border-bottom:1px solid var(--line);background:#0b0f14}
+nav{display:flex;gap:6px 20px;align-items:center;padding:18px 0;flex-wrap:wrap;font-size:.88rem}
+nav strong{letter-spacing:.13em;color:#f8fbff;text-transform:uppercase;font-size:.81rem;margin-right:auto}
+nav a,footer a{color:var(--muted);text-decoration:none}
+a{color:var(--gold);text-underline-offset:.23em;text-decoration-thickness:1px}a:hover,a[aria-current]{color:#fff}
+main{padding-top:clamp(34px,7vw,80px);padding-bottom:54px}
+small{font:600 .78rem/1.35 ui-monospace,monospace;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+h1,h2,h3{line-height:1.17;letter-spacing:-.026em;text-wrap:balance;color:#fafbfd}h1{font-size:clamp(2rem,5.3vw,3.5rem);margin:.35em 0 .5em}h2{font-size:clamp(1.35rem,3vw,1.67rem);border-top:1px solid var(--line);margin-top:1.7em;padding-top:1.3em}
+p,li,td{color:#c1cbd4;overflow-wrap:anywhere}strong,b{color:#fff}li+li{margin-top:.66em}li::marker{color:var(--gold)}
+pre,code{font: .89rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9efd9}
+pre,.frame{overflow:auto;margin:1.6em 0;border:1px solid var(--line);background:#141b23;border-radius:10px}
+pre{padding:16px}table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{text-align:left;padding:11px 16px;vertical-align:top}td{border-top:1px solid #283744}td:first-child{color:white}
+th{font-weight:600;background:#1c2631}footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+@media(max-width:560px){html{font-size:15px}td,th{padding:9px}nav{gap:8px 13px}nav strong{width:100%}ul,ol{padding-left:1.25em}}
+</style></head>
+<body><header><nav><strong>Black House Lab</strong><a href="../">Showroom</a><a href="index.html">Milestones</a><a href="guide.html" aria-current="page">Integration</a><a href="report.html">Validation</a><a href="Astra.zip">Source kit</a></nav></header>
+<main><small>Astra A01 &nbsp; / &nbsp; Integration</small><h1>Motion Lab III · The Human Standard</h1>
+<p>Black House Lab · Astra A01 · December 2026</p>
+<p>A01 is an independently authored, adult-proportioned character and movement reference. The seven areas use the same articulated mesh, skeleton and motion evaluator. This is a working foundation for integration trials. Physical iPhone performance, production art topology and broader interaction coverage remain open. Read the validation report before planning a production rollout.</p>
+<h2>Run the kit</h2>
+<p>Unzip the download. In the extracted <code>Astra</code> folder, serve the prebuilt files locally. No build or package registry is needed for playback.</p>
+<pre><code class="language-sh">python3 -m http.server 7070 --bind 127.0.0.1 --directory public
+</code></pre>
+<p>Open <a href="http://127.0.0.1:7070/character/3/">the showroom</a> or <a href="http://127.0.0.1:7070/example/">the clip player</a>. Use a browser with WebGL 2 and HTTP delivery. The clip player switches between translating and in-place playback and can blend an upper-body guard over another action.</p>
+<p>For editing and rebuilding the kit, use Node 22.12 or newer, run <code>npm install</code>, then <code>npm test</code> and <code>npm run build</code>. The static assets remain in <code>public/astra/</code>. On Linux, <code>sha256sum --check SHA256SUMS</code> verifies the original files before editing. Rebuilding changes checksums.</p>
+<p>In the full BHLab repository, use <code>npm ci</code>, <code>npm run dev</code> and open <code>/character/3/</code>. For a Pages build use <code>VITE_BASE_PATH=/BHLab/ npm run build</code>. The export command is <code>npm run astra:kit</code>. The repository keeps the example source in <code>tools/astra/example/</code> and relocates it to <code>example/</code> in the export.</p>
+<h2>First inspection</h2>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Locomotion</td>
+<td>Select Walk, Jog, Run or Sprint. Stop sharply. Change direction. Enable Strafe and move backwards. Jump while sprinting to trigger a roll.</td>
+</tr>
+<tr>
+<td>Terrain</td>
+<td>Start straight ahead for six 150 mm risers, the landing and the descending ramp. Approach in reverse. Test the curbs and uneven lane on either side.</td>
+</tr>
+<tr>
+<td>Traversal</td>
+<td>Face the central obstacle and choose Vault / climb within 2.6 m. Repeat at the raised platform. The tall obstacle in the adjacent lane provokes a failed reach.</td>
+</tr>
+<tr>
+<td>Balance</td>
+<td>Push near the wall and again after moving away. Compare the two fall directions. Get up requests early recovery once ground contact is established.</td>
+</tr>
+<tr>
+<td>Handling</td>
+<td>Cycle Rod, Drum and Case. Stand at the starting mark facing the stand. Grip, tilt, walk, release and use Return to restage the prop. For close inspection select Right hand in the camera menu.</td>
+</tr>
+<tr>
+<td>Combat</td>
+<td>Switch between Melee and Tracker. Inspect guard, punch, kick, block, ready, aim, recoil pulse and disturbance states. The two-handle tracker has no firing or damage logic.</td>
+</tr>
+<tr>
+<td>Anatomy</td>
+<td>Flex, reach and squat separately and together. Select Fingers for individual digit flexion. Switch between calibration markings and neutral clay.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Controls</h3>
+<ul>
+<li>Move with the thumbstick, WASD or the arrow keys. Hold Shift for sprint or Alt to strafe. Q and E turn during a held stance. Space jumps. E also addresses the traversal action in its area. G toggles the handling action. Number keys 1–7 select areas.</li>
+<li>Orbit by dragging. Pinch or use the wheel to zoom. Pan with two fingers or a right-button drag. In Aim, drag to steer the upper body, continue past the yaw limit to turn, and use two fingers or Shift-drag to orbit.</li>
+<li>Use the right rail for camera views, the skeleton, material inspection, contacts, a clean view and reset. H toggles the clean view. R restarts the current area. Settings can hide the obstacle render while leaving collision active.</li>
+<li>P pauses playback. Drag the timeline or play back recent motion and change speed between 0.1× and 1×. Go live returns to the unchanged simulation. Movement or another action resumes control. Replay is a ten-second rolling pose record, cleared on area change.</li>
+<li>F or Settings → Apply disturbance perturbs the body. A strong impulse or disruption during a committed traversal can force a fall. Some committed actions deliberately lock steering until recovery.</li>
+<li>Contacts mark the ankle projection in green near the surface and orange in swing. The larger central reference follows the pelvis projection. These markers are inspection aids. The offline surface tests measure actual sampled vertices.</li>
+<li>Settings selects geometry, adaptive drawing resolution, cast shadows and wireframe. Export timings saves a local JSON file. There is no account, upload, analytics service or external runtime model request.</li>
+</ul>
+<h2>Asset contract</h2>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>File under <code>public/astra/</code></th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Astra.blend</code></td>
+<td>Native Blender 4.3.2 source, two editable mesh objects, vertex groups, one armature, 13 driven corrective keys and 19 actions</td>
+</tr>
+<tr>
+<td><code>field.glb</code></td>
+<td>Mobile rig, 12,497 vertices, 24,990 triangles, 68 joints, four weights per vertex</td>
+</tr>
+<tr>
+<td><code>study.glb</code></td>
+<td>Studio rig, 30,002 vertices, 60,000 triangles, identical hierarchy and shape ordering</td>
+</tr>
+<tr>
+<td><code>Astra.glb</code></td>
+<td>Mobile geometry with 19 reusable, 30 Hz, local quaternion actions, root travel and shape-weight curves</td>
+</tr>
+<tr>
+<td><code>REPORT.md</code></td>
+<td>Measurements, scope, limitations and device acceptance plan</td>
+</tr>
+</tbody>
+</table></div>
+<p>All dimensions in the runtime and GLBs are metres. +Y is up, +Z is forward, +X is the subject's left. The nominal bind height is 1.834 m. Rest rotations are identity. The GLB uses local rest translations, while <code>character/3/rig.json</code> records <strong>absolute</strong> bind positions and parent names. Convert to local offsets by subtracting the parent position. Quaternion arrays use XYZW. Blender uses Z up, maps the runtime point to (x, −z, y), and stores bone-local WXYZ quaternions with its own bone basis.</p>
+<h3>Skeleton and sockets</h3>
+<p>The table in <code>tools/astra/skeleton.csv</code> gives the joint index, name, parent and both absolute and parent-relative bind coordinates in metres. The 68 nodes include helper endpoints. The terminal markers and jaw are reserved for attachments and later extension. Side suffixes are anatomical <code>.L</code> and <code>.R</code>. Three's GLTFLoader removes periods from object names. The player accepts both spellings.</p>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root → pelvis → lumbar → spine → chest → neck → head → jaw</code></td>
+<td>Eight central transforms. Root combines translation, yaw and gross fall rotation. Pelvis is the hip reference. The jaw is a reserved socket.</td>
+</tr>
+<tr>
+<td><code>chest → clavicle → upperArm → forearm → twist → hand</code></td>
+<td>Five added nodes per side. Twist distributes pronation. The wrist and palm solve after the arm.</td>
+</tr>
+<tr>
+<td><code>hand → {thumb,index,middle,ring,little}1 → 2 → 3 → 4</code></td>
+<td>Twenty added nodes per side. The first three links articulate. The fourth marks the distal endpoint.</td>
+</tr>
+<tr>
+<td><code>pelvis → thigh → shin → foot → toe → tip</code></td>
+<td>Five added nodes per side. The toe pivots at the forefoot and tip marks the distal end.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For equipment, follow <code>rig.b['hand.R'].p</code> and <code>.q</code> with an item-specific local transform. Clothing can share the same reference skeleton and bind inverses after transferring weights and corrective displacements. The supplied neutral surface has no production garment topology, facial shapes or UV texture set.</p>
+<p>Corrective order is <code>Breath</code>, then <code>Flex, Elbow, Knee, Load, Raise, Hip</code> for L, then the same six for R. The app computes these channels from breathing phase, joint bend and effort. The GLBs store sparse position deltas. Each displacement lies along the source normal, so the runtime packs 13 scalars into four vertex attributes. A 136-texel floating point palette supplies two quaternions per bone. The skin shader aligns quaternion signs to the strongest influence before blending, normalizes the real part, rotates the rest normal and applies the rigid displacement. The shadow pass uses the same deformation. Standard GLB viewers generally use linear skinning and the neutral material, so extreme bends and markings can differ from the showroom.</p>
+<h3>Actions</h3>
+<ul>
+<li><strong>Cycles</strong> include Idle, Walk, Jog, Run and Sprint. Locomotion has root travel. The final portion closes residual phase and breath differences.</li>
+<li><strong>Body studies</strong> include Jump, Squat, Biceps and Overhead.</li>
+<li><strong>Interaction and response</strong> include Grasp, Carry, Tracker, Guard, Brace, Prone recovery and Supine recovery.</li>
+<li><strong>Traversal</strong> includes Vault, Mantle and Running roll.</li>
+</ul>
+<p>Clips contain the character. Props, walls and ground reactions belong to the runtime environment. Refit contacts to the destination geometry. Large root excursions are expected during rolls and recoveries. Use one source of horizontal travel at a time to avoid double displacement.</p>
+<h2>Runtime integration</h2>
+<p>The independent example uses Three.js 0.170.0. The controller can be evaluated headlessly. Its coordinate frame is already world space, so a custom renderer should leave the mesh transform at identity unless it applies the same parent transform to all contacts and props.</p>
+<pre><code class="language-js">import { Motion } from './character/3/motion.js'
+import { V } from './character/3/rig.js'
+
+const terrain = {
+  id: 0, spawn: V(0, 0, 0), heading: 0, radius: 28,
+  blocks: [],
+  height: (x, z) =&gt; 0,
+}
+const actor = new Motion(0, terrain)
+let debt = 0
+function advance(frameSeconds, worldDirection) {
+  debt += Math.min(frameSeconds, 0.10)
+  while (debt &gt;= 1 / 60) {
+    actor.tick(1 / 60, { move: worldDirection, speed: 2.65 })
+    debt -= 1 / 60
+  }
+  return actor.rig.skin()
+}
+</code></pre>
+<p>Pass a world-space direction of length 0–1. Supported inputs include <code>speed</code> in m/s, <code>strafe</code>, <code>heading</code>, <code>look</code> and <code>elevation</code> in radians. Use <code>actor.do('jump')</code> for discrete actions, <code>actor.impulse(V(x,0,z))</code> for a horizontal disturbance in controller units and <code>actor.setOrigin(x,z,yaw)</code> to re-establish foot support. The sample collision adapter handles a circular room, box footprints and continuous height queries. Its explicit obstacle kinds and axis-aligned edges are defined in <code>world.js</code>. Replace this adapter with engine sweeps, contact normals and moving-platform transforms for a general world.</p>
+<p><code>rig.b[name].local</code> stores a local rotation. <code>.q</code> and <code>.p</code> are world rotation and position. Evaluate <code>rig.fk()</code> after direct local edits. The output of <code>rig.skin()</code> is a reused Float32Array. Do not retain it as immutable pose history. Copy it or use <code>rig.pack</code> and <code>rig.unpack</code> with <code>poseSize</code>. The ring recorder stores the prop transform and basic state as well.</p>
+<h3>Authored clips and mocap</h3>
+<pre><code class="language-js">import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { player, blend, upperBody, difference } from './character/3/clips.js'
+import { Rig } from './character/3/rig.js'
+
+const { animations } = await new GLTFLoader().loadAsync('/astra/Astra.glb')
+const get = name =&gt; player(animations.find(c =&gt; c.name === name))
+const walk = get('Walk')
+const guard = get('Guard')
+const output = new Rig()
+output.copy(walk.sample(0.34, { inPlace: true }))
+blend(output, guard.sample(0.48), 0.8, { mask: upperBody })
+const relative = difference(output, new Rig())
+blend(output, relative, 0.1, { additive: true, mask: upperBody })
+</code></pre>
+<p>Each player reuses one pose. Copy before sampling again. For looped root motion, accumulate <code>player.displacement</code> for each full cycle. Set <code>loop: false</code> for one-shots. For clips with different bind axes, use explicit corrections and inspect the resulting rest pose.</p>
+<pre><code class="language-js">import { BVHLoader } from 'three/addons/loaders/BVHLoader.js'
+import { retargetBVH } from './character/3/clips.js'
+
+const source = new BVHLoader().parse(bvhText)
+const capture = retargetBVH(source, {
+  pelvis: 'Hips', lumbar: 'Spine', chest: 'Chest', head: 'Head'
+}, { scale: 0.01 })
+const sampledPose = capture.sample(0.25)
+</code></pre>
+<p>Map target names to the actual performer names, including the limb chains. <code>scale</code> converts source translations to metres. Configure <code>basis</code> for scene axes and <code>alignment</code> for bone-specific rest corrections. The adapter mutates the imported skeleton while evaluating it. It was tested with a minimal synthetic BVH. A film or game capture set still needs calibration, contact cleanup and verification.</p>
+<h3>Editing and rebuilding</h3>
+<ol>
+<li>Open <code>Astra.blend</code>. Select <strong>Astra Rig</strong> in the Outliner. Choose an action in the Action Editor and set the playback range to its frame range. Use Rest Position for mesh work. Only one density should be visible at once.</li>
+<li>Edit vertex groups directly or modify the meshes' shape keys. The custom properties on Astra Rig drive corresponding keys on both densities. Existing action curves animate these properties. Duplicate the action before changing it.</li>
+<li>To change the parametric source, edit the millimetre sections in <code>tools/astra/field.py</code> and update <code>landmarks.py</code> to match joint locations. The original procedure extracts a continuous surface from a mirrored signed-distance field and simplifies each density independently. <code>skin.py</code> diffuses weights over connected edges, sorts four influences and creates the sparse GLB targets. <code>hull.py</code> captures extremal contact samples from the bound mobile mesh.</li>
+<li>Regeneration replaces the generated assets. Keep manual Blender edits separately. A custom body requires retuning the stride lengths, support proxy, grip dimensions and corrective masks. A change to rest rotations also requires a new inverse bind palette.</li>
+</ol>
+<p>For the complete native rebuild, use a disposable Linux worktree with writable <code>/tmp</code>, Python 3.12, Blender 4.3.2 and Node 22.12+. Install the exact Python dependencies listed in the kit's <code>requirements.txt</code>. After the JS dependencies are installed, run the following from the project root.</p>
+<pre><code class="language-sh">python3 tools/astra/field.py
+python3 tools/astra/skin.py
+python3 tools/astra/hull.py
+node tools/astra/bake.mjs
+blender -b -t 2 --python-exit-code 1 -P tools/astra/blender.py
+blender -b public/astra/Astra.blend -t 2 --python-exit-code 1 -P tools/astra/reopen.py
+node tools/astra/validate.cjs
+node --test tools/astra/contracts.mjs
+node tools/astra/measure.mjs
+</code></pre>
+<p>The validator is a kit development dependency. In the full repository install <code>gltf-validator@2.0.0-dev.3.10</code> locally without changing the lockfile or run it from a separate prefix. The field and Blender scripts share intermediate files in <code>/tmp</code>. Run only one rebuild at a time. The GLBs and Blender scene are committed so CI does not require Blender.</p>
+<h2>Provenance and release scope</h2>
+<p>The body field, landmark hierarchy, weights, motions, contacts, prop geometry, materials and showroom logic were authored for this commission. The independent export includes the platform's presentation tokens, icons and mode declaration. It does not copy Hood Hero geometry, rigging, animation or controllers. No historical laboratory is imported. The application uses Three.js and the locally served Inter and IBM Plex Mono fonts. Their notices are included in the kit. Use the <a href="https://kalikeefbiz.github.io/BHLab/astra/REPORT.md">validation record</a> for measured limits before adopting the asset in a production content pipeline.</p>
+<h2>Inspection notes for milestone 01</h2>
+<p>In Anatomy, open Fingers and select the left hand, right hand or both. Each side exposes independent values in <code>actor.fingers.L</code> and <code>actor.fingers.R</code>. Use the hand camera for close inspection. In the renderer the sparse position deltas become signed micrometre scalars along the bind normals, packed into 16-bit attributes.</p>
+<p>In Settings use the device test for a repeatable route through all seven areas. The short trial measures 3,600 fixed updates after warmup. The sustained trial repeats the route 15 times. Keep the tab visible. Save the result while it is displayed and record model, OS, browser, power and temperature separately. See <code>public/astra/REPORT.md</code> for observed results and caveats.</p>
+<h2>Milestone 02 · Inspecting contact in motion</h2>
+<p>In the showroom use the pulse icon to enable contact diagnostics. Pause with P, open the playback speed menu, then use −1 frame and +1 frame. Comma and period provide the same controls on a keyboard. A paused counter such as <code>f 61.5</code> means halfway from the 62nd to 63rd pose in the current ring. Frames are indexed from zero. The live renderer maintains one tick of visual history so it can interpolate high-refresh frames, slow playback and timeline scrubs. Simulation, baking and recorded contacts keep their original rates.</p>
+<p>Each replay sample blends local rotations on the shortest quaternion arc and interpolates translation, pose corrections and continuous prop motion. Object changes and teleports remain discrete. <code>path.seek(index)</code> updates the review cursor. <code>path.sample(index)</code> leaves the cursor in place. Both return the same reused display object. Calling either overwrites the previous sample. Copy its Rig for persistent inspection.</p>
+<p>The contact view samples every vertex below 130 mm in the loaded bind mesh. Its CPU calculation uses the same quantized shape attributes and palette as the visible character. R and L show the minimum height over the collision surface in millimetres. A red ring marks a depth greater than 5 mm, grey indicates clearance and green indicates a near-surface sample. Signed values are rounded to 0.1 mm. Edge measures the projected center of mass against a horizontal convex hull of sole samples between −15 mm and +8 mm. Negative values are outside. No perimeter is reported when fewer than three independent support points are available.</p>
+<p>The orange point is an estimate. Normalized segment mass fractions follow the male reference in P. de Leva, 1996, <a href="https://doi.org/10.1016/0021-9290(95)00178-6">Adjustments to Zatsiorsky-Seluyanov’s segment inertia parameters</a>. Torso distribution, anatomical reference points and segment offsets are model-specific approximations. Hand and obstacle support, carried mass, contact forces and momentum are excluded from this static projection. A sprint can show a negative margin or no support.</p>
+<h3>Reproducible checks</h3>
+<ul>
+<li>Run <code>node tools/astra/continuity.mjs</code> for angular changes and a fixed 0.1× replay sample. Run the same file in an older extracted kit to compare controllers.</li>
+<li>Use <code>node tools/astra/controller.mjs</code> for synchronous CPU measurements of one and four evaluators, including the pose ring. This excludes GPU work.</li>
+<li>Run the development server on port 4345. <code>node tools/astra/sheets.mjs http://127.0.0.1:4345/character/3/ /tmp/astra-motion</code> exports profile sheets from that site. <code>node tools/astra/render.mjs</code> isolates rendering components with a single-pixel synchronization read. Use a production build and <code>device.mjs</code> for actual browser intervals.</li>
+<li>Browser scripts use Playwright with Chromium. Set <code>PW_CHROMIUM</code> to a compatible executable. Their iPhone layout uses Chromium and SwiftShader, including when the emulated user agent mentions Safari. Use the built-in trial directly on an iPhone for hardware evidence.</li>
+</ul></main>
+<footer><a href="../">Open the interactive showroom →</a></footer></body></html>

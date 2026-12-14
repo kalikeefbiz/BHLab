@@ -2,6 +2,20 @@
 
 The Human Standard is an independent character study for Black House Lab. Each milestone has a frozen showroom, a source package and a record of measured limits. The [current showroom](../character/3/) receives further work. The archived builds retain their original controllers, assets and timing behavior.
 
+## 02 · Turns, foot contact and replay
+
+**14 December 2026** · Build `dd995df` · Development milestone
+
+[Play 02](releases/02/) · [Source kit](releases/02/astra/Astra.zip) · [Blender file](releases/02/astra/Astra.blend) · [Animated GLB](releases/02/astra/Astra.glb) · [Validation](releases/02/astra/report.html) · [Checksums](releases/02/manifest.json)
+
+**What changed.** A continuous turning arc and better anticipation of rising steps address ankle reversals and sudden knee bends. Heel lift, foot pivots, hand release and arm swing have been retimed. This build adds interpolated slow motion, exact frame stepping, skinned foot contacts and estimated center of mass.
+
+**Try it.** Select Terrain and change direction after descending the ramp. Enable the pulse icon, pause and step through the recording with the speed menu. Watch the support outline change as a foot lifts. Switch between the Mobile and Studio meshes in Settings.
+
+**Evidence.** The largest one-tick terrain joint change fell from 114.4° to 26.3°. A 300-interval running replay at 0.1× went from 270 repeated positions to zero. All 23 controller and asset tests passed. [Compare motion measurements](releases/02/astra/report.html) or inspect the [walk](evidence/02/walk.jpg), [sprint](evidence/02/sprint.jpg), [stairs](evidence/02/stairs.jpg), [vault](evidence/02/vault.jpg), [climb](evidence/02/climb.jpg) and [roll](evidence/02/roll.jpg) frame by frame.
+
+**Next decision.** The measured gains warrant keeping the new controller. The sprint hand comes close to the hip, the vault holds the leg tuck too long and fast upper-body movement during the roll needs attention. Lateral disturbances, character art and performance on a physical phone remain open.
+
 ## 01 · First playable foundation
 
 **14 December 2026** · Build `8a11b1b` · Development milestone
