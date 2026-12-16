@@ -126,9 +126,9 @@ function turnTo(angle){
  orbit.autoRotate=false
  $('#turn').textContent='Rotate'
  $('#focus').textContent='Full body'
- const d=1.43*Math.max(1,.45/camera.aspect)
- orbit.target.set(0,1.64,-.035)
- camera.position.set(d*Math.sin(angle),1.64,d*Math.cos(angle)-.035)
+ const d=Math.max(1.42,.95/camera.aspect)
+ orbit.target.set(0,1.64,-.018)
+ camera.position.set(d*Math.sin(angle),1.64,d*Math.cos(angle)-.018)
  orbit.update()
  menu(false)
 }
