@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:579e2658f17e47bac87c86c99acdc7e2d3394579cacd8babf2f1125c949489f0",
+ "source": "mr-lewis.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9998036155633464,
+   "reason": "standing height 1.7803 m → target 1.78 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -7.430265652745613e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -7.897704448756038e-9,
+   "z": 0.06198775976057341,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.00003829719642335339,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:51:37.298Z",
+  "subject": "mr-lewis",
+  "targetHeightM": 1.78,
+  "inputs": {
+   "standingHeightM": 1.7803496329597153,
+   "facingYawDeg": 7.430265652745613e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/mr-lewis.calibrated.glb",
+  "hash": "sha256:a5c987c43cc2d0b1c56f7c6d238f8a056cc524f294c56f0ce7ab556b98eba306"
+ }
+}

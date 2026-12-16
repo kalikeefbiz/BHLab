@@ -1,0 +1,10 @@
+{
+ "format": "bh-asset-status",
+ "version": 1,
+ "status": "technically-validated",
+ "assetHash": "sha256:2e24dc92edb406c4970bbd3446d730b77b97419917d9634492e55c69e1662e80",
+ "toolkitVersion": "0.1.0",
+ "setBy": "bh-asset gate",
+ "date": "2026-12-16T00:00:00.000Z",
+ "note": "every tier 1 check of bh-humanoid-v1-m2 passed"
+}

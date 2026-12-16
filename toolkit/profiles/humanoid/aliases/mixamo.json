@@ -1,0 +1,172 @@
+{
+ "format": "bh-humanoid-alias-map",
+ "version": 1,
+ "id": "mixamo",
+ "spec": "bh-humanoid-v1",
+ "label": "Mixamo (names with or without the 'mixamorig:' prefix)",
+ "detect": {
+  "all": [
+   "Hips",
+   "LeftUpLeg",
+   "Spine"
+  ]
+ },
+ "stripPrefixes": [
+  "mixamorig:",
+  "mixamorig"
+ ],
+ "roles": {
+  "pelvis": [
+   "Hips"
+  ],
+  "neck": [
+   "Neck"
+  ],
+  "head": [
+   "Head"
+  ],
+  "clavicle.l": [
+   "LeftShoulder"
+  ],
+  "upperArm.l": [
+   "LeftArm"
+  ],
+  "forearm.l": [
+   "LeftForeArm"
+  ],
+  "hand.l": [
+   "LeftHand"
+  ],
+  "thigh.l": [
+   "LeftUpLeg"
+  ],
+  "calf.l": [
+   "LeftLeg"
+  ],
+  "foot.l": [
+   "LeftFoot"
+  ],
+  "toes.l": [
+   "LeftToeBase"
+  ],
+  "thumb01.l": [
+   "LeftHandThumb1"
+  ],
+  "thumb02.l": [
+   "LeftHandThumb2"
+  ],
+  "thumb03.l": [
+   "LeftHandThumb3"
+  ],
+  "index01.l": [
+   "LeftHandIndex1",
+   "LeftHandFingers1"
+  ],
+  "index02.l": [
+   "LeftHandIndex2",
+   "LeftHandFingers2"
+  ],
+  "index03.l": [
+   "LeftHandIndex3"
+  ],
+  "middle01.l": [
+   "LeftHandMiddle1"
+  ],
+  "middle02.l": [
+   "LeftHandMiddle2"
+  ],
+  "middle03.l": [
+   "LeftHandMiddle3"
+  ],
+  "ring01.l": [
+   "LeftHandRing1"
+  ],
+  "ring02.l": [
+   "LeftHandRing2"
+  ],
+  "ring03.l": [
+   "LeftHandRing3"
+  ],
+  "little01.l": [
+   "LeftHandPinky1"
+  ],
+  "little02.l": [
+   "LeftHandPinky2"
+  ],
+  "little03.l": [
+   "LeftHandPinky3"
+  ],
+  "clavicle.r": [
+   "RightShoulder"
+  ],
+  "upperArm.r": [
+   "RightArm"
+  ],
+  "forearm.r": [
+   "RightForeArm"
+  ],
+  "hand.r": [
+   "RightHand"
+  ],
+  "thigh.r": [
+   "RightUpLeg"
+  ],
+  "calf.r": [
+   "RightLeg"
+  ],
+  "foot.r": [
+   "RightFoot"
+  ],
+  "toes.r": [
+   "RightToeBase"
+  ],
+  "thumb01.r": [
+   "RightHandThumb1"
+  ],
+  "thumb02.r": [
+   "RightHandThumb2"
+  ],
+  "thumb03.r": [
+   "RightHandThumb3"
+  ],
+  "index01.r": [
+   "RightHandIndex1",
+   "RightHandFingers1"
+  ],
+  "index02.r": [
+   "RightHandIndex2",
+   "RightHandFingers2"
+  ],
+  "index03.r": [
+   "RightHandIndex3"
+  ],
+  "middle01.r": [
+   "RightHandMiddle1"
+  ],
+  "middle02.r": [
+   "RightHandMiddle2"
+  ],
+  "middle03.r": [
+   "RightHandMiddle3"
+  ],
+  "ring01.r": [
+   "RightHandRing1"
+  ],
+  "ring02.r": [
+   "RightHandRing2"
+  ],
+  "ring03.r": [
+   "RightHandRing3"
+  ],
+  "little01.r": [
+   "RightHandPinky1"
+  ],
+  "little02.r": [
+   "RightHandPinky2"
+  ],
+  "little03.r": [
+   "RightHandPinky3"
+  ]
+ },
+ "source": "Mixamo naming; starting aliases from BHLab src/labs/character/rig.ts"
+}

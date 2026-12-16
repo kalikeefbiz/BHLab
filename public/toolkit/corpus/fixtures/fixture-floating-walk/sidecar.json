@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:6e67590dd5c78f457ab11c88461d2b4181a833957dc1c4da8c8891474c7ee1a0",
+ "source": "floating-walk.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 1.0000000002483527,
+   "reason": "standing height 1.8 m → target 1.8 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 0,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 0,
+   "z": 0,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": -4.470348535789981e-10,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:39.922Z",
+  "subject": "fixture-floating-walk",
+  "targetHeightM": 1.8,
+  "inputs": {
+   "standingHeightM": 1.7999999995529652,
+   "facingYawDeg": 0,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../../derived/fixture-floating-walk.calibrated.glb",
+  "hash": "sha256:da5a9f7dd0479f73ee8e2c9c2fea5e30cddbe02dce0c969e9680cfa0dcb45a07"
+ }
+}

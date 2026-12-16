@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:3462815dd016da396bbd51ee662d8af82e067314e29262422a42a297f7cdf606",
+ "source": "inverted-normals.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 1.0000000002483527,
+   "reason": "standing height 1.8 m → target 1.8 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 0,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 0,
+   "z": 0,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": -4.470348535789981e-10,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:40.056Z",
+  "subject": "fixture-inverted-normals",
+  "targetHeightM": 1.8,
+  "inputs": {
+   "standingHeightM": 1.7999999995529652,
+   "facingYawDeg": 0,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../../derived/fixture-inverted-normals.calibrated.glb",
+  "hash": "sha256:37be4431dfa3c6349f38cd661f1df024ed9988784b2eda6e07e4240d3580bc1a"
+ }
+}

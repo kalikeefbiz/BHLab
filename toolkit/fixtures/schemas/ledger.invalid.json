@@ -1,0 +1,14 @@
+{
+ "format": "bh-asset-ledger",
+ "version": 1,
+ "entries": [
+  {
+   "code": "X_Y",
+   "detection": "",
+   "observedCause": "c",
+   "knownFix": "f",
+   "appliedBy": null,
+   "status": "done"
+  }
+ ]
+}

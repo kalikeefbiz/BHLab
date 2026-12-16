@@ -1,0 +1,13 @@
+{
+ "format": "bh-asset-subject",
+ "version": 1,
+ "id": "box-figure",
+ "model": "../synthetic/box-figure.glb",
+ "targetHeightM": 1.8,
+ "clips": {
+  "idle": {
+   "file": "../synthetic/box-figure.glb",
+   "name": "Idle"
+  }
+ }
+}

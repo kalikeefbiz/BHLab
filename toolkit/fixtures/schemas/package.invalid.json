@@ -1,0 +1,8 @@
+{
+ "format": "bh-asset-package",
+ "version": 2,
+ "derivedGlb": "x.glb",
+ "sidecar": "sidecar.json",
+ "reports": [],
+ "status": null
+}

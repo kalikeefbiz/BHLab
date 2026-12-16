@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://kalikeefbiz.github.io/BHLab/toolkit/schemas/bh-asset-ledger.schema.json",
+ "title": "bh-asset-ledger v1",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "entries"
+ ],
+ "properties": {
+  "format": {
+   "const": "bh-asset-ledger"
+  },
+  "version": {
+   "const": 1
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "code",
+     "detection",
+     "observedCause",
+     "knownFix",
+     "appliedBy",
+     "status"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+$"
+     },
+     "detection": {
+      "type": "string",
+      "minLength": 1
+     },
+     "observedCause": {
+      "type": "string",
+      "minLength": 1
+     },
+     "knownFix": {
+      "type": "string",
+      "minLength": 1
+     },
+     "appliedBy": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "enum": [
+       "open",
+       "claimed",
+       "fixed"
+      ]
+     },
+     "fixture": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ }
+}

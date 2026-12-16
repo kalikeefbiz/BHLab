@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:63986a35843320da44507c3a0564702da96aafdf621c665e5260cd21fa4282ae",
+ "source": "mookie.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9967450498970375,
+   "reason": "standing height 1.8219 m → target 1.816 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -2.623670598813671e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 5.448140383279565e-9,
+   "z": -0.01173040657354468,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.005997616785664331,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:51:35.483Z",
+  "subject": "mookie",
+  "targetHeightM": 1.816,
+  "inputs": {
+   "standingHeightM": 1.8219302921921614,
+   "facingYawDeg": 2.623670598813671e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/mookie.calibrated.glb",
+  "hash": "sha256:267d0d3f4ef52ba96340e3651e997d0de3179d9ecde2efe0519e9e3d0cb21b10"
+ }
+}

@@ -9,6 +9,7 @@ subjects to it through the same manifest interface.
 | `/` | Studio home: the laboratories, subject providers and the shared standard (Studio Mode) |
 | `/character/` | **Motion Lab** (procedural athlete, [controls and implementation](docs/MOTION.md)). [Validation studio](character/?studio) for anatomy, rigging, skinning, deformation, clothing and animation. Eleven-test production gate (Studio Mode) |
 | `/showcase/` | Curated showcase of validated technology (Showcase Mode, a separate bundle) |
+| [`/toolkit/`](https://kalikeefbiz.github.io/BHLab/toolkit/) | **Asset Production Toolkit** gate reports for every corpus asset ([toolkit/README.md](toolkit/README.md): `bh-asset` inspect, calibrate, audit, gate, next) |
 | [`/heartwell/`](https://kalikeefbiz.github.io/BHLab/heartwell/) | **Heartwell** inspection, operational replay and [reusable game assets](heartwell/README.md) |
 
 [Motion Lab II](character/2/) adds a physical skeleton, interactive balance trials and replay. See the [experiment guide](docs/MOTION-II.md).

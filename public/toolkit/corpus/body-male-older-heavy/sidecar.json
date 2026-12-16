@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:50d1d4d4fef16be67ae200916ff533b350d3f949081c03c38a14c3ab08b9afea",
+ "source": "body-male-older-heavy-v1.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.999831603369329,
+   "reason": "standing height 1.7373 m → target 1.737 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -2.7289439674036483e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -1.1282785353228242e-7,
+   "z": -0.0038322167190107514,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.0017659740193199022,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:22.574Z",
+  "subject": "body-male-older-heavy",
+  "targetHeightM": 1.737,
+  "inputs": {
+   "standingHeightM": 1.7372925542126194,
+   "facingYawDeg": 2.7289439674036483e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/body-male-older-heavy.calibrated.glb",
+  "hash": "sha256:1cb9bedb14abad5fca94d3adc605d07a7f7d01ac1009399cd77c0f5e206fef73"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:984dc259459f7e63ad4f8c847464c1fa28de609343c8e1f071b444b7004a113d",
+ "source": "missing-normals.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 1.0000000002483527,
+   "reason": "standing height 1.8 m → target 1.8 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 0,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 0,
+   "z": 0,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": -4.470348535789981e-10,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:40.088Z",
+  "subject": "fixture-missing-normals",
+  "targetHeightM": 1.8,
+  "inputs": {
+   "standingHeightM": 1.7999999995529652,
+   "facingYawDeg": 0,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../../derived/fixture-missing-normals.calibrated.glb",
+  "hash": "sha256:9dcf2dc8f1fabc38071b753a01ce4ebab744930b4947481557f94a2cf4e3a034"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://kalikeefbiz.github.io/BHLab/toolkit/schemas/bh-asset-package.schema.json",
+ "title": "bh-asset-package v1 (shape only; filled from a later milestone)",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "derivedGlb",
+  "sidecar",
+  "reports",
+  "status"
+ ],
+ "properties": {
+  "format": {
+   "const": "bh-asset-package"
+  },
+  "version": {
+   "const": 1
+  },
+  "derivedGlb": {
+   "type": "string"
+  },
+  "sidecar": {
+   "type": "string"
+  },
+  "reports": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "status": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "additionalProperties": false
+}

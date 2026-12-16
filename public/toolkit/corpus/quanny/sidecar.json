@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:2934adef145a5bc4b6211be299dca0468f585517b0d1648af5175390158c84b7",
+ "source": "quanny.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9974582260589545,
+   "reason": "standing height 1.9299 m → target 1.925 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -3.356092684843145e-8,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -8.710123178268248e-9,
+   "z": -0.008436963780856703,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.004433523422818159,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:51:33.515Z",
+  "subject": "quanny",
+  "targetHeightM": 1.925,
+  "inputs": {
+   "standingHeightM": 1.929905383211731,
+   "facingYawDeg": 3.356092684843145e-8,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/quanny.calibrated.glb",
+  "hash": "sha256:66a59aafee6a70e19335d1b379fe1a942735587bab9dd95b0590e266073e332e"
+ }
+}

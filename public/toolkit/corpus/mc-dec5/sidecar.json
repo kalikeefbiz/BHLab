@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:e7a78129d5a2e26308c56c5ec256d2352374b8815efba1766421ae4b52b006e2",
+ "source": "protagonist-mc-2026-12-05.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9999996506060385,
+   "reason": "standing height 1.83 m → target 1.83 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 0.000004753957812202938,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 0.003948516328932408,
+   "z": 0.010262376872595697,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 2.499905665417421e-7,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:51:43.353Z",
+  "subject": "mc-dec5",
+  "targetHeightM": 1.83,
+  "inputs": {
+   "standingHeightM": 1.8300006393911732,
+   "facingYawDeg": -0.000004753957812202938,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/mc-dec5.calibrated.glb",
+  "hash": "sha256:9f6e258f6ade4add05c8d363a35d6ff5a162b0a1313fc621b81730e6c840f03e"
+ }
+}

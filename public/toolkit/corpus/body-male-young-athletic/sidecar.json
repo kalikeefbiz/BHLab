@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:1ff2a8bc75ae904626693aa0697cd6d3812b2eb27f239467ea05ae482ac805fb",
+ "source": "body-male-young-athletic-v1.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9998560409963764,
+   "reason": "standing height 1.8413 m → target 1.841 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -2.8966237689938318e-8,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 2.5617109128406312e-8,
+   "z": -0.007138752809640686,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.002083199621133857,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:27.832Z",
+  "subject": "body-male-young-athletic",
+  "targetHeightM": 1.841,
+  "inputs": {
+   "standingHeightM": 1.8412650666844068,
+   "facingYawDeg": 2.8966237689938318e-8,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/body-male-young-athletic.calibrated.glb",
+  "hash": "sha256:e61743d681057e1776eb01ab5368608f89a55698da1f4003ca217f5fd7c822f3"
+ }
+}

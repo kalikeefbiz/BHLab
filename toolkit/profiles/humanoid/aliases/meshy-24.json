@@ -1,0 +1,75 @@
+{
+ "format": "bh-humanoid-alias-map",
+ "version": 1,
+ "id": "meshy-24",
+ "spec": "bh-humanoid-v1",
+ "label": "Meshy 24-bone auto-rig",
+ "detect": {
+  "all": [
+   "Hips",
+   "Spine02",
+   "LeftUpLeg"
+  ]
+ },
+ "roles": {
+  "pelvis": [
+   "Hips"
+  ],
+  "neck": [
+   "neck",
+   "Neck"
+  ],
+  "head": [
+   "Head"
+  ],
+  "clavicle.l": [
+   "LeftShoulder"
+  ],
+  "upperArm.l": [
+   "LeftArm"
+  ],
+  "forearm.l": [
+   "LeftForeArm"
+  ],
+  "hand.l": [
+   "LeftHand"
+  ],
+  "thigh.l": [
+   "LeftUpLeg"
+  ],
+  "calf.l": [
+   "LeftLeg"
+  ],
+  "foot.l": [
+   "LeftFoot"
+  ],
+  "toes.l": [
+   "LeftToeBase"
+  ],
+  "clavicle.r": [
+   "RightShoulder"
+  ],
+  "upperArm.r": [
+   "RightArm"
+  ],
+  "forearm.r": [
+   "RightForeArm"
+  ],
+  "hand.r": [
+   "RightHand"
+  ],
+  "thigh.r": [
+   "RightUpLeg"
+  ],
+  "calf.r": [
+   "RightLeg"
+  ],
+  "foot.r": [
+   "RightFoot"
+  ],
+  "toes.r": [
+   "RightToeBase"
+  ]
+ },
+ "source": "Meshy auto-rig output; starting aliases from BHLab src/labs/character/rig.ts"
+}

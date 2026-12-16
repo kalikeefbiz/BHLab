@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:223b0e72602fcd9c5abb028e8c7984c0a5750ff0e04d12a7b3c78aaddaf941c9",
+ "source": "body-female-adult-heavy-v1.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 1.0002457653132997,
+   "reason": "standing height 1.6616 m → target 1.662 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 8.4037360598675e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -5.368932592952902e-8,
+   "z": -0.027244658474499618,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.0009463717257874872,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:34.539Z",
+  "subject": "body-female-adult-heavy",
+  "targetHeightM": 1.662,
+  "inputs": {
+   "standingHeightM": 1.66159163841041,
+   "facingYawDeg": -8.4037360598675e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/body-female-adult-heavy.calibrated.glb",
+  "hash": "sha256:e582b146562ac47bc45c19bcd5c85f31e1f2b68ede0b49a68a09da039e3f5d48"
+ }
+}

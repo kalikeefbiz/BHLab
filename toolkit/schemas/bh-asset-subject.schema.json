@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://kalikeefbiz.github.io/BHLab/toolkit/schemas/bh-asset-subject.schema.json",
+ "title": "bh-asset-subject v1 (input to the CLI)",
+ "type": "object",
+ "required": [
+  "id",
+  "model"
+ ],
+ "properties": {
+  "format": {
+   "const": "bh-asset-subject"
+  },
+  "version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "label": {
+   "type": "string"
+  },
+  "model": {
+   "type": "string"
+  },
+  "clips": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "targetHeightM": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "hiddenNodes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "head": {
+   "type": "object",
+   "required": [
+    "file"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "meshName": {
+     "type": "string"
+    }
+   }
+  },
+  "wardrobeKey": {
+   "type": "string"
+  },
+  "provenance": {
+   "type": "object"
+  },
+  "knownFaults": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,1065 @@
+{
+ "format": "bh-asset-report",
+ "version": 1,
+ "subject": {
+  "id": "body-male-young-lean",
+  "label": "Library body male-young-lean",
+  "provenance": {
+   "manifest": "hood-hero (kalikeefbiz/Hood-Hero-Lab@a10b104657d14b89d42610e90de5eb38a881e7f2)",
+   "model": "https://raw.githubusercontent.com/kalikeefbiz/Hood-Hero-Lab/a10b104657d14b89d42610e90de5eb38a881e7f2/public/assets/models/characters/library/body-male-young-lean-v1.glb",
+   "clips": {
+    "idle": "assets/models/characters/anim-walk-idle-v2.glb#Idle",
+    "walk": "assets/models/characters/anim-walk-idle-v2.glb#Walk",
+    "run": "assets/models/characters/body-male-v1/body_male_v1.glb#Run",
+    "turnL": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnLeft",
+    "turnR": "assets/models/characters/body-male-v1/body_male_v1.glb#TurnRight"
+   },
+   "notAppliedInM2": [
+    "clip retargeting from skeleton profile \"humanoid-v1\" (clips are bound by joint name)"
+   ],
+   "testInputOnly": "Test input only, never a reference, benchmark or baseline."
+  }
+ },
+ "assetHash": "sha256:1b5b72a85faabab065364ccf0780165a329090ee4b7cc0370f3a7dfae9fe5cd8",
+ "derivedHash": "sha256:484e7d5605196ab0738e4bde67f3de395dc19933a6a5f9893305bc7d6a99fe21",
+ "toolkitVersion": "0.1.0",
+ "profiles": [
+  "bh-humanoid-v1",
+  "bh-humanoid-v1-m2"
+ ],
+ "createdAt": "2026-12-16T18:52:25.178Z",
+ "classification": {
+  "class": "mappable",
+  "family": "hood-hero-humanoid-v1",
+  "familyLabel": "Hood Hero humanoid_v1 (an input rig like any other; no special status)",
+  "missingRequired": [],
+  "tiers": {
+   "fingers": "complete",
+   "twist": "complete",
+   "volumeHelpers": "complete",
+   "toes": "complete",
+   "face": "absent",
+   "auxiliary": "complete"
+  },
+  "unmappedJoints": [
+   "neck_02"
+  ]
+ },
+ "inspect": {
+  "source": {
+   "hash": "sha256:1b5b72a85faabab065364ccf0780165a329090ee4b7cc0370f3a7dfae9fe5cd8",
+   "standingHeightM": 1.8015920734302893,
+   "boundsY": {
+    "min": -0.0018947376244966584,
+    "max": 1.7996973358057926
+   },
+   "lowestFootVertex": {
+    "restY": -0.0018947376244966584,
+    "idleY": 0.002201413659003615
+   },
+   "facing": {
+    "yawDeg": -5.550661323579283e-7,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": -3.6524579860586215e-8,
+    "z": 0.008012208871119733,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.4661305110048716,
+    "calf": 0.43817197073730063,
+    "upperArm": 0.26770597218687875,
+    "forearm": 0.26463720485082765,
+    "shoulderWidth": 0.3664500134926046,
+    "hipWidth": 0.216073468327533
+   },
+   "segmentRatios": {
+    "thigh": 0.2587325498814746,
+    "calf": 0.2432137536567904,
+    "upperArm": 0.14859411080620374,
+    "forearm": 0.14689074666439328,
+    "shoulderWidth": 0.20340343349472667,
+    "hipWidth": 0.11993473523455404
+   },
+   "meshes": [
+    {
+     "name": "BodyGame",
+     "class": "body",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 14517,
+     "triangles": 26756,
+     "material": "BodyClay",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 26756,
+    "total": 26756
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "BodyClay",
+     "drawn": true,
+     "baseColor": false,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": []
+    }
+   ],
+   "bones": 82,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "AimOneHand",
+      "duration": 2
+     },
+     {
+      "name": "AimRaised",
+      "duration": 2
+     },
+     {
+      "name": "Arms",
+      "duration": 6.667
+     },
+     {
+      "name": "HeadNeck",
+      "duration": 5
+     },
+     {
+      "name": "HipKnee",
+      "duration": 6
+     },
+     {
+      "name": "Idle",
+      "duration": 4.033
+     },
+     {
+      "name": "Jump",
+      "duration": 2.533
+     },
+     {
+      "name": "Run",
+      "duration": 0.7
+     },
+     {
+      "name": "RunWeaponLow",
+      "duration": 0.7
+     },
+     {
+      "name": "Sprint",
+      "duration": 0.667
+     },
+     {
+      "name": "Squat",
+      "duration": 2.667
+     },
+     {
+      "name": "TurnLeft",
+      "duration": 1.667
+     },
+     {
+      "name": "TurnRight",
+      "duration": 1.667
+     },
+     {
+      "name": "Walk",
+      "duration": 1.1
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "anim-walk-idle-v2.glb#Idle",
+      "found": true,
+      "duration": 8.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "anim-walk-idle-v2.glb#Walk",
+      "found": true,
+      "duration": 1.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "body_male_v1.glb#Run",
+      "found": true,
+      "duration": 0.7,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "root": "root",
+    "pelvis": "pelvis",
+    "neck": "neck_01",
+    "head": "head",
+    "clavicle.l": "clavicle_l",
+    "upperArm.l": "upperarm_l",
+    "forearm.l": "lowerarm_l",
+    "hand.l": "hand_l",
+    "thigh.l": "thigh_l",
+    "calf.l": "calf_l",
+    "foot.l": "foot_l",
+    "toes.l": "ball_l",
+    "upperArmTwist.l": "upperarm_twist_l",
+    "forearmTwist.l": "lowerarm_twist_l",
+    "thighTwist.l": "thigh_twist_l",
+    "calfTwist.l": "calf_twist_l",
+    "thumb01.l": "thumb_01_l",
+    "thumb02.l": "thumb_02_l",
+    "thumb03.l": "thumb_03_l",
+    "index01.l": "index_01_l",
+    "index02.l": "index_02_l",
+    "index03.l": "index_03_l",
+    "middle01.l": "middle_01_l",
+    "middle02.l": "middle_02_l",
+    "middle03.l": "middle_03_l",
+    "ring01.l": "ring_01_l",
+    "ring02.l": "ring_02_l",
+    "ring03.l": "ring_03_l",
+    "little01.l": "pinky_01_l",
+    "little02.l": "pinky_02_l",
+    "little03.l": "pinky_03_l",
+    "clavicle.r": "clavicle_r",
+    "upperArm.r": "upperarm_r",
+    "forearm.r": "lowerarm_r",
+    "hand.r": "hand_r",
+    "thigh.r": "thigh_r",
+    "calf.r": "calf_r",
+    "foot.r": "foot_r",
+    "toes.r": "ball_r",
+    "upperArmTwist.r": "upperarm_twist_r",
+    "forearmTwist.r": "lowerarm_twist_r",
+    "thighTwist.r": "thigh_twist_r",
+    "calfTwist.r": "calf_twist_r",
+    "thumb01.r": "thumb_01_r",
+    "thumb02.r": "thumb_02_r",
+    "thumb03.r": "thumb_03_r",
+    "index01.r": "index_01_r",
+    "index02.r": "index_02_r",
+    "index03.r": "index_03_r",
+    "middle01.r": "middle_01_r",
+    "middle02.r": "middle_02_r",
+    "middle03.r": "middle_03_r",
+    "ring01.r": "ring_01_r",
+    "ring02.r": "ring_02_r",
+    "ring03.r": "ring_03_r",
+    "little01.r": "pinky_01_r",
+    "little02.r": "pinky_02_r",
+    "little03.r": "pinky_03_r",
+    "spine": "spine_03"
+   }
+  },
+  "derived": {
+   "hash": "sha256:484e7d5605196ab0738e4bde67f3de395dc19933a6a5f9893305bc7d6a99fe21",
+   "standingHeightM": 1.8019999999999994,
+   "boundsY": {
+    "min": 4.3151246464923076e-17,
+    "max": 1.8019999999999994
+   },
+   "lowestFootVertex": {
+    "restY": 4.3151246464923076e-17,
+    "idleY": 0.004097078757020034
+   },
+   "facing": {
+    "yawDeg": 9.197782096101485e-16,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": 0,
+    "z": -2.6020852139652106e-18,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.46623605488641723,
+    "calf": 0.43827118408953625,
+    "upperArm": 0.26776658767277917,
+    "forearm": 0.2646971254892367,
+    "shoulderWidth": 0.3665329871574973,
+    "hipWidth": 0.21612239289266644
+   },
+   "segmentRatios": {
+    "thigh": 0.2587325498814747,
+    "calf": 0.24321375365679046,
+    "upperArm": 0.1485941108062038,
+    "forearm": 0.14689074666439333,
+    "shoulderWidth": 0.20340343349472667,
+    "hipWidth": 0.11993473523455411
+   },
+   "meshes": [
+    {
+     "name": "BodyGame",
+     "class": "body",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 14517,
+     "triangles": 26756,
+     "material": "BodyClay",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 26756,
+    "total": 26756
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "BodyClay",
+     "drawn": true,
+     "baseColor": false,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": []
+    }
+   ],
+   "bones": 82,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "AimOneHand",
+      "duration": 2
+     },
+     {
+      "name": "AimRaised",
+      "duration": 2
+     },
+     {
+      "name": "Arms",
+      "duration": 6.667
+     },
+     {
+      "name": "HeadNeck",
+      "duration": 5
+     },
+     {
+      "name": "HipKnee",
+      "duration": 6
+     },
+     {
+      "name": "Idle",
+      "duration": 4.033
+     },
+     {
+      "name": "Jump",
+      "duration": 2.533
+     },
+     {
+      "name": "Run",
+      "duration": 0.7
+     },
+     {
+      "name": "RunWeaponLow",
+      "duration": 0.7
+     },
+     {
+      "name": "Sprint",
+      "duration": 0.667
+     },
+     {
+      "name": "Squat",
+      "duration": 2.667
+     },
+     {
+      "name": "TurnLeft",
+      "duration": 1.667
+     },
+     {
+      "name": "TurnRight",
+      "duration": 1.667
+     },
+     {
+      "name": "Walk",
+      "duration": 1.1
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "anim-walk-idle-v2.glb#Idle",
+      "found": true,
+      "duration": 8.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "anim-walk-idle-v2.glb#Walk",
+      "found": true,
+      "duration": 1.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "body_male_v1.glb#Run",
+      "found": true,
+      "duration": 0.7,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "root": "root",
+    "pelvis": "pelvis",
+    "neck": "neck_01",
+    "head": "head",
+    "clavicle.l": "clavicle_l",
+    "upperArm.l": "upperarm_l",
+    "forearm.l": "lowerarm_l",
+    "hand.l": "hand_l",
+    "thigh.l": "thigh_l",
+    "calf.l": "calf_l",
+    "foot.l": "foot_l",
+    "toes.l": "ball_l",
+    "upperArmTwist.l": "upperarm_twist_l",
+    "forearmTwist.l": "lowerarm_twist_l",
+    "thighTwist.l": "thigh_twist_l",
+    "calfTwist.l": "calf_twist_l",
+    "thumb01.l": "thumb_01_l",
+    "thumb02.l": "thumb_02_l",
+    "thumb03.l": "thumb_03_l",
+    "index01.l": "index_01_l",
+    "index02.l": "index_02_l",
+    "index03.l": "index_03_l",
+    "middle01.l": "middle_01_l",
+    "middle02.l": "middle_02_l",
+    "middle03.l": "middle_03_l",
+    "ring01.l": "ring_01_l",
+    "ring02.l": "ring_02_l",
+    "ring03.l": "ring_03_l",
+    "little01.l": "pinky_01_l",
+    "little02.l": "pinky_02_l",
+    "little03.l": "pinky_03_l",
+    "clavicle.r": "clavicle_r",
+    "upperArm.r": "upperarm_r",
+    "forearm.r": "lowerarm_r",
+    "hand.r": "hand_r",
+    "thigh.r": "thigh_r",
+    "calf.r": "calf_r",
+    "foot.r": "foot_r",
+    "toes.r": "ball_r",
+    "upperArmTwist.r": "upperarm_twist_r",
+    "forearmTwist.r": "lowerarm_twist_r",
+    "thighTwist.r": "thigh_twist_r",
+    "calfTwist.r": "calf_twist_r",
+    "thumb01.r": "thumb_01_r",
+    "thumb02.r": "thumb_02_r",
+    "thumb03.r": "thumb_03_r",
+    "index01.r": "index_01_r",
+    "index02.r": "index_02_r",
+    "index03.r": "index_03_r",
+    "middle01.r": "middle_01_r",
+    "middle02.r": "middle_02_r",
+    "middle03.r": "middle_03_r",
+    "ring01.r": "ring_01_r",
+    "ring02.r": "ring_02_r",
+    "ring03.r": "ring_03_r",
+    "little01.r": "pinky_01_r",
+    "little02.r": "pinky_02_r",
+    "little03.r": "pinky_03_r",
+    "spine": "spine_03"
+   }
+  }
+ },
+ "calibration": {
+  "sidecar": "sidecar.json",
+  "stack": [
+   {
+    "op": "scale",
+    "value": 1.0002264256019588,
+    "reason": "standing height 1.8016 m → target 1.802 m"
+   },
+   {
+    "op": "yaw",
+    "degrees": 5.550661323579283e-7,
+    "reason": "faces 0° from +Z (hip line)"
+   },
+   {
+    "op": "pivot",
+    "x": 3.645521227946258e-8,
+    "z": -0.008014023040336774,
+    "reason": "ankle midpoint to the origin"
+   },
+   {
+    "op": "groundOffset",
+    "y": 0.001895166641603564,
+    "reason": "lowest foot vertex at rest to y = 0"
+   },
+   {
+    "op": "materialOverrides",
+    "entries": []
+   },
+   {
+    "op": "optimizationProfile",
+    "id": null
+   }
+  ],
+  "held": {
+   "heightErrRel": 3.696636042037147e-16,
+   "groundErrM": 4.3151246464923076e-17,
+   "yawErrDeg": 9.197782096101485e-16,
+   "pivotErrM": 2.6020852139652106e-18
+  }
+ },
+ "checks": [
+  {
+   "code": "RIG_REQUIRED_ROLES",
+   "tier": 1,
+   "title": "Every required humanoid role maps to a joint",
+   "value": 0,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json roles.required"
+   },
+   "pass": true,
+   "note": "mappable via Hood Hero humanoid_v1 (an input rig like any other; no special status)"
+  },
+  {
+   "code": "RIG_HIERARCHY",
+   "tier": 1,
+   "title": "Roles nest as the specification requires",
+   "value": 0,
+   "unit": "violations",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json hierarchy.descendsFrom"
+   },
+   "pass": true
+  },
+  {
+   "code": "RIG_REST_POSE",
+   "tier": 2,
+   "title": "Bind pose is a T- or A-pose with straight legs and upright spine",
+   "value": "leg.l 5.8°, upperArm.l 41.3°, leg.r 5.8°, upperArm.r 41.3°, spine 7.8°",
+   "unit": "degrees",
+   "limit": {
+    "legFromVerticalDegMax": 15,
+    "upperArmAbductionDeg": [
+     30,
+     100
+    ],
+    "spineFromVerticalDegMax": 20
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json restPose.limits (each limit there is provisional)"
+   },
+   "pass": true
+  },
+  {
+   "code": "SKIN_MAX_INFLUENCES",
+   "tier": 1,
+   "title": "At most four joint influences per vertex",
+   "value": 4,
+   "unit": "influences",
+   "limit": {
+    "max": 4
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json skinning.maxInfluences; glTF 2.0 §3.7.3.3"
+   },
+   "pass": true
+  },
+  {
+   "code": "SKIN_UNWEIGHTED",
+   "tier": 1,
+   "title": "No vertex without skin weight",
+   "value": 0,
+   "unit": "vertices",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.3.3: a skinned vertex's weights are expected to sum to 1; a vertex whose raw weights sum below 0.5 does not follow its skeleton"
+   },
+   "pass": true,
+   "note": "14517 skinned vertices read (raw weights, before three.js normalises them)"
+  },
+  {
+   "code": "SKIN_WEIGHT_SUM",
+   "tier": 2,
+   "title": "Raw weight sums equal 1",
+   "value": 0,
+   "unit": "vertices off by more than 0.01",
+   "limit": {
+    "max": 0,
+    "tolerance": 0.01
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "glTF 2.0 §3.7.3.3 asks for sums of 1 without a number; 0.01 is about 2.5 steps of 8-bit quantised weights"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_MISSING",
+   "tier": 1,
+   "title": "Every drawn primitive carries vertex normals",
+   "value": 0,
+   "unit": "primitives",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.2.1: without NORMAL a client must generate flat normals; three.js 0.170 does not, so the surface shades black"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_INVERTED",
+   "tier": 1,
+   "title": "No vertex normal opposes the faces around it",
+   "value": 0,
+   "unit": "vertices",
+   "limit": {
+    "max": 0,
+    "dotBelow": -0.5
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A vertex normal more than 120° from the area-weighted normal of its own faces shades dark under any light. Count limit 0; the 120° cut-off is provisional and only clear defects pass it"
+   },
+   "pass": true,
+   "note": "vertex normal vs the area-weighted normal of its own faces, bind pose; zero-length normals count as inverted"
+  },
+  {
+   "code": "MAT_MISSING_NORMAL_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their normal map",
+   "value": 0,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": true,
+   "note": "0 textured materials drawn"
+  },
+  {
+   "code": "MAT_MISSING_ROUGHNESS_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their roughness/metallic map",
+   "value": 0,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": true,
+   "note": "0 textured materials drawn"
+  },
+  {
+   "code": "MAT_UNTEXTURED",
+   "tier": 2,
+   "title": "Drawn materials have a base colour map",
+   "value": 1,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Flat-colour materials are legitimate for some parts (metal trim); reported so a reviewer confirms each is intended"
+   },
+   "pass": false,
+   "region": [
+    "BodyClay"
+   ]
+  },
+  {
+   "code": "CLIP_MISSING",
+   "tier": 1,
+   "title": "Every required clip role is present",
+   "value": 0,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.roles"
+   },
+   "pass": true
+  },
+  {
+   "code": "CLIP_TRACKS_UNBOUND",
+   "tier": 2,
+   "title": "Every clip track finds its joint by name",
+   "value": 0,
+   "unit": "tracks",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A track with no target does nothing; reported so the cause (renamed bone, foreign clip) is fixed"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "idle",
+   "value": 12.90272,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 20
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.r at 0.03 s"
+   ]
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "walk",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "walk",
+   "value": 0,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.r: ankle 0.0 cm, toe 0.0 cm above idle contact at its lowest"
+   ]
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "walk",
+   "value": 0,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.l"
+   ]
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "walk",
+   "value": 0,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: slides 0.00 m/s against 1.60 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "walk",
+   "value": 0.04377,
+   "unit": "m",
+   "limit": {
+    "max": 0.062,
+    "scaledFrom": 0.06,
+    "statureM": 1.802
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "walk",
+   "value": 11.37208,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.r at 0.78 s"
+   ]
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "run",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "run",
+   "value": -0.002,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: ankle -0.2 cm, toe -0.2 cm above idle contact at its lowest"
+   ]
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "run",
+   "value": 0.002,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.r"
+   ]
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "run",
+   "value": 0.07116,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": true,
+   "region": [
+    "foot.r: slides 0.30 m/s against 4.15 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "run",
+   "value": 0.05689,
+   "unit": "m",
+   "limit": {
+    "max": 0.103,
+    "scaledFrom": 0.1,
+    "statureM": 1.802
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "run",
+   "value": 9.14786,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.r at 0.47 s"
+   ]
+  },
+  {
+   "code": "IDLE_FLOOR_CONTACT",
+   "tier": 1,
+   "title": "Lowest foot vertex stays on the floor during idle",
+   "value": 0.0041,
+   "unit": "m from floor (worst frame)",
+   "limit": {
+    "maxAbs": 0.015
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Calibration grounds the bind pose; idle should keep the soles on the floor within 1.5 cm. No known-good clip measured yet"
+   },
+   "pass": true,
+   "note": "floats above the floor"
+  },
+  {
+   "code": "IDLE_HANDS_IN_THIGHS",
+   "tier": 1,
+   "title": "Hands stay clear of the thighs at idle",
+   "value": 0,
+   "unit": "hand vertices inside the thigh",
+   "limit": {
+    "max": 0,
+    "depthM": 0.005
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Any hand vertex more than 5 mm behind the nearest thigh surface point (outward normal from face winding, carried in the thigh joint's frame) is intersection; 5 mm absorbs vertex spacing on the thigh"
+   },
+   "pass": true
+  },
+  {
+   "code": "CALIBRATION_HELD",
+   "tier": 1,
+   "title": "Calibration holds on the derived copy",
+   "value": "height 0.0000%, ground 0.000 mm, yaw 0.000°, pivot 0.000 mm",
+   "unit": "error",
+   "limit": {
+    "heightRel": 0.001,
+    "groundM": 0.001,
+    "yawDeg": 0.5,
+    "pivotM": 0.001
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Float32 precision of glTF transforms is far below these; they only catch a calibration that did not apply"
+   },
+   "pass": true
+  },
+  {
+   "code": "PROPORTION_SEGMENTS",
+   "tier": 2,
+   "title": "Segment lengths within the human range",
+   "value": -0.20111,
+   "unit": "fraction of stature",
+   "limit": {
+    "tolerance": 0.2,
+    "fractions": {
+     "thigh": 0.245,
+     "calf": 0.246,
+     "upperArm": 0.186,
+     "forearm": 0.146
+    }
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "Drillis & Contini (1966), as tabulated in D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., fig. 4.1 (segment length as a fraction of stature)",
+    "reason": "Joint-centre limb segment lengths only (thigh: hip to knee, calf: knee to ankle, upper arm: shoulder to elbow, forearm: elbow to wrist). Shoulder and hip breadths are omitted: the reference gives body breadth, not joint-centre separation. The ±20% band is provisional: stylised bodies vary; this is a warning, never a gate"
+   },
+   "pass": false,
+   "region": [
+    "upperArm 14.9% of stature (reference 18.6%, -20%)"
+   ],
+   "note": "value: worst relative deviation from the reference fraction"
+  }
+ ],
+ "summary": {
+  "tier1": {
+   "passed": 16,
+   "failed": 0,
+   "notMeasured": 0
+  },
+  "tier2": {
+   "passed": 12,
+   "failed": 2,
+   "notMeasured": 0
+  },
+  "gatePassed": true
+ },
+ "status": null
+}

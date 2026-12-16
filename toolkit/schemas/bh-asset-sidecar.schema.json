@@ -1,0 +1,217 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://kalikeefbiz.github.io/BHLab/toolkit/schemas/bh-asset-sidecar.schema.json",
+ "title": "bh-asset-sidecar v1",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "sourceHash",
+  "stack",
+  "provenance"
+ ],
+ "properties": {
+  "format": {
+   "const": "bh-asset-sidecar"
+  },
+  "version": {
+   "const": 1
+  },
+  "sourceHash": {
+   "type": "string",
+   "pattern": "^sha256:[0-9a-f]{64}$"
+  },
+  "source": {
+   "type": "string"
+  },
+  "stack": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/correction"
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "toolkitVersion",
+    "createdAt"
+   ],
+   "properties": {
+    "toolkitVersion": {
+     "type": "string"
+    },
+    "tool": {
+     "type": "string"
+    },
+    "createdAt": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "targetHeightM": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "inputs": {
+     "type": "object"
+    }
+   }
+  },
+  "derived": {
+   "type": "object",
+   "required": [
+    "path",
+    "hash"
+   ],
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "hash": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+   }
+  }
+ },
+ "$defs": {
+  "correction": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "op",
+      "value"
+     ],
+     "properties": {
+      "op": {
+       "const": "scale"
+      },
+      "value": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "required": [
+      "op",
+      "degrees"
+     ],
+     "properties": {
+      "op": {
+       "const": "yaw"
+      },
+      "degrees": {
+       "type": "number"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "required": [
+      "op",
+      "x",
+      "z"
+     ],
+     "properties": {
+      "op": {
+       "const": "pivot"
+      },
+      "x": {
+       "type": "number"
+      },
+      "z": {
+       "type": "number"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "required": [
+      "op",
+      "y"
+     ],
+     "properties": {
+      "op": {
+       "const": "groundOffset"
+      },
+      "y": {
+       "type": "number"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "required": [
+      "op",
+      "entries"
+     ],
+     "properties": {
+      "op": {
+       "const": "materialOverrides"
+      },
+      "entries": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "material",
+         "set"
+        ],
+        "properties": {
+         "material": {
+          "type": "string"
+         },
+         "set": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "required": [
+      "op",
+      "id"
+     ],
+     "properties": {
+      "op": {
+       "const": "optimizationProfile"
+      },
+      "id": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "additionalProperties": false
+    }
+   ]
+  }
+ }
+}
