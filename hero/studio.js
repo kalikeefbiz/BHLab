@@ -4,7 +4,13 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Motion} from '../character/3/motion.js'
 import {names,V} from '../character/3/rig.js'
-const $=s=>document.querySelector(s),url=new URL('./MC.glb',import.meta.url).href
+// Head and hair versions, chosen by the page's hash:
+//   (none)  likeness head with MC 03's curl cards refitted
+//   #scan   likeness head with its own scanned curls
+//   #mc03   MC 03 as delivered, for comparison
+const look=location.hash.slice(1)
+const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url)}
+const $=s=>document.querySelector(s),url=(files[look]||files.cards).href
 $('a').href=url
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=new T.WebGLRenderer({alpha:true,antialias:true})
 document.body.append(renderer.domElement)
@@ -156,3 +162,8 @@ $('#home').onclick=()=>{
  if(orbit.autoRotate)$('#turn').click()
  close=false;$('#focus').textContent=mode===4?'Hand':'Portrait';frame();menu(false)
 }
+
+const looks=[['cards','Likeness head, curl cards'],['scan','Likeness head, scanned curls'],['mc03','MC 03 as delivered']]
+const at=Math.max(0,looks.findIndex(l=>l[0]===look))
+$('#hair').textContent=`${looks[at][1]} (next)`
+$('#hair').onclick=()=>{location.hash=looks[(at+1)%3][0];location.reload()}

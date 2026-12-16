@@ -70,7 +70,7 @@ export function adapt(skin, rig, shared, follow) {
   for (const mat of [material, mesh.customDepthMaterial]) {
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.palette = mesh.userData.palette
-      shader.uniforms.follow = {value: skin.material.name==='Ringlets'||skin.material.name==='Profile' ? follow : new T.Vector2()}
+      shader.uniforms.follow = {value: ['Ringlets','Profile','MC_HeadHair'].includes(skin.material.name) ? follow : new T.Vector2()}
       shader.uniforms.weights = mesh.userData.weights
       shader.vertexShader = shader.vertexShader
         .replace('#include <skinning_pars_vertex>', skinPars)
