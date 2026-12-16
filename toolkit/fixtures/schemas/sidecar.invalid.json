@@ -1,0 +1,28 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:2e24dc92edb406c4970bbd3446d730b77b97419917d9634492e55c69e1662e80",
+ "source": "box-figure.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": -1
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T00:00:00.000Z",
+  "subject": "box-figure",
+  "targetHeightM": 1.8,
+  "inputs": {
+   "standingHeightM": 1.7999999995529652,
+   "facingYawDeg": 0,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "box-figure.calibrated.glb",
+  "hash": "sha256:8b5abf9b9032e9a2ebdf93d269a71e5a93eef5daac2b706db22f422a308c5252"
+ }
+}

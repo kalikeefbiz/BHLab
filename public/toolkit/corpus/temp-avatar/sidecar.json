@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:9ab5d0ca2904c7f98d0d31b00bfc26d7913332f21ae14eece3e8079185dca4ef",
+ "source": "mega.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9621622148124772,
+   "reason": "standing height 1.85 m → target 1.78 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -4.011084001499296e-8,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 0.0037172940713243174,
+   "z": 0.061547646141677105,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": -1.48918765351413e-7,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:03.139Z",
+  "subject": "temp-avatar",
+  "targetHeightM": 1.78,
+  "inputs": {
+   "standingHeightM": 1.8499998987664643,
+   "facingYawDeg": 4.011084001499296e-8,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/temp-avatar.calibrated.glb",
+  "hash": "sha256:1fbe4c166fb0af71957f0be4896346ffa70200eba4eeb96481b261be2796a5ef"
+ }
+}

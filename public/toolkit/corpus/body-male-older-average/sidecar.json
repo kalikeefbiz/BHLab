@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:2f540b2d4ce578bf3d6db32de48e6be879850a3ab9609363b799e29170873193",
+ "source": "body-male-older-average-v1.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9998083984145707,
+   "reason": "standing height 1.7433 m → target 1.743 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 3.5414303857453295e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -5.2199979755362946e-8,
+   "z": -0.0036973992652264186,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.0017901298342294042,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:19.271Z",
+  "subject": "body-male-older-average",
+  "targetHeightM": 1.743,
+  "inputs": {
+   "standingHeightM": 1.7433340255632308,
+   "facingYawDeg": -3.5414303857453295e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/body-male-older-average.calibrated.glb",
+  "hash": "sha256:55f136643b7c8bdb0d430a5928b37399d09c3a68af1228a8f3266c0fb56bb24a"
+ }
+}

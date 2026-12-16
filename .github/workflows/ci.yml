@@ -27,3 +27,19 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+  toolkit:
+    # The Asset Production Toolkit runs from its own folder alone (toolkit/README.md).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: toolkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: toolkit/package-lock.json
+      - run: npm ci
+      - run: npm test

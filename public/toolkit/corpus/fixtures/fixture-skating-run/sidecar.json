@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:18306252491a3301e8d01e16e525db52de45a254d21a41213c46926047585cdd",
+ "source": "skating-run.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 1.0000000002483527,
+   "reason": "standing height 1.8 m → target 1.8 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 0,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 0,
+   "z": 0,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": -4.470348535789981e-10,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:39.957Z",
+  "subject": "fixture-skating-run",
+  "targetHeightM": 1.8,
+  "inputs": {
+   "standingHeightM": 1.7999999995529652,
+   "facingYawDeg": 0,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../../derived/fixture-skating-run.calibrated.glb",
+  "hash": "sha256:9356e66ef1904010b5decf96fbc98a7bbb830984b4bc10b94f6cad265a676d97"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:7a4c6201ddca4fc026df8b1ea18804566d333f80484b5882e5b40826a0fb7c44",
+ "source": "body-male-adult-average-v1.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.99978772426869,
+   "reason": "standing height 1.7784 m → target 1.778 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -2.623670598813671e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 5.464771427043935e-9,
+   "z": -0.011766214935426254,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.0012604199560998471,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:09.003Z",
+  "subject": "body-male-adult-average",
+  "targetHeightM": 1.778,
+  "inputs": {
+   "standingHeightM": 1.7783775063857132,
+   "facingYawDeg": 2.623670598813671e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/body-male-adult-average.calibrated.glb",
+  "hash": "sha256:97460abef62b8e396b174f4cf9a388183156fd3a6120979e84a283508b93eebb"
+ }
+}

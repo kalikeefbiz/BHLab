@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:3c64464f51270812ade613f9e89b168b7b16136f8429920eab0048ad19eb287e",
+ "source": "lil-deuce.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9976032633760891,
+   "reason": "standing height 1.8394 m → target 1.835 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 5.550661323579283e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 3.6359605992686284e-8,
+   "z": -0.007993005716680294,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.004154100712831954,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:51:36.481Z",
+  "subject": "lil-deuce",
+  "targetHeightM": 1.835,
+  "inputs": {
+   "standingHeightM": 1.839408577905001,
+   "facingYawDeg": -5.550661323579283e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/lil-deuce.calibrated.glb",
+  "hash": "sha256:2224a98172617e4b836c915f7293c44e676f99462e34c14da1bd3a84aa5d92fe"
+ }
+}

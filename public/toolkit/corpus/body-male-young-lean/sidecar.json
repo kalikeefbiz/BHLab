@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:1b5b72a85faabab065364ccf0780165a329090ee4b7cc0370f3a7dfae9fe5cd8",
+ "source": "body-male-young-lean-v1.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 1.0002264256019588,
+   "reason": "standing height 1.8016 m → target 1.802 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 5.550661323579283e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": 3.645521227946258e-8,
+   "z": -0.008014023040336774,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.001895166641603564,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:25.178Z",
+  "subject": "body-male-young-lean",
+  "targetHeightM": 1.802,
+  "inputs": {
+   "standingHeightM": 1.8015920734302893,
+   "facingYawDeg": -5.550661323579283e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/body-male-young-lean.calibrated.glb",
+  "hash": "sha256:484e7d5605196ab0738e4bde67f3de395dc19933a6a5f9893305bc7d6a99fe21"
+ }
+}

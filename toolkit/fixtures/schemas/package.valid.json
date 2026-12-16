@@ -1,0 +1,10 @@
+{
+ "format": "bh-asset-package",
+ "version": 1,
+ "derivedGlb": "box-figure.calibrated.glb",
+ "sidecar": "sidecar.json",
+ "reports": [
+  "report.json"
+ ],
+ "status": "status.json"
+}

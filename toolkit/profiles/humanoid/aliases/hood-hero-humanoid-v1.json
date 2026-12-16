@@ -1,0 +1,190 @@
+{
+ "format": "bh-humanoid-alias-map",
+ "version": 1,
+ "id": "hood-hero-humanoid-v1",
+ "spec": "bh-humanoid-v1",
+ "label": "Hood Hero humanoid_v1 (an input rig like any other; no special status)",
+ "detect": {
+  "all": [
+   "spine_01",
+   "thigh_l"
+  ]
+ },
+ "roles": {
+  "root": [
+   "root"
+  ],
+  "pelvis": [
+   "pelvis"
+  ],
+  "neck": [
+   "neck_01"
+  ],
+  "head": [
+   "head"
+  ],
+  "clavicle.l": [
+   "clavicle_l"
+  ],
+  "upperArm.l": [
+   "upperarm_l"
+  ],
+  "forearm.l": [
+   "lowerarm_l"
+  ],
+  "hand.l": [
+   "hand_l"
+  ],
+  "thigh.l": [
+   "thigh_l"
+  ],
+  "calf.l": [
+   "calf_l"
+  ],
+  "foot.l": [
+   "foot_l"
+  ],
+  "toes.l": [
+   "ball_l"
+  ],
+  "upperArmTwist.l": [
+   "upperarm_twist_l"
+  ],
+  "forearmTwist.l": [
+   "lowerarm_twist_l"
+  ],
+  "thighTwist.l": [
+   "thigh_twist_l"
+  ],
+  "calfTwist.l": [
+   "calf_twist_l"
+  ],
+  "thumb01.l": [
+   "thumb_01_l"
+  ],
+  "thumb02.l": [
+   "thumb_02_l"
+  ],
+  "thumb03.l": [
+   "thumb_03_l"
+  ],
+  "index01.l": [
+   "index_01_l"
+  ],
+  "index02.l": [
+   "index_02_l"
+  ],
+  "index03.l": [
+   "index_03_l"
+  ],
+  "middle01.l": [
+   "middle_01_l"
+  ],
+  "middle02.l": [
+   "middle_02_l"
+  ],
+  "middle03.l": [
+   "middle_03_l"
+  ],
+  "ring01.l": [
+   "ring_01_l"
+  ],
+  "ring02.l": [
+   "ring_02_l"
+  ],
+  "ring03.l": [
+   "ring_03_l"
+  ],
+  "little01.l": [
+   "pinky_01_l"
+  ],
+  "little02.l": [
+   "pinky_02_l"
+  ],
+  "little03.l": [
+   "pinky_03_l"
+  ],
+  "clavicle.r": [
+   "clavicle_r"
+  ],
+  "upperArm.r": [
+   "upperarm_r"
+  ],
+  "forearm.r": [
+   "lowerarm_r"
+  ],
+  "hand.r": [
+   "hand_r"
+  ],
+  "thigh.r": [
+   "thigh_r"
+  ],
+  "calf.r": [
+   "calf_r"
+  ],
+  "foot.r": [
+   "foot_r"
+  ],
+  "toes.r": [
+   "ball_r"
+  ],
+  "upperArmTwist.r": [
+   "upperarm_twist_r"
+  ],
+  "forearmTwist.r": [
+   "lowerarm_twist_r"
+  ],
+  "thighTwist.r": [
+   "thigh_twist_r"
+  ],
+  "calfTwist.r": [
+   "calf_twist_r"
+  ],
+  "thumb01.r": [
+   "thumb_01_r"
+  ],
+  "thumb02.r": [
+   "thumb_02_r"
+  ],
+  "thumb03.r": [
+   "thumb_03_r"
+  ],
+  "index01.r": [
+   "index_01_r"
+  ],
+  "index02.r": [
+   "index_02_r"
+  ],
+  "index03.r": [
+   "index_03_r"
+  ],
+  "middle01.r": [
+   "middle_01_r"
+  ],
+  "middle02.r": [
+   "middle_02_r"
+  ],
+  "middle03.r": [
+   "middle_03_r"
+  ],
+  "ring01.r": [
+   "ring_01_r"
+  ],
+  "ring02.r": [
+   "ring_02_r"
+  ],
+  "ring03.r": [
+   "ring_03_r"
+  ],
+  "little01.r": [
+   "pinky_01_r"
+  ],
+  "little02.r": [
+   "pinky_02_r"
+  ],
+  "little03.r": [
+   "pinky_03_r"
+  ]
+ },
+ "source": "Bone names as found in the input files; starting aliases from BHLab src/labs/character/rig.ts"
+}

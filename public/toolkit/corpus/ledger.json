@@ -1,0 +1,197 @@
+{
+ "format": "bh-asset-ledger",
+ "version": 1,
+ "entries": [
+  {
+   "code": "RIG_REQUIRED_ROLES",
+   "detection": "bh-asset inspect: role mapping names each required role the rig lacks.",
+   "observedCause": "Rig family the specification has no aliases for, or a rig missing a limb chain.",
+   "knownFix": "Add the rig's names to an alias map in toolkit/profiles/humanoid/aliases/ (a data change), or re-rig. Never guess a role.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "RIG_HIERARCHY",
+   "detection": "bh-asset inspect: a role does not descend from the role the specification names.",
+   "observedCause": "Bones parented out of order (e.g. arms under the pelvis), or a wrong alias.",
+   "knownFix": "Fix the parenting in the source rig, or correct the alias.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "RIG_REST_POSE",
+   "detection": "bh-asset audit: leg, arm or spine angle at bind outside the T/A-pose range.",
+   "observedCause": "Bind pose taken from an animated frame, or a crouched/sculpted pose.",
+   "knownFix": "Re-bind in a T- or A-pose with straight legs.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "SKIN_MAX_INFLUENCES",
+   "detection": "bh-asset audit: a second joint set (JOINTS_1) or more than four influences.",
+   "observedCause": "Exporter kept more than four influences.",
+   "knownFix": "Limit influences to four and renormalise at export.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "SKIN_UNWEIGHTED",
+   "detection": "bh-asset audit: vertices whose raw weights sum below 0.5, listed in evidence.",
+   "observedCause": "Parts added after skinning, or weights lost in a merge.",
+   "knownFix": "Weight the listed vertices in the source and re-export.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "SKIN_WEIGHT_SUM",
+   "detection": "bh-asset audit: raw weight sums off 1 by more than 0.01.",
+   "observedCause": "Export without normalisation, or quantisation rounding.",
+   "knownFix": "Normalise weights at export.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "NORMALS_MISSING",
+   "detection": "bh-asset audit: a drawn primitive without a NORMAL attribute.",
+   "observedCause": "Normals stripped by an optimiser, or a mesh exported without them.",
+   "knownFix": "Export with normals; check the optimiser keeps NORMAL.",
+   "appliedBy": null,
+   "status": "open",
+   "fixture": "fixtures/defects/missing-normals.glb"
+  },
+  {
+   "code": "NORMALS_INVERTED",
+   "detection": "bh-asset audit: vertex normals opposing their own faces; regions named by joint.",
+   "observedCause": "Flipped or badly recalculated normals, typical at the inner legs and underarms where faces fold.",
+   "knownFix": "Recalculate normals outside in the source, check the listed region, re-export.",
+   "appliedBy": null,
+   "status": "open",
+   "fixture": "fixtures/defects/inverted-normals.glb"
+  },
+  {
+   "code": "MAT_MISSING_NORMAL_MAP",
+   "detection": "bh-asset audit: a textured material with no normalTexture.",
+   "observedCause": "Normal map dropped by the optimisation pass or never baked.",
+   "knownFix": "Re-bake or restore the normal map; make the optimisation profile keep normalTexture.",
+   "appliedBy": null,
+   "status": "open",
+   "fixture": "fixtures/defects/missing-pbr-maps.glb"
+  },
+  {
+   "code": "MAT_MISSING_ROUGHNESS_MAP",
+   "detection": "bh-asset audit: a textured material with no metallicRoughnessTexture.",
+   "observedCause": "Roughness/metallic map dropped by the optimisation pass or never baked.",
+   "knownFix": "Re-bake or restore the roughness/metallic map; make the optimisation profile keep it.",
+   "appliedBy": null,
+   "status": "open",
+   "fixture": "fixtures/defects/missing-pbr-maps.glb"
+  },
+  {
+   "code": "MAT_UNTEXTURED",
+   "detection": "bh-asset audit: a drawn material with no base colour map.",
+   "observedCause": "Flat-colour material: intended for trim, or a lost texture.",
+   "knownFix": "Confirm it is intended; otherwise restore the texture.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "CLIP_MISSING",
+   "detection": "bh-asset inspect: a required clip role (idle, walk, run) has no clip by its accepted name.",
+   "observedCause": "Clip not exported, or named differently.",
+   "knownFix": "Export the clip under its accepted name, or declare its source in the subject file. Never substitute another clip.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "CLIP_TRACKS_UNBOUND",
+   "detection": "bh-asset audit: tracks whose target joint name is not in the model.",
+   "observedCause": "Clip authored on another rig, or bones renamed.",
+   "knownFix": "Retarget the clip to this rig, or fix the names.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "detection": "bh-asset audit: pelvis travels across a locomotion clip.",
+   "observedCause": "Root motion left in the clip.",
+   "knownFix": "Remove root motion (bake travel out) so the clip is in place.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "detection": "bh-asset audit: in walk or run, the lowest ankle and toe stay above the idle contact height.",
+   "observedCause": "Stock walk authored with the hips too high: the feet never reach the floor.",
+   "knownFix": "Plant pass: lower the hips to the idle contact height and pin each stance foot with two-bone IK, then bake.",
+   "appliedBy": null,
+   "status": "open",
+   "fixture": "fixtures/defects/floating-walk.glb"
+  },
+  {
+   "code": "MOTION_SINK",
+   "detection": "bh-asset audit: in walk or run, a foot goes below the idle contact height.",
+   "observedCause": "Hips too low, or idle itself floating.",
+   "knownFix": "Raise the hips or fix the idle; re-run the gate.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "MOTION_SKATE",
+   "detection": "bh-asset audit: stance-foot slide against ground speed above the limit.",
+   "observedCause": "Source clip skates (stance foot slides), or the stride does not match the speed it is played at.",
+   "knownFix": "Replace or re-author the clip so stance feet lock; no playback speed fixes a skating source.",
+   "appliedBy": null,
+   "status": "open",
+   "fixture": "fixtures/defects/skating-run.glb"
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "detection": "bh-asset audit: pelvis vertical range in a locomotion clip above the human range.",
+   "observedCause": "Exaggerated bounce added in the build.",
+   "knownFix": "Remove the bounce scaling; keep the source's pelvis height curve.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "detection": "bh-asset audit: upper-arm abduction at idle or in locomotion above the limit.",
+   "observedCause": "A-pose arms carried into the motion, or an arm exaggeration multiplier.",
+   "knownFix": "Bring the arms down to the trunk in the clip; remove per-arm exaggeration.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "IDLE_HANDS_IN_THIGHS",
+   "detection": "bh-asset audit: hand vertices inside the thigh surface during idle; evidence lists them.",
+   "observedCause": "Idle authored on a slimmer body, or arms adducted too far.",
+   "knownFix": "Abduct the arms slightly in the idle (or per body) until the hands clear the thighs.",
+   "appliedBy": null,
+   "status": "open",
+   "fixture": "fixtures/defects/hands-in-thighs.glb"
+  },
+  {
+   "code": "IDLE_FLOOR_CONTACT",
+   "detection": "bh-asset audit: lowest foot vertex above or below the floor during idle after grounding the bind pose.",
+   "observedCause": "Idle pelvis height differs from the bind pose.",
+   "knownFix": "Fix the idle's pelvis height so the soles rest on the floor.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "CALIBRATION_HELD",
+   "detection": "bh-asset calibrate: re-inspection of the derived copy differs from the requested calibration.",
+   "observedCause": "Transform not applied to every scene root, or a node with its own scale above the joints.",
+   "knownFix": "Inspect the scene roots; the derived copy must wrap every root under the calibration node.",
+   "appliedBy": null,
+   "status": "open"
+  },
+  {
+   "code": "PROPORTION_SEGMENTS",
+   "detection": "bh-asset inspect: a segment length outside the human range for its stature.",
+   "observedCause": "Stylised or mis-proportioned body.",
+   "knownFix": "Review with the owner; a warning, not a gate.",
+   "appliedBy": null,
+   "status": "open"
+  }
+ ]
+}

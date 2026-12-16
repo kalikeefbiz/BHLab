@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:06e7585513882d31ef28dd3233218231b6ced178da2087c15a3302bbafe71e74",
+ "source": "protagonist-male.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9998359721981634,
+   "reason": "standing height 1.7803 m → target 1.78 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 0,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -3.8940894259154035e-9,
+   "z": 0.04499321361811923,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.00001865605458176602,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:51:58.853Z",
+  "subject": "round5",
+  "targetHeightM": 1.78,
+  "inputs": {
+   "standingHeightM": 1.780292017386239,
+   "facingYawDeg": 0,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/round5.calibrated.glb",
+  "hash": "sha256:e87f9b4349655fbd4c49007ccb9382b2af7ebf8a3ad13c282facc15649ffb07c"
+ }
+}

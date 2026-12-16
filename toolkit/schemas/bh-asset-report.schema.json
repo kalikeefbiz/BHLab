@@ -1,0 +1,212 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://kalikeefbiz.github.io/BHLab/toolkit/schemas/bh-asset-report.schema.json",
+ "title": "bh-asset-report v1",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "assetHash",
+  "toolkitVersion",
+  "profiles",
+  "checks"
+ ],
+ "properties": {
+  "format": {
+   "const": "bh-asset-report"
+  },
+  "version": {
+   "const": 1
+  },
+  "subject": {
+   "type": "object"
+  },
+  "assetHash": {
+   "type": "string",
+   "pattern": "^sha256:[0-9a-f]{64}$"
+  },
+  "derivedHash": {
+   "anyOf": [
+    {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "toolkitVersion": {
+   "type": "string"
+  },
+  "profiles": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
+  },
+  "createdAt": {
+   "type": "string"
+  },
+  "classification": {
+   "type": "object"
+  },
+  "inspect": {
+   "type": "object"
+  },
+  "calibration": {
+   "type": "object"
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/check"
+   }
+  },
+  "summary": {
+   "type": "object"
+  },
+  "status": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "$defs": {
+  "limitSource": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "measured-corpus",
+      "documented",
+      "provisional"
+     ]
+    },
+    "ref": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "provisional"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "reason"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "documented"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "ref"
+      ]
+     }
+    }
+   ]
+  },
+  "check": {
+   "type": "object",
+   "required": [
+    "code",
+    "tier",
+    "value",
+    "limit",
+    "limitSource",
+    "pass"
+   ],
+   "properties": {
+    "code": {
+     "type": "string",
+     "pattern": "^[A-Z][A-Z0-9_]+$"
+    },
+    "tier": {
+     "enum": [
+      1,
+      2
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "clip": {
+     "type": "string"
+    },
+    "value": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ]
+    },
+    "unit": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "object"
+    },
+    "limitSource": {
+     "$ref": "#/$defs/limitSource"
+    },
+    "pass": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "region": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "vertexSet": {
+     "type": "object",
+     "required": [
+      "mesh",
+      "count"
+     ],
+     "properties": {
+      "mesh": {
+       "type": "string"
+      },
+      "count": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "evidenceKey": {
+       "type": "string"
+      }
+     }
+    },
+    "evidence": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

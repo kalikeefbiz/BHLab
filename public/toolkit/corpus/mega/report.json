@@ -1,0 +1,914 @@
+{
+ "format": "bh-asset-report",
+ "version": 1,
+ "subject": {
+  "id": "mega",
+  "label": "Mega",
+  "provenance": {
+   "manifest": "hood-hero (kalikeefbiz/Hood-Hero-Lab@a10b104657d14b89d42610e90de5eb38a881e7f2)",
+   "model": "https://raw.githubusercontent.com/kalikeefbiz/Hood-Hero-Lab/a10b104657d14b89d42610e90de5eb38a881e7f2/public/assets/models/characters/mega.glb",
+   "clips": {
+    "walk": "assets/models/characters/mega-walk.glb",
+    "run": "assets/models/characters/mega-run.glb"
+   },
+   "testInputOnly": "Test input only, never a reference, benchmark or baseline."
+  }
+ },
+ "assetHash": "sha256:9ab5d0ca2904c7f98d0d31b00bfc26d7913332f21ae14eece3e8079185dca4ef",
+ "derivedHash": "sha256:ac02ba04e99933feb3591507e23164d7d065fcc1c45156d4f786242b07cbc6c9",
+ "toolkitVersion": "0.1.0",
+ "profiles": [
+  "bh-humanoid-v1",
+  "bh-humanoid-v1-m2"
+ ],
+ "createdAt": "2026-12-16T18:51:43.283Z",
+ "classification": {
+  "class": "mappable",
+  "family": "meshy-24",
+  "familyLabel": "Meshy 24-bone auto-rig",
+  "missingRequired": [],
+  "tiers": {
+   "fingers": "absent",
+   "twist": "absent",
+   "volumeHelpers": "absent",
+   "toes": "complete",
+   "face": "absent",
+   "auxiliary": "complete"
+  },
+  "unmappedJoints": []
+ },
+ "inspect": {
+  "source": {
+   "hash": "sha256:9ab5d0ca2904c7f98d0d31b00bfc26d7913332f21ae14eece3e8079185dca4ef",
+   "standingHeightM": 1.8499998987664643,
+   "boundsY": {
+    "min": 1.5477511245366427e-7,
+    "max": 1.8500000535415768
+   },
+   "lowestFootVertex": {
+    "restY": 1.5477511245366427e-7,
+    "idleY": null,
+    "idleNote": "idle: no animation named \"Idle\" in the model"
+   },
+   "facing": {
+    "yawDeg": 4.011084001499296e-8,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": -0.0038634796265993865,
+    "z": -0.06396805568910253,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.40182113594258617,
+    "calf": 0.3804930167039008,
+    "upperArm": 0.23723900864463543,
+    "forearm": 0.24269160018778668,
+    "shoulderWidth": 0.41116971560554766,
+    "hipWidth": 0.20630265208952728
+   },
+   "segmentRatios": {
+    "thigh": 0.2172006259084181,
+    "calf": 0.2056719121755652,
+    "upperArm": 0.12823730898732522,
+    "forearm": 0.13118465592868822,
+    "shoulderWidth": 0.22225391248924165,
+    "hipWidth": 0.11151495317761095
+   },
+   "meshes": [
+    {
+     "name": "char1",
+     "class": "whole",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 8835,
+     "triangles": 10394,
+     "material": "Material_0",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 10394,
+    "total": 10394
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "Material_0",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 0,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    }
+   ],
+   "bones": 24,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "Armature|clip0|baselayer",
+      "duration": 0.033
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "model#Idle",
+      "found": false,
+      "duration": null,
+      "missing": "idle: no animation named \"Idle\" in the model",
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "mega-walk.glb (first animation)",
+      "found": true,
+      "duration": 1.067,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "mega-run.glb (first animation)",
+      "found": true,
+      "duration": 0.667,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "pelvis": "Hips",
+    "neck": "neck",
+    "head": "Head",
+    "clavicle.l": "LeftShoulder",
+    "upperArm.l": "LeftArm",
+    "forearm.l": "LeftForeArm",
+    "hand.l": "LeftHand",
+    "thigh.l": "LeftUpLeg",
+    "calf.l": "LeftLeg",
+    "foot.l": "LeftFoot",
+    "toes.l": "LeftToeBase",
+    "clavicle.r": "RightShoulder",
+    "upperArm.r": "RightArm",
+    "forearm.r": "RightForeArm",
+    "hand.r": "RightHand",
+    "thigh.r": "RightUpLeg",
+    "calf.r": "RightLeg",
+    "foot.r": "RightFoot",
+    "toes.r": "RightToeBase",
+    "root": "Armature",
+    "spine": "Spine"
+   }
+  },
+  "derived": {
+   "hash": "sha256:ac02ba04e99933feb3591507e23164d7d065fcc1c45156d4f786242b07cbc6c9",
+   "standingHeightM": 1.8000000000000005,
+   "boundsY": {
+    "min": 5.703498997314792e-17,
+    "max": 1.8000000000000005
+   },
+   "lowestFootVertex": {
+    "restY": 5.703498997314792e-17,
+    "idleY": null,
+    "idleNote": "idle: no animation named \"Idle\" in the model"
+   },
+   "facing": {
+    "yawDeg": 0,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": 0,
+    "z": 6.938893903907228e-18,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.39096112663515253,
+    "calf": 0.37020944191601746,
+    "upperArm": 0.2308271561771853,
+    "forearm": 0.23613238067163883,
+    "shoulderWidth": 0.40005704248063495,
+    "hipWidth": 0.20072691571969975
+   },
+   "segmentRatios": {
+    "thigh": 0.21720062590841802,
+    "calf": 0.20567191217556519,
+    "upperArm": 0.12823730898732513,
+    "forearm": 0.1311846559286882,
+    "shoulderWidth": 0.2222539124892416,
+    "hipWidth": 0.11151495317761094
+   },
+   "meshes": [
+    {
+     "name": "char1",
+     "class": "whole",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 8835,
+     "triangles": 10394,
+     "material": "Material_0",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 10394,
+    "total": 10394
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "Material_0",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 0,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    }
+   ],
+   "bones": 24,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "Armature|clip0|baselayer",
+      "duration": 0.033
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "model#Idle",
+      "found": false,
+      "duration": null,
+      "missing": "idle: no animation named \"Idle\" in the model",
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "mega-walk.glb (first animation)",
+      "found": true,
+      "duration": 1.067,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "mega-run.glb (first animation)",
+      "found": true,
+      "duration": 0.667,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "pelvis": "Hips",
+    "neck": "neck",
+    "head": "Head",
+    "clavicle.l": "LeftShoulder",
+    "upperArm.l": "LeftArm",
+    "forearm.l": "LeftForeArm",
+    "hand.l": "LeftHand",
+    "thigh.l": "LeftUpLeg",
+    "calf.l": "LeftLeg",
+    "foot.l": "LeftFoot",
+    "toes.l": "LeftToeBase",
+    "clavicle.r": "RightShoulder",
+    "upperArm.r": "RightArm",
+    "forearm.r": "RightForeArm",
+    "hand.r": "RightHand",
+    "thigh.r": "RightUpLeg",
+    "calf.r": "RightLeg",
+    "foot.r": "RightFoot",
+    "toes.r": "RightToeBase",
+    "root": "Armature",
+    "spine": "Spine"
+   }
+  }
+ },
+ "calibration": {
+  "sidecar": "sidecar.json",
+  "stack": [
+   {
+    "op": "scale",
+    "value": 0.9729730262148647,
+    "reason": "standing height 1.85 m → target 1.8 m"
+   },
+   {
+    "op": "yaw",
+    "degrees": -4.011084001499296e-8,
+    "reason": "faces 0° from +Z (hip line)"
+   },
+   {
+    "op": "pivot",
+    "x": 0.0037590614204403155,
+    "z": 0.0622391927275387,
+    "reason": "ankle midpoint to the origin"
+   },
+   {
+    "op": "groundOffset",
+    "y": -1.5059200980812873e-7,
+    "reason": "lowest foot vertex at rest to y = 0"
+   },
+   {
+    "op": "materialOverrides",
+    "entries": []
+   },
+   {
+    "op": "optimizationProfile",
+    "id": null
+   }
+  ],
+  "held": {
+   "heightErrRel": 2.4671622769447924e-16,
+   "groundErrM": 5.703498997314792e-17,
+   "yawErrDeg": 0,
+   "pivotErrM": 6.938893903907228e-18
+  }
+ },
+ "checks": [
+  {
+   "code": "RIG_REQUIRED_ROLES",
+   "tier": 1,
+   "title": "Every required humanoid role maps to a joint",
+   "value": 0,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json roles.required"
+   },
+   "pass": true,
+   "note": "mappable via Meshy 24-bone auto-rig"
+  },
+  {
+   "code": "RIG_HIERARCHY",
+   "tier": 1,
+   "title": "Roles nest as the specification requires",
+   "value": 0,
+   "unit": "violations",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json hierarchy.descendsFrom"
+   },
+   "pass": true
+  },
+  {
+   "code": "RIG_REST_POSE",
+   "tier": 2,
+   "title": "Bind pose is a T- or A-pose with straight legs and upright spine",
+   "value": "leg.l 4.5°, upperArm.l 26.5°, leg.r 8.4°, upperArm.r 27.3°, spine 0.4°",
+   "unit": "degrees",
+   "limit": {
+    "legFromVerticalDegMax": 15,
+    "upperArmAbductionDeg": [
+     30,
+     100
+    ],
+    "spineFromVerticalDegMax": 20
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json restPose.limits (each limit there is provisional)"
+   },
+   "pass": false,
+   "region": [
+    "upperArm.l 26.5°",
+    "upperArm.r 27.3°"
+   ]
+  },
+  {
+   "code": "SKIN_MAX_INFLUENCES",
+   "tier": 1,
+   "title": "At most four joint influences per vertex",
+   "value": 4,
+   "unit": "influences",
+   "limit": {
+    "max": 4
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json skinning.maxInfluences; glTF 2.0 §3.7.3.3"
+   },
+   "pass": true
+  },
+  {
+   "code": "SKIN_UNWEIGHTED",
+   "tier": 1,
+   "title": "No vertex without skin weight",
+   "value": 0,
+   "unit": "vertices",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.3.3: a skinned vertex's weights are expected to sum to 1; a vertex whose raw weights sum below 0.5 does not follow its skeleton"
+   },
+   "pass": true,
+   "note": "8835 skinned vertices read (raw weights, before three.js normalises them)"
+  },
+  {
+   "code": "SKIN_WEIGHT_SUM",
+   "tier": 2,
+   "title": "Raw weight sums equal 1",
+   "value": 0,
+   "unit": "vertices off by more than 0.01",
+   "limit": {
+    "max": 0,
+    "tolerance": 0.01
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "glTF 2.0 §3.7.3.3 asks for sums of 1 without a number; 0.01 is about 2.5 steps of 8-bit quantised weights"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_MISSING",
+   "tier": 1,
+   "title": "Every drawn primitive carries vertex normals",
+   "value": 0,
+   "unit": "primitives",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.2.1: without NORMAL a client must generate flat normals; three.js 0.170 does not, so the surface shades black"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_INVERTED",
+   "tier": 1,
+   "title": "No vertex normal opposes the faces around it",
+   "value": 93,
+   "unit": "vertices",
+   "limit": {
+    "max": 0,
+    "dotBelow": -0.5
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A vertex normal more than 120° from the area-weighted normal of its own faces shades dark under any light. Count limit 0; the 120° cut-off is provisional and only clear defects pass it"
+   },
+   "pass": false,
+   "region": [
+    "head ×84",
+    "clavicle.l ×3",
+    "hand.r ×2",
+    "hand.l ×1",
+    "thigh.r ×1",
+    "foot.l ×1",
+    "foot.r ×1"
+   ],
+   "vertexSet": {
+    "mesh": "char1",
+    "count": 93,
+    "evidenceKey": "NORMALS_INVERTED"
+   },
+   "evidence": "evidence/NORMALS_INVERTED.json",
+   "note": "vertex normal vs the area-weighted normal of its own faces, bind pose; zero-length normals count as inverted"
+  },
+  {
+   "code": "MAT_MISSING_NORMAL_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their normal map",
+   "value": 1,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": false,
+   "region": [
+    "Material_0"
+   ],
+   "note": "1 textured materials drawn"
+  },
+  {
+   "code": "MAT_MISSING_ROUGHNESS_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their roughness/metallic map",
+   "value": 1,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": false,
+   "region": [
+    "Material_0"
+   ],
+   "note": "1 textured materials drawn"
+  },
+  {
+   "code": "MAT_UNTEXTURED",
+   "tier": 2,
+   "title": "Drawn materials have a base colour map",
+   "value": 0,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Flat-colour materials are legitimate for some parts (metal trim); reported so a reviewer confirms each is intended"
+   },
+   "pass": true
+  },
+  {
+   "code": "CLIP_MISSING",
+   "tier": 1,
+   "title": "Every required clip role is present",
+   "value": 1,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.roles"
+   },
+   "pass": false,
+   "region": [
+    "idle: no animation named \"Idle\" in the model"
+   ]
+  },
+  {
+   "code": "CLIP_TRACKS_UNBOUND",
+   "tier": 2,
+   "title": "Every clip track finds its joint by name",
+   "value": 0,
+   "unit": "tracks",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A track with no target does nothing; reported so the cause (renamed bone, foreign clip) is fixed"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "idle",
+   "value": null,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "idle": 20,
+    "locomotion": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": null,
+   "note": "idle clip missing"
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "walk",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "walk",
+   "value": null,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": null,
+   "note": "not measured: idle clip missing (no contact height to compare with)"
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "walk",
+   "value": null,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": null,
+   "note": "not measured: idle clip missing (no contact height to compare with)"
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "walk",
+   "value": 0.04496,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": true,
+   "region": [
+    "foot.r: slides 0.06 m/s against 1.44 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "walk",
+   "value": 0.07214,
+   "unit": "m",
+   "limit": {
+    "max": 0.062,
+    "scaledFrom": 0.06,
+    "statureM": 1.8
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": false
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "walk",
+   "value": 30.58579,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": false,
+   "region": [
+    "upperArm.r at 0.27 s"
+   ]
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "run",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "run",
+   "value": null,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": null,
+   "note": "not measured: idle clip missing (no contact height to compare with)"
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "run",
+   "value": null,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": null,
+   "note": "not measured: idle clip missing (no contact height to compare with)"
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "run",
+   "value": 0.11053,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": false,
+   "region": [
+    "foot.r: slides 0.54 m/s against 4.91 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "run",
+   "value": 0.07276,
+   "unit": "m",
+   "limit": {
+    "max": 0.103,
+    "scaledFrom": 0.1,
+    "statureM": 1.8
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "run",
+   "value": 34.77273,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": false,
+   "region": [
+    "upperArm.l at 0.40 s"
+   ]
+  },
+  {
+   "code": "IDLE_FLOOR_CONTACT",
+   "tier": 1,
+   "title": "Lowest foot vertex stays on the floor during idle",
+   "value": null,
+   "unit": "m from floor (worst frame)",
+   "limit": {
+    "maxAbs": 0.015
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Calibration grounds the bind pose; idle should keep the soles on the floor within 1.5 cm. No known-good clip measured yet"
+   },
+   "pass": null,
+   "note": "not measured: idle: no animation named \"Idle\" in the model"
+  },
+  {
+   "code": "IDLE_HANDS_IN_THIGHS",
+   "tier": 1,
+   "title": "Hands stay clear of the thighs at idle",
+   "value": null,
+   "unit": "hand vertices inside the thigh",
+   "limit": {
+    "max": 0,
+    "depthM": 0.005
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Any hand vertex more than 5 mm behind the nearest thigh surface point (outward normal from face winding, carried in the thigh joint's frame) is intersection; 5 mm absorbs vertex spacing on the thigh"
+   },
+   "pass": null,
+   "note": "not measured: idle clip missing"
+  },
+  {
+   "code": "CALIBRATION_HELD",
+   "tier": 1,
+   "title": "Calibration holds on the derived copy",
+   "value": "height 0.0000%, ground 0.000 mm, yaw 0.000°, pivot 0.000 mm",
+   "unit": "error",
+   "limit": {
+    "heightRel": 0.001,
+    "groundM": 0.001,
+    "yawDeg": 0.5,
+    "pivotM": 0.001
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Float32 precision of glTF transforms is far below these; they only catch a calibration that did not apply"
+   },
+   "pass": true
+  },
+  {
+   "code": "PROPORTION_SEGMENTS",
+   "tier": 2,
+   "title": "Segment lengths within the human range",
+   "value": -0.31055,
+   "unit": "fraction of stature",
+   "limit": {
+    "tolerance": 0.2,
+    "fractions": {
+     "thigh": 0.245,
+     "calf": 0.246,
+     "upperArm": 0.186,
+     "forearm": 0.146
+    }
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "Drillis & Contini (1966), as tabulated in D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., fig. 4.1 (segment length as a fraction of stature)",
+    "reason": "Joint-centre limb segment lengths only (thigh: hip to knee, calf: knee to ankle, upper arm: shoulder to elbow, forearm: elbow to wrist). Shoulder and hip breadths are omitted: the reference gives body breadth, not joint-centre separation. The ±20% band is provisional: stylised bodies vary; this is a warning, never a gate"
+   },
+   "pass": false,
+   "region": [
+    "upperArm 12.8% of stature (reference 18.6%, -31%)"
+   ],
+   "note": "value: worst relative deviation from the reference fraction"
+  }
+ ],
+ "summary": {
+  "tier1": {
+   "passed": 7,
+   "failed": 5,
+   "notMeasured": 4
+  },
+  "tier2": {
+   "passed": 6,
+   "failed": 5,
+   "notMeasured": 3
+  },
+  "gatePassed": false
+ },
+ "status": null
+}
