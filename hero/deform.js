@@ -10,6 +10,7 @@ attribute vec4 correct1;
 attribute vec4 correct2;
 attribute vec4 correct3;
 uniform vec4 weights[4];
+uniform vec2 follow;
 attribute vec4 skinWeight;
 attribute vec4 skinIndex;
 uniform highp sampler2D palette;
@@ -28,9 +29,13 @@ float normQ=inversesqrt(max(.000001,dot(qr,qr)));
 qr*=normQ;qd*=normQ;
 `
 const skinVertex = `
+// Rotate the end of the ponytail around the tie in head space.
+float falloff=smoothstep(.0,.13,1.69-position.y)*smoothstep(.085,.119,-position.z);
+vec3 strand=transformed-vec3(0.,1.69,-.11);
+transformed+=falloff*cross(vec3(follow.y,0.,follow.x),strand);
 transformed=rotateQ(qr,transformed)+2.*(qr.w*qd.xyz-qd.w*qr.xyz+cross(qr.xyz,qd.xyz));
 `
-export function adapt(skin, rig) {
+export function adapt(skin, rig, shared, follow) {
   // All exported targets displace along the rest normal. Convert 13 RGB
   // texture layers to four packed scalar attributes on mobile and desktop.
   const geo = skin.geometry,
@@ -58,13 +63,14 @@ export function adapt(skin, rig) {
   mesh.castShadow = true
   mesh.receiveShadow = true
   mesh.frustumCulled = false
-  const palette = new T.DataTexture(rig.palette, 2 * names.length, 1, T.RGBAFormat, T.FloatType)
+  const palette = shared
   mesh.userData.palette = { value: palette }
   mesh.userData.weights = { value: new Float32Array(16) }
   mesh.userData.plain = { value: false }
   for (const mat of [material, mesh.customDepthMaterial]) {
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.palette = mesh.userData.palette
+      shader.uniforms.follow = {value: ['Ringlets','Profile','MC_HeadHair'].includes(skin.material.name) ? follow : new T.Vector2()}
       shader.uniforms.weights = mesh.userData.weights
       shader.vertexShader = shader.vertexShader
         .replace('#include <skinning_pars_vertex>', skinPars)

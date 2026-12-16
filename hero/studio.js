@@ -4,7 +4,13 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Motion} from '../character/3/motion.js'
 import {names,V} from '../character/3/rig.js'
-const $=s=>document.querySelector(s),url=new URL('./MC.glb',import.meta.url).href
+// Head and hair versions, chosen by the page's hash:
+//   (none)  likeness head with MC 03's curl cards refitted
+//   #scan   likeness head with its own scanned curls
+//   #mc03   MC 03 as delivered, for comparison
+const look=location.hash.slice(1)
+const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url)}
+const $=s=>document.querySelector(s),url=(files[look]||files.cards).href
 $('a').href=url
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=new T.WebGLRenderer({alpha:true,antialias:true})
 document.body.append(renderer.domElement)
@@ -35,10 +41,23 @@ const shadow=new T.Mesh(new T.PlaneGeometry(1.42,.77),new T.MeshBasicMaterial({m
 shadow.rotation.x=-Math.PI/2;scene.add(shadow)
 const model=(await new GLTFLoader().loadAsync(url)).scene
 scene.add(model)
+const follow=new T.Vector2(), velocity=new T.Vector2(), previous=V()
+const shared=new T.DataTexture(m.rig.palette,2*names.length,1,T.RGBAFormat,T.FloatType)
+let slow=false
+function secondary(){
+ const b=m.rig.b.head
+ const tie=V(0,.095,-.114).applyQuaternion(b.q).add(b.p).sub(m.pos)
+ if(time<.025) { previous.copy(tie);follow.set(0,0);velocity.set(0,0) }
+ const drift=previous.clone().sub(tie).multiplyScalar(90).applyQuaternion(b.q.clone().invert())
+ previous.copy(tie)
+ const desired=new T.Vector2(drift.x*.38,-drift.z*.24+drift.y*.12).clampLength(0,.19)
+ velocity.addScaledVector(desired.sub(follow),180/90).multiplyScalar(.82)
+ follow.addScaledVector(velocity,1/90)
+}
 const skins=[]
 model.traverse(node=>{if(node.isSkinnedMesh)skins.push(node)})
 const surfaces=skins.map(skin=>{
- const mesh=adapt(skin,m.rig)
+ const mesh=adapt(skin,m.rig,shared,follow)
  mesh.name=skin.name
  skin.parent.add(mesh)
  skin.removeFromParent()
@@ -63,19 +82,19 @@ document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
 let last=performance.now(),debt=0
 renderer.setAnimationLoop(now=>{
  const dt=Math.max(0,Math.min(.08,(now-last)/1000));last=now
- if(!paused)debt+=dt
+ if(!paused)debt+=dt*(slow?.25:1)
  while(debt>=1/90){
   time+=1/90;debt-=1/90
   const move=mode===1||mode===2
   if(move)m.world.radius=m.bound=1e6
-  m.tick(1/90,{move:V(0,0,+move),speed:mode===2?4.25:1.36,look:mode===0?.15*Math.sin(time*.9):0})
+  m.tick(1/90,{move:V(0,0,+move),speed:mode===2?4.25:1.36,look:mode===0?.105*Math.sin(time*.9):0})
+  secondary()
  }
  const palette=m.rig.skin()
  model.position.copy(m.pos).negate()
+ shared.image.data=palette; shared.needsUpdate=true
  for(const mesh of surfaces){
   const u=mesh.userData
-  u.palette.value.image.data=palette
-  u.palette.value.needsUpdate=true
   u.weights.value.set(m.rig.morph)
  }
  prop.visible=stand.visible=mode===4
@@ -94,3 +113,57 @@ $('#size').onclick=e=>{
  e.target.textContent=wide?'Narrow grip':'Wide grip'
  if(paused)$('#pause').click()
 }
+
+const panel=$('#panel'), ref=$('#reference')
+function menu(open){
+ panel.hidden=!open
+ $('#inspect').setAttribute('aria-expanded',String(open))
+}
+$('#inspect').onclick=()=>{ref.hidden=true;menu(panel.hidden)}
+renderer.domElement.addEventListener('pointerdown',()=>menu(false))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);ref.hidden=true}})
+ref.onclick=()=>ref.hidden=true
+$('#photo').onclick=()=>{
+ ref.src=new URL('./profile.jpg',import.meta.url).href
+ ref.hidden=false;menu(false)
+}
+function turnTo(angle){
+ close=true
+ orbit.autoRotate=false
+ $('#turn').textContent='Rotate'
+ $('#focus').textContent='Full body'
+ const d=Math.max(1.42,.95/camera.aspect)
+ orbit.target.set(0,1.64,-.018)
+ camera.position.set(d*Math.sin(angle),1.64,d*Math.cos(angle)-.018)
+ orbit.update()
+ menu(false)
+}
+$('#profile').onclick=()=>turnTo(Math.PI/2)
+$('#back').onclick=()=>turnTo(Math.PI)
+function toggle(id,apply){
+ const el=$(id)
+ el.onclick=()=>{
+  const state=el.getAttribute('aria-pressed')!=='true'
+  el.setAttribute('aria-pressed',String(state))
+  apply(state);menu(false)
+ }
+}
+toggle('#wire',v=>surfaces.forEach(mesh=>mesh.material.wireframe=v))
+toggle('#quarter',v=>slow=v)
+toggle('#daylight',v=>{
+ key.position.set(...(v?[4,8,2]:[-3,5,4]))
+ key.intensity=v?2.6:1.6
+ rim.intensity=v?1.1:2
+ scene.children.find(c=>c.isHemisphereLight).color.set(v?0xc9e4ff:0xffffff)
+ document.body.style.background=v?'linear-gradient(#c2d4e0,#ebe7df)':''
+})
+$('#home').onclick=()=>{
+ panel.querySelectorAll('[aria-pressed=true]').forEach(el=>el.click())
+ if(orbit.autoRotate)$('#turn').click()
+ close=false;$('#focus').textContent=mode===4?'Hand':'Portrait';frame();menu(false)
+}
+
+const looks=[['cards','Likeness head, curl cards'],['scan','Likeness head, scanned curls'],['mc03','MC 03 as delivered']]
+const at=Math.max(0,looks.findIndex(l=>l[0]===look))
+$('#hair').textContent=`${looks[at][1]} (next)`
+$('#hair').onclick=()=>{location.hash=looks[(at+1)%3][0];location.reload()}
