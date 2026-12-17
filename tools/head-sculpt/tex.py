@@ -11,6 +11,14 @@ for i,v in enumerate(b.data.vertices):v.co=V[i]
 gi=b.vertex_groups['body'].index;keepg={gi,b.vertex_groups['helper-l-eye'].index,b.vertex_groups['helper-r-eye'].index}
 bm=bmesh.new();bm.from_mesh(b.data);dl=bm.verts.layers.deform.active
 bmesh.ops.delete(bm,geom=[v for v in bm.verts if not (keepg&set(v[dl].keys())) or v.co.z<1.38],context='VERTS');bm.to_mesh(b.data);bm.free()
+
+# eyes: MakeHuman gives them their own full-square UVs; squeeze them into a free corner of the head texture
+_eg={b.vertex_groups['helper-l-eye'].index,b.vertex_groups['helper-r-eye'].index}
+_ev=set(i for i,v in enumerate(b.data.vertices) if any(g.group in _eg for g in v.groups))
+_uv=b.data.uv_layers[0]
+for _p in b.data.polygons:
+  if all(i in _ev for i in _p.vertices):
+    for _li in _p.loop_indices:_u=_uv.data[_li].uv;_uv.data[_li].uv=(0.02+_u[0]*0.12,0.02+_u[1]*0.12)
 me=b.data;base_uv=me.uv_layers[0].name
 A2=np.array(fit['front']['A']);tf=np.array(fit['front']['t']);s=fit['side']['s'];th=fit['side']['th'];t=np.array(fit['side']['t'])
 R=np.array([[np.cos(th),-np.sin(th)],[np.sin(th),np.cos(th)]])
@@ -51,6 +59,12 @@ mr=N.new('ShaderNodeMapRange');mr.inputs[1].default_value=cfg.get('side_from',0.
 bk=N.new('ShaderNodeMapRange');bk.inputs[1].default_value=-0.1;bk.inputs[2].default_value=0.15;Lk.new(sep.outputs[1],bk.inputs[0])
 mxf=N.new('ShaderNodeMath');mxf.operation='MAXIMUM';Lk.new(mr.outputs[0],mxf.inputs[0]);Lk.new(bk.outputs[0],mxf.inputs[1])
 mx=N.new('ShaderNodeMix');mx.data_type='RGBA';Lk.new(mxf.outputs[0],mx.inputs[0]);Lk.new(tF.outputs[0],mx.inputs[6]);Lk.new(tS.outputs[0],mx.inputs[7]);Lk.new(mx.outputs[2],em.inputs[0])
+# under the jaw the photos only hold the shadow cast on the neck: fill down-facing skin with plain cheek colour
+_fi=np.asarray(Image.open(cfg.get('front_tex',cfg['front_img'])).convert('RGB')).astype(float)
+_ck=np.median(_fi[400:450,290:340].reshape(-1,3),0)*cfg.get('underjaw_dim',0.9);print('under-jaw colour',_ck)
+rgb=N.new('ShaderNodeRGB');rgb.outputs[0].default_value=(*((_ck/255)**2.2),1)
+dn=N.new('ShaderNodeMapRange');dn.inputs[1].default_value=-0.2;dn.inputs[2].default_value=-0.55;Lk.new(sep.outputs[2],dn.inputs[0])
+mx2=N.new('ShaderNodeMix');mx2.data_type='RGBA';Lk.new(dn.outputs[0],mx2.inputs[0]);Lk.new(mx.outputs[2],mx2.inputs[6]);Lk.new(rgb.outputs[0],mx2.inputs[7]);Lk.new(mx2.outputs[2],em.inputs[0])
 img=bpy.data.images.new('bake',2048,2048);tb=N.new('ShaderNodeTexImage');tb.image=img;N.active=tb
 me.materials.clear();me.materials.append(mat)
 me.uv_layers.active=me.uv_layers[base_uv]

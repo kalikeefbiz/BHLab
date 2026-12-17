@@ -13,7 +13,7 @@ import {Pose} from './pose.js'
 const cast=document.querySelector('meta[name=model]')?.content
 const look=cast||location.hash.slice(1)
 const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url),
- flacco:new URL('../flacco/Flacco.glb',import.meta.url)}
+ flacco:new URL('../flacco/Flacco.glb',import.meta.url),quanny:new URL('../quanny/Quanny.glb',import.meta.url)}
 const $=s=>document.querySelector(s),url=(files[look]||files.cards).href
 $('a').href=url
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=new T.WebGLRenderer({alpha:true,antialias:true})

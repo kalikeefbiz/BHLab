@@ -1,0 +1,51 @@
+{
+  "_about": "Quanny: head built in code from Keith's front and side photos (tools/head-sculpt), no Meshy. Run head-sculpt first; it writes HEAD_BLEND.",
+  "name": "Quanny",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "HEAD_BLEND": "/tmp/qn/qn_graft.blend",
+  "HEAD_OBJECT": "QN_Head",
+  "CUT": 1.586,
+  "DZ": -0.025,
+  "ZB": 1.462,
+  "G": 1.1,
+  "T0": 0.45,
+  "NAPE": 0.0,
+  "NAPE2": 1.62,
+  "NAPER": 0.085,
+  "NAPEH": 0.08,
+  "NAPEA": 1.5,
+  "BACKA": 2.2,
+  "SCY": -0.03,
+  "DY": -0.044,
+  "SX": 1.06,
+  "NECK_AXIS_Z": -0.0093,
+  "NECK_GIRTH": 1.1,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.38,
+  "SMOOTH_NORMALS": 0,
+  "FRAG_KEEP": 1,
+  "WARDROBE": {
+    "skin": [
+      120,
+      76,
+      52
+    ],
+    "hoodie": [
+      37,
+      73,
+      184
+    ],
+    "vest": null,
+    "denim": [
+      42,
+      42,
+      45
+    ],
+    "shoes": null,
+    "gold": [
+      200,
+      200,
+      205
+    ]
+  }
+}

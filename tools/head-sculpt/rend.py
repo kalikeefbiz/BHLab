@@ -11,13 +11,21 @@ for i,v in enumerate(b.data.vertices): v.co=V[i]
 gi=b.vertex_groups['body'].index;keepg={gi,b.vertex_groups['helper-l-eye'].index,b.vertex_groups['helper-r-eye'].index}
 bm=bmesh.new();bm.from_mesh(b.data);dl=bm.verts.layers.deform.active
 bmesh.ops.delete(bm,geom=[v for v in bm.verts if not (keepg & set(v[dl].keys()))],context='VERTS');bm.to_mesh(b.data);bm.free()
+
+# eyes: MakeHuman gives them their own full-square UVs; squeeze them into a free corner of the head texture
+_eg={b.vertex_groups['helper-l-eye'].index,b.vertex_groups['helper-r-eye'].index}
+_ev=set(i for i,v in enumerate(b.data.vertices) if any(g.group in _eg for g in v.groups))
+_uv=b.data.uv_layers[0]
+for _p in b.data.polygons:
+  if all(i in _ev for i in _p.vertices):
+    for _li in _p.loop_indices:_u=_uv.data[_li].uv;_uv.data[_li].uv=(0.02+_u[0]*0.12,0.02+_u[1]*0.12)
 mod=b.modifiers.new('s','SUBSURF');mod.levels=1;mod.render_levels=2;mod.uv_smooth='PRESERVE_BOUNDARIES'
 for p in b.data.polygons:p.use_smooth=True
 mat=bpy.data.materials.new('clay');mat.use_nodes=True;bs=mat.node_tree.nodes['Principled BSDF'];bs.inputs['Base Color'].default_value=(0.42,0.27,0.19,1);bs.inputs['Roughness'].default_value=0.6
 import os
 TEX=os.environ.get('TEX')
 if TEX:
-  nt=mat.node_tree;tn=nt.nodes.new('ShaderNodeTexImage');tn.image=bpy.data.images.load(TEX);nt.links.new(tn.outputs[0],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=0.5
+  nt=mat.node_tree;tn=nt.nodes.new('ShaderNodeTexImage');tn.image=bpy.data.images.load(TEX);nt.links.new(tn.outputs[0],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=0.75;bs.inputs['Specular IOR Level'].default_value=0.2
 b.data.materials.clear();b.data.materials.append(mat)
 sc=bpy.context.scene;sc.render.engine='BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
 sc.render.resolution_x=sc.render.resolution_y=800

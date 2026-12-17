@@ -28,6 +28,7 @@ export default defineConfig({
         somatic: "character/somatic/index.html",
         protagonist: "hero/index.html",
         flacco: "flacco/index.html",
+        quanny: "quanny/index.html",
         experimental: "experimental/index.html",
         prototype: "experimental/v3/index.html",
         showcase: "showcase/index.html",

@@ -13,6 +13,14 @@ for i,v in enumerate(b.data.vertices):v.co=V[i]
 gi=b.vertex_groups['body'].index;keepg={gi,b.vertex_groups['helper-l-eye'].index,b.vertex_groups['helper-r-eye'].index}
 bm=bmesh.new();bm.from_mesh(b.data);dl=bm.verts.layers.deform.active
 bmesh.ops.delete(bm,geom=[v for v in bm.verts if not (keepg&set(v[dl].keys())) or v.co.z<1.36],context='VERTS');bm.to_mesh(b.data);bm.free()
+
+# eyes: MakeHuman gives them their own full-square UVs; squeeze them into a free corner of the head texture
+_eg={b.vertex_groups['helper-l-eye'].index,b.vertex_groups['helper-r-eye'].index}
+_ev=set(i for i,v in enumerate(b.data.vertices) if any(g.group in _eg for g in v.groups))
+_uv=b.data.uv_layers[0]
+for _p in b.data.polygons:
+  if all(i in _ev for i in _p.vertices):
+    for _li in _p.loop_indices:_u=_uv.data[_li].uv;_uv.data[_li].uv=(0.02+_u[0]*0.12,0.02+_u[1]*0.12)
 for p in b.data.polygons:p.use_smooth=True
 for o in list(bpy.data.objects):
   if o!=b:bpy.data.objects.remove(o)
@@ -108,33 +116,41 @@ bpy.ops.object.bake(type='EMIT',margin=8,uv_layer=base)
 bp=OUT.replace('.blend','_bandana.png');img.filepath_raw=bp;img.file_format='PNG';img.save()
 for nm in ['front','side','top','w']:me.uv_layers.remove(me.uv_layers[nm])
 me.materials.clear();me.materials.append(mat('Bandana',bp,0.85))
-# ---- locs: rope strands from just under the bandana edge, hanging down, rounded ends
-rng=np.random.default_rng(3)
+# ---- locs: rope strands rooted along (and just above) the bandana edge, hanging and swinging, bead ends,
+# dark roots to lighter brown tips (vertex colour)
+rng=np.random.default_rng(int(cfg.get('locs',{}).get('seed',3)))
 bvh=BVHTree.FromObject(b,bpy.context.evaluated_depsgraph_get())
-LOC=cfg.get('locs',{});n=LOC.get('count',120);L0=LOC.get('len',0.12);r0=LOC.get('radius',0.0032)
+LOC=cfg.get('locs',{});n=LOC.get('count',110);r0=LOC.get('radius',0.0032);NP=14
 curves=bpy.data.curves.new('Locs','CURVE');curves.dimensions='3D';curves.bevel_depth=r0;curves.bevel_resolution=2;curves.use_fill_caps=True
-cz=edge_z
-for k in range(n):
-  # around the head from temple to temple through the back (not the face)
-  ang=math.radians(rng.uniform(-158,158))  # 0 = straight back
-  ax=math.sin(ang);ay=math.cos(ang)  # direction in xy: +y is back
-  # find the scalp point under the bandana edge in that direction
-  f=None
-  for rr in np.linspace(0.13,0.05,40):
-    pass
-  zc=edge_z(-(ay*0.08-0.02))-rng.uniform(0.0,0.012)
+angs=np.linspace(-140,140,n)+rng.normal(0,1.2,n)
+for k,deg in enumerate(angs):
+  ang=math.radians(deg);ax=math.sin(ang);ay=math.cos(ang)
+  zc=edge_z(-(ay*0.09-0.02))+rng.uniform(-0.004,0.010)
   hit=bvh.ray_cast(Vector((ax*0.3,-0.02+ay*0.3,zc)),Vector((-ax,-ay,0)))
   if hit[0] is None:continue
-  p0=np.array(hit[0])+np.array(hit[1])*0.004
-  if abs(ang)>math.radians(115) and p0[2]<1.60:pass
-  ln=L0*rng.uniform(0.8,1.25)*(1.0 if abs(ang)<math.radians(100) else 0.85)
-  out=np.array(hit[1]);out[2]=0;out/=np.linalg.norm(out)+1e-9
+  p0=np.array(hit[0]);nrm=np.array(hit[1]);out=nrm.copy();out[2]=0;out/=np.linalg.norm(out)+1e-9
+  front=abs(deg)>115            # temples: frame the face
+  ln=(rng.uniform(0.085,0.12) if front else rng.uniform(0.10,0.15))
+  swing=rng.normal(0,0.012,2);bend=rng.uniform(0.004,0.012)
   pts=[]
-  for j in range(7):
-    u=j/6;pts.append(p0+out*(0.006+0.012*u**0.7)+np.array([0,0,-ln*u])+rng.normal(0,0.002,3)*u)
+  for j in range(NP):
+    u=j/(NP-1)
+    pt=p0+nrm*0.003+out*(bend*math.sin(min(u*2.2,1)*math.pi/2)+0.004*u)+np.array([swing[0]*u**1.5,swing[1]*u**1.5,-ln*u])
+    if front:pt[1]-=0.006*u            # the temple locs lean a little forward
+    pts.append(pt)
   sp=curves.splines.new('POLY');sp.points.add(len(pts)-1)
-  for j,pt in enumerate(pts):sp.points[j].co=(*pt,1);sp.points[j].radius=[1.0,1.0,0.95,0.95,0.9,1.0,1.45][j]
+  for j,pt in enumerate(pts):
+    u_=j/(NP-1);sp.points[j].co=(*pt,1);sp.points[j].radius=(1.5 if j==NP-1 else (0.95-0.08*u_)*(1+0.10*math.sin(j*2.3+k)))
 locs=bpy.data.objects.new('Locs',curves);bpy.context.scene.collection.objects.link(locs)
-locs.data.materials.append(mat('Likeness_Hair',None,0.9,(0.022,0.012,0.007,1)))
 bpy.context.view_layer.objects.active=locs;locs.select_set(True);bpy.ops.object.convert(target='MESH')
+for p in locs.data.polygons:p.use_smooth=True
+me=locs.data;ca=me.color_attributes.new('Col','BYTE_COLOR','POINT')
+zs=np.array([v.co.z for v in me.vertices]);top=zs.max();
+root=np.array([0.010,0.006,0.0035]);tip=np.array([0.05,0.026,0.012])
+for i,v in enumerate(me.vertices):
+  u=np.clip((top-v.co.z)/0.14,0,1)**1.6;c=root+(tip-root)*u+rng.normal(0,0.002,3);ca.data[i].color=(*np.clip(c,0,1),1)
+m=bpy.data.materials.new('Likeness_Hair');m.use_nodes=True;bs=m.node_tree.nodes['Principled BSDF'];bs.inputs['Roughness'].default_value=0.85;bs.inputs['Specular IOR Level'].default_value=0.15
+an=m.node_tree.nodes.new('ShaderNodeVertexColor');an.layer_name='Col';m.node_tree.links.new(an.outputs[0],bs.inputs['Base Color'])
+# rope twist: a little bump so it doesn't read as smooth tubes
+me.materials.append(m)
 bpy.ops.wm.save_as_mainfile(filepath=OUT);print('saved',OUT,len(locs.data.vertices),'loc verts')
