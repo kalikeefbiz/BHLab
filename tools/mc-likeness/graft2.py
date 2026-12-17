@@ -44,6 +44,14 @@ bmesh.ops.bisect_plane(bm,geom=g,plane_co=(0,0,CUT),plane_no=(0,0,1))
 bm.faces.ensure_lookup_table()
 bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index==0 and sum(v.co.z for v in f.verts)/len(f.verts)<CUT],context='FACES')
 bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+if HAIR!='cards':
+  NAPE=E('NAPE',1.64)
+  shard=[f for f in bm.faces if f.material_index!=0 and f.calc_center_median().z<NAPE
+         and f.calc_center_median().y>AXY-0.01
+         and Vector((f.calc_center_median().x,f.calc_center_median().y-AXY,0)).length<E('NAPER',0.085)]
+  bmesh.ops.delete(bm,geom=shard,context='FACES')
+  bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+  print('nape shards removed',len(shard))
 # 2. lower the whole new head
 for v in bm.verts: v.co.z+=DZ
 zc=CUT+DZ
@@ -109,6 +117,36 @@ if HAIR=='cards':
     if loc is not None and (co-loc).dot(n)<0.002 and dist<0.03: co=loc+n*0.002
     v.co=co
   C.name='CurlsCards'
+# 3b. scalp: a closed dark shell just inside the hair and skin, so no gap shows through the skull
+src=bmesh.new(); src.from_mesh(nh.data)
+if HAIR=='cards':
+  cm=bmesh.new(); cm.from_mesh(C.data); tmpm=bpy.data.meshes.new('t'); cm.to_mesh(tmpm); cm.free()
+  src.from_mesh(tmpm)
+bvA=BVHTree.FromBMesh(src)
+sv=np.array([v.co[:] for v in src.verts]); src.free()
+CEN=Vector((0.0,float(E('SCY',-0.03)),float(1.70+DZ)))
+sc=bmesh.new(); bmesh.ops.create_uvsphere(sc,u_segments=48,v_segments=32,radius=1.0)
+RX,RY,RZ=E('RX',0.088),E('RY',0.108),E('RZ',0.115)
+keep=[]
+for v in sc.verts:
+  d=v.co.normalized()
+  if d.z<-0.55: continue
+  e=Vector((d.x*RX,d.y*RY,d.z*RZ)); re=e.length; dn=e.normalized()
+  hit,n,i,dist=bvA.ray_cast(CEN,dn)
+  r=min(re,(dist-0.004) if hit else re)
+  v.co=CEN+dn*max(r,0.03)
+bmesh.ops.delete(sc,geom=[v for v in sc.verts if (v.co-CEN).normalized().z<-0.5],context='VERTS')
+# smooth the shell a little so ray hits on curl tips don't make it spiky
+for _ in range(3): bmesh.ops.smooth_vert(sc,verts=sc.verts,factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+me=bpy.data.meshes.new('Scalp'); sc.to_mesh(me); sc.free()
+for p in me.polygons: p.use_smooth=True
+scalp=bpy.data.objects.new('Scalp',me); bpy.context.scene.collection.objects.link(scalp)
+mat=bpy.data.materials.new('ScalpDark'); mat.use_nodes=True
+bs=mat.node_tree.nodes['Principled BSDF']; bs.inputs['Base Color'].default_value=(0.028,0.018,0.013,1); bs.inputs['Roughness'].default_value=0.9
+me.materials.append(mat)
+scalp.vertex_groups.new(name='head').add(list(range(len(me.vertices))),1.0,'REPLACE')
+scalp.parent=arm; mm=scalp.modifiers.new('Armature','ARMATURE'); mm.object=arm
+print('scalp verts',len(me.vertices))
 # 4. weights by nearest surface: skin from the old head (moved down with it), hair from the old curls
 for o in (Hsrc,):
   for v in o.data.vertices: pass
@@ -135,6 +173,6 @@ if hairv: transfer(Csrc,hairv,DZ)
 bpy.data.objects.remove(Hsrc); bpy.data.objects.remove(Csrc); bpy.data.objects.remove(H)
 nh.name='NewHead'; nh.parent=arm
 m=nh.modifiers.new('Armature','ARMATURE'); m.object=arm
-for o in bpy.data.objects: o.select_set(o in (nh,arm) or o.name=='CurlsCards')
+for o in bpy.data.objects: o.select_set(o in (nh,arm) or o.name in ('CurlsCards','Scalp'))
 bpy.ops.export_scene.gltf(filepath='/tmp/work/newhead.glb',export_format='GLB',use_selection=True,export_morph=False,export_animations=False,export_image_format='JPEG',export_jpeg_quality=88)
 print('done verts',len(nh.data.vertices))
