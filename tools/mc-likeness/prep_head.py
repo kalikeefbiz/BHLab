@@ -11,6 +11,7 @@ Settings (environment, all in Blender metres, +Z up, before graft2's DZ):
   FRONT_Z                  source height to cut the front of the neck level (under the chin)
   NECK_Z                   aligned height the grown neck reaches (must be below graft CUT)
   SKIN_LUM, SKIN_SAT, CLOTH_SAT, CLOTH_Z   colour classes (texture values 0..1)
+  CLOTH_HUE_LO/HI          hue range (0..1) of a head piece kept with the hair, e.g. a blue bandana 0.5..0.75
 """
 import bpy,bmesh,os,math,colorsys,numpy as np
 from mathutils import Vector
@@ -54,6 +55,8 @@ img=next(n.image for n in o.data.materials[0].node_tree.nodes if n.type=='TEX_IM
 S=img.size[0]; P=np.empty(S*S*4,np.float32); img.pixels.foreach_get(P); P=P.reshape(S,S,4)
 bm=bmesh.new(); bm.from_mesh(o.data); uvl=bm.loops.layers.uv.active
 bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z<E('KEEP_Z',1.45)],context='FACES')
+if E('WELD',0)>0:   # scans exported split at UV seams: weld so the head is one piece again
+  bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=E('WELD',0))
 bm.faces.ensure_lookup_table()
 def fcol(f):
   cs=[P[min(S-1,int(l[uvl].uv.y*S)),min(S-1,int(l[uvl].uv.x*S)),:3] for l in f.loops]
@@ -62,7 +65,9 @@ def fcol(f):
 F=list(bm.faces); cls=np.ones(len(F),int); idx={f:i for i,f in enumerate(F)}
 for i,f in enumerate(F):
   c=fcol(f); lum=c@[.3,.59,.11]; sat=colorsys.rgb_to_hsv(*c)[1]; z=f.calc_center_median().z
-  if lum>E('SKIN_LUM',0.22) and sat>E('SKIN_SAT',0.18): cls[i]=0
+  hue=colorsys.rgb_to_hsv(*c)[0]
+  if E('CLOTH_HUE_LO',9)<=hue<=E('CLOTH_HUE_HI',9) and sat>0.3: cls[i]=1   # a coloured head piece (bandana): kept with the hair
+  elif lum>E('SKIN_LUM',0.22) and sat>E('SKIN_SAT',0.18): cls[i]=0
   elif sat<E('CLOTH_SAT',0.17) and z<E('CLOTH_Z',1.63): cls[i]=2
 nb=[[idx[g] for e in f.edges for g in e.link_faces if g is not f] for f in F]
 for it in range(3):
@@ -76,6 +81,7 @@ for i,f in enumerate(F):                    # dark bits inside the face (brows, 
   c=f.calc_center_median()
   if cls[i]==1 and c.y<E('FACE_Y',-0.10): cls[i]=0
 FZ=E('FRONT_Z',1.52)
+print('kept classes skin/hair/cloth',np.bincount(cls,minlength=3),'faces',len(F))
 dead=[f for i,f in enumerate(F) if cls[i]==2 or (cls[i]==0 and f.calc_center_median().z<FZ)]
 for i,f in enumerate(F): f.material_index=0 if cls[i]==0 else 1
 bmesh.ops.delete(bm,geom=dead,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
@@ -145,6 +151,8 @@ while left:
 def mz(L): vs={v for e in L for v in e.verts}; return sum(v.co.z for v in vs)/len(vs)
 loops.sort(key=mz)
 if NZ>0: loops.sort(key=lambda L:-sum(e.calc_length() for e in L))   # nape cleared: neck and nape edge are one long loop
+if os.environ.get('NECK_LOOP')=='skin':   # long hair hangs below the neck: the neck edge is the longest loop along skin
+  loops.sort(key=lambda L:-sum(e.calc_length() for e in L if e.link_faces and e.link_faces[0].material_index==0))
 bnd=list(loops[0]); bv={v for e in bnd for v in e.verts}
 cx=sum(v.co.x for v in bv)/len(bv); cy=sum(v.co.y for v in bv)/len(bv)
 print('boundary loops',len(loops),'neck edge',len(bnd),'centre x %.4f y %.4f (body neck axis y %.4f) z %.3f'%(cx,cy,AXY,mz(bnd)))
