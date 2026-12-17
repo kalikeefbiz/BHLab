@@ -11,6 +11,12 @@ Pipeline (Quanny first; scripts still use /tmp/qn as their work folder):
    (traced from the side photo) and the front landmarks (widths only) match. Overlays in `<out>_front/_side.png`.
 5. `wrap.py <char.json> <in> <out>`: a smooth fine pass that pulls the surface onto the outline, the jaw underside,
    the jaw corners seen from the front and the front landmarks.
+5b. Depth pass (round 5): `lm.py` on a front and a 3/4 photo, `tri3.py` triangulates the landmarks' depth
+   (weak-perspective cameras, front = reference), `cmp3.py <V.npy> <tri.json> <aligned.json>` aligns them to the head
+   (depth matched on the midline) and reports per-region errors in mm. `wrap.py` with `depth3d` then pulls off-midline
+   points to those depths (`quanny-geometry.json`; eyes, lips, brows, chin and the face outline are skipped, and the
+   eyeballs follow their lids). Keep `jaw_w` low (0.15): a strong jaw-underside pull makes a flat chin shelf.
+   `pitch.py` measures a side photo's head tilt against the current head.
 6. `skinonly.py`, then `skinfix.py`: skin-only copies of both photos (bandana, background and locs painted out;
    loc shadows on the cheeks and the sideburn area cleaned). `bandonly.py` does the same for the bandana cloth.
 7. `tex.py -- <V.npy> <fit.json> <char.json> <out.png>`: bakes a 2048 skin texture from the front and side photos

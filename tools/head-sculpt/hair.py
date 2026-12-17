@@ -125,12 +125,12 @@ curves=bpy.data.curves.new('Locs','CURVE');curves.dimensions='3D';curves.bevel_d
 angs=np.linspace(-140,140,n)+rng.normal(0,1.2,n)
 for k,deg in enumerate(angs):
   ang=math.radians(deg);ax=math.sin(ang);ay=math.cos(ang)
-  zc=edge_z(-(ay*0.09-0.02))+rng.uniform(-0.004,0.010)
+  zc=edge_z(-(ay*0.09-0.02))+rng.uniform(*LOC.get('root_up',[0.008,0.018]))   # roots start under the bandana
   hit=bvh.ray_cast(Vector((ax*0.3,-0.02+ay*0.3,zc)),Vector((-ax,-ay,0)))
   if hit[0] is None:continue
   p0=np.array(hit[0]);nrm=np.array(hit[1]);out=nrm.copy();out[2]=0;out/=np.linalg.norm(out)+1e-9
   front=abs(deg)>115            # temples: frame the face
-  ln=(rng.uniform(0.085,0.12) if front else rng.uniform(0.10,0.15))
+  ln=(rng.uniform(0.085,0.12) if front else rng.uniform(0.10,0.15))+LOC.get('root_up',[0.008,0.018])[1]
   swing=rng.normal(0,0.012,2);bend=rng.uniform(0.004,0.012)
   pts=[]
   for j in range(NP):
@@ -146,9 +146,9 @@ bpy.context.view_layer.objects.active=locs;locs.select_set(True);bpy.ops.object.
 for p in locs.data.polygons:p.use_smooth=True
 me=locs.data;ca=me.color_attributes.new('Col','BYTE_COLOR','POINT')
 zs=np.array([v.co.z for v in me.vertices]);top=zs.max();
-root=np.array([0.010,0.006,0.0035]);tip=np.array([0.05,0.026,0.012])
+root=np.array([0.010,0.006,0.0035]);tip=np.array(LOC.get('tip',[0.065,0.026,0.009]))
 for i,v in enumerate(me.vertices):
-  u=np.clip((top-v.co.z)/0.14,0,1)**1.6;c=root+(tip-root)*u+rng.normal(0,0.002,3);ca.data[i].color=(*np.clip(c,0,1),1)
+  u=np.clip((top-v.co.z)/0.16,0,1)**2.0;c=root+(tip-root)*u+rng.normal(0,0.002,3);ca.data[i].color=(*np.clip(c,0,1),1)
 m=bpy.data.materials.new('Likeness_Hair');m.use_nodes=True;bs=m.node_tree.nodes['Principled BSDF'];bs.inputs['Roughness'].default_value=0.85;bs.inputs['Specular IOR Level'].default_value=0.15
 an=m.node_tree.nodes.new('ShaderNodeVertexColor');an.layer_name='Col';m.node_tree.links.new(an.outputs[0],bs.inputs['Base Color'])
 # rope twist: a little bump so it doesn't read as smooth tubes

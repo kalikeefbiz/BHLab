@@ -43,9 +43,9 @@ for p in eyef:
 Rmm=np.mean([v[1] for v in info.values()]);cu=cv=0.5
 ES=512;yy,xx=np.mgrid[0:ES,0:ES];X=(xx+0.5)/ES-cu;Y=(yy+0.5)/ES-cv
 du=np.abs(np.array(list(best.values()))[:,1]) if False else None
-R=np.hypot(X,Y);IR=0.5*0.0058/Rmm
+R=np.hypot(X,Y);IR=0.5*0.0068/Rmm
 img=np.zeros((ES,ES,4),np.float32);img[...,3]=1
-scl=np.array([0.62,0.55,0.50]);iris=np.array([0.075,0.035,0.016]);ring=np.array([0.02,0.012,0.008])
+scl=np.array([0.48,0.42,0.37]);iris=np.array([0.075,0.035,0.016]);ring=np.array([0.02,0.012,0.008])
 ang=np.arctan2(Y,X);fib=1+0.18*np.sin(ang*40)*(R/IR)
 c=np.where((R<IR)[...,None],iris*fib[...,None],scl)
 c=np.where(((R>IR*0.86)&(R<IR*1.06))[...,None],ring,c)
