@@ -41,5 +41,33 @@
   "PREP_PREP_RELAX": 12,
   "PREP_NECK_DROP": 1.3,
   "PREP_NECK_EASE": 4,
-  "PREP_HAIR_THICK": 0.025
+  "PREP_HAIR_THICK": 0.025,
+  "WARDROBE": {
+    "skin": [
+      112,
+      80,
+      64
+    ],
+    "hoodie": [
+      58,
+      57,
+      60
+    ],
+    "vest": [
+      30,
+      28,
+      27
+    ],
+    "denim": [
+      52,
+      66,
+      90
+    ],
+    "shoes": null,
+    "gold": [
+      212,
+      168,
+      82
+    ]
+  }
 }
