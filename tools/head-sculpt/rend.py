@@ -11,9 +11,13 @@ for i,v in enumerate(b.data.vertices): v.co=V[i]
 gi=b.vertex_groups['body'].index;keepg={gi,b.vertex_groups['helper-l-eye'].index,b.vertex_groups['helper-r-eye'].index}
 bm=bmesh.new();bm.from_mesh(b.data);dl=bm.verts.layers.deform.active
 bmesh.ops.delete(bm,geom=[v for v in bm.verts if not (keepg & set(v[dl].keys()))],context='VERTS');bm.to_mesh(b.data);bm.free()
-mod=b.modifiers.new('s','SUBSURF');mod.levels=1;mod.render_levels=2
+mod=b.modifiers.new('s','SUBSURF');mod.levels=1;mod.render_levels=2;mod.uv_smooth='PRESERVE_BOUNDARIES'
 for p in b.data.polygons:p.use_smooth=True
 mat=bpy.data.materials.new('clay');mat.use_nodes=True;bs=mat.node_tree.nodes['Principled BSDF'];bs.inputs['Base Color'].default_value=(0.42,0.27,0.19,1);bs.inputs['Roughness'].default_value=0.6
+import os
+TEX=os.environ.get('TEX')
+if TEX:
+  nt=mat.node_tree;tn=nt.nodes.new('ShaderNodeTexImage');tn.image=bpy.data.images.load(TEX);nt.links.new(tn.outputs[0],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=0.5
 b.data.materials.clear();b.data.materials.append(mat)
 sc=bpy.context.scene;sc.render.engine='BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
 sc.render.resolution_x=sc.render.resolution_y=800
@@ -21,7 +25,9 @@ cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam'));sc.collection.object
 cam.data.type='ORTHO';cam.data.ortho_scale=0.30
 hz=1.60
 if VIEW=='front': cam.location=(0,-1.0,hz);cam.rotation_euler=(np.pi/2,0,0)
-else: cam.location=(1.0,-0.06,hz);cam.rotation_euler=(np.pi/2,0,np.pi/2)
+elif VIEW=='side': cam.location=(1.0,-0.06,hz);cam.rotation_euler=(np.pi/2,0,np.pi/2)
+else:
+  import math;ang=math.radians(35);cam.location=(math.sin(ang)*1.0,-0.06-math.cos(ang)*1.0,hz);cam.rotation_euler=(np.pi/2,0,ang)
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(0.02,0.02,0.025,1)
 for loc,e in [((-0.6,-1,1.9),60),((0.7,-0.8,1.7),25),((0,0.8,1.8),20)]:
   L=bpy.data.objects.new('l',bpy.data.lights.new('l','AREA'));L.data.energy=e;L.data.size=1.0;L.location=loc;sc.collection.objects.link(L)
