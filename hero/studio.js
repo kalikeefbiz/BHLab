@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Motion} from '../character/3/motion.js'
 import {names,V} from '../character/3/rig.js'
+import {Pose} from './pose.js'
 // Head and hair versions, chosen by the page's hash:
 //   (none)  likeness head with MC 03's curl cards refitted
 //   #scan   likeness head with its own scanned curls
@@ -18,6 +19,7 @@ renderer.setPixelRatio(Math.min(2,devicePixelRatio))
 const orbit=new OrbitControls(camera,renderer.domElement)
 orbit.minDistance=.4;orbit.maxDistance=10;orbit.maxPolarAngle=2.1
 let close=false,paused=false,mode=0,m=new Motion(),time=0
+const pose=new Pose()
 function frame(){
  camera.aspect=innerWidth/innerHeight
  renderer.setSize(innerWidth,innerHeight)
@@ -41,6 +43,7 @@ const shadow=new T.Mesh(new T.PlaneGeometry(1.42,.77),new T.MeshBasicMaterial({m
 shadow.rotation.x=-Math.PI/2;scene.add(shadow)
 const model=(await new GLTFLoader().loadAsync(url)).scene
 scene.add(model)
+model.add(pose.gun) // the gun follows the model's recentring while walking
 const follow=new T.Vector2(), velocity=new T.Vector2(), previous=V()
 const shared=new T.DataTexture(m.rig.palette,2*names.length,1,T.RGBAFormat,T.FloatType)
 let slow=false
@@ -67,8 +70,9 @@ $('#status').remove()
 $('#focus').onclick=e=>{close=!close;e.target.textContent=close?'Full body':mode===4?'Hand':'Portrait';frame()}
 $('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'}
 $('#turn').onclick=e=>{orbit.autoRotate=!orbit.autoRotate;e.target.textContent=orbit.autoRotate?'Stop':'Rotate'}
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
- $('nav .active').classList.remove('active');b.classList.add('active')
+document.querySelectorAll('#moves button').forEach((b,i)=>b.onclick=()=>{
+ $('#moves .active').classList.remove('active');b.classList.add('active')
+ pose.saved=null
  if(paused)$('#pause').click()
  if(i===4&&mode===4){m.do('grasp');return}
  mode=i;m=new Motion(i===4?4:0);time=0
@@ -83,6 +87,7 @@ let last=performance.now(),debt=0
 renderer.setAnimationLoop(now=>{
  const dt=Math.max(0,Math.min(.08,(now-last)/1000));last=now
  if(!paused)debt+=dt*(slow?.25:1)
+ if(debt>=1/90)pose.restore(m.rig)
  while(debt>=1/90){
   time+=1/90;debt-=1/90
   const move=mode===1||mode===2
@@ -90,6 +95,7 @@ renderer.setAnimationLoop(now=>{
   m.tick(1/90,{move:V(0,0,+move),speed:mode===2?4.25:1.36,look:mode===0?.105*Math.sin(time*.9):0})
   secondary()
  }
+ if(!pose.saved)pose.apply(m.rig,paused?0:dt*(slow?.25:1),time,mode===0||mode===3)
  const palette=m.rig.skin()
  model.position.copy(m.pos).negate()
  shared.image.data=palette; shared.needsUpdate=true
@@ -167,3 +173,13 @@ const looks=[['cards','Likeness head, curl cards'],['scan','Likeness head, scann
 const at=Math.max(0,looks.findIndex(l=>l[0]===look))
 $('#hair').textContent=`${looks[at][1]} (next)`
 $('#hair').onclick=()=>{location.hash=looks[(at+1)%3][0];location.reload()}
+
+// pistol stance, layered over whichever movement is playing
+const stances=['off','low','one','two']
+document.querySelectorAll('#arms button').forEach((b,i)=>b.onclick=()=>{
+ $('#arms .active').classList.remove('active');b.classList.add('active')
+ pose.set(stances[i])
+ if(paused)$('#pause').click()
+})
+const start=stances.indexOf(new URLSearchParams(location.search).get('gun'))
+if(start>0)document.querySelectorAll('#arms button')[start].click()
