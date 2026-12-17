@@ -81,7 +81,7 @@ for f in bm.faces:
         if h.material_index==0 and h not in seen: seen.add(h); st.append(h); comp.append(h)
   comps.append(comp)
 comps.sort(key=len,reverse=True)
-frag=[f for c in comps[1:] for f in c]
+frag=[f for c in comps[1:] if len(c)<E('FRAG_KEEP',1e9) for f in c]   # FRAG_KEEP: keep skin pieces this big (scan heads)
 bmesh.ops.delete(bm,geom=frag,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
 print('skin fragments removed',len(frag),'main',len(comps[0]))
 cand=[e for e in bm.edges if e.is_boundary and all(abs(v.co.z-zc)<1e-4 for v in e.verts) and e.link_faces[0].material_index==0]
@@ -311,6 +311,16 @@ transfer(Hsrc,skinv,DZ)
 hairv=[v.index for v in nh.data.vertices if v.index not in skinv]
 if hairv: transfer(Csrc,hairv,DZ)
 bpy.data.objects.remove(Hsrc); bpy.data.objects.remove(Csrc); bpy.data.objects.remove(H)
+# scan heads: light the skin from smoothed normals, so the scan's small lumps don't catch the light
+# (the texture already carries the detail). SMOOTH_NORMALS = smoothing passes, 0 = off (the MC's sculpt).
+if E('SMOOTH_NORMALS',0)>0:
+  sm=bmesh.new(); sm.from_mesh(nh.data); sm.verts.ensure_lookup_table()
+  skv=[v for v in sm.verts if any(f.material_index==0 for f in v.link_faces)]
+  for _ in range(int(E('SMOOTH_NORMALS',0))):
+    bmesh.ops.smooth_vert(sm,verts=skv,factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+  sm.normal_update(); vn=[v.normal.copy() for v in sm.verts]; sm.free()
+  nh.data.normals_split_custom_set_from_vertices([n if i in skinv else nh.data.vertices[i].normal for i,n in enumerate(vn)])
+  print('smoothed skin normals')
 nh.name='NewHead'; nh.parent=arm
 m=nh.modifiers.new('Armature','ARMATURE'); m.object=arm
 for o in bpy.data.objects: o.select_set(o in (nh,arm) or o.name in ('CurlsCards','Scalp'))

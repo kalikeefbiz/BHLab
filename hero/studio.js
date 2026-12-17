@@ -9,8 +9,11 @@ import {Pose} from './pose.js'
 //   (none)  likeness head with MC 03's curl cards refitted
 //   #scan   likeness head with its own scanned curls
 //   #mc03   MC 03 as delivered, for comparison
-const look=location.hash.slice(1)
-const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url)}
+// Other characters' pages reuse this file and name their model in <meta name="model">.
+const cast=document.querySelector('meta[name=model]')?.content
+const look=cast||location.hash.slice(1)
+const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url),
+ flacco:new URL('../flacco/Flacco.glb',import.meta.url)}
 const $=s=>document.querySelector(s),url=(files[look]||files.cards).href
 $('a').href=url
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=new T.WebGLRenderer({alpha:true,antialias:true})
@@ -173,6 +176,7 @@ const looks=[['cards','Likeness head, curl cards'],['scan','Likeness head, scann
 const at=Math.max(0,looks.findIndex(l=>l[0]===look))
 $('#hair').textContent=`${looks[at][1]} (next)`
 $('#hair').onclick=()=>{location.hash=looks[(at+1)%3][0];location.reload()}
+if(cast)$('#hair').hidden=$('#photo').hidden=true
 
 // pistol stance, layered over whichever movement is playing
 const stances=['off','low','one','two']
