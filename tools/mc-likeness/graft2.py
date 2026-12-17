@@ -10,10 +10,13 @@ E=lambda k,d:float(os.environ.get(k,d))
 CUT,DZ,ZB,G,RINGS=E("CUT",1.586),E("DZ",-0.025),E('ZB',1.462),E('G',1.10),int(E('RINGS',10))
 HAIR=os.environ.get('HAIR','cards')
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=os.environ.get('BASE','/tmp/work/tex.glb'))
+WORK=os.environ.get('WORK','/tmp/work')
+bpy.ops.import_scene.gltf(filepath=os.environ.get('BASE',WORK+'/tex.glb'))
 arm=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]
 H=bpy.data.objects['Head']; C=bpy.data.objects['Curls']
-with bpy.data.libraries.load('/home/user/Hood-Hero-Lab/art/source/hood-hero/protagonist-mc/likeness-v1/mc_body_v2.blend') as (s,d): d.objects=['MC_Head']
+HEAD_BLEND=os.environ.get('HEAD_BLEND','/home/user/Hood-Hero-Lab/art/source/hood-hero/protagonist-mc/likeness-v1/mc_body_v2.blend')
+HEAD_OBJECT=os.environ.get('HEAD_OBJECT','MC_Head')
+with bpy.data.libraries.load(HEAD_BLEND) as (s,d): d.objects=[HEAD_OBJECT]
 nh=d.objects[0]; bpy.context.scene.collection.objects.link(nh)
 mw=nh.matrix_world.copy(); nh.parent=None; nh.matrix_world=mw; nh.modifiers.clear()
 for g in list(nh.vertex_groups): nh.vertex_groups.remove(g)
@@ -311,5 +314,5 @@ bpy.data.objects.remove(Hsrc); bpy.data.objects.remove(Csrc); bpy.data.objects.r
 nh.name='NewHead'; nh.parent=arm
 m=nh.modifiers.new('Armature','ARMATURE'); m.object=arm
 for o in bpy.data.objects: o.select_set(o in (nh,arm) or o.name in ('CurlsCards','Scalp'))
-bpy.ops.export_scene.gltf(filepath='/tmp/work/newhead.glb',export_format='GLB',use_selection=True,export_morph=False,export_animations=False,export_image_format='JPEG',export_jpeg_quality=88)
+bpy.ops.export_scene.gltf(filepath=WORK+'/newhead.glb',export_format='GLB',use_selection=True,export_morph=False,export_animations=False,export_image_format='JPEG',export_jpeg_quality=88)
 print('done verts',len(nh.data.vertices))

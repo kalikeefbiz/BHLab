@@ -2,7 +2,7 @@ import {NodeIO} from '@gltf-transform/core';import {KHRONOS_EXTENSIONS} from '@g
 const io=new NodeIO().registerExtensions(KHRONOS_EXTENSIONS);
 const [,,f,K]=process.argv; const k=+K; const doc=await io.read(f);
 // glTF is Y-up, face toward +Z. Neck axis: x=0, z=-AXY (Blender y=AXY)
-const AZ=-0.0093;
+const AZ=Number(process.env.NECK_AXIS_Z??-0.0093);
 const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const skip=new Set(['Ringlets','Profile','MC_HeadHair','Hands','LowTops','thread',...(process.env.SKIPHEAD?['MC_HeadSkin']:[])]);
 const done=new Set(); let n=0;

@@ -35,3 +35,12 @@ the pistol's frame (back of the hand on the gun's right side, knuckle line along
 close round the grip. `?gun=low|one|two` opens the page in a stance.
 Check: `URL=http://localhost:5199/hero/ OUT=/tmp/p node posqa.cjs` (stances x idle/walk x 4 angles; `TEE=1`,
 `VW=760 DPR=2` for close-ups), then `possheet.py /tmp/p out.png`. Debug colours: `red.mjs` (one mesh), `redmat.mjs` (one material).
+
+## Per-character settings
+`build.sh characters/<name>.json <cards|scan> <out.glb>` reads every per-character number from the settings
+file (`characters/mc.json` is the worked example): the dressed body (`BASE`), the head file and object, the cut
+height (`CUT`), how far the head is lowered (`DZ`), where the grown neck ends (`ZB`), neck girth (`G`, `NECK_GIRTH`),
+where it starts to widen (`T0`), the nape hair and skin cut-offs (`NAPE*`, `BACKA`), the scalp centre (`SCY`), the
+hair-card fit (`DY`, `SX`), the neck axis (`NECK_AXIS_Z`), the collar gap and the body-stub cut (`BASECUT`).
+Run `npm install` in this folder once. Rebuilding MC from `mc.json` matches the live file to within a few mm on the
+hair cards (Blender's export order and the weight transfer vary that much from run to run).

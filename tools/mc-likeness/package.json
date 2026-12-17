@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "description": "Head graft and collar fit scripts for Hood Hero characters on Astra's body. Run npm install here once.",
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1"
+  }
+}
