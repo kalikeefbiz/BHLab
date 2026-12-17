@@ -25,3 +25,13 @@ old body's neck stub under the tee.
 `build.sh cards hero/MC.glb` and `build.sh scan hero/MC-scan.glb`, serve the repo (`npx vite --port 5199`), then
 `URL=http://localhost:5199/hero/ OUT=/tmp/qa node qa.cjs` renders both looks x hoodie on/off x front, 3/4,
 side, back, top, low. `sheet.py /tmp/qa scan out.png` makes a contact sheet. Look at every image, hoodie off included.
+
+## Pistol stances (hero/pose.js)
+`Gun low`, `Aim` (one-hand street stance) and `Aim 2H` are layers over Astra's live motion: the controller still
+drives the legs, balance and breathing, and the layer sets the torso, arms, hands and fingers after each tick
+(and undoes them before the next). Standing in the one-hand aim also plants the feet wide with the gun-side foot
+ahead. Values come from Hood-Hero-Lab `docs/character-foundation/BODY_MALE_V1.md` §13–14. The hand is placed from
+the pistol's frame (back of the hand on the gun's right side, knuckle line along the raked grip) so the fingers
+close round the grip. `?gun=low|one|two` opens the page in a stance.
+Check: `URL=http://localhost:5199/hero/ OUT=/tmp/p node posqa.cjs` (stances x idle/walk x 4 angles; `TEE=1`,
+`VW=760 DPR=2` for close-ups), then `possheet.py /tmp/p out.png`. Debug colours: `red.mjs` (one mesh), `redmat.mjs` (one material).
