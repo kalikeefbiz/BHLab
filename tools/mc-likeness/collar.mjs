@@ -14,11 +14,19 @@ for(const [n,p] of prims){ if(n!=='Crewneck') continue; const a=p.getAttribute('
     const r=Math.hypot(x,z-AZ), want=R[b]+gap; if(r<=want||r-want>0.04) continue;
     if(Math.abs(Math.atan2(x,z-AZ))<0.9) continue;   // front neckline stays open
     const w=ss(1.46,1.49,y); const nr=r+(want-r)*w; const k=nr/r; a.setElement(i,[x*k,y,AZ+(z-AZ)*k]); moved++; } }
+// tuck in any tee/collar points that sit on or just outside the skin above the neckline (white flecks)
+let tucked=0; const tuck=new Set();
+for(const [n,p] of prims){ if(n!=='Crewneck'&&n!=='Base') continue; const a=p.getAttribute('POSITION'); if(tuck.has(a))continue; tuck.add(a);
+  for(let i=0;i<a.getCount();i++){a.getElement(i,v); const [x,y,z]=v; if(y<1.455) continue; const b=bin(x,z,y); if(b<0) continue;
+    let Rb=R[b]; if(!Rb){const b2=bin(x,z,y+0.006),b3=bin(x,z,y-0.006); Rb=Math.max(b2>=0?R[b2]:0,b3>=0?R[b3]:0);} if(!Rb) continue;
+    const r=Math.hypot(x,z-AZ); if(r>Rb+Number(process.env.TUCK||0.003)||r<Rb-0.004) continue;
+    const out=process.env.TUCKOUT==='1'; const k=(out?Rb+0.004:Rb-0.004)/r; a.setElement(i,[x*k,y,AZ+(z-AZ)*k]); tucked++; } }
+console.log('tucked',tucked);
 // drop the old body's neck stub hidden under the new neck (it pokes through at the back)
 let cut=0;
 for(const [n,p] of prims){ if(n!=='Base') continue; const a=p.getAttribute('POSITION'), I=p.getIndices(); const idx=I.getArray(); const out=[];
   for(let t=0;t<idx.length;t+=3){ let hi=true;
-    for(let k=0;k<3;k++){a.getElement(idx[t+k],v); if(!(v[1]>1.465 && Math.hypot(v[0],v[2]-AZ)<0.085)) hi=false;}
+    for(let k=0;k<3;k++){a.getElement(idx[t+k],v); if(!(v[1]>Number(process.env.BASECUT||1.38) && Math.abs(v[0])<0.15)) hi=false;}
     if(hi){cut++;continue} out.push(idx[t],idx[t+1],idx[t+2]); }
   I.setArray(new (idx.constructor)(out)); }
 await io.write(f,doc); console.log('collar moved',moved,'stub tris cut',cut);

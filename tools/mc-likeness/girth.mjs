@@ -4,9 +4,9 @@ const [,,f,K]=process.argv; const k=+K; const doc=await io.read(f);
 // glTF is Y-up, face toward +Z. Neck axis: x=0, z=-AXY (Blender y=AXY)
 const AZ=-0.0093;
 const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-const skip=new Set(['Ringlets','Profile','MC_HeadHair','Hands','LowTops',...(process.env.SKIPHEAD?['MC_HeadSkin']:[])]);
+const skip=new Set(['Ringlets','Profile','MC_HeadHair','Hands','LowTops','thread',...(process.env.SKIPHEAD?['MC_HeadSkin']:[])]);
 const done=new Set(); let n=0;
-for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) {
+for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) { if (m.getName()==='Base') continue;
   const mat=p.getMaterial()?.getName()||''; if (skip.has(mat)) continue;
   const a=p.getAttribute('POSITION'); if(done.has(a)) continue; done.add(a);
   const isHead=mat==='MC_HeadSkin'; const v=[0,0,0];

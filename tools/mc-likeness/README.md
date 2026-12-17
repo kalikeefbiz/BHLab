@@ -4,8 +4,8 @@ How `hero/MC.glb` and `hero/MC-scan.glb` are built from Codex's MC 03 (`hero/MC-
 Hood Hero likeness head (`Hood-Hero-Lab: art/source/hood-hero/protagonist-mc/likeness-v1/mc_body_v2.blend`, object `MC_Head`).
 
 1. `swap.mjs` + `volume.mjs`: new ringlet texture (`atlas3.py`) and more volume on MC 03's curl cards -> `tex.glb`.
-2. `graft2.py` (Blender, `HAIR=cards|scan`): deletes the old neck, cuts the likeness skin level at 1.575 m,
-   lowers the head 1.5 cm, and grows its neck down to the shoulders (1.462 m) along the old neck's surface
+2. `graft2.py` (Blender, `HAIR=cards|scan`): deletes the old neck, cuts the likeness skin level at 1.586 m
+   (just above where the sculpt's neck flares into the shoulders), lowers the head 2.5 cm, and grows its neck down to the shoulders (1.462 m) along the old neck's surface
    (+10% girth), so head and neck are one surface. Weights by nearest surface from the old head and curls.
 3. `transplant.mjs`: moves the new meshes into MC 03, remapping joints by name to MC 03's 68-joint order
    (influences sorted, highest first, for deform.js). `tint.mjs` names the head mesh.
@@ -13,3 +13,15 @@ Hood Hero likeness head (`Hood-Hero-Lab: art/source/hood-hero/protagonist-mc/lik
 5. `collar.mjs`: pulls the back and sides of the tee collar in to 4 mm off the neck.
 
 `graft2.py` also builds `Scalp`, a closed dark shell just inside the hair (rays from the skull centre, 4 mm in), so no gap at the hairline shows through the head, and drops scan-hair shards hanging close to the nape.
+
+Neck skin (2026-12-17): the grown neck and the back of the neck below the hairline use their own painted
+patch in a free part of the head texture. Each column is one direction around the neck, coloured from the
+real skin just above the cut (back directions filled in from the sides), so there is no seam, beard shadow or
+painted-on hair. The extension keeps the head's own neck line until it is under the collar, then flares.
+`collar.mjs` also tucks tee points that sit on the skin surface just inside it (no white flecks) and cuts the
+old body's neck stub under the tee.
+
+## Checking (run before every report)
+`build.sh cards hero/MC.glb` and `build.sh scan hero/MC-scan.glb`, serve the repo (`npx vite --port 5199`), then
+`URL=http://localhost:5199/hero/ OUT=/tmp/qa node qa.cjs` renders both looks x hoodie on/off x front, 3/4,
+side, back, top, low. `sheet.py /tmp/qa scan out.png` makes a contact sheet. Look at every image, hoodie off included.
