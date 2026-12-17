@@ -1,0 +1,25 @@
+{
+  "name": "bh-asset-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Black House Asset Production Toolkit: headless inspection, calibration, audit and gating of finished glTF 2.0 assets.",
+  "type": "module",
+  "bin": { "bh-asset": "bin/bh-asset.mjs" },
+  "scripts": {
+    "bh-asset": "node bin/bh-asset.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "fixtures": "node scripts/make-fixtures.ts",
+    "corpus": "node scripts/corpus.ts",
+    "test": "tsc --noEmit -p . && node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/three": "0.170.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": { "node": ">=22.18" }
+}

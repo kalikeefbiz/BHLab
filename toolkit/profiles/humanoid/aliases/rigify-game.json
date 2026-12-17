@@ -1,0 +1,193 @@
+{
+ "format": "bh-humanoid-alias-map",
+ "version": 1,
+ "id": "rigify-game",
+ "spec": "bh-humanoid-v1",
+ "label": "Rigify game rig (deform bones, 'DEF-' prefix optional)",
+ "detect": {
+  "all": [
+   "spine.001",
+   "thigh.L"
+  ]
+ },
+ "stripPrefixes": [
+  "DEF-"
+ ],
+ "roles": {
+  "root": [
+   "root"
+  ],
+  "pelvis": [
+   "spine"
+  ],
+  "neck": [
+   "spine.004"
+  ],
+  "head": [
+   "spine.006"
+  ],
+  "clavicle.l": [
+   "shoulder.L"
+  ],
+  "upperArm.l": [
+   "upper_arm.L"
+  ],
+  "forearm.l": [
+   "forearm.L"
+  ],
+  "hand.l": [
+   "hand.L"
+  ],
+  "thigh.l": [
+   "thigh.L"
+  ],
+  "calf.l": [
+   "shin.L"
+  ],
+  "foot.l": [
+   "foot.L"
+  ],
+  "toes.l": [
+   "toe.L"
+  ],
+  "upperArmTwist.l": [
+   "upper_arm.L.001"
+  ],
+  "forearmTwist.l": [
+   "forearm.L.001"
+  ],
+  "thighTwist.l": [
+   "thigh.L.001"
+  ],
+  "calfTwist.l": [
+   "shin.L.001"
+  ],
+  "thumb01.l": [
+   "thumb.01.L"
+  ],
+  "thumb02.l": [
+   "thumb.02.L"
+  ],
+  "thumb03.l": [
+   "thumb.03.L"
+  ],
+  "index01.l": [
+   "f_index.01.L"
+  ],
+  "index02.l": [
+   "f_index.02.L"
+  ],
+  "index03.l": [
+   "f_index.03.L"
+  ],
+  "middle01.l": [
+   "f_middle.01.L"
+  ],
+  "middle02.l": [
+   "f_middle.02.L"
+  ],
+  "middle03.l": [
+   "f_middle.03.L"
+  ],
+  "ring01.l": [
+   "f_ring.01.L"
+  ],
+  "ring02.l": [
+   "f_ring.02.L"
+  ],
+  "ring03.l": [
+   "f_ring.03.L"
+  ],
+  "little01.l": [
+   "f_pinky.01.L"
+  ],
+  "little02.l": [
+   "f_pinky.02.L"
+  ],
+  "little03.l": [
+   "f_pinky.03.L"
+  ],
+  "clavicle.r": [
+   "shoulder.R"
+  ],
+  "upperArm.r": [
+   "upper_arm.R"
+  ],
+  "forearm.r": [
+   "forearm.R"
+  ],
+  "hand.r": [
+   "hand.R"
+  ],
+  "thigh.r": [
+   "thigh.R"
+  ],
+  "calf.r": [
+   "shin.R"
+  ],
+  "foot.r": [
+   "foot.R"
+  ],
+  "toes.r": [
+   "toe.R"
+  ],
+  "upperArmTwist.r": [
+   "upper_arm.R.001"
+  ],
+  "forearmTwist.r": [
+   "forearm.R.001"
+  ],
+  "thighTwist.r": [
+   "thigh.R.001"
+  ],
+  "calfTwist.r": [
+   "shin.R.001"
+  ],
+  "thumb01.r": [
+   "thumb.01.R"
+  ],
+  "thumb02.r": [
+   "thumb.02.R"
+  ],
+  "thumb03.r": [
+   "thumb.03.R"
+  ],
+  "index01.r": [
+   "f_index.01.R"
+  ],
+  "index02.r": [
+   "f_index.02.R"
+  ],
+  "index03.r": [
+   "f_index.03.R"
+  ],
+  "middle01.r": [
+   "f_middle.01.R"
+  ],
+  "middle02.r": [
+   "f_middle.02.R"
+  ],
+  "middle03.r": [
+   "f_middle.03.R"
+  ],
+  "ring01.r": [
+   "f_ring.01.R"
+  ],
+  "ring02.r": [
+   "f_ring.02.R"
+  ],
+  "ring03.r": [
+   "f_ring.03.R"
+  ],
+  "little01.r": [
+   "f_pinky.01.R"
+  ],
+  "little02.r": [
+   "f_pinky.02.R"
+  ],
+  "little03.r": [
+   "f_pinky.03.R"
+  ]
+ },
+ "source": "Blender Rigify human meta-rig names; starting aliases from BHLab src/labs/character/rig.ts"
+}

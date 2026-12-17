@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Asset Toolkit gate reports · BH Lab</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+  /* Colours follow BH Lab's tokens (src/platform/tokens.css); this page is static and loads nothing from the Lab. */
+  :root { color-scheme: dark; --bg: #0d0e10; --p1: #131417; --p2: #191b1f; --p3: #22252a; --line: #25272c; --line2: #34373e;
+    --t1: #ece6da; --t2: #b4aea3; --t3: #7f7a71; --brass: #b8925a; --ok: #7fae86; --bad: #d07a6a; --nm: #c9a75c; --t2bad: #c79a6a;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--t1); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header, main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  header { padding-top: 22px; }
+  .eyebrow { color: var(--brass); font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: 24px; margin: 8px 0 6px; font-weight: 650; }
+  h2 { font-size: 17px; margin: 28px 0 10px; font-weight: 650; }
+  p { margin: 6px 0; color: var(--t2); }
+  .rule { border: 1px solid var(--line2); border-left: 3px solid var(--brass); background: var(--p1); padding: 10px 12px; border-radius: 8px; color: var(--t1); margin: 12px 0; }
+  .meta { font: 12px/1.5 var(--mono); color: var(--t3); word-break: break-all; }
+  .tally { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .pill { font: 600 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; background: var(--p2); border: 1px solid var(--line2); color: var(--t2); white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: #355a3b; } .pill.bad { color: var(--bad); border-color: #6b3a31; } .pill.nm { color: var(--nm); border-color: #5e4f2c; }
+  details.card { background: var(--p1); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; overflow: hidden; }
+  details.card > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card[open] > summary { border-bottom: 1px solid var(--line); background: var(--p2); }
+  .name { font-weight: 650; } .sub { grid-column: 1 / -1; color: var(--t3); font-size: 13px; }
+  .codes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; }
+  .code { font: 11px/1 var(--mono); padding: 4px 6px; border-radius: 5px; background: var(--p3); color: var(--t2); }
+  .code.t1 { color: var(--bad); } .code.t2 { color: var(--t2bad); }
+  .body { padding: 6px 14px 14px; }
+  .check { border-top: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: 64px 1fr; gap: 2px 10px; }
+  .check:first-child { border-top: 0; }
+  .st { font: 700 11px/1.6 var(--mono); grid-row: span 6; }
+  .st.pass { color: var(--ok); } .st.fail { color: var(--bad); } .st.nm { color: var(--nm); } .st.warn { color: var(--t2bad); }
+  .ck { font-weight: 600; } .ck .c { font: 12px var(--mono); color: var(--t3); font-weight: 400; }
+  .kv { font-size: 13px; color: var(--t2); } .kv b { color: var(--t1); font-weight: 600; } .kv code { font: 12px var(--mono); color: var(--t1); word-break: break-word; }
+  .fix { font-size: 13px; color: var(--t1); background: var(--p2); border-radius: 6px; padding: 6px 8px; margin-top: 4px; }
+  .fix b { color: var(--brass); }
+  .src { font-size: 12px; color: var(--t3); }
+  .src .k { font: 600 11px var(--mono); text-transform: uppercase; } .src .k.provisional { color: var(--nm); } .src .k.documented { color: var(--ok); }
+  ul.plain { margin: 6px 0; padding-left: 18px; color: var(--t2); } ul.plain li { margin: 3px 0; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .filters button { font: 600 13px/1 inherit; color: var(--t2); background: var(--p2); border: 1px solid var(--line2); border-radius: 999px; padding: 9px 12px; min-height: 36px; }
+  .filters button[aria-pressed="true"] { color: #16110a; background: var(--brass); border-color: var(--brass); }
+  .err { color: var(--bad); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; table-layout: fixed; } td, th { text-align: left; padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; color: var(--t2); overflow-wrap: anywhere; }
+  th { color: var(--t3); font-weight: 600; width: 88px; } td code { font: 12px var(--mono); color: var(--t1); word-break: break-all; }
+  #limits th:nth-child(2) { width: 36px; } #limits th:first-child { width: 30%; }
+  footer { max-width: 980px; margin: 0 auto; padding: 24px 16px 40px; color: var(--t3); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">BH Lab · Asset Production Toolkit · M0–M2</div>
+  <h1>Gate reports for every corpus asset</h1>
+  <p>Each asset was inspected, calibrated to a derived copy (the source is never changed), audited and gated by <code>bh-asset gate</code>. Tap an asset to see every check: pass or fail, value against limit, where the limit comes from, where the fault is, and the ledger's known fix.</p>
+  <div class="rule"><b>Test inputs only.</b> Every Hood Hero subject here is a test input, never a reference, benchmark or baseline. A subject passing a check proves nothing about its quality, and no status was written for any of them.</div>
+  <div class="meta" id="meta">Loading…</div>
+</header>
+<main>
+  <section>
+    <h2>Corpus</h2>
+    <div class="tally" id="tally"></div>
+    <div class="filters" role="group" aria-label="Filter">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="cases" aria-pressed="false">Regression cases</button>
+      <button data-f="fail" aria-pressed="false">Gate failed</button>
+      <button data-f="pass" aria-pressed="false">Gate passed</button>
+    </div>
+    <div id="subjects"></div>
+  </section>
+  <section>
+    <h2>Seeded defects: each fixture must trip its code</h2>
+    <p>Synthetic box figures built by <code>toolkit/src/synthetic.ts</code>, one per known defect in the ledger, plus one with no defect.</p>
+    <div id="fixtures"></div>
+  </section>
+  <section>
+    <h2>Not measured yet</h2>
+    <ul class="plain">
+      <li>Irregular materials and hems (Mr. Lewis's puffer): needs the render harness and review page (later milestones).</li>
+      <li>Clothing integration, poke-through and deformation under stress poses: stress tests are a later milestone.</li>
+      <li>How anything looks: lighting, shading, texture quality. No renderer runs in M2; dark patches are inferred from normals only.</li>
+      <li>Game ground speed: no subject declares the speed its clips are played at, so skating is measured against each clip's own stance sweep, not the game's speed.</li>
+      <li>Clips from another file are bound by joint name and not retargeted (the Lab's retargeting from Hood Hero's skeleton profile is not used). This applies to the ten library bodies.</li>
+      <li>Skin textures (KTX2 swaps), mannequin colours and yaw offsets from the manifest are not applied; texture sizes are read from file headers only.</li>
+      <li>Triangle, material and texture budgets: reported, never judged (no budget is defined yet).</li>
+      <li>Frame rate on device: not measured.</li>
+    </ul>
+    <h2>Limits and where they come from</h2>
+    <p>Limits may be tightened freely and loosened only with evidence. <b>Provisional</b> ones have no measured reference yet.</p>
+    <div id="limits"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v === undefined || v === null) continue; if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) e.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return e;
+};
+const fmt = (v) => typeof v === "number" ? (Math.abs(v) >= 100 || Number.isInteger(v) ? String(v) : v.toPrecision(3)) : v === null ? "not measured" : String(v);
+const fmtLimit = (l) => Object.entries(l || {}).filter(([k]) => k !== "fractions").map(([k, v]) => `${k} ${Array.isArray(v) ? v.join("–") : typeof v === "object" ? JSON.stringify(v) : v}`).join(", ")
+  + (l && l.fractions ? `; reference fractions ${Object.entries(l.fractions).map(([k, v]) => `${k} ${v}`).join(", ")}` : "");
+let ledger = new Map(), index = null;
+const reports = new Map();
+
+function statusOf(c) { return c.pass === true ? ["pass", "PASS"] : c.pass === null ? ["nm", "N/M"] : c.tier === 1 ? ["fail", "FAIL"] : ["warn", "WARN"]; }
+function sourceLine(s) {
+  return h("div", { class: "src" }, h("span", { class: `k ${s.kind}` }, s.kind), " ", s.ref ? s.ref : "", s.ref && s.reason ? " · " : "", s.reason || "");
+}
+function checkRow(c) {
+  const [cls, label] = statusOf(c);
+  const e = ledger.get(c.code);
+  return h("div", { class: "check" },
+    h("div", { class: `st ${cls}` }, label, h("br"), `tier ${c.tier}`),
+    h("div", { class: "ck" }, c.title, " ", h("span", { class: "c" }, c.code + (c.clip ? ` · ${c.clip}` : ""))),
+    h("div", { class: "kv" }, h("b", {}, "Value "), h("code", {}, fmt(c.value)), " ", c.unit ? `(${c.unit})` : "", h("b", {}, "  ·  Limit "), h("code", {}, fmtLimit(c.limit))),
+    sourceLine(c.limitSource),
+    c.region && c.region.length ? h("div", { class: "kv" }, h("b", {}, "Where: "), c.region.join("; ")) : null,
+    c.note ? h("div", { class: "kv" }, c.note) : null,
+    c.pass !== true && e ? h("div", { class: "fix" }, h("b", {}, "Known fix: "), e.knownFix, h("br"), h("span", { class: "src" }, `Cause seen: ${e.observedCause}`)) : null,
+  );
+}
+async function report(path) {
+  if (!reports.has(path)) reports.set(path, fetch(`corpus/${path}`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }));
+  return reports.get(path);
+}
+function reportBody(r) {
+  const cls = r.classification, ins = r.inspect.source, held = r.calibration.held;
+  const order = (c) => (c.pass === true ? 2 : c.pass === null ? 1 : 0) * 10 + c.tier;
+  const checks = [...r.checks].sort((a, b) => order(a) - order(b));
+  const prov = r.subject.provenance || {};
+  return h("div", { class: "body" },
+    h("table", {},
+      h("tr", {}, h("th", {}, "Rig"), h("td", {}, `${cls.class} via ${cls.familyLabel || "no known family"}`, cls.missingRequired.length ? ` · missing ${cls.missingRequired.join(", ")}` : "",
+        h("br"), "tiers: ", Object.entries(cls.tiers).map(([k, v]) => `${k} ${v}`).join(", "), cls.unmappedJoints.length ? ` · unmapped joints: ${cls.unmappedJoints.join(", ")}` : "")),
+      h("tr", {}, h("th", {}, "Source"), h("td", {}, `standing ${ins.standingHeightM.toFixed(3)} m, ${ins.triangles.drawn} drawn triangles, ${ins.bones} joints, ${ins.materials.length} materials, ${ins.morphTargets} morph targets`, h("br"),
+        "clips: ", r.inspect.source.clips.roles.map((c) => `${c.role} ${c.found ? `${c.source} ${c.duration}s` : `MISSING (${c.missing})`}`).join(" · "))),
+      h("tr", {}, h("th", {}, "Calibration"), h("td", {}, r.calibration.stack.filter((s) => ["scale", "yaw", "pivot", "groundOffset"].includes(s.op)).map((s) => s.op === "scale" ? `scale ×${s.value.toFixed(4)}` : s.op === "yaw" ? `yaw ${s.degrees.toFixed(2)}°` : s.op === "pivot" ? `pivot (${s.x.toFixed(3)}, ${s.z.toFixed(3)}) m` : `ground ${s.y.toFixed(4)} m`).join(" · "),
+        held ? ` · held: height ${held.heightErrRel === null ? "n/a" : (held.heightErrRel * 100).toFixed(4) + "%"}, ground ${(held.groundErrM * 1000).toFixed(2)} mm` : "")),
+      h("tr", {}, h("th", {}, "Hashes"), h("td", {}, h("code", {}, r.assetHash), h("br"), "derived ", h("code", {}, r.derivedHash || "none"))),
+      prov.notAppliedInM2 ? h("tr", {}, h("th", {}, "Not applied"), h("td", {}, prov.notAppliedInM2.join("; "))) : null,
+    ),
+    h("div", {}, checks.map(checkRow)),
+  );
+}
+function card(s, isFixture) {
+  const failed = s.failedCodes || [];
+  const pill = s.error ? h("span", { class: "pill bad" }, "ERROR") : s.gatePassed ? h("span", { class: "pill ok" }, "TIER 1 PASS") : h("span", { class: "pill bad" }, "GATE FAIL");
+  const el = h("details", { class: "card", "data-pass": s.gatePassed ? "1" : "0", "data-case": (s.knownFaults || []).length ? "1" : "0" },
+    h("summary", {},
+      h("div", {}, h("div", { class: "name" }, s.label || s.id), h("div", { class: "meta" }, s.id, s.class ? ` · ${s.class} · ${s.family}` : "")), pill,
+      (s.knownFaults || []).length ? h("div", { class: "sub" }, "Known faults: ", s.knownFaults.join("; ")) : null,
+      isFixture ? h("div", { class: "sub" }, `Must trip: ${s.mustTrip.join(", ") || "nothing"} → ${s.tripped ? "tripped" : "NOT TRIPPED"}`) : null,
+      (s.expectCodes || []).length ? h("div", { class: "sub" }, `Expected codes detected: ${s.expectedDetected.join(", ") || "none"}${s.expectedMissed.length ? ` · missed: ${s.expectedMissed.join(", ")}` : ""}`) : null,
+      s.error ? h("div", { class: "sub err" }, s.error) : null,
+      failed.length ? h("div", { class: "codes" }, failed.map((c) => h("span", { class: "code" }, c))) : h("div", { class: "codes" }, h("span", { class: "code" }, "no failed checks")),
+    ));
+  if (s.report) el.addEventListener("toggle", async () => {
+    if (!el.open || el.dataset.loaded) return;
+    el.dataset.loaded = "1";
+    const holder = h("div", { class: "body" }, "Loading report…");
+    el.append(holder);
+    try { holder.replaceWith(reportBody(await report(s.report))); } catch (e) { holder.textContent = `Could not load ${s.report}: ${e.message}`; holder.className = "body err"; }
+  });
+  return el;
+}
+function filter(f) {
+  document.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+  document.querySelectorAll("#subjects details.card").forEach((d) => {
+    d.hidden = f === "cases" ? d.dataset.case !== "1" : f === "fail" ? d.dataset.pass === "1" : f === "pass" ? d.dataset.pass !== "1" : false;
+  });
+}
+(async () => {
+  try {
+    const [i, l, b] = await Promise.all(["corpus/index.json", "corpus/ledger.json", "corpus/battery.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.json(); })));
+    index = i; ledger = new Map(l.entries.map((e) => [e.code, e]));
+    const subs = i.subjects;
+    const cases = subs.filter((s) => (s.knownFaults || []).length);
+    const ordered = [...cases, ...subs.filter((s) => !(s.knownFaults || []).length)];
+    $("#meta").textContent = `Toolkit ${i.toolkitVersion} · run ${i.createdAt} · manifest ${i.manifest.project.name} @ ${i.manifest.source && i.manifest.source.commit ? i.manifest.source.commit.slice(0, 12) : "?"}${i.fetchFailures.length ? ` · could not fetch: ${i.fetchFailures.join(", ")}` : " · every file fetched"}`;
+    const passed = subs.filter((s) => s.gatePassed).length;
+    $("#tally").append(h("span", { class: "pill" }, `${subs.length} assets`), h("span", { class: "pill bad" }, `${subs.length - passed} gate failed`), h("span", { class: "pill ok" }, `${passed} tier 1 pass`),
+      h("span", { class: "pill" }, `${cases.length} regression cases`));
+    $("#subjects").append(...ordered.map((s) => card(s, false)));
+    $("#fixtures").append(...(i.fixtures || []).map((s) => card({ ...s, label: s.id, knownFaults: [] }, true)));
+    document.querySelectorAll(".filters button").forEach((btn) => btn.addEventListener("click", () => filter(btn.dataset.f)));
+    $("#limits").append(h("table", {}, h("tr", {}, h("th", {}, "Code"), h("th", {}, "Tier"), h("th", {}, "Limit"), h("th", {}, "Source")),
+      b.checks.map((c) => h("tr", {}, h("td", {}, h("code", {}, c.code)), h("td", {}, String(c.tier)), h("td", {}, fmtLimit(c.limit), c.unit ? ` (${c.unit})` : ""), h("td", {}, sourceLine(c.limitSource))))));
+    $("#foot").textContent = `Reports: toolkit/ in kalikeefbiz/BHLab. Regenerate with: cd toolkit && npm run corpus -- ../public/projects/hood-hero/manifest.json ../public/toolkit/corpus. ${i.rule}`;
+  } catch (e) {
+    $("#meta").textContent = `Could not load the corpus index: ${e.message}`;
+    $("#meta").className = "meta err";
+  }
+})();
+</script>
+</body>
+</html>

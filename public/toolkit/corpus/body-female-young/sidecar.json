@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:081c8c5ecefa2e03926ba0ef1bb625c2530f00c884b545dcbd793e05e1df5967",
+ "source": "body-female-young-v1.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9998771030142398,
+   "reason": "standing height 1.6632 m → target 1.663 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": -3.547624959872338e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -1.258805604198443e-8,
+   "z": -0.016613728295709233,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.0035973073227194563,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:52:30.708Z",
+  "subject": "body-female-young",
+  "targetHeightM": 1.663,
+  "inputs": {
+   "standingHeightM": 1.6632044028078081,
+   "facingYawDeg": 3.547624959872338e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/body-female-young.calibrated.glb",
+  "hash": "sha256:60d2c5990ddffe6d6001f4421334e83fb190e1c3656b4ca8380ecdd5e3b33a3c"
+ }
+}

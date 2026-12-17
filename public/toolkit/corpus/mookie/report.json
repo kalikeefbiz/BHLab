@@ -1,0 +1,1453 @@
+{
+ "format": "bh-asset-report",
+ "version": 1,
+ "subject": {
+  "id": "mookie",
+  "label": "Mookie",
+  "provenance": {
+   "manifest": "hood-hero (kalikeefbiz/Hood-Hero-Lab@a10b104657d14b89d42610e90de5eb38a881e7f2)",
+   "model": "https://raw.githubusercontent.com/kalikeefbiz/Hood-Hero-Lab/a10b104657d14b89d42610e90de5eb38a881e7f2/public/assets/models/characters/npc/mookie.glb",
+   "clips": {
+    "idle": "assets/models/characters/npc/mookie.glb#Idle",
+    "walk": "assets/models/characters/npc/mookie.glb#Walk",
+    "run": "assets/models/characters/npc/mookie.glb#Run"
+   },
+   "testInputOnly": "Test input only, never a reference, benchmark or baseline."
+  }
+ },
+ "assetHash": "sha256:63986a35843320da44507c3a0564702da96aafdf621c665e5260cd21fa4282ae",
+ "derivedHash": "sha256:267d0d3f4ef52ba96340e3651e997d0de3179d9ecde2efe0519e9e3d0cb21b10",
+ "toolkitVersion": "0.1.0",
+ "profiles": [
+  "bh-humanoid-v1",
+  "bh-humanoid-v1-m2"
+ ],
+ "createdAt": "2026-12-16T18:51:35.483Z",
+ "classification": {
+  "class": "mappable",
+  "family": "hood-hero-humanoid-v1",
+  "familyLabel": "Hood Hero humanoid_v1 (an input rig like any other; no special status)",
+  "missingRequired": [],
+  "tiers": {
+   "fingers": "complete",
+   "twist": "complete",
+   "volumeHelpers": "complete",
+   "toes": "complete",
+   "face": "absent",
+   "auxiliary": "complete"
+  },
+  "unmappedJoints": [
+   "neck_02"
+  ]
+ },
+ "inspect": {
+  "source": {
+   "hash": "sha256:63986a35843320da44507c3a0564702da96aafdf621c665e5260cd21fa4282ae",
+   "standingHeightM": 1.8219302921921614,
+   "boundsY": {
+    "min": -0.006017202479494789,
+    "max": 1.8159130897126665
+   },
+   "lowestFootVertex": {
+    "restY": -0.006017202479494789,
+    "idleY": -0.0034507183771061733
+   },
+   "facing": {
+    "yawDeg": 2.623670598813671e-7,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": -5.4120407738667e-9,
+    "z": 0.011768713147616284,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.43361743909273986,
+    "calf": 0.4474081588974529,
+    "upperArm": 0.2598287648218349,
+    "forearm": 0.27027262144167435,
+    "shoulderWidth": 0.37817314014580045,
+    "hipWidth": 0.22324737906456082
+   },
+   "segmentRatios": {
+    "thigh": 0.23799891848277457,
+    "calf": 0.24556820906640053,
+    "upperArm": 0.14261180350056468,
+    "forearm": 0.14834410657746963,
+    "shoulderWidth": 0.20756729374688612,
+    "hipWidth": 0.12253343611513685
+   },
+   "meshes": [
+    {
+     "name": "mookie_Body",
+     "class": "body",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1060,
+     "triangles": 1530,
+     "material": "mookie_Skin",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_CargoPants",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1712,
+     "triangles": 2846,
+     "material": "mookie_cargo-pants-v1_Cargo twill",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_Chain",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1846,
+     "triangles": 3692,
+     "material": "MC_Silver",
+     "morphTargets": 0
+    },
+    {
+     "name": "Mesh_0001",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 11817,
+     "triangles": 8945,
+     "material": "mookie_HeadSkin",
+     "morphTargets": 0
+    },
+    {
+     "name": "Mesh_0001_1",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 7648,
+     "triangles": 6974,
+     "material": "mookie_HeadHair",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_Shoe_L",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1280,
+     "triangles": 970,
+     "material": "mookie_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_Shoe_R",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1273,
+     "triangles": 970,
+     "material": "mookie_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_WD_HoodiePullover",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 2454,
+     "triangles": 4059,
+     "material": "mookie_hoodie-pullover-v1_WD_HoodiePullover.001",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 29986,
+    "total": 29986
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "mookie_Skin",
+     "drawn": true,
+     "baseColor": false,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": []
+    },
+    {
+     "index": 1,
+     "name": "mookie_cargo-pants-v1_Cargo twill",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 1,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 2,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 0,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "MC_Silver",
+     "drawn": true,
+     "baseColor": false,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": []
+    },
+    {
+     "index": 3,
+     "name": "mookie_HeadSkin",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 4,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 3,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "name": "mookie_HeadHair",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 6,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 5,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "name": "mookie_sneaker-low-v1_MC_Sneaker",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 8,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 7,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "name": "mookie_hoodie-pullover-v1_WD_HoodiePullover.001",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 10,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 11,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 9,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    }
+   ],
+   "bones": 82,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "Idle",
+      "duration": 8
+     },
+     {
+      "name": "Run",
+      "duration": 0.7
+     },
+     {
+      "name": "Walk",
+      "duration": 1.033
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "mookie.glb#Idle",
+      "found": true,
+      "duration": 8,
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "mookie.glb#Walk",
+      "found": true,
+      "duration": 1.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "mookie.glb#Run",
+      "found": true,
+      "duration": 0.7,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "root": "root",
+    "pelvis": "pelvis",
+    "neck": "neck_01",
+    "head": "head",
+    "clavicle.l": "clavicle_l",
+    "upperArm.l": "upperarm_l",
+    "forearm.l": "lowerarm_l",
+    "hand.l": "hand_l",
+    "thigh.l": "thigh_l",
+    "calf.l": "calf_l",
+    "foot.l": "foot_l",
+    "toes.l": "ball_l",
+    "upperArmTwist.l": "upperarm_twist_l",
+    "forearmTwist.l": "lowerarm_twist_l",
+    "thighTwist.l": "thigh_twist_l",
+    "calfTwist.l": "calf_twist_l",
+    "thumb01.l": "thumb_01_l",
+    "thumb02.l": "thumb_02_l",
+    "thumb03.l": "thumb_03_l",
+    "index01.l": "index_01_l",
+    "index02.l": "index_02_l",
+    "index03.l": "index_03_l",
+    "middle01.l": "middle_01_l",
+    "middle02.l": "middle_02_l",
+    "middle03.l": "middle_03_l",
+    "ring01.l": "ring_01_l",
+    "ring02.l": "ring_02_l",
+    "ring03.l": "ring_03_l",
+    "little01.l": "pinky_01_l",
+    "little02.l": "pinky_02_l",
+    "little03.l": "pinky_03_l",
+    "clavicle.r": "clavicle_r",
+    "upperArm.r": "upperarm_r",
+    "forearm.r": "lowerarm_r",
+    "hand.r": "hand_r",
+    "thigh.r": "thigh_r",
+    "calf.r": "calf_r",
+    "foot.r": "foot_r",
+    "toes.r": "ball_r",
+    "upperArmTwist.r": "upperarm_twist_r",
+    "forearmTwist.r": "lowerarm_twist_r",
+    "thighTwist.r": "thigh_twist_r",
+    "calfTwist.r": "calf_twist_r",
+    "thumb01.r": "thumb_01_r",
+    "thumb02.r": "thumb_02_r",
+    "thumb03.r": "thumb_03_r",
+    "index01.r": "index_01_r",
+    "index02.r": "index_02_r",
+    "index03.r": "index_03_r",
+    "middle01.r": "middle_01_r",
+    "middle02.r": "middle_02_r",
+    "middle03.r": "middle_03_r",
+    "ring01.r": "ring_01_r",
+    "ring02.r": "ring_02_r",
+    "ring03.r": "ring_03_r",
+    "little01.r": "pinky_01_r",
+    "little02.r": "pinky_02_r",
+    "little03.r": "pinky_03_r",
+    "spine": "spine_03"
+   }
+  },
+  "derived": {
+   "hash": "sha256:267d0d3f4ef52ba96340e3651e997d0de3179d9ecde2efe0519e9e3d0cb21b10",
+   "standingHeightM": 1.8159999999999996,
+   "boundsY": {
+    "min": 1.8214596497756474e-17,
+    "max": 1.8159999999999996
+   },
+   "lowestFootVertex": {
+    "restY": 1.8214596497756474e-17,
+    "idleY": 0.0025581303246950318
+   },
+   "facing": {
+    "yawDeg": 0,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": 0,
+    "z": -4.336808689942018e-18,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.4322060359647187,
+    "calf": 0.4459518676645834,
+    "upperArm": 0.2589830351570255,
+    "forearm": 0.26939289754468476,
+    "shoulderWidth": 0.3769422054443451,
+    "hipWidth": 0.22252071998508854
+   },
+   "segmentRatios": {
+    "thigh": 0.23799891848277466,
+    "calf": 0.2455682090664006,
+    "upperArm": 0.1426118035005647,
+    "forearm": 0.1483441065774696,
+    "shoulderWidth": 0.2075672937468861,
+    "hipWidth": 0.1225334361151369
+   },
+   "meshes": [
+    {
+     "name": "mookie_Body",
+     "class": "body",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1060,
+     "triangles": 1530,
+     "material": "mookie_Skin",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_CargoPants",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1712,
+     "triangles": 2846,
+     "material": "mookie_cargo-pants-v1_Cargo twill",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_Chain",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1846,
+     "triangles": 3692,
+     "material": "MC_Silver",
+     "morphTargets": 0
+    },
+    {
+     "name": "Mesh_0001",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 11817,
+     "triangles": 8945,
+     "material": "mookie_HeadSkin",
+     "morphTargets": 0
+    },
+    {
+     "name": "Mesh_0001_1",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 7648,
+     "triangles": 6974,
+     "material": "mookie_HeadHair",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_Shoe_L",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1280,
+     "triangles": 970,
+     "material": "mookie_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_Shoe_R",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1273,
+     "triangles": 970,
+     "material": "mookie_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "mookie_WD_HoodiePullover",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 2454,
+     "triangles": 4059,
+     "material": "mookie_hoodie-pullover-v1_WD_HoodiePullover.001",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 29986,
+    "total": 29986
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "mookie_Skin",
+     "drawn": true,
+     "baseColor": false,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": []
+    },
+    {
+     "index": 1,
+     "name": "mookie_cargo-pants-v1_Cargo twill",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 1,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 2,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 0,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "MC_Silver",
+     "drawn": true,
+     "baseColor": false,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": []
+    },
+    {
+     "index": 3,
+     "name": "mookie_HeadSkin",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 4,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 3,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "name": "mookie_HeadHair",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 6,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 5,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "name": "mookie_sneaker-low-v1_MC_Sneaker",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 8,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 7,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "name": "mookie_hoodie-pullover-v1_WD_HoodiePullover.001",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 10,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 11,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 9,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    }
+   ],
+   "bones": 82,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "Idle",
+      "duration": 8
+     },
+     {
+      "name": "Run",
+      "duration": 0.7
+     },
+     {
+      "name": "Walk",
+      "duration": 1.033
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "mookie.glb#Idle",
+      "found": true,
+      "duration": 8,
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "mookie.glb#Walk",
+      "found": true,
+      "duration": 1.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "mookie.glb#Run",
+      "found": true,
+      "duration": 0.7,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "root": "root",
+    "pelvis": "pelvis",
+    "neck": "neck_01",
+    "head": "head",
+    "clavicle.l": "clavicle_l",
+    "upperArm.l": "upperarm_l",
+    "forearm.l": "lowerarm_l",
+    "hand.l": "hand_l",
+    "thigh.l": "thigh_l",
+    "calf.l": "calf_l",
+    "foot.l": "foot_l",
+    "toes.l": "ball_l",
+    "upperArmTwist.l": "upperarm_twist_l",
+    "forearmTwist.l": "lowerarm_twist_l",
+    "thighTwist.l": "thigh_twist_l",
+    "calfTwist.l": "calf_twist_l",
+    "thumb01.l": "thumb_01_l",
+    "thumb02.l": "thumb_02_l",
+    "thumb03.l": "thumb_03_l",
+    "index01.l": "index_01_l",
+    "index02.l": "index_02_l",
+    "index03.l": "index_03_l",
+    "middle01.l": "middle_01_l",
+    "middle02.l": "middle_02_l",
+    "middle03.l": "middle_03_l",
+    "ring01.l": "ring_01_l",
+    "ring02.l": "ring_02_l",
+    "ring03.l": "ring_03_l",
+    "little01.l": "pinky_01_l",
+    "little02.l": "pinky_02_l",
+    "little03.l": "pinky_03_l",
+    "clavicle.r": "clavicle_r",
+    "upperArm.r": "upperarm_r",
+    "forearm.r": "lowerarm_r",
+    "hand.r": "hand_r",
+    "thigh.r": "thigh_r",
+    "calf.r": "calf_r",
+    "foot.r": "foot_r",
+    "toes.r": "ball_r",
+    "upperArmTwist.r": "upperarm_twist_r",
+    "forearmTwist.r": "lowerarm_twist_r",
+    "thighTwist.r": "thigh_twist_r",
+    "calfTwist.r": "calf_twist_r",
+    "thumb01.r": "thumb_01_r",
+    "thumb02.r": "thumb_02_r",
+    "thumb03.r": "thumb_03_r",
+    "index01.r": "index_01_r",
+    "index02.r": "index_02_r",
+    "index03.r": "index_03_r",
+    "middle01.r": "middle_01_r",
+    "middle02.r": "middle_02_r",
+    "middle03.r": "middle_03_r",
+    "ring01.r": "ring_01_r",
+    "ring02.r": "ring_02_r",
+    "ring03.r": "ring_03_r",
+    "little01.r": "pinky_01_r",
+    "little02.r": "pinky_02_r",
+    "little03.r": "pinky_03_r",
+    "spine": "spine_03"
+   }
+  }
+ },
+ "calibration": {
+  "sidecar": "sidecar.json",
+  "stack": [
+   {
+    "op": "scale",
+    "value": 0.9967450498970375,
+    "reason": "standing height 1.8219 m → target 1.816 m"
+   },
+   {
+    "op": "yaw",
+    "degrees": -2.623670598813671e-7,
+    "reason": "faces 0° from +Z (hip line)"
+   },
+   {
+    "op": "pivot",
+    "x": 5.448140383279565e-9,
+    "z": -0.01173040657354468,
+    "reason": "ankle midpoint to the origin"
+   },
+   {
+    "op": "groundOffset",
+    "y": 0.005997616785664331,
+    "reason": "lowest foot vertex at rest to y = 0"
+   },
+   {
+    "op": "materialOverrides",
+    "entries": []
+   },
+   {
+    "op": "optimizationProfile",
+    "id": null
+   }
+  ],
+  "held": {
+   "heightErrRel": 2.4454251643725913e-16,
+   "groundErrM": 1.8214596497756474e-17,
+   "yawErrDeg": 0,
+   "pivotErrM": 4.336808689942018e-18
+  }
+ },
+ "checks": [
+  {
+   "code": "RIG_REQUIRED_ROLES",
+   "tier": 1,
+   "title": "Every required humanoid role maps to a joint",
+   "value": 0,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json roles.required"
+   },
+   "pass": true,
+   "note": "mappable via Hood Hero humanoid_v1 (an input rig like any other; no special status)"
+  },
+  {
+   "code": "RIG_HIERARCHY",
+   "tier": 1,
+   "title": "Roles nest as the specification requires",
+   "value": 0,
+   "unit": "violations",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json hierarchy.descendsFrom"
+   },
+   "pass": true
+  },
+  {
+   "code": "RIG_REST_POSE",
+   "tier": 2,
+   "title": "Bind pose is a T- or A-pose with straight legs and upright spine",
+   "value": "leg.l 5.9°, upperArm.l 41.3°, leg.r 5.9°, upperArm.r 41.3°, spine 7.7°",
+   "unit": "degrees",
+   "limit": {
+    "legFromVerticalDegMax": 15,
+    "upperArmAbductionDeg": [
+     30,
+     100
+    ],
+    "spineFromVerticalDegMax": 20
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json restPose.limits (each limit there is provisional)"
+   },
+   "pass": true
+  },
+  {
+   "code": "SKIN_MAX_INFLUENCES",
+   "tier": 1,
+   "title": "At most four joint influences per vertex",
+   "value": 4,
+   "unit": "influences",
+   "limit": {
+    "max": 4
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json skinning.maxInfluences; glTF 2.0 §3.7.3.3"
+   },
+   "pass": true
+  },
+  {
+   "code": "SKIN_UNWEIGHTED",
+   "tier": 1,
+   "title": "No vertex without skin weight",
+   "value": 0,
+   "unit": "vertices",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.3.3: a skinned vertex's weights are expected to sum to 1; a vertex whose raw weights sum below 0.5 does not follow its skeleton"
+   },
+   "pass": true,
+   "note": "29090 skinned vertices read (raw weights, before three.js normalises them)"
+  },
+  {
+   "code": "SKIN_WEIGHT_SUM",
+   "tier": 2,
+   "title": "Raw weight sums equal 1",
+   "value": 0,
+   "unit": "vertices off by more than 0.01",
+   "limit": {
+    "max": 0,
+    "tolerance": 0.01
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "glTF 2.0 §3.7.3.3 asks for sums of 1 without a number; 0.01 is about 2.5 steps of 8-bit quantised weights"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_MISSING",
+   "tier": 1,
+   "title": "Every drawn primitive carries vertex normals",
+   "value": 0,
+   "unit": "primitives",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.2.1: without NORMAL a client must generate flat normals; three.js 0.170 does not, so the surface shades black"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_INVERTED",
+   "tier": 1,
+   "title": "No vertex normal opposes the faces around it",
+   "value": 244,
+   "unit": "vertices",
+   "limit": {
+    "max": 0,
+    "dotBelow": -0.5
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A vertex normal more than 120° from the area-weighted normal of its own faces shades dark under any light. Count limit 0; the 120° cut-off is provisional and only clear defects pass it"
+   },
+   "pass": false,
+   "region": [
+    "head ×130",
+    "clavicle.l ×48",
+    "neck ×37",
+    "clavicle.r ×16",
+    "foot.l ×4",
+    "pelvis ×3",
+    "toes.l ×2",
+    "toes.r ×2"
+   ],
+   "vertexSet": {
+    "mesh": "mookie_CargoPants, mookie_Chain, Mesh_0001, Mesh_0001_1, mookie_Shoe_L, mookie_Shoe_R",
+    "count": 244,
+    "evidenceKey": "NORMALS_INVERTED"
+   },
+   "evidence": "evidence/NORMALS_INVERTED.json",
+   "note": "vertex normal vs the area-weighted normal of its own faces, bind pose; zero-length normals count as inverted"
+  },
+  {
+   "code": "MAT_MISSING_NORMAL_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their normal map",
+   "value": 0,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": true,
+   "note": "5 textured materials drawn"
+  },
+  {
+   "code": "MAT_MISSING_ROUGHNESS_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their roughness/metallic map",
+   "value": 3,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": false,
+   "region": [
+    "mookie_HeadSkin",
+    "mookie_HeadHair",
+    "mookie_sneaker-low-v1_MC_Sneaker"
+   ],
+   "note": "5 textured materials drawn"
+  },
+  {
+   "code": "MAT_UNTEXTURED",
+   "tier": 2,
+   "title": "Drawn materials have a base colour map",
+   "value": 2,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Flat-colour materials are legitimate for some parts (metal trim); reported so a reviewer confirms each is intended"
+   },
+   "pass": false,
+   "region": [
+    "mookie_Skin",
+    "MC_Silver"
+   ]
+  },
+  {
+   "code": "CLIP_MISSING",
+   "tier": 1,
+   "title": "Every required clip role is present",
+   "value": 0,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.roles"
+   },
+   "pass": true
+  },
+  {
+   "code": "CLIP_TRACKS_UNBOUND",
+   "tier": 2,
+   "title": "Every clip track finds its joint by name",
+   "value": 0,
+   "unit": "tracks",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A track with no target does nothing; reported so the cause (renamed bone, foreign clip) is fixed"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "idle",
+   "value": 19.28413,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 20
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.l at 2.93 s"
+   ]
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "walk",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "walk",
+   "value": -0.00854,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: ankle -0.9 cm, toe -0.8 cm above idle contact at its lowest"
+   ]
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "walk",
+   "value": 0.01011,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.r"
+   ]
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "walk",
+   "value": 0.02017,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": true,
+   "region": [
+    "foot.r: slides 0.03 m/s against 1.50 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "walk",
+   "value": 0.04175,
+   "unit": "m",
+   "limit": {
+    "max": 0.062,
+    "scaledFrom": 0.06,
+    "statureM": 1.816
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "walk",
+   "value": 11.27006,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.l at 0.30 s"
+   ]
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "run",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "run",
+   "value": -0.00816,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: ankle -0.8 cm, toe -0.7 cm above idle contact at its lowest"
+   ]
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "run",
+   "value": 0.01284,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.r"
+   ]
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "run",
+   "value": 0.05901,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: slides 0.24 m/s against 4.13 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "run",
+   "value": 0.05427,
+   "unit": "m",
+   "limit": {
+    "max": 0.104,
+    "scaledFrom": 0.1,
+    "statureM": 1.816
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "run",
+   "value": 9.71828,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.r at 0.33 s"
+   ]
+  },
+  {
+   "code": "IDLE_FLOOR_CONTACT",
+   "tier": 1,
+   "title": "Lowest foot vertex stays on the floor during idle",
+   "value": 0.00256,
+   "unit": "m from floor (worst frame)",
+   "limit": {
+    "maxAbs": 0.015
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Calibration grounds the bind pose; idle should keep the soles on the floor within 1.5 cm. No known-good clip measured yet"
+   },
+   "pass": true,
+   "note": "floats above the floor"
+  },
+  {
+   "code": "IDLE_HANDS_IN_THIGHS",
+   "tier": 1,
+   "title": "Hands stay clear of the thighs at idle",
+   "value": 101,
+   "unit": "hand vertices inside the thigh",
+   "limit": {
+    "max": 0,
+    "depthM": 0.005
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Any hand vertex more than 5 mm behind the nearest thigh surface point (outward normal from face winding, carried in the thigh joint's frame) is intersection; 5 mm absorbs vertex spacing on the thigh"
+   },
+   "pass": false,
+   "region": [
+    "mookie_Body (hand.r): 101 vertices, up to 3.6 cm deep at 1.20 s"
+   ],
+   "vertexSet": {
+    "mesh": "mookie_Body (hand.r)",
+    "count": 101,
+    "evidenceKey": "IDLE_HANDS_IN_THIGHS"
+   },
+   "evidence": "evidence/IDLE_HANDS_IN_THIGHS.json"
+  },
+  {
+   "code": "CALIBRATION_HELD",
+   "tier": 1,
+   "title": "Calibration holds on the derived copy",
+   "value": "height 0.0000%, ground 0.000 mm, yaw 0.000°, pivot 0.000 mm",
+   "unit": "error",
+   "limit": {
+    "heightRel": 0.001,
+    "groundM": 0.001,
+    "yawDeg": 0.5,
+    "pivotM": 0.001
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Float32 precision of glTF transforms is far below these; they only catch a calibration that did not apply"
+   },
+   "pass": true
+  },
+  {
+   "code": "PROPORTION_SEGMENTS",
+   "tier": 2,
+   "title": "Segment lengths within the human range",
+   "value": -0.23327,
+   "unit": "fraction of stature",
+   "limit": {
+    "tolerance": 0.2,
+    "fractions": {
+     "thigh": 0.245,
+     "calf": 0.246,
+     "upperArm": 0.186,
+     "forearm": 0.146
+    }
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "Drillis & Contini (1966), as tabulated in D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., fig. 4.1 (segment length as a fraction of stature)",
+    "reason": "Joint-centre limb segment lengths only (thigh: hip to knee, calf: knee to ankle, upper arm: shoulder to elbow, forearm: elbow to wrist). Shoulder and hip breadths are omitted: the reference gives body breadth, not joint-centre separation. The ±20% band is provisional: stylised bodies vary; this is a warning, never a gate"
+   },
+   "pass": false,
+   "region": [
+    "upperArm 14.3% of stature (reference 18.6%, -23%)"
+   ],
+   "note": "value: worst relative deviation from the reference fraction"
+  }
+ ],
+ "summary": {
+  "tier1": {
+   "passed": 13,
+   "failed": 3,
+   "notMeasured": 0
+  },
+  "tier2": {
+   "passed": 12,
+   "failed": 2,
+   "notMeasured": 0
+  },
+  "gatePassed": false
+ },
+ "status": null
+}

@@ -1,0 +1,325 @@
+{
+ "format": "bh-asset-battery",
+ "version": 1,
+ "id": "bh-humanoid-v1-m2",
+ "profile": "bh-humanoid-v1",
+ "describes": "Checks the M2 gate runs on a humanoid. Tier 1 blocks the gate; tier 2 is reported. Limits may be tightened freely and loosened only with evidence.",
+ "checks": [
+  {
+   "code": "RIG_REQUIRED_ROLES",
+   "tier": 1,
+   "title": "Every required humanoid role maps to a joint",
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json roles.required"
+   }
+  },
+  {
+   "code": "RIG_HIERARCHY",
+   "tier": 1,
+   "title": "Roles nest as the specification requires",
+   "unit": "violations",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json hierarchy.descendsFrom"
+   }
+  },
+  {
+   "code": "RIG_REST_POSE",
+   "tier": 2,
+   "title": "Bind pose is a T- or A-pose with straight legs and upright spine",
+   "unit": "degrees",
+   "limit": {
+    "spec": "restPose.limits"
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json restPose.limits (each limit there is provisional)"
+   }
+  },
+  {
+   "code": "SKIN_MAX_INFLUENCES",
+   "tier": 1,
+   "title": "At most four joint influences per vertex",
+   "unit": "influences",
+   "limit": {
+    "max": 4
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json skinning.maxInfluences; glTF 2.0 \u00a73.7.3.3"
+   }
+  },
+  {
+   "code": "SKIN_UNWEIGHTED",
+   "tier": 1,
+   "title": "No vertex without skin weight",
+   "unit": "vertices",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 \u00a73.7.3.3: a skinned vertex's weights are expected to sum to 1; a vertex whose raw weights sum below 0.5 does not follow its skeleton"
+   }
+  },
+  {
+   "code": "SKIN_WEIGHT_SUM",
+   "tier": 2,
+   "title": "Raw weight sums equal 1",
+   "unit": "vertices off by more than 0.01",
+   "limit": {
+    "max": 0,
+    "tolerance": 0.01
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "glTF 2.0 \u00a73.7.3.3 asks for sums of 1 without a number; 0.01 is about 2.5 steps of 8-bit quantised weights"
+   }
+  },
+  {
+   "code": "NORMALS_MISSING",
+   "tier": 1,
+   "title": "Every drawn primitive carries vertex normals",
+   "unit": "primitives",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 \u00a73.7.2.1: without NORMAL a client must generate flat normals; three.js 0.170 does not, so the surface shades black"
+   }
+  },
+  {
+   "code": "NORMALS_INVERTED",
+   "tier": 1,
+   "title": "No vertex normal opposes the faces around it",
+   "unit": "vertices",
+   "limit": {
+    "max": 0,
+    "dotBelow": -0.5
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A vertex normal more than 120\u00b0 from the area-weighted normal of its own faces shades dark under any light. Count limit 0; the 120\u00b0 cut-off is provisional and only clear defects pass it"
+   }
+  },
+  {
+   "code": "MAT_MISSING_NORMAL_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their normal map",
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0\u2013M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   }
+  },
+  {
+   "code": "MAT_MISSING_ROUGHNESS_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their roughness/metallic map",
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0\u2013M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   }
+  },
+  {
+   "code": "MAT_UNTEXTURED",
+   "tier": 2,
+   "title": "Drawn materials have a base colour map",
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Flat-colour materials are legitimate for some parts (metal trim); reported so a reviewer confirms each is intended"
+   }
+  },
+  {
+   "code": "CLIP_MISSING",
+   "tier": 1,
+   "title": "Every required clip role is present",
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.roles"
+   }
+  },
+  {
+   "code": "CLIP_TRACKS_UNBOUND",
+   "tier": 2,
+   "title": "Every clip track finds its joint by name",
+   "unit": "tracks",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A track with no target does nothing; reported so the cause (renamed bone, foreign clip) is fixed"
+   }
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   }
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   }
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   }
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   }
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "unit": "m",
+   "limit": {
+    "walk": 0.06,
+    "run": 0.1,
+    "perStatureM": 1.75
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6\u201310 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   }
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "idle": 20,
+    "locomotion": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   }
+  },
+  {
+   "code": "IDLE_HANDS_IN_THIGHS",
+   "tier": 1,
+   "title": "Hands stay clear of the thighs at idle",
+   "unit": "hand vertices inside the thigh",
+   "limit": {
+    "max": 0,
+    "depthM": 0.005
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Any hand vertex more than 5 mm behind the nearest thigh surface point (outward normal from face winding, carried in the thigh joint's frame) is intersection; 5 mm absorbs vertex spacing on the thigh"
+   }
+  },
+  {
+   "code": "IDLE_FLOOR_CONTACT",
+   "tier": 1,
+   "title": "Lowest foot vertex stays on the floor during idle",
+   "unit": "m from floor (worst frame)",
+   "limit": {
+    "maxAbs": 0.015
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Calibration grounds the bind pose; idle should keep the soles on the floor within 1.5 cm. No known-good clip measured yet"
+   }
+  },
+  {
+   "code": "CALIBRATION_HELD",
+   "tier": 1,
+   "title": "Calibration holds on the derived copy",
+   "unit": "error",
+   "limit": {
+    "heightRel": 0.001,
+    "groundM": 0.001,
+    "yawDeg": 0.5,
+    "pivotM": 0.001
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Float32 precision of glTF transforms is far below these; they only catch a calibration that did not apply"
+   }
+  },
+  {
+   "code": "PROPORTION_SEGMENTS",
+   "tier": 2,
+   "title": "Segment lengths within the human range",
+   "unit": "fraction of stature",
+   "limit": {
+    "tolerance": 0.2,
+    "fractions": {
+     "thigh": 0.245,
+     "calf": 0.246,
+     "upperArm": 0.186,
+     "forearm": 0.146
+    }
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "Drillis & Contini (1966), as tabulated in D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., fig. 4.1 (segment length as a fraction of stature)",
+    "reason": "Joint-centre limb segment lengths only (thigh: hip to knee, calf: knee to ankle, upper arm: shoulder to elbow, forearm: elbow to wrist). Shoulder and hip breadths are omitted: the reference gives body breadth, not joint-centre separation. The \u00b120% band is provisional: stylised bodies vary; this is a warning, never a gate"
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "format": "bh-asset-regression-cases",
+ "version": 1,
+ "source": "BH-Asset-Toolkit M0–M2 brief, section Corpus (owner-approved scope, 2026-12-14)",
+ "rule": "Every subject is a test input only, never a reference, benchmark or baseline. A subject passing a check proves nothing about quality.",
+ "cases": [
+  { "subject": "mr-lewis", "knownFaults": ["Black patches at the inner legs and underarms", "Irregular puffer materials and hems", "Lost normal and roughness information"],
+    "expectCodes": ["NORMALS_INVERTED", "MAT_MISSING_NORMAL_MAP", "MAT_MISSING_ROUGHNESS_MAP"],
+    "notMeasurableInM2": ["Irregular puffer materials and hems (needs the render harness and review page, later milestones)"] },
+  { "subject": "mc", "knownFaults": ["Rejected protagonist iteration: proportions, posture and movement, clothing integration, deformation"], "expectCodes": [],
+    "notMeasurableInM2": ["clothing integration and deformation (stress tests are a later milestone)"] },
+  { "subject": "mc-dec5", "knownFaults": ["Rejected protagonist iteration: proportions, posture and movement, clothing integration, deformation"], "expectCodes": [],
+    "notMeasurableInM2": ["clothing integration and deformation (stress tests are a later milestone)"] },
+  { "subject": "round5", "knownFaults": ["Rejected protagonist iteration: proportions, posture and movement, clothing integration, deformation"], "expectCodes": [],
+    "notMeasurableInM2": ["clothing integration and deformation (stress tests are a later milestone)"] }
+ ]
+}

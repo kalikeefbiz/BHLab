@@ -5,6 +5,7 @@
 | `npm run build` | Strict TypeScript and the production build | CI, every push |
 | `npm test` | Unit contracts: manifests, registered projects, lab registry, showcase gate, the eleven-test suite, gate and report, the parity comparator | CI, every push |
 | `npm run test:e2e` | Browser regression on desktop (1440×900) and iPhone 13: studio home, showcase separation, Character Lab load / self-check / all eleven tests / verdict persistence / report, missing-clip and no-finger reporting, verdict carry-over from Hood Hero, the error state, phone and desktop layouts, keyboard, and parity with Hood Hero's baseline for one subject of every rig family | CI, every push |
+| `cd toolkit && npm ci && npm test` | Asset Production Toolkit: schemas, humanoid specification, ledger and limit sources, seeded defect fixtures, calibration, gate and CLI, and the import boundary (toolkit/ imports nothing from BH Lab) | CI job `toolkit`, every push |
 | `npm run parity` | All 24 Hood Hero subjects against Hood Hero's committed baseline, readout for readout | On demand; after any manifest re-export or suite change |
 
 WebGL runs on SwiftShader in headless Chromium. Specs that need it are tagged `@gl`. Set `BH_WEBKIT=1` to also

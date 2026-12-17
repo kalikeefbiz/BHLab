@@ -1,0 +1,1548 @@
+{
+ "format": "bh-asset-report",
+ "version": 1,
+ "subject": {
+  "id": "quanny",
+  "label": "Quanny",
+  "provenance": {
+   "manifest": "hood-hero (kalikeefbiz/Hood-Hero-Lab@a10b104657d14b89d42610e90de5eb38a881e7f2)",
+   "model": "https://raw.githubusercontent.com/kalikeefbiz/Hood-Hero-Lab/a10b104657d14b89d42610e90de5eb38a881e7f2/public/assets/models/characters/npc/quanny.glb",
+   "clips": {
+    "idle": "assets/models/characters/npc/quanny.glb#Idle",
+    "walk": "assets/models/characters/npc/quanny.glb#Walk",
+    "run": "assets/models/characters/npc/quanny.glb#Run"
+   },
+   "testInputOnly": "Test input only, never a reference, benchmark or baseline."
+  }
+ },
+ "assetHash": "sha256:2934adef145a5bc4b6211be299dca0468f585517b0d1648af5175390158c84b7",
+ "derivedHash": "sha256:66a59aafee6a70e19335d1b379fe1a942735587bab9dd95b0590e266073e332e",
+ "toolkitVersion": "0.1.0",
+ "profiles": [
+  "bh-humanoid-v1",
+  "bh-humanoid-v1-m2"
+ ],
+ "createdAt": "2026-12-16T18:51:33.515Z",
+ "classification": {
+  "class": "mappable",
+  "family": "hood-hero-humanoid-v1",
+  "familyLabel": "Hood Hero humanoid_v1 (an input rig like any other; no special status)",
+  "missingRequired": [],
+  "tiers": {
+   "fingers": "complete",
+   "twist": "complete",
+   "volumeHelpers": "complete",
+   "toes": "complete",
+   "face": "absent",
+   "auxiliary": "complete"
+  },
+  "unmappedJoints": [
+   "neck_02"
+  ]
+ },
+ "inspect": {
+  "source": {
+   "hash": "sha256:2934adef145a5bc4b6211be299dca0468f585517b0d1648af5175390158c84b7",
+   "standingHeightM": 1.929905383211731,
+   "boundsY": {
+    "min": -0.004444821153398495,
+    "max": 1.9254605620583325
+   },
+   "lowestFootVertex": {
+    "restY": -0.004444821153398495,
+    "idleY": 0.0009110554705968736
+   },
+   "facing": {
+    "yawDeg": 3.356092684843145e-8,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": 8.737273307635185e-9,
+    "z": 0.008458463282409217,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.49210954830050346,
+    "calf": 0.46259250404422503,
+    "upperArm": 0.28262613568210493,
+    "forearm": 0.2793862300356034,
+    "shoulderWidth": 0.38687357908378817,
+    "hipWidth": 0.22811591625213704
+   },
+   "segmentRatios": {
+    "thigh": 0.25499154133739926,
+    "calf": 0.23969698621928437,
+    "upperArm": 0.14644559165473753,
+    "forearm": 0.14476680176447376,
+    "shoulderWidth": 0.20046245916986702,
+    "hipWidth": 0.11820056995359461
+   },
+   "meshes": [
+    {
+     "name": "quanny_BaggyJeans",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 3950,
+     "triangles": 7051,
+     "material": "quanny_jeans-baggy-v1_Washed indigo denim",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_Body",
+     "class": "body",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 3762,
+     "triangles": 6729,
+     "material": "quanny_SkinTattoo",
+     "morphTargets": 0
+    },
+    {
+     "name": "Quanny001",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 4421,
+     "triangles": 4055,
+     "material": "quanny_HeadSkin",
+     "morphTargets": 0
+    },
+    {
+     "name": "Quanny001_1",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 4592,
+     "triangles": 4539,
+     "material": "quanny_HeadHair",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_LeatherBelt",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1492,
+     "triangles": 498,
+     "material": "Belt leather and pewter",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_PlaidBoxers",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 452,
+     "triangles": 568,
+     "material": "Royal blue plaid cotton",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_Shoe_L",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 2849,
+     "triangles": 2410,
+     "material": "quanny_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_Shoe_R",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 2843,
+     "triangles": 2410,
+     "material": "quanny_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_WD_Bandana_Pocket",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 419,
+     "triangles": 834,
+     "material": "quanny_bandana-pocket-v1_WD_bandana-pocket-v1_Paisley",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 29094,
+    "total": 29094
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "quanny_jeans-baggy-v1_Washed indigo denim",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 1,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 2,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 0,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "name": "quanny_SkinTattoo",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 3,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "quanny_HeadSkin",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 5,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 4,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "name": "quanny_HeadHair",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 7,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 6,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "name": "Belt leather and pewter",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 8,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 9,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "name": "Royal blue plaid cotton",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 10,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "name": "quanny_sneaker-low-v1_MC_Sneaker",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 12,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 11,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "name": "quanny_bandana-pocket-v1_WD_bandana-pocket-v1_Paisley",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 14,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 13,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    }
+   ],
+   "bones": 82,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "Idle",
+      "duration": 8
+     },
+     {
+      "name": "Run",
+      "duration": 0.7
+     },
+     {
+      "name": "Walk",
+      "duration": 1.033
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "quanny.glb#Idle",
+      "found": true,
+      "duration": 8,
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "quanny.glb#Walk",
+      "found": true,
+      "duration": 1.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "quanny.glb#Run",
+      "found": true,
+      "duration": 0.7,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "root": "root",
+    "pelvis": "pelvis",
+    "neck": "neck_01",
+    "head": "head",
+    "clavicle.l": "clavicle_l",
+    "upperArm.l": "upperarm_l",
+    "forearm.l": "lowerarm_l",
+    "hand.l": "hand_l",
+    "thigh.l": "thigh_l",
+    "calf.l": "calf_l",
+    "foot.l": "foot_l",
+    "toes.l": "ball_l",
+    "upperArmTwist.l": "upperarm_twist_l",
+    "forearmTwist.l": "lowerarm_twist_l",
+    "thighTwist.l": "thigh_twist_l",
+    "calfTwist.l": "calf_twist_l",
+    "thumb01.l": "thumb_01_l",
+    "thumb02.l": "thumb_02_l",
+    "thumb03.l": "thumb_03_l",
+    "index01.l": "index_01_l",
+    "index02.l": "index_02_l",
+    "index03.l": "index_03_l",
+    "middle01.l": "middle_01_l",
+    "middle02.l": "middle_02_l",
+    "middle03.l": "middle_03_l",
+    "ring01.l": "ring_01_l",
+    "ring02.l": "ring_02_l",
+    "ring03.l": "ring_03_l",
+    "little01.l": "pinky_01_l",
+    "little02.l": "pinky_02_l",
+    "little03.l": "pinky_03_l",
+    "clavicle.r": "clavicle_r",
+    "upperArm.r": "upperarm_r",
+    "forearm.r": "lowerarm_r",
+    "hand.r": "hand_r",
+    "thigh.r": "thigh_r",
+    "calf.r": "calf_r",
+    "foot.r": "foot_r",
+    "toes.r": "ball_r",
+    "upperArmTwist.r": "upperarm_twist_r",
+    "forearmTwist.r": "lowerarm_twist_r",
+    "thighTwist.r": "thigh_twist_r",
+    "calfTwist.r": "calf_twist_r",
+    "thumb01.r": "thumb_01_r",
+    "thumb02.r": "thumb_02_r",
+    "thumb03.r": "thumb_03_r",
+    "index01.r": "index_01_r",
+    "index02.r": "index_02_r",
+    "index03.r": "index_03_r",
+    "middle01.r": "middle_01_r",
+    "middle02.r": "middle_02_r",
+    "middle03.r": "middle_03_r",
+    "ring01.r": "ring_01_r",
+    "ring02.r": "ring_02_r",
+    "ring03.r": "ring_03_r",
+    "little01.r": "pinky_01_r",
+    "little02.r": "pinky_02_r",
+    "little03.r": "pinky_03_r",
+    "spine": "spine_03"
+   }
+  },
+  "derived": {
+   "hash": "sha256:66a59aafee6a70e19335d1b379fe1a942735587bab9dd95b0590e266073e332e",
+   "standingHeightM": 1.9249999999999996,
+   "boundsY": {
+    "min": -5.117434254131581e-17,
+    "max": 1.9249999999999996
+   },
+   "lowestFootVertex": {
+    "restY": -5.117434254131581e-17,
+    "idleY": 0.0053422631963607895
+   },
+   "facing": {
+    "yawDeg": 8.736401391780152e-16,
+    "method": "hip line (thigh.l − thigh.r) × up; +Z is forward"
+   },
+   "pivot": {
+    "x": 0,
+    "z": 5.204170427930421e-18,
+    "method": "midpoint of the ankle joints (foot.l, foot.r) at rest"
+   },
+   "segments": {
+    "thigh": 0.4908587170744936,
+    "calf": 0.4614166984721224,
+    "upperArm": 0.28190776393536976,
+    "forearm": 0.27867609339661203,
+    "shoulderWidth": 0.3858902339019939,
+    "hipWidth": 0.22753609716066964
+   },
+   "segmentRatios": {
+    "thigh": 0.2549915413373993,
+    "calf": 0.23969698621928442,
+    "upperArm": 0.14644559165473756,
+    "forearm": 0.14476680176447382,
+    "shoulderWidth": 0.200462459169867,
+    "hipWidth": 0.11820056995359464
+   },
+   "meshes": [
+    {
+     "name": "quanny_BaggyJeans",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 3950,
+     "triangles": 7051,
+     "material": "quanny_jeans-baggy-v1_Washed indigo denim",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_Body",
+     "class": "body",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 3762,
+     "triangles": 6729,
+     "material": "quanny_SkinTattoo",
+     "morphTargets": 0
+    },
+    {
+     "name": "Quanny001",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 4421,
+     "triangles": 4055,
+     "material": "quanny_HeadSkin",
+     "morphTargets": 0
+    },
+    {
+     "name": "Quanny001_1",
+     "class": "head",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 4592,
+     "triangles": 4539,
+     "material": "quanny_HeadHair",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_LeatherBelt",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 1492,
+     "triangles": 498,
+     "material": "Belt leather and pewter",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_PlaidBoxers",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 452,
+     "triangles": 568,
+     "material": "Royal blue plaid cotton",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_Shoe_L",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 2849,
+     "triangles": 2410,
+     "material": "quanny_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_Shoe_R",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 2843,
+     "triangles": 2410,
+     "material": "quanny_sneaker-low-v1_MC_Sneaker",
+     "morphTargets": 0
+    },
+    {
+     "name": "quanny_WD_Bandana_Pocket",
+     "class": "garment",
+     "skinned": true,
+     "drawn": true,
+     "vertices": 419,
+     "triangles": 834,
+     "material": "quanny_bandana-pocket-v1_WD_bandana-pocket-v1_Paisley",
+     "morphTargets": 0
+    }
+   ],
+   "triangles": {
+    "drawn": 29094,
+    "total": 29094
+   },
+   "materials": [
+    {
+     "index": 0,
+     "name": "quanny_jeans-baggy-v1_Washed indigo denim",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 1,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 2,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 0,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "name": "quanny_SkinTattoo",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 3,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "quanny_HeadSkin",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 5,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 4,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "name": "quanny_HeadHair",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 7,
+       "width": 1024,
+       "height": 1024,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 6,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "name": "Belt leather and pewter",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": true,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 8,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "metallicRoughness",
+       "image": 9,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "name": "Royal blue plaid cotton",
+     "drawn": true,
+     "baseColor": true,
+     "normal": false,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 10,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "name": "quanny_sneaker-low-v1_MC_Sneaker",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 12,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 11,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "name": "quanny_bandana-pocket-v1_WD_bandana-pocket-v1_Paisley",
+     "drawn": true,
+     "baseColor": true,
+     "normal": true,
+     "metallicRoughness": false,
+     "occlusion": false,
+     "emissive": false,
+     "textures": [
+      {
+       "channel": "baseColor",
+       "image": 14,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      },
+      {
+       "channel": "normal",
+       "image": 13,
+       "width": 512,
+       "height": 512,
+       "mimeType": "image/ktx2"
+      }
+     ]
+    }
+   ],
+   "bones": 82,
+   "morphTargets": 0,
+   "clips": {
+    "present": [
+     {
+      "name": "Idle",
+      "duration": 8
+     },
+     {
+      "name": "Run",
+      "duration": 0.7
+     },
+     {
+      "name": "Walk",
+      "duration": 1.033
+     }
+    ],
+    "roles": [
+     {
+      "role": "idle",
+      "source": "quanny.glb#Idle",
+      "found": true,
+      "duration": 8,
+      "unboundTracks": []
+     },
+     {
+      "role": "walk",
+      "source": "quanny.glb#Walk",
+      "found": true,
+      "duration": 1.033,
+      "unboundTracks": []
+     },
+     {
+      "role": "run",
+      "source": "quanny.glb#Run",
+      "found": true,
+      "duration": 0.7,
+      "unboundTracks": []
+     }
+    ]
+   },
+   "notes": [
+    "wardrobe key \"mc_wardrobe\" not found in the scene extras; meshes drawn as exported"
+   ],
+   "roles": {
+    "root": "root",
+    "pelvis": "pelvis",
+    "neck": "neck_01",
+    "head": "head",
+    "clavicle.l": "clavicle_l",
+    "upperArm.l": "upperarm_l",
+    "forearm.l": "lowerarm_l",
+    "hand.l": "hand_l",
+    "thigh.l": "thigh_l",
+    "calf.l": "calf_l",
+    "foot.l": "foot_l",
+    "toes.l": "ball_l",
+    "upperArmTwist.l": "upperarm_twist_l",
+    "forearmTwist.l": "lowerarm_twist_l",
+    "thighTwist.l": "thigh_twist_l",
+    "calfTwist.l": "calf_twist_l",
+    "thumb01.l": "thumb_01_l",
+    "thumb02.l": "thumb_02_l",
+    "thumb03.l": "thumb_03_l",
+    "index01.l": "index_01_l",
+    "index02.l": "index_02_l",
+    "index03.l": "index_03_l",
+    "middle01.l": "middle_01_l",
+    "middle02.l": "middle_02_l",
+    "middle03.l": "middle_03_l",
+    "ring01.l": "ring_01_l",
+    "ring02.l": "ring_02_l",
+    "ring03.l": "ring_03_l",
+    "little01.l": "pinky_01_l",
+    "little02.l": "pinky_02_l",
+    "little03.l": "pinky_03_l",
+    "clavicle.r": "clavicle_r",
+    "upperArm.r": "upperarm_r",
+    "forearm.r": "lowerarm_r",
+    "hand.r": "hand_r",
+    "thigh.r": "thigh_r",
+    "calf.r": "calf_r",
+    "foot.r": "foot_r",
+    "toes.r": "ball_r",
+    "upperArmTwist.r": "upperarm_twist_r",
+    "forearmTwist.r": "lowerarm_twist_r",
+    "thighTwist.r": "thigh_twist_r",
+    "calfTwist.r": "calf_twist_r",
+    "thumb01.r": "thumb_01_r",
+    "thumb02.r": "thumb_02_r",
+    "thumb03.r": "thumb_03_r",
+    "index01.r": "index_01_r",
+    "index02.r": "index_02_r",
+    "index03.r": "index_03_r",
+    "middle01.r": "middle_01_r",
+    "middle02.r": "middle_02_r",
+    "middle03.r": "middle_03_r",
+    "ring01.r": "ring_01_r",
+    "ring02.r": "ring_02_r",
+    "ring03.r": "ring_03_r",
+    "little01.r": "pinky_01_r",
+    "little02.r": "pinky_02_r",
+    "little03.r": "pinky_03_r",
+    "spine": "spine_03"
+   }
+  }
+ },
+ "calibration": {
+  "sidecar": "sidecar.json",
+  "stack": [
+   {
+    "op": "scale",
+    "value": 0.9974582260589545,
+    "reason": "standing height 1.9299 m → target 1.925 m"
+   },
+   {
+    "op": "yaw",
+    "degrees": -3.356092684843145e-8,
+    "reason": "faces 0° from +Z (hip line)"
+   },
+   {
+    "op": "pivot",
+    "x": -8.710123178268248e-9,
+    "z": -0.008436963780856703,
+    "reason": "ankle midpoint to the origin"
+   },
+   {
+    "op": "groundOffset",
+    "y": 0.004433523422818159,
+    "reason": "lowest foot vertex at rest to y = 0"
+   },
+   {
+    "op": "materialOverrides",
+    "entries": []
+   },
+   {
+    "op": "optimizationProfile",
+    "id": null
+   }
+  ],
+  "held": {
+   "heightErrRel": 2.3069569342860393e-16,
+   "groundErrM": 5.117434254131581e-17,
+   "yawErrDeg": 8.736401391780152e-16,
+   "pivotErrM": 5.204170427930421e-18
+  }
+ },
+ "checks": [
+  {
+   "code": "RIG_REQUIRED_ROLES",
+   "tier": 1,
+   "title": "Every required humanoid role maps to a joint",
+   "value": 0,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json roles.required"
+   },
+   "pass": true,
+   "note": "mappable via Hood Hero humanoid_v1 (an input rig like any other; no special status)"
+  },
+  {
+   "code": "RIG_HIERARCHY",
+   "tier": 1,
+   "title": "Roles nest as the specification requires",
+   "value": 0,
+   "unit": "violations",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json hierarchy.descendsFrom"
+   },
+   "pass": true
+  },
+  {
+   "code": "RIG_REST_POSE",
+   "tier": 2,
+   "title": "Bind pose is a T- or A-pose with straight legs and upright spine",
+   "value": "leg.l 5.8°, upperArm.l 41.3°, leg.r 5.8°, upperArm.r 41.3°, spine 7.8°",
+   "unit": "degrees",
+   "limit": {
+    "legFromVerticalDegMax": 15,
+    "upperArmAbductionDeg": [
+     30,
+     100
+    ],
+    "spineFromVerticalDegMax": 20
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json restPose.limits (each limit there is provisional)"
+   },
+   "pass": true
+  },
+  {
+   "code": "SKIN_MAX_INFLUENCES",
+   "tier": 1,
+   "title": "At most four joint influences per vertex",
+   "value": 4,
+   "unit": "influences",
+   "limit": {
+    "max": 4
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json skinning.maxInfluences; glTF 2.0 §3.7.3.3"
+   },
+   "pass": true
+  },
+  {
+   "code": "SKIN_UNWEIGHTED",
+   "tier": 1,
+   "title": "No vertex without skin weight",
+   "value": 0,
+   "unit": "vertices",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.3.3: a skinned vertex's weights are expected to sum to 1; a vertex whose raw weights sum below 0.5 does not follow its skeleton"
+   },
+   "pass": true,
+   "note": "24780 skinned vertices read (raw weights, before three.js normalises them)"
+  },
+  {
+   "code": "SKIN_WEIGHT_SUM",
+   "tier": 2,
+   "title": "Raw weight sums equal 1",
+   "value": 0,
+   "unit": "vertices off by more than 0.01",
+   "limit": {
+    "max": 0,
+    "tolerance": 0.01
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "glTF 2.0 §3.7.3.3 asks for sums of 1 without a number; 0.01 is about 2.5 steps of 8-bit quantised weights"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_MISSING",
+   "tier": 1,
+   "title": "Every drawn primitive carries vertex normals",
+   "value": 0,
+   "unit": "primitives",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "glTF 2.0 §3.7.2.1: without NORMAL a client must generate flat normals; three.js 0.170 does not, so the surface shades black"
+   },
+   "pass": true
+  },
+  {
+   "code": "NORMALS_INVERTED",
+   "tier": 1,
+   "title": "No vertex normal opposes the faces around it",
+   "value": 179,
+   "unit": "vertices",
+   "limit": {
+    "max": 0,
+    "dotBelow": -0.5
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A vertex normal more than 120° from the area-weighted normal of its own faces shades dark under any light. Count limit 0; the 120° cut-off is provisional and only clear defects pass it"
+   },
+   "pass": false,
+   "region": [
+    "head ×88",
+    "neck ×41",
+    "foot.r ×21",
+    "foot.l ×18",
+    "calfTwist.l ×3",
+    "calfTwist.r ×3",
+    "thighTwist.r ×3",
+    "clavicle.r ×2"
+   ],
+   "vertexSet": {
+    "mesh": "quanny_BaggyJeans, Quanny001, Quanny001_1, quanny_Shoe_L, quanny_Shoe_R, quanny_WD_Bandana_Pocket",
+    "count": 179,
+    "evidenceKey": "NORMALS_INVERTED"
+   },
+   "evidence": "evidence/NORMALS_INVERTED.json",
+   "note": "vertex normal vs the area-weighted normal of its own faces, bind pose; zero-length normals count as inverted"
+  },
+  {
+   "code": "MAT_MISSING_NORMAL_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their normal map",
+   "value": 3,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": false,
+   "region": [
+    "quanny_SkinTattoo",
+    "Belt leather and pewter",
+    "Royal blue plaid cotton"
+   ],
+   "note": "8 textured materials drawn"
+  },
+  {
+   "code": "MAT_MISSING_ROUGHNESS_MAP",
+   "tier": 1,
+   "title": "Textured materials keep their roughness/metallic map",
+   "value": 6,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "BH-Asset-Toolkit M0–M2 brief, M2 audit: material channels base colour, normal and roughness/metallic"
+   },
+   "pass": false,
+   "region": [
+    "quanny_SkinTattoo",
+    "quanny_HeadSkin",
+    "quanny_HeadHair",
+    "Royal blue plaid cotton",
+    "quanny_sneaker-low-v1_MC_Sneaker",
+    "quanny_bandana-pocket-v1_WD_bandana-pocket-v1_Paisley"
+   ],
+   "note": "8 textured materials drawn"
+  },
+  {
+   "code": "MAT_UNTEXTURED",
+   "tier": 2,
+   "title": "Drawn materials have a base colour map",
+   "value": 0,
+   "unit": "materials",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Flat-colour materials are legitimate for some parts (metal trim); reported so a reviewer confirms each is intended"
+   },
+   "pass": true
+  },
+  {
+   "code": "CLIP_MISSING",
+   "tier": 1,
+   "title": "Every required clip role is present",
+   "value": 0,
+   "unit": "roles missing",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.roles"
+   },
+   "pass": true
+  },
+  {
+   "code": "CLIP_TRACKS_UNBOUND",
+   "tier": 2,
+   "title": "Every clip track finds its joint by name",
+   "value": 0,
+   "unit": "tracks",
+   "limit": {
+    "max": 0
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A track with no target does nothing; reported so the cause (renamed bone, foreign clip) is fixed"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "idle",
+   "value": 18.02249,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 20
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.l at 2.93 s"
+   ]
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "walk",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "walk",
+   "value": -0.00424,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: ankle -0.4 cm, toe -0.3 cm above idle contact at its lowest"
+   ]
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "walk",
+   "value": 0.00595,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.r"
+   ]
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "walk",
+   "value": 0.03169,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": true,
+   "region": [
+    "foot.r: slides 0.05 m/s against 1.58 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "walk",
+   "value": 0.0448,
+   "unit": "m",
+   "limit": {
+    "max": 0.066,
+    "scaledFrom": 0.06,
+    "statureM": 1.925
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "walk",
+   "value": 11.2846,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.r at 0.73 s"
+   ]
+  },
+  {
+   "code": "CLIP_NOT_IN_PLACE",
+   "tier": 2,
+   "title": "Locomotion clips are in place",
+   "clip": "run",
+   "value": 0,
+   "unit": "m pelvis travel",
+   "limit": {
+    "max": 0.05
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "toolkit/profiles/humanoid/bh-humanoid-v1.json clips.inPlaceMaxPelvisTravelM (provisional there)"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_FLOAT",
+   "tier": 1,
+   "title": "Feet reach the idle contact height in locomotion",
+   "clip": "run",
+   "value": -0.00559,
+   "unit": "m above idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should reach the height it stands at in idle; 2 cm allows sole compression and sampling. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: ankle -0.6 cm, toe -0.2 cm above idle contact at its lowest"
+   ]
+  },
+  {
+   "code": "MOTION_SINK",
+   "tier": 2,
+   "title": "Feet do not sink below the idle contact height",
+   "clip": "run",
+   "value": 0.00877,
+   "unit": "m below idle contact",
+   "limit": {
+    "max": 0.02
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Mirror of MOTION_FLOAT. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "foot.r"
+   ]
+  },
+  {
+   "code": "MOTION_SKATE",
+   "tier": 1,
+   "title": "Stance foot does not slide against ground speed",
+   "clip": "run",
+   "value": 0.07353,
+   "unit": "slide / ground speed",
+   "limit": {
+    "max": 0.1,
+    "contactBandM": 0.03
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "A planted foot should not move against the ground; 10% of ground speed allows heel-strike and toe-off frames inside the 3 cm contact band. Stance foot = the lower foot per frame. Method after Hood-Hero-Lab docs/research/LOCOMOTION_QUALITY_TEST.md and scripts/measure-foot-speed.mjs (method only, none of its results)"
+   },
+   "pass": true,
+   "region": [
+    "foot.l: slides 0.33 m/s against 4.44 m/s ground speed"
+   ],
+   "note": "in place: ground speed = median stance-foot sweep; slide = median deviation of stance-foot velocity from that sweep. Ground speed is the clip's own; no game speed was declared."
+  },
+  {
+   "code": "MOTION_HIP_BOB",
+   "tier": 2,
+   "title": "Pelvis bob within human range",
+   "clip": "run",
+   "value": 0.05824,
+   "unit": "m",
+   "limit": {
+    "max": 0.11,
+    "scaledFrom": 0.1,
+    "statureM": 1.925
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Order of magnitude from gait literature (vertical centre-of-mass travel about 5 cm walking, 6–10 cm running), scaled by stature/1.75 m; pelvis travel is close to but not the centre of mass"
+   },
+   "pass": true
+  },
+  {
+   "code": "MOTION_ARM_FLARE",
+   "tier": 2,
+   "title": "Upper arms hang near the body (no A-pose left in the motion)",
+   "clip": "run",
+   "value": 10.03655,
+   "unit": "degrees out of the sagittal plane",
+   "limit": {
+    "max": 25
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Relaxed arms hang close to the trunk; locomotion swing is mostly forward and back. No known-good clip measured yet"
+   },
+   "pass": true,
+   "region": [
+    "upperArm.r at 0.37 s"
+   ]
+  },
+  {
+   "code": "IDLE_FLOOR_CONTACT",
+   "tier": 1,
+   "title": "Lowest foot vertex stays on the floor during idle",
+   "value": 0.00534,
+   "unit": "m from floor (worst frame)",
+   "limit": {
+    "maxAbs": 0.015
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Calibration grounds the bind pose; idle should keep the soles on the floor within 1.5 cm. No known-good clip measured yet"
+   },
+   "pass": true,
+   "note": "floats above the floor"
+  },
+  {
+   "code": "IDLE_HANDS_IN_THIGHS",
+   "tier": 1,
+   "title": "Hands stay clear of the thighs at idle",
+   "value": 387,
+   "unit": "hand vertices inside the thigh",
+   "limit": {
+    "max": 0,
+    "depthM": 0.005
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Any hand vertex more than 5 mm behind the nearest thigh surface point (outward normal from face winding, carried in the thigh joint's frame) is intersection; 5 mm absorbs vertex spacing on the thigh"
+   },
+   "pass": false,
+   "region": [
+    "quanny_Body (hand.l): 207 vertices, up to 3.9 cm deep at 4.70 s",
+    "quanny_Body (hand.r): 180 vertices, up to 3.9 cm deep at 4.70 s"
+   ],
+   "vertexSet": {
+    "mesh": "quanny_Body (hand.l), quanny_Body (hand.r)",
+    "count": 387,
+    "evidenceKey": "IDLE_HANDS_IN_THIGHS"
+   },
+   "evidence": "evidence/IDLE_HANDS_IN_THIGHS.json"
+  },
+  {
+   "code": "CALIBRATION_HELD",
+   "tier": 1,
+   "title": "Calibration holds on the derived copy",
+   "value": "height 0.0000%, ground 0.000 mm, yaw 0.000°, pivot 0.000 mm",
+   "unit": "error",
+   "limit": {
+    "heightRel": 0.001,
+    "groundM": 0.001,
+    "yawDeg": 0.5,
+    "pivotM": 0.001
+   },
+   "limitSource": {
+    "kind": "provisional",
+    "reason": "Float32 precision of glTF transforms is far below these; they only catch a calibration that did not apply"
+   },
+   "pass": true
+  },
+  {
+   "code": "PROPORTION_SEGMENTS",
+   "tier": 2,
+   "title": "Segment lengths within the human range",
+   "value": -0.21266,
+   "unit": "fraction of stature",
+   "limit": {
+    "tolerance": 0.2,
+    "fractions": {
+     "thigh": 0.245,
+     "calf": 0.246,
+     "upperArm": 0.186,
+     "forearm": 0.146
+    }
+   },
+   "limitSource": {
+    "kind": "documented",
+    "ref": "Drillis & Contini (1966), as tabulated in D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., fig. 4.1 (segment length as a fraction of stature)",
+    "reason": "Joint-centre limb segment lengths only (thigh: hip to knee, calf: knee to ankle, upper arm: shoulder to elbow, forearm: elbow to wrist). Shoulder and hip breadths are omitted: the reference gives body breadth, not joint-centre separation. The ±20% band is provisional: stylised bodies vary; this is a warning, never a gate"
+   },
+   "pass": false,
+   "region": [
+    "upperArm 14.6% of stature (reference 18.6%, -21%)"
+   ],
+   "note": "value: worst relative deviation from the reference fraction"
+  }
+ ],
+ "summary": {
+  "tier1": {
+   "passed": 12,
+   "failed": 4,
+   "notMeasured": 0
+  },
+  "tier2": {
+   "passed": 13,
+   "failed": 1,
+   "notMeasured": 0
+  },
+  "gatePassed": false
+ },
+ "status": null
+}

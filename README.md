@@ -8,11 +8,14 @@ subjects to it through the same manifest interface.
 | --- | --- |
 | `/` | Studio home: the laboratories, subject providers and the shared standard (Studio Mode) |
 | `/character/` | **Motion Lab** (procedural athlete, [controls and implementation](docs/MOTION.md)). [Validation studio](character/?studio) for anatomy, rigging, skinning, deformation, clothing and animation. Eleven-test production gate (Studio Mode) |
+| [`/character/somatic/`](https://kalikeefbiz.github.io/BHLab/character/somatic/) | **Somatic** physically simulated human character engine ([`src/somatic/`](src/somatic/index.ts), [architecture & agent usage guide](docs/SOMATIC.md)): 16-segment XPBD body, capture-point balance, staged get-up, reflexes and physique-driven SDF skinning |
 | `/showcase/` | Curated showcase of validated technology (Showcase Mode, a separate bundle) |
+| [`/toolkit/`](https://kalikeefbiz.github.io/BHLab/toolkit/) | **Asset Production Toolkit** gate reports for every corpus asset ([toolkit/README.md](toolkit/README.md): `bh-asset` inspect, calibrate, audit, gate, next) |
 | [`/heartwell/`](https://kalikeefbiz.github.io/BHLab/heartwell/) | **Heartwell** inspection, operational replay and [reusable game assets](heartwell/README.md) |
 
 [Motion Lab II](character/2/) adds a physical skeleton, interactive balance trials and replay. See the [experiment guide](docs/MOTION-II.md).
 [Motion Lab III](character/3/) is the independent Astra human foundation. See the [interactive milestone archive](https://kalikeefbiz.github.io/BHLab/astra/), [integration guide](docs/MOTION-III.md), [validation record](public/astra/REPORT.md) and [complete package](https://kalikeefbiz.github.io/BHLab/astra/Astra.zip).
+[Somatic](https://kalikeefbiz.github.io/BHLab/character/somatic/) is the zero-clip physically simulated human character lab and reusable engine ([`src/somatic/`](src/somatic/index.ts), [guide](docs/SOMATIC.md)).
 
 Laboratories:
 - **Character:** active.

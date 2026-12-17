@@ -1,0 +1,53 @@
+{
+ "format": "bh-asset-sidecar",
+ "version": 1,
+ "sourceHash": "sha256:fd93f37c10225638f30d44dfc2aa36820972ca33c74ccd73758a8c5598bc0612",
+ "source": "justice.glb",
+ "stack": [
+  {
+   "op": "scale",
+   "value": 0.9952814152458938,
+   "reason": "standing height 1.7884 m → target 1.78 m"
+  },
+  {
+   "op": "yaw",
+   "degrees": 3.5414303857453295e-7,
+   "reason": "faces 0° from +Z (hip line)"
+  },
+  {
+   "op": "pivot",
+   "x": -5.1963626040985034e-8,
+   "z": -0.003680657993330637,
+   "reason": "ankle midpoint to the origin"
+  },
+  {
+   "op": "groundOffset",
+   "y": 0.008832164391110333,
+   "reason": "lowest foot vertex at rest to y = 0"
+  },
+  {
+   "op": "materialOverrides",
+   "entries": []
+  },
+  {
+   "op": "optimizationProfile",
+   "id": null
+  }
+ ],
+ "provenance": {
+  "toolkitVersion": "0.1.0",
+  "tool": "bh-asset-toolkit@0.1.0",
+  "createdAt": "2026-12-16T18:51:32.627Z",
+  "subject": "justice",
+  "targetHeightM": 1.78,
+  "inputs": {
+   "standingHeightM": 1.78843890052969,
+   "facingYawDeg": -3.5414303857453295e-7,
+   "method": "bh-asset calibrate (automatic, no manual step)"
+  }
+ },
+ "derived": {
+  "path": "../../../../../derived/justice.calibrated.glb",
+  "hash": "sha256:22a2835f5bea3c90b705276d641b7fe4a298b0d88f0ca1af6360cf25cacf47ed"
+ }
+}

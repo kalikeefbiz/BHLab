@@ -1,0 +1,298 @@
+{
+ "format": "bh-humanoid-spec",
+ "version": 1,
+ "id": "bh-humanoid-v1",
+ "title": "Black House Humanoid Specification v1",
+ "purpose": "Compatibility, not anatomy: which joints a humanoid must expose, how they nest, which axes and units it uses, and what its locomotion clips must satisfy. It says nothing about how a body should look.",
+ "authoredFrom": "Written fresh from anatomy and common rigging practice (glTF 2.0 skinning, Unity Humanoid avatar minimums, Unreal and Rigify conventions). No Hood Hero skeleton, pose or tolerance was used.",
+ "roles": {
+  "required": [
+   {
+    "id": "root",
+    "describes": "Top of the skeleton. May be a joint, or the armature node that parents the top joint (glTF allows either).",
+    "rootMayBeArmatureNode": true
+   },
+   {
+    "id": "pelvis",
+    "describes": "Hip centre: parent of the spine and both thighs."
+   },
+   {
+    "id": "spine",
+    "describes": "Chain of one or more joints between the pelvis and the neck, found by structure.",
+    "chain": {
+     "from": "pelvis",
+     "to": "neck",
+     "min": 1
+    }
+   },
+   {
+    "id": "neck",
+    "describes": "Base of the neck."
+   },
+   {
+    "id": "head",
+    "describes": "Head joint (skull base)."
+   },
+   {
+    "id": "clavicle.l",
+    "describes": "Shoulder girdle"
+   },
+   {
+    "id": "clavicle.r",
+    "describes": "Shoulder girdle"
+   },
+   {
+    "id": "upperArm.l",
+    "describes": "Upper arm (shoulder joint)"
+   },
+   {
+    "id": "upperArm.r",
+    "describes": "Upper arm (shoulder joint)"
+   },
+   {
+    "id": "forearm.l",
+    "describes": "Forearm (elbow joint)"
+   },
+   {
+    "id": "forearm.r",
+    "describes": "Forearm (elbow joint)"
+   },
+   {
+    "id": "hand.l",
+    "describes": "Wrist"
+   },
+   {
+    "id": "hand.r",
+    "describes": "Wrist"
+   },
+   {
+    "id": "thigh.l",
+    "describes": "Thigh (hip joint)"
+   },
+   {
+    "id": "thigh.r",
+    "describes": "Thigh (hip joint)"
+   },
+   {
+    "id": "calf.l",
+    "describes": "Lower leg (knee joint)"
+   },
+   {
+    "id": "calf.r",
+    "describes": "Lower leg (knee joint)"
+   },
+   {
+    "id": "foot.l",
+    "describes": "Ankle"
+   },
+   {
+    "id": "foot.r",
+    "describes": "Ankle"
+   }
+  ],
+  "optionalTiers": {
+   "fingers": {
+    "roles": [
+     "thumb01.l",
+     "thumb02.l",
+     "thumb03.l",
+     "index01.l",
+     "index02.l",
+     "index03.l",
+     "middle01.l",
+     "middle02.l",
+     "middle03.l",
+     "ring01.l",
+     "ring02.l",
+     "ring03.l",
+     "little01.l",
+     "little02.l",
+     "little03.l",
+     "thumb01.r",
+     "thumb02.r",
+     "thumb03.r",
+     "index01.r",
+     "index02.r",
+     "index03.r",
+     "middle01.r",
+     "middle02.r",
+     "middle03.r",
+     "ring01.r",
+     "ring02.r",
+     "ring03.r",
+     "little01.r",
+     "little02.r",
+     "little03.r"
+    ],
+    "describes": "Three joints per digit, thumb to little finger. Present when every digit on both hands has three joints; partial otherwise."
+   },
+   "twist": {
+    "roles": [
+     "upperArmTwist.l",
+     "upperArmTwist.r",
+     "forearmTwist.l",
+     "forearmTwist.r",
+     "thighTwist.l",
+     "thighTwist.r",
+     "calfTwist.l",
+     "calfTwist.r"
+    ],
+    "describes": "Roll-distribution joints on the long limb segments."
+   },
+   "volumeHelpers": {
+    "namePatterns": [
+     "helper",
+     "corrective",
+     "^VH_",
+     "pelvis_side",
+     "breast"
+    ],
+    "describes": "Joints that preserve volume at deep bends; recognised by name pattern, never required."
+   },
+   "toes": {
+    "roles": [
+     "toes.l",
+     "toes.r"
+    ],
+    "describes": "Ball of the foot."
+   },
+   "face": {
+    "roles": [
+     "jaw",
+     "eye.l",
+     "eye.r"
+    ],
+    "describes": "Facial joints."
+   },
+   "auxiliary": {
+    "namePrefixes": [
+     "aux_",
+     "ik_",
+     "prop_",
+     "attach_",
+     "weapon",
+     "socket_"
+    ],
+    "namePatterns": [
+     "_end$",
+     "front$",
+     "^metacarpal"
+    ],
+    "describes": "Attachment, IK and leaf joints; reported, never required."
+   }
+  },
+  "fullConformanceTiers": [
+   "fingers",
+   "toes"
+  ]
+ },
+ "hierarchy": {
+  "rule": "Each role descends from the role named (not necessarily as a direct child: twist and helper joints may sit between). Exact bone counts are not specified.",
+  "descendsFrom": {
+   "pelvis": "root",
+   "spine": "pelvis",
+   "neck": "spine",
+   "head": "neck",
+   "clavicle.l": "spine",
+   "clavicle.r": "spine",
+   "upperArm.l": "clavicle.l",
+   "upperArm.r": "clavicle.r",
+   "forearm.l": "upperArm.l",
+   "forearm.r": "upperArm.r",
+   "hand.l": "forearm.l",
+   "hand.r": "forearm.r",
+   "thigh.l": "pelvis",
+   "thigh.r": "pelvis",
+   "calf.l": "thigh.l",
+   "calf.r": "thigh.r",
+   "foot.l": "calf.l",
+   "foot.r": "calf.r",
+   "toes.l": "foot.l",
+   "toes.r": "foot.r"
+  },
+  "sides": "'.l' is the character's left. Facing +Z with +Y up, the character's left is +X (glTF convention)."
+ },
+ "axes": {
+  "up": "+Y",
+  "forward": "+Z",
+  "left": "+X",
+  "units": "metres",
+  "source": {
+   "kind": "documented",
+   "ref": "glTF 2.0 specification, section 3.4 (Coordinate System and Units)"
+  }
+ },
+ "restPose": {
+  "describes": "The bind pose must be a T-pose or an A-pose with straight legs, so clips and retargeting have a known start. Angles are measured after calibration.",
+  "limits": {
+   "legFromVerticalDegMax": {
+    "value": 15,
+    "source": {
+     "kind": "provisional",
+     "reason": "Straight standing legs; 15\u00b0 allows a slight knee flex or splay in the bind pose. No measured reference exists yet."
+    }
+   },
+   "upperArmAbductionDeg": {
+    "min": 30,
+    "max": 100,
+    "source": {
+     "kind": "provisional",
+     "reason": "Covers A-pose (about 45\u00b0) to T-pose (90\u00b0) with margin. No measured reference exists yet."
+    }
+   },
+   "spineFromVerticalDegMax": {
+    "value": 20,
+    "source": {
+     "kind": "provisional",
+     "reason": "Upright trunk in the bind pose. No measured reference exists yet."
+    }
+   }
+  }
+ },
+ "skinning": {
+  "maxInfluences": 4,
+  "source": {
+   "kind": "documented",
+   "ref": "glTF 2.0 specification, section 3.7.3.3 (Skinned Mesh Attributes): one JOINTS_0/WEIGHTS_0 set holds four influences; further sets are optional and not read by three.js 0.170 or most mobile runtimes"
+  }
+ },
+ "clips": {
+  "contract": "Locomotion clips are in place: the pelvis may bob and sway but does not travel. The game supplies ground speed.",
+  "roles": {
+   "idle": {
+    "required": true,
+    "acceptedNames": [
+     "Idle"
+    ],
+    "locomotion": false
+   },
+   "walk": {
+    "required": true,
+    "acceptedNames": [
+     "Walk"
+    ],
+    "locomotion": true
+   },
+   "run": {
+    "required": true,
+    "acceptedNames": [
+     "Run"
+    ],
+    "locomotion": true
+   }
+  },
+  "nameRule": "Names are matched exactly. A missing role is reported by name and never substituted with another clip.",
+  "inPlaceMaxPelvisTravelM": {
+   "value": 0.05,
+   "source": {
+    "kind": "provisional",
+    "reason": "Net horizontal pelvis travel over one clip. 5 cm separates in-place clips from root-motion clips (which travel a stride or more); no measured reference exists yet."
+   }
+  }
+ },
+ "projectProfiles": {
+  "describes": "A game may add a project profile that tightens these rules (stricter limits, extra required tiers or clips). It may never loosen them. None exist yet.",
+  "format": "bh-humanoid-project-profile",
+  "extends": "bh-humanoid-v1"
+ }
+}

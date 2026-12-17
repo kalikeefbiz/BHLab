@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://kalikeefbiz.github.io/BHLab/toolkit/schemas/bh-asset-status.schema.json",
+ "title": "bh-asset-status v1",
+ "description": "Owner statuses (approved-*, rejected-superseded) are set by the owner only (milestones M3, M6). The toolkit writes technically-validated only. Any asset hash mismatch voids a status.",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "status",
+  "assetHash",
+  "toolkitVersion",
+  "setBy",
+  "date",
+  "note"
+ ],
+ "properties": {
+  "format": {
+   "const": "bh-asset-status"
+  },
+  "version": {
+   "const": 1
+  },
+  "status": {
+   "enum": [
+    "technically-validated",
+    "approved-experimentation",
+    "approved-production",
+    "rejected-superseded"
+   ]
+  },
+  "assetHash": {
+   "type": "string",
+   "pattern": "^sha256:[0-9a-f]{64}$"
+  },
+  "toolkitVersion": {
+   "type": "string"
+  },
+  "setBy": {
+   "type": "string",
+   "minLength": 1
+  },
+  "date": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": false
+}
