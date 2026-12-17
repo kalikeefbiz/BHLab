@@ -1,13 +1,13 @@
 {
   "_about": "Per-character settings for build.sh. Heights in metres (runtime +Y up). See README.md for what each one does.",
   "name": "MC",
-  "BASE": "/tmp/work/tex.glb",
-  "HEAD_BLEND": "/home/user/Hood-Hero-Lab/art/source/hood-hero/protagonist-mc/likeness-v1/mc_body_v2.blend",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "HEAD_BLEND": "$HOOD_HERO_LAB/art/source/hood-hero/protagonist-mc/likeness-v1/mc_body_v2.blend",
   "HEAD_OBJECT": "MC_Head",
   "CUT": 1.586,
   "DZ": -0.025,
   "ZB": 1.462,
-  "G": 1.10,
+  "G": 1.1,
   "T0": 0.45,
   "NAPE": 1.64,
   "NAPE2": 1.62,
@@ -19,7 +19,7 @@
   "DY": -0.044,
   "SX": 1.06,
   "NECK_AXIS_Z": -0.0093,
-  "NECK_GIRTH": 1.10,
+  "NECK_GIRTH": 1.1,
   "COLLAR_GAP": 0.004,
   "BASECUT": 1.38
 }

@@ -282,8 +282,8 @@ for j in range(NA):
     col[j]=(col[good]*w[:,None]).sum(0)/w.sum()
 low=[f for th,z,c,f in sk if all(l.vert.co.z<jaw(l.vert.co)+0.004 for l in f.loops)]
 # hair that hangs well below the jaw line at the back (the scan's nape flap) is cut
-HT=E('HAIR_TRIM',0.012)
-spk=[f for f in bm.faces if f.material_index==1 and all(l.vert.co.z<jaw(l.vert.co)-0.01 for l in f.loops)]
+HT=E('HAIR_TRIM',0.01)   # -1 keeps long hair (twists, locs) that hangs below the jaw
+spk=[f for f in bm.faces if HT>=0 and f.material_index==1 and all(l.vert.co.z<jaw(l.vert.co)-HT for l in f.loops)]
 bmesh.ops.delete(bm,geom=spk,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
 low+=[f for f in filled if f.is_valid]
 print('nape hair spikes trimmed',len(spk))

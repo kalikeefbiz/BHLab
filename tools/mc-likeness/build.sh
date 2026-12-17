@@ -4,9 +4,7 @@
 # Every per-character number comes from the settings file (characters/mc.json is the worked example).
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
-eval "$(python3 -c "import json,sys,shlex
-for k,v in json.load(open(sys.argv[1])).items():
-  if not k.startswith('_') and k!='name': print(f'export {k}={shlex.quote(str(v))}')" "$1")"
+eval "$(python3 -I "$HERE/settings.py" "$1" all)"
 export WORK=${WORK:-/tmp/work}; mkdir -p "$WORK"
 HAIR=$2 python3 -I "$HERE/graft2.py" 2>&1 | grep -E "fragments|loops|extension|scalp|patch|smoothed|rror|Trace" || true
 node "$HERE/transplant.mjs" "$BASE" "$WORK/newhead.glb" "$3" >/dev/null 2>&1

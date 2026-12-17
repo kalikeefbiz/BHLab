@@ -1,7 +1,7 @@
 {
   "_about": "Flacco pilot. Head comes from his scan via prep_head.py (PREP_* keys), then the same graft as the MC.",
   "name": "Flacco",
-  "BASE": "/tmp/work/tex.glb",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
   "HEAD_BLEND": "/tmp/work/flacco/fl_head.blend",
   "HEAD_OBJECT": "FL_Head",
   "CUT": 1.56,
@@ -22,7 +22,7 @@
   "NECK_GIRTH": 1.1,
   "COLLAR_GAP": 0.004,
   "BASECUT": 1.38,
-  "PREP_SRC_BLEND": "/home/user/Hood-Hero-Lab/art/source/hood-hero/flacco/source/flacco_source.blend",
+  "PREP_SRC_BLEND": "$HOOD_HERO_LAB/art/source/hood-hero/flacco/source/flacco_source.blend",
   "PREP_SRC_OBJECT": "Body",
   "PREP_ALIGN_DX": 0.0,
   "PREP_ALIGN_DY": 0.044,

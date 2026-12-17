@@ -60,5 +60,9 @@ Meshy-style scans come as one mesh: skin, hair and clothes fused, one texture. T
    MC 03's garment images (`wardrobe.py`): skin on arms and hands, hoodie, an optional quilted vest,
    jeans, and a metal colour for the chain. Settings are the `WARDROBE` key.
 
+Paths in settings files may use `$HOOD_HERO_LAB` and be relative to the BHLab root (`settings.py`).
+The dressed body is `base/MC03-dressed.glb`. `PREP_HAIR_TRIM -1` keeps long hair below the jaw.
+Handoff for the next characters: `docs/handoff/gemini-quanny-mega.md`.
+
 Then copy the page folder (see `flacco/index.html`: one `<meta name="model">` line), add it to
 `vite.config.ts` and to the `files` list in `hero/studio.js`, and run `qa.cjs` with `LOOKS=<name>`.
