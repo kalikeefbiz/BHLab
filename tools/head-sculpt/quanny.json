@@ -337,5 +337,41 @@
    755
   ]
  ],
- "bilap": 1.0
+ "front_tex": "/tmp/qn/front_skin.png",
+ "side_tex": "/tmp/qn/side_skin.png",
+ "bilap": 1.0,
+ "bandana_edge": [
+  [
+   700,
+   215
+  ],
+  [
+   550,
+   240
+  ],
+  [
+   400,
+   290
+  ],
+  [
+   250,
+   345
+  ],
+  [
+   150,
+   390
+  ],
+  [
+   60,
+   420
+  ]
+ ],
+ "bandana_knot": [
+  120,
+  420
+ ],
+ "bandana_tail_end": [
+  110,
+  600
+ ]
 }

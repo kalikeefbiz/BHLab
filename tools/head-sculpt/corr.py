@@ -22,4 +22,17 @@ for i,(u,v,_) in enumerate(L[:468]):
   t=tris[fi];A,B,C=V[t];P=np.array(hit)
   M=np.c_[B-A,C-A];l=np.linalg.lstsq(M,P-A,rcond=None)[0];bc=np.array([1-l.sum(),l[0],l[1]])
   out.append({'lm':i,'tri':t.tolist(),'bc':bc.tolist()})
+# eye contours: tie to the eyelid rim (edge of the eye hole in the skin), not to the eyeball behind it
+EYE=[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246,263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466]
+rim=[]
+for sgn in (1,-1):
+  ev=np.where(eye&(np.sign(V[:,0])==sgn))[0];c=V[ev].mean(0);r=np.linalg.norm(V[ev]-c,axis=1).mean()
+  dd=np.linalg.norm(V-c,axis=1);rim+=list(np.where(body&(np.abs(dd-r)<0.003)&(V[:,1]<c[1]-0.3*r))[0])
+rim=np.array(rim)
+print('rim verts',len(rim))
+out=[o for o in out if o['lm'] not in EYE]
+for i in EYE:
+  u,v,_=L[i];x=(u/800-0.5)*0.30;z=1.60-(v/800-0.5)*0.30
+  k=rim[np.argmin((V[rim,0]-x)**2+(V[rim,2]-z)**2)]
+  out.append({'lm':i,'tri':[int(k),int(k),int(k)],'bc':[1.0,0.0,0.0]})
 json.dump(out,open('/tmp/qn/corr.json','w'));print('correspondences',len(out))

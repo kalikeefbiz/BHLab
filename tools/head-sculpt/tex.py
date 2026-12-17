@@ -44,11 +44,13 @@ out=N.new('ShaderNodeOutputMaterial');em=N.new('ShaderNodeEmission');Lk.new(em.o
 def tex(path,uv):
   im=bpy.data.images.load(path);tn=N.new('ShaderNodeTexImage');tn.image=im;tn.extension='EXTEND'
   um=N.new('ShaderNodeUVMap');um.uv_map=uv;Lk.new(um.outputs[0],tn.inputs[0]);return tn
-tF=tex(cfg['front_img'],'front');tS=tex(cfg['side_img'],'side')
+tF=tex(cfg.get('front_tex',cfg['front_img']),'front');tS=tex(cfg.get('side_tex',cfg['side_img']),'side')
 geo=N.new('ShaderNodeNewGeometry');sep=N.new('ShaderNodeSeparateXYZ');Lk.new(geo.outputs['Normal'],sep.inputs[0])
 ab=N.new('ShaderNodeMath');ab.operation='ABSOLUTE';Lk.new(sep.outputs[0],ab.inputs[0])
 mr=N.new('ShaderNodeMapRange');mr.inputs[1].default_value=cfg.get('side_from',0.55);mr.inputs[2].default_value=cfg.get('side_to',0.8);Lk.new(ab.outputs[0],mr.inputs[0])
-mx=N.new('ShaderNodeMix');mx.data_type='RGBA';Lk.new(mr.outputs[0],mx.inputs[0]);Lk.new(tF.outputs[0],mx.inputs[6]);Lk.new(tS.outputs[0],mx.inputs[7]);Lk.new(mx.outputs[2],em.inputs[0])
+bk=N.new('ShaderNodeMapRange');bk.inputs[1].default_value=-0.1;bk.inputs[2].default_value=0.15;Lk.new(sep.outputs[1],bk.inputs[0])
+mxf=N.new('ShaderNodeMath');mxf.operation='MAXIMUM';Lk.new(mr.outputs[0],mxf.inputs[0]);Lk.new(bk.outputs[0],mxf.inputs[1])
+mx=N.new('ShaderNodeMix');mx.data_type='RGBA';Lk.new(mxf.outputs[0],mx.inputs[0]);Lk.new(tF.outputs[0],mx.inputs[6]);Lk.new(tS.outputs[0],mx.inputs[7]);Lk.new(mx.outputs[2],em.inputs[0])
 img=bpy.data.images.new('bake',2048,2048);tb=N.new('ShaderNodeTexImage');tb.image=img;N.active=tb
 me.materials.clear();me.materials.append(mat)
 me.uv_layers.active=me.uv_layers[base_uv]
