@@ -1,3 +1,4 @@
+import { heavy } from './profile.js'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { names } from './rig.js'
@@ -43,9 +44,9 @@ float slash(vec2 p){
 }
 vec3 finish(vec3 P){
  float x=abs(P.x),y=P.y,z=P.z;
- float t=(x-201.)*.5-(y-1440.)*.866025;
- float r=(x-201.)*.866025+(y-1440.)*.5;
- float arm=step(192.,x)*step(737.,y);
+ float t=(x-${heavy ? "233." : "201."})*.5-(y-1440.)*.866025;
+ float r=(x-${heavy ? "233." : "201."})*.866025+(y-1440.)*.5;
+ float arm=step(${heavy ? "260." : "192."},x)*step(737.,y);
  float leg=1.-arm;
  vec3 ceramic=vec3(.68,.709,.72);
  vec3 graphite=vec3(.031,.041,.052);
@@ -98,7 +99,7 @@ vec3 finish(vec3 P){
 }
 `
 export async function loadBody(level, rig) {
-  const gltf = await new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'astra/' + level + '.glb')
+  const gltf = await new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'astra/' + (heavy ? 'H01/' : '') + level + '.glb')
   return createBody(gltf, rig)
 }
 export function createBody(gltf, rig) {
@@ -108,7 +109,7 @@ export function createBody(gltf, rig) {
   })
   if (!skin || skin.skeleton.bones.some((b, i) => b.name !== names[i].replace('.', '')))
     throw Error('Unexpected joint order')
-  // All exported targets displace along the rest normal. Convert 13 RGB
+  // All exported targets displace along the rest normal. Convert up to 16 RGB
   // texture layers to four packed scalar attributes on mobile and desktop.
   const geo = skin.geometry,
     normal = geo.attributes.normal

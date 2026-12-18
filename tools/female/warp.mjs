@@ -58,10 +58,10 @@ export async function warpDoc(doc, opts = {}) {
         J.getElement(i, j); W.getElement(i, w)
         const inf = j.map((k, m) => [joints[k], w[m]])
         const p = [pos[3 * i], pos[3 * i + 1], pos[3 * i + 2]]
-        const q = warp(p, inf, cloth)
+        const shape = opts.shape ?? warp, q = shape(p, inf, cloth)
         out.set(q, 3 * i)
         // Jacobian by finite differences, for normals and corrective deltas
-        const col = [0, 1, 2].map(a => { const r = p.slice(); r[a] += h; const s = warp(r, inf, cloth); return [(s[0] - q[0]) / h, (s[1] - q[1]) / h, (s[2] - q[2]) / h] })
+        const col = [0, 1, 2].map(a => { const r = p.slice(); r[a] += h; const s = shape(r, inf, cloth); return [(s[0] - q[0]) / h, (s[1] - q[1]) / h, (s[2] - q[2]) / h] })
         if (nrm) {
           // inverse transpose applied to the normal = cofactor matrix times n
           const [a, b, c] = col, n = [nrm[3 * i], nrm[3 * i + 1], nrm[3 * i + 2]]

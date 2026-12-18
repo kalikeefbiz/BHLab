@@ -1,3 +1,4 @@
+import { heavy, tissue } from './profile.js'
 import * as T from 'three'
 import { PixelBudget } from './budget.js'
 import { SoleProbe } from './balance.js'
@@ -471,6 +472,7 @@ export class Stage {
     this.body.userData.palette.value.needsUpdate = true
     this.body.userData.plain.value = this.plain
     this.body.userData.weights.value.set(b.morph)
+    if (heavy) tissue(this.body.userData.weights.value)
     this.props.forEach((p, i) => {
       p.visible = i === m.prop && o.visible
       if (p.visible) {

@@ -1,3 +1,4 @@
+import { heavy, shift } from './profile.js'
 // Metres, Y up, +Z forward. Rest rotations are identity in character space.
 // The renderer, clip baker and contact tests all consume this same FK evaluator.
 import { Vector3, Quaternion, Euler, Matrix4 } from 'three'
@@ -21,7 +22,7 @@ export const sides = [-1, 1],
   suffix = (s) => (s < 0 ? '.R' : '.L')
 export const digits = ['index', 'middle', 'ring', 'little']
 export const names = Object.keys(landmarks)
-export const bind = Object.fromEntries(names.map((n) => [n, V(...landmarks[n][1])]))
+export const bind = Object.fromEntries(names.map((n) => [n, V(...landmarks[n][1]).add(V(heavy ? shift(n) : 0))]))
 export const parent = (n) => landmarks[n][0]
 export const along = (p, d, q) => p.clone().add(d.clone().applyQuaternion(q))
 const origin = V(),

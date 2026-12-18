@@ -1,3 +1,4 @@
+import { heavy, hipWidth, stanceWidth } from './profile.js'
 import { clearanceByPart } from './contact.js'
 import {
   V,
@@ -223,7 +224,7 @@ export class Motion {
       this.vel.addScaledVector(v, 0.45)
       return
     }
-    this.force.add(v)
+    this.force.addScaledVector(v, heavy ? 0.84 : 1)
     this.shock = 1
     this.kickback += v.length() * 0.55
     this.attack = null
@@ -357,7 +358,7 @@ export class Motion {
         ? Math.atan2(goal.x, goal.z)
         : this.yaw
     const turn = clamp(wrap(targetYaw - this.yaw) * 10, -7.8, 7.8)
-    this.turn += damp(17, dt) * (turn - this.turn)
+    this.turn += damp(heavy ? 14 : 17, dt) * (turn - this.turn)
     this.yaw = wrap(this.yaw + this.turn * dt)
     if (!strafe) goal.multiplyScalar(0.25 + 0.75 * smooth(-0.22, 0.94, cos(targetYaw - this.yaw)))
     // A small aligning step keeps the reach inside the arm's working
@@ -366,7 +367,7 @@ export class Motion {
     if (aligning) goal.copy(pos).multiplyScalar(-9).clampLength(0, 0.85)
     const inAir = this.air > 0.01 || this.up > 0
     const delta = goal.sub(vel)
-    delta.clampLength(0, dt * (inAir ? 2.7 : goal.dot(vel) < 0 ? 10.2 : 7.3))
+    delta.clampLength(0, dt * (heavy && !inAir ? 0.92 : 1) * (inAir ? 2.7 : goal.dot(vel) < 0 ? 10.2 : 7.3))
     vel.add(delta)
     const dv = damp(14, dt)
     vel.addScaledVector(this.force, dv)
@@ -657,7 +658,7 @@ export class Motion {
       0.035 * power +
       0.024 * power * cos(2 * cycle - 2.3) +
       0.002 * breath
-    let rootZ = -0.135 * this.squat - 0.079 * this.landing - 0.036 * this.stance
+    let rootZ = (heavy ? -0.012 - 0.016 * this.squat : 0) + -0.135 * this.squat - 0.079 * this.landing - 0.036 * this.stance
     let tilt = 0,
       roll = 0,
       lean =
@@ -752,7 +753,7 @@ export class Motion {
         const sw = f.swing
         if (!sw?.goal) continue
         const remain = sw.time - sw.age
-        const projected = along(this.pos, V(lateral + f.s * 0.094, 0, rootZ), q).addScaledVector(
+        const projected = along(this.pos, V(lateral + f.s * hipWidth, 0, rootZ), q).addScaledVector(
           this.vel,
           remain,
         )
@@ -802,7 +803,7 @@ export class Motion {
       if (s === -1 && chamber)
         goal(-0.14, this.floor + 0.565 + 0.49 * kick, 0.18 + 0.54 * kick, chamber, -0.14 - 0.38 * kick)
       if (vault) {
-        if (u > 0.43) goal(s * 0.145, a.base + 0.084, s * 0.053 - 0.006, 1)
+        if (u > 0.43) goal(s * stanceWidth, a.base + 0.084, s * 0.053 - 0.006, 1)
         const k = pulse(u, 0.006, 0.201, 0.61, 0.917)
         goal(-0.56 + s * 0.127, a.b.h + 0.459 - 0.12 * s, 0.129 + s * 0.11, k, 0.49)
         if (u < 0.2) {
@@ -832,7 +833,7 @@ export class Motion {
         }
       }
       if ((grounded && this.busy === 'recover') || rolling)
-        goal(s * 0.145, this.floor + 0.084, s * 0.053 - 0.006, 1)
+        goal(s * stanceWidth, this.floor + 0.084, s * 0.053 - 0.006, 1)
       if (grounded) {
         const planted = this.busy === 'recover' ? smooth(0.07, 0.65, u) : 0
         const foldTime = smooth(0.0, 0.75, planted)
@@ -863,7 +864,7 @@ export class Motion {
       }
       // Roll about the distal metatarsal during terminal stance. The ball
       // stays put while the ankle leaves the floor.
-      const hip = along(centre, V(s * 0.094, 0, 0), rootQ)
+      const hip = along(centre, V(s * hipWidth, 0, 0), rootQ)
       if (!this.action && this.air <= 0 && (f.lock || f.rollAngle)) {
         const stretch = hip.distanceTo(p) - 0.844
         const behind = V()
@@ -918,7 +919,7 @@ export class Motion {
         const align = wrap(g.feet[i].yaw - this.yaw)
         ref.multiply(rot(0, clamp(align * 0.52, -0.37, 0.37)))
       }
-      const pole = forward(ref, 0.09 * s, 0, 1)
+      const pole = forward(ref, (heavy ? 0.16 : 0.09) * s, 0, 1)
       if (chamber && s < 0) pole.lerp(forward(q, -0.114, 1, 0.246), chamber)
       if (grounded) {
         // Fold laterally through the kneeling transition. A sagittal pole
@@ -1020,7 +1021,7 @@ export class Motion {
       const hold = V(
         shape.span ? 0 : -0.295,
         y - 1.35,
-        (shape.span ? 0.43 : 0.39) + 0.11 * this.aim - this.recoil * 0.36,
+        (heavy && range ? 0.535 - 0.105 * this.aim : shape.span ? 0.43 : 0.39) + 0.11 * this.aim - this.recoil * 0.36,
       )
       o.p
         .copy(centre)
@@ -1052,9 +1053,15 @@ export class Motion {
       const swingAngle =
         0.117 + 0.06 * power + 0.18 * run - (0.34 + 0.37 * run) * swing + 0.025 * sin(1.5 * t + s)
       const elbowAngle = 0.41 + 0.14 * power + 0.89 * run + 0.13 * swing
-      const humerus = q.clone().multiply(rot(swingAngle, -s * 0.07, s * (0.116 + 0.064 * run + 0.018 * s)))
+      const humerus = q.clone().multiply(rot(swingAngle, -s * 0.07, s * ((heavy ? 0.182 : 0.116) + 0.064 * run + 0.018 * s)))
       const lower = humerus.clone().multiply(rot(-elbowAngle, -s * (0.12 + 0.19 * run), 0))
       let wrist = along(shoulder.p, V(0, -0.309, 0), humerus).add(forward(lower, 0, -0.269, 0))
+      if (heavy) {
+        // Limit inward swing relative to the torso even in a sharp turn.
+        const local = wrist.clone().sub(centre).applyQuaternion(rootQ.clone().invert())
+        const gap = 0.316 - 0.15 * smooth(0.14, 0.36, Math.abs(local.z))
+        wrist.add(forward(rootQ, s * max(0, gap - s * local.x), 0, 0))
+      }
       let orientation = lower
         .clone()
         .multiply(rot(0.119, -s * 0.034, -s * 0.075))
@@ -1088,10 +1095,10 @@ export class Motion {
       }
       target(0.488 * s, 0.359, 0.24, leap, -1.59)
       target(0.485 * s, 0.352, 0.24, this.stagger, -1.37)
-      target(0.145 * s, 0.517, 0.269 + 0.068 * s, smooth(0, 1, this.stance), -2.63, -s * 0.26, 0.25 * s)
+      target(stanceWidth * s, 0.517, (heavy ? 0.31 : 0.269) + 0.068 * s, smooth(0, 1, this.stance), -2.63, -s * 0.26, 0.25 * s)
       target(0.122 * s, 0.616, 0.305, block, -3.09)
       if (s < 0) target(-0.127, 0.483, 0.631, jab, -1.57, 0.04, 1.38)
-      target(0.34 * s, 0.368, -s * 0.131, kick, -2.04)
+      target((heavy ? 0.51 : 0.34) * s, 0.368, -s * 0.131, kick, -2.04)
       spread = mix(spread, 0.92, max(this.stance, curl))
       const grip = s < 0 || shape.span ? smooth(0, 1, carry) : 0
       if (grip > 0) {
@@ -1186,7 +1193,7 @@ export class Motion {
         .multiply(rest)
       const pole = forward(
         rootQ,
-        s * (0.36 + 0.38 * this.stance + 0.5 * curl),
+        s * ((heavy ? 0.82 : 0.36) + 0.38 * this.stance + 0.5 * curl),
         -0.68 - this.stance,
         -1 + 0.86 * this.stance,
       )

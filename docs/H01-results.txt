@@ -1,0 +1,16 @@
+study 60000 triangles
+field 24990 triangles
+[
+  'Idle',    'Walk',   'Jog',
+  'Run',     'Sprint', 'Jump',
+  'roll',    'vault',  'climb',
+  'land',    'Brace',  'fall',
+  'recover', 'Carry',  'ready',
+  'aim',     'guard',  'block',
+  'punch',   'kick',   'Stumble',
+  'Flex',    'Reach',  'Squat'
+] {
+  stairs: 0.9,
+  compression: 0.011447233875228457,
+  min: 1.2506575916481861
+}

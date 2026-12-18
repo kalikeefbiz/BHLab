@@ -1,3 +1,4 @@
+import { stanceWidth } from './profile.js'
 import { V, rot, clamp, mix, smooth, damp, TAU, wrap, Y } from './rig.js'
 
 // Seat a footprint inside an available tread before solving its pitch.
@@ -53,7 +54,7 @@ const vertical = (p, world, yaw) => {
 class Foot {
   constructor(s, pos) {
     this.s = s
-    this.p = pos.clone().add(V(0.145 * s, 0.084, -0.006 + s * 0.053))
+    this.p = pos.clone().add(V(stanceWidth * s, 0.084, -0.006 + s * 0.053))
     this.yaw = s * 0.105
     this.pitch = 0
     this.toe = 0
@@ -217,7 +218,7 @@ export class Gait {
         }
       }
     }
-    const width = 0.145 - 0.052 * stride + stance * 0.055 + stagger * 0.055
+    const width = stanceWidth - 0.052 * stride + stance * 0.055 + stagger * 0.055
     const q = rot(0, yaw)
     const base = this.feet.map((f) =>
       V(f.s * width, 0, -0.009 + f.s * (0.053 * (1 - stride) + stance * 0.164))
@@ -265,7 +266,7 @@ export class Gait {
       // Shorten a misdirected step before it crosses the other leg.
       const other = this.feet[1 - i]
       if (other.lock && Math.hypot(other.p.x - target.x, other.p.z - target.z) < 0.135)
-        target.add(V(0.145 * f.s, 0, 0).applyQuaternion(q))
+        target.add(V(stanceWidth * f.s, 0, 0).applyQuaternion(q))
       f.tick(dt, world, target, yaw + f.s * (0.1 - 0.08 * stride), speed, run)
       if ([2, 3, 4].includes(world.id)) {
         for (const b of ctx.world.blocks) {

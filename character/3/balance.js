@@ -1,3 +1,4 @@
+import { heavy } from './profile.js'
 import { V, Q } from './rig.js'
 
 // Approximate normalized segment masses for the reference male body.
@@ -19,12 +20,19 @@ for (const s of ['.R', '.L']) {
   ])
     spans.push([a + s, b + s, t, w])
 }
+// H01 estimate, redistributed toward the lower trunk and proximal limbs.
+if (heavy) {
+  const fractions = [0.154, 0.135, 0.216, ...Array(2).fill([0.031, 0.015, 0.005, 0.132, 0.027, 0.010]).flat()]
+  spans.forEach((span, i) => { span[3] = fractions[i] })
+}
 const temp = V()
 export function centreOfMass(rig, out = V()) {
   const joint = rig.b
-  out.copy(temp.set(0, 0.053, 0.009).applyQuaternion(joint.head.q).add(joint.head.p)).multiplyScalar(0.0694)
+  out.copy(temp.set(0, 0.053, 0.009).applyQuaternion(joint.head.q).add(joint.head.p)).multiplyScalar(heavy ? 0.055 : 0.0694)
   for (const [a, b, t, w] of spans) out.addScaledVector(temp.copy(joint[a].p).lerp(joint[b].p, t), w)
   // The spine landmarks sit posterior to the mass centroid.
+  if (heavy) return out.addScaledVector(temp.set(0, 0, 0.082).applyQuaternion(joint.lumbar.q), 0.135)
+    .addScaledVector(temp.set(0, 0, 0.057).applyQuaternion(joint.chest.q), 0.216)
   return out.addScaledVector(temp.set(0, 0, 0.043).applyQuaternion(joint.chest.q), 0.2946)
 }
 

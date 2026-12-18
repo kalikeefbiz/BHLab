@@ -1,3 +1,5 @@
+import { heavy } from './profile.js'
+import heavySamples from './heavy-support.json' with { type: 'json' }
 import samples from './support.json' with { type: 'json' }
 import { V, Q, names } from './rig.js'
 // Resolve region membership and palette offsets once at startup.
@@ -5,7 +7,7 @@ const region = names.map((name) =>
   name.includes('.') ? (/^(thigh|shin|foot|toe)/.test(name) ? 'leg' : 'arm') + name.at(-1) : 'body',
 )
 const points = new Int16Array(samples.length * 11)
-for (let i = 0; i < samples.length; i++) points.set(samples[i], 11 * i)
+for (let i = 0; i < samples.length; i++) points.set((heavy ? heavySamples : samples)[i], 11 * i)
 const r = Q(),
   dual = Q(),
   p = V()

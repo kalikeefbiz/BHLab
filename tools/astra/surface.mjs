@@ -30,6 +30,9 @@ export function geometry(name = 'field') {
     ix = access(a.JOINTS_0)
   const indices = access(prim.indices)
   const morphs = prim.targets.map((t) => access(t.POSITION))
+  return surface(v, w, ix, indices, morphs)
+}
+export function surface(v, w, ix, indices, morphs) {
   const qr = Q(),
     qd = Q(),
     p = V()

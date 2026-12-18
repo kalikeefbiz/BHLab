@@ -1,3 +1,4 @@
+import { heavy } from './profile.js'
 import '@fontsource-variable/inter/wght.css'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
@@ -14,6 +15,7 @@ import { svg } from './icons.js'
 
 declareMode('studio')
 const $ = (id) => document.getElementById(id)
+if (heavy) $('identity').querySelector('p').textContent = 'H01 · Heavy male'
 const canvas = $('view'),
   sheet = $('sheet'),
   zones = $('zones'),
@@ -322,6 +324,12 @@ function settings() {
     meta,
   ]
   panel('quality', 'Geometry & display', [
+    [heavy ? 'H01 · Heavy male' : 'A01 · Original male', () => {
+      const url = new URL(location.href)
+      if (heavy) url.searchParams.delete('body')
+      else url.searchParams.set('body', 'H01')
+      location.assign(url)
+    }, null, heavy ? 'Switch to A01' : 'Switch to H01'],
     quality('field', 'Mobile', '25k tris'),
     quality('study', 'Studio', '60k tris'),
     [
@@ -377,9 +385,9 @@ function help() {
     '<h3>Review</h3><p>Press P to pause, scrub the last ten seconds or use Replay. Use the speed menu or the comma and period keys to step by 1/60 second. The paused counter shows the frame in this recording. Go live resumes the original pose. </p><h3>Contact diagnostics</h3><p>The orange dot estimates body mass center. Its line projects to the floor. Green outlines the sole support area. Rings mark the lowest sample on each foot. Red indicates over 5 mm penetration, green indicates contact and grey indicates clearance. R and L show signed gaps in millimetres. Edge is the projection’s distance inside (+) or outside (−) the contact perimeter. A negative value is common during motion. Hands and props are excluded. Timings can be exported from Settings.</p>' +
     '<h3>Character files</h3><a download href="' +
     import.meta.env.BASE_URL +
-    'astra/field.glb">' +
+    (heavy ? 'astra/H01/field.glb">' : 'astra/field.glb">') +
     svg('download') +
-    'Mobile rig · GLB</a>' +
+    (heavy ? 'H01 · Mobile rig · GLB</a><h3>A01 original files</h3>' : 'Mobile rig · GLB</a>') +
     '<a download href="' +
     import.meta.env.BASE_URL +
     'astra/Astra.glb">' +
