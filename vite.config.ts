@@ -27,6 +27,7 @@ export default defineConfig({
         third: "character/3/index.html",
         somatic: "character/somatic/index.html",
         protagonist: "hero/index.html",
+        female: "female/index.html",
         experimental: "experimental/index.html",
         prototype: "experimental/v3/index.html",
         showcase: "showcase/index.html",
