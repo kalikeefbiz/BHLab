@@ -3,7 +3,8 @@ head that graft2.py accepts: skin on material 0 (images *Base* / *Normal*), hair
 clothes removed, a neck grown down below the graft cut, placed where the MC head sits.
 
 Settings (environment, all in Blender metres, +Z up, before graft2's DZ):
-  SRC_BLEND, SRC_OBJECT    source file and mesh (rest pose is used, modifiers dropped)
+  SRC_BLEND, SRC_OBJECT    source .blend and mesh (rest pose is used, modifiers dropped); a .glb also works
+                           (e.g. a Meshy head): the mesh named SRC_OBJECT, or the biggest mesh in it
   OUT_BLEND, OUT_OBJECT    where to save the prepared head
   BASE                     dressed body GLB (its Head neck is the guide for the new neck)
   ALIGN_DX/DY/DZ, ALIGN_S  move/scale the source head onto the MC head (match noses/skull)
@@ -11,6 +12,7 @@ Settings (environment, all in Blender metres, +Z up, before graft2's DZ):
   FRONT_Z                  source height to cut the front of the neck level (under the chin)
   NECK_Z                   aligned height the grown neck reaches (must be below graft CUT)
   SKIN_LUM, SKIN_SAT, CLOTH_SAT, CLOTH_Z   colour classes (texture values 0..1)
+  DECIMATE                 cut the source to about this many faces first (Meshy heads: 30000)
   CLOTH_HUE_LO/HI          hue range (0..1) of a head piece kept with the hair, e.g. a blue bandana 0.5..0.75
 """
 import bpy,bmesh,os,math,colorsys,numpy as np
@@ -44,13 +46,24 @@ def r_old(z,d,_turn=0):
   return None
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 # --- source
-with bpy.data.libraries.load(S_['SRC_BLEND']) as (s,d): d.objects=[S_['SRC_OBJECT']]
-o=d.objects[0]; bpy.context.scene.collection.objects.link(o)
+if S_['SRC_BLEND'].lower().endswith(('.glb','.gltf')):   # a Meshy head (or any GLB): take the named mesh, else the biggest
+  bpy.ops.import_scene.gltf(filepath=S_['SRC_BLEND'])
+  ms=[x for x in bpy.data.objects if x.type=='MESH']
+  o=next((x for x in ms if x.name==S_['SRC_OBJECT']),None) or max(ms,key=lambda x:len(x.data.vertices))
+  for x in list(bpy.data.objects):
+    if x is not o: bpy.data.objects.remove(x)
+else:
+  with bpy.data.libraries.load(S_['SRC_BLEND']) as (s,d): d.objects=[S_['SRC_OBJECT']]
+  o=d.objects[0]; bpy.context.scene.collection.objects.link(o)
 mw=o.matrix_world.copy(); o.parent=None; o.matrix_world=mw; o.modifiers.clear()
 for g in list(o.vertex_groups): o.vertex_groups.remove(g)
 o.shape_key_clear() if o.data.shape_keys else None
 bpy.context.view_layer.objects.active=o; o.select_set(True)
 bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+if E('DECIMATE',0)>0 and len(o.data.polygons)>E('DECIMATE',0):   # Meshy heads come at 100-150k faces: cut to a working size first
+  dm=o.modifiers.new('dec','DECIMATE'); dm.ratio=E('DECIMATE',0)/len(o.data.polygons)
+  bpy.ops.object.modifier_apply(modifier=dm.name)
+  print('decimated to',len(o.data.polygons),'faces')
 img=next(n.image for n in o.data.materials[0].node_tree.nodes if n.type=='TEX_IMAGE')
 S=img.size[0]; P=np.empty(S*S*4,np.float32); img.pixels.foreach_get(P); P=P.reshape(S,S,4)
 bm=bmesh.new(); bm.from_mesh(o.data); uvl=bm.loops.layers.uv.active
