@@ -11,9 +11,13 @@ import {Pose} from './pose.js'
 //   #mc03   MC 03 as delivered, for comparison
 // Other characters' pages reuse this file and name their model in <meta name="model">.
 const cast=document.querySelector('meta[name=model]')?.content
-const look=cast||location.hash.slice(1)
 const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url),
- flacco:new URL('../flacco/Flacco.glb',import.meta.url),quanny:new URL('../quanny/Quanny.glb',import.meta.url)}
+ flacco:new URL('../flacco/Flacco.glb',import.meta.url),quanny:new URL('../quanny/Quanny.glb',import.meta.url),
+ female:new URL('../female/F01.glb',import.meta.url),femalebody:new URL('../female/F01-body.glb',import.meta.url)}
+// A cast page may offer extra looks by hash (female/#body loads femalebody).
+const tag=location.hash.slice(1),look=cast?(tag&&files[cast+tag]?cast+tag:cast):tag
+// Display scale for shorter characters: the skeleton and motion are Astra's (1.834 m), drawn smaller.
+const size=+(document.querySelector('meta[name=scale]')?.content||1)
 const $=s=>document.querySelector(s),url=(files[look]||files.cards).href
 $('a').href=url
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=new T.WebGLRenderer({alpha:true,antialias:true})
@@ -27,7 +31,7 @@ function frame(){
  camera.aspect=innerWidth/innerHeight
  renderer.setSize(innerWidth,innerHeight)
  const detail=close&&mode===4
- orbit.target.set(detail?-.25:0,detail?1.11:close?1.665:.85,detail?.48:0)
+ orbit.target.set((detail?-.25:0)*size,(detail?1.11:close?1.665:.85)*size,(detail?.48:0)*size)
  camera.position.set(orbit.target.x,orbit.target.y+.06,orbit.target.z+(detail?.73:close?.63:2.59)/.407*Math.max(1,.48/camera.aspect))
  camera.updateProjectionMatrix();orbit.update()
 }
@@ -45,7 +49,9 @@ grad.addColorStop(0,'#16131a77');grad.addColorStop(1,'#16131a00');ctx.fillStyle=
 const shadow=new T.Mesh(new T.PlaneGeometry(1.42,.77),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}))
 shadow.rotation.x=-Math.PI/2;scene.add(shadow)
 const model=(await new GLTFLoader().loadAsync(url)).scene
-scene.add(model)
+const stage=new T.Group();stage.scale.setScalar(size);stage.add(model)
+if(size!==1){scene.remove(prop,stand);stage.add(prop,stand)}
+scene.add(stage)
 model.add(pose.gun) // the gun follows the model's recentring while walking
 const follow=new T.Vector2(), velocity=new T.Vector2(), previous=V()
 const shared=new T.DataTexture(m.rig.palette,2*names.length,1,T.RGBAFormat,T.FloatType)
@@ -112,6 +118,7 @@ renderer.setAnimationLoop(now=>{
  orbit.update(dt);renderer.render(scene,camera)
 })
 const jacket=model.getObjectByName('Hoodie')
+if(!jacket)$('#layer').hidden=true
 $('#layer').onclick=e=>{jacket.visible=!jacket.visible;e.target.textContent=jacket.visible?'Tee':'Hoodie'}
 
 $('#size').onclick=e=>{
@@ -142,8 +149,8 @@ function turnTo(angle){
  $('#turn').textContent='Rotate'
  $('#focus').textContent='Full body'
  const d=Math.max(1.42,.95/camera.aspect)
- orbit.target.set(0,1.64,-.018)
- camera.position.set(d*Math.sin(angle),1.64,d*Math.cos(angle)-.018)
+ orbit.target.set(0,1.64*size,-.018)
+ camera.position.set(d*Math.sin(angle),1.64*size,d*Math.cos(angle)-.018)
  orbit.update()
  menu(false)
 }
@@ -177,6 +184,12 @@ const at=Math.max(0,looks.findIndex(l=>l[0]===look))
 $('#hair').textContent=`${looks[at][1]} (next)`
 $('#hair').onclick=()=>{location.hash=looks[(at+1)%3][0];location.reload()}
 if(cast)$('#hair').hidden=$('#photo').hidden=true
+// a cast page with a bare-body look (female/#body) offers it in the Inspect menu
+if(cast&&files[cast+'body']){
+ const bare=look===cast+'body'
+ $('#hair').hidden=false;$('#hair').textContent=bare?'Dressed':'Bare body'
+ $('#hair').onclick=()=>{location.hash=bare?'':'body';location.reload()}
+}
 
 // pistol stance, layered over whichever movement is playing
 const stances=['off','low','one','two']

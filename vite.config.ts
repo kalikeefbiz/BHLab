@@ -29,6 +29,7 @@ export default defineConfig({
         protagonist: "hero/index.html",
         flacco: "flacco/index.html",
         quanny: "quanny/index.html",
+        female: "female/index.html",
         experimental: "experimental/index.html",
         prototype: "experimental/v3/index.html",
         showcase: "showcase/index.html",
