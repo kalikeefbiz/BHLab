@@ -35,3 +35,34 @@ the pistol's frame (back of the hand on the gun's right side, knuckle line along
 close round the grip. `?gun=low|one|two` opens the page in a stance.
 Check: `URL=http://localhost:5199/hero/ OUT=/tmp/p node posqa.cjs` (stances x idle/walk x 4 angles; `TEE=1`,
 `VW=760 DPR=2` for close-ups), then `possheet.py /tmp/p out.png`. Debug colours: `red.mjs` (one mesh), `redmat.mjs` (one material).
+
+## Per-character settings
+`build.sh characters/<name>.json <cards|scan> <out.glb>` reads every per-character number from the settings
+file (`characters/mc.json` is the worked example): the dressed body (`BASE`), the head file and object, the cut
+height (`CUT`), how far the head is lowered (`DZ`), where the grown neck ends (`ZB`), neck girth (`G`, `NECK_GIRTH`),
+where it starts to widen (`T0`), the nape hair and skin cut-offs (`NAPE*`, `BACKA`), the scalp centre (`SCY`), the
+hair-card fit (`DY`, `SX`), the neck axis (`NECK_AXIS_Z`), the collar gap and the body-stub cut (`BASECUT`).
+Run `npm install` in this folder once. Rebuilding MC from `mc.json` matches the live file to within a few mm on the
+hair cards (Blender's export order and the weight transfer vary that much from run to run).
+
+## A new character from a scan (Flacco pilot)
+Meshy-style scans come as one mesh: skin, hair and clothes fused, one texture. Three steps:
+
+1. `./prep.sh characters/<name>.json` runs `prep_head.py` with the file's `PREP_*` keys. It sorts faces
+   into skin, hair and clothes by texture colour, deletes the clothes, fixes inside-out patches, clears
+   the nape behind the ears (scans have no skin under a hood) and grows a neck: the throat from the scan,
+   the back of the neck from the body, tucked in under the hair. The shadowed scan neck goes onto a
+   clean skin patch. It saves a head `.blend` (skin material 0, hair material 1) placed on the body.
+   Check `neck fit: centre y` against `body neck axis y` and move `PREP_ALIGN_DY` until they are close.
+2. `./build.sh characters/<name>.json scan /tmp/work/<name>_head.glb` is the same graft as the MC.
+   Scan heads set `SMOOTH_NORMALS` (lights the skin from smoothed normals) and `FRAG_KEEP 1`.
+3. `node wardrobe.mjs characters/<name>.json /tmp/work/<name>_head.glb <page>/<Name>.glb` recolours
+   MC 03's garment images (`wardrobe.py`): skin on arms and hands, hoodie, an optional quilted vest,
+   jeans, and a metal colour for the chain. Settings are the `WARDROBE` key.
+
+Paths in settings files may use `$HOOD_HERO_LAB` and be relative to the BHLab root (`settings.py`).
+The dressed body is `base/MC03-dressed.glb`. `PREP_HAIR_TRIM -1` keeps long hair below the jaw.
+Handoff for the next characters: `docs/handoff/gemini-characters.md`. Meshy heads (`.glb`) work as `PREP_SRC_BLEND`; set `PREP_DECIMATE 30000`.
+
+Then copy the page folder (see `flacco/index.html`: one `<meta name="model">` line), add it to
+`vite.config.ts` and to the `files` list in `hero/studio.js`, and run `qa.cjs` with `LOOKS=<name>`.

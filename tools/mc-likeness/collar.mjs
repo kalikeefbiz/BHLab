@@ -2,7 +2,7 @@
 import {NodeIO} from '@gltf-transform/core';import {KHRONOS_EXTENSIONS} from '@gltf-transform/extensions';
 const io=new NodeIO().registerExtensions(KHRONOS_EXTENSIONS);
 const [,,f,GAP]=process.argv; const gap=+(GAP||0.004); const doc=await io.read(f);
-const AZ=-0.0093, NB=48, ZB=[1.44,1.54], NZ=20;
+const AZ=Number(process.env.NECK_AXIS_Z??-0.0093), NB=48, ZB=[1.44,1.54], NZ=20;
 const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const R=new Float32Array(NB*NZ).fill(0); const v=[0,0,0];
 const prims=[]; for(const m of doc.getRoot().listMeshes()) for(const p of m.listPrimitives()) prims.push([m.getName(),p]);

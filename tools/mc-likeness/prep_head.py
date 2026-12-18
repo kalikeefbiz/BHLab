@@ -1,0 +1,347 @@
+"""Turn a fused scan character (skin, hair and clothes in one mesh, one texture) into a likeness
+head that graft2.py accepts: skin on material 0 (images *Base* / *Normal*), hair on material 1,
+clothes removed, a neck grown down below the graft cut, placed where the MC head sits.
+
+Settings (environment, all in Blender metres, +Z up, before graft2's DZ):
+  SRC_BLEND, SRC_OBJECT    source .blend and mesh (rest pose is used, modifiers dropped); a .glb also works
+                           (e.g. a Meshy head): the mesh named SRC_OBJECT, or the biggest mesh in it
+  OUT_BLEND, OUT_OBJECT    where to save the prepared head
+  BASE                     dressed body GLB (its Head neck is the guide for the new neck)
+  ALIGN_DX/DY/DZ, ALIGN_S  move/scale the source head onto the MC head (match noses/skull)
+  KEEP_Z                   source height below which nothing of the scan is kept
+  FRONT_Z                  source height to cut the front of the neck level (under the chin)
+  NECK_Z                   aligned height the grown neck reaches (must be below graft CUT)
+  SKIN_LUM, SKIN_SAT, CLOTH_SAT, CLOTH_Z   colour classes (texture values 0..1)
+  DECIMATE                 cut the source to about this many faces first (Meshy heads: 30000)
+  CLOTH_HUE_LO/HI          hue range (0..1) of a head piece kept with the hair, e.g. a blue bandana 0.5..0.75
+"""
+import bpy,bmesh,os,math,colorsys,numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+E=lambda k,d:float(os.environ.get(k,d))
+S_=os.environ
+bpy.ops.wm.read_factory_settings(use_empty=True)
+# --- guide: the old head's neck in the dressed body
+bpy.ops.import_scene.gltf(filepath=S_['BASE'])
+H=bpy.data.objects['Head']
+HV=np.array([H.matrix_world@v.co for v in H.data.vertices])
+nk=HV[(HV[:,2]>1.50)&(HV[:,2]<1.56)&(np.abs(HV[:,0])<0.07)]
+AXY=float((nk[:,1].min()+nk[:,1].max())/2)
+bmo=bmesh.new(); bmo.from_mesh(H.data); bmo.transform(H.matrix_world)
+bmesh.ops.delete(bmo,geom=[f for f in bmo.faces if max(v.co.z for v in f.verts)>1.585],context='FACES')
+bvO=BVHTree.FromBMesh(bmo)
+def r_old(z,d,_turn=0):
+  # the old head's neck can have openings (e.g. straight back at the collar): look a little higher,
+  # then a little to either side
+  zz=min(z,1.576)
+  while zz<=1.5761:
+    hit,n,i,dist=bvO.ray_cast(Vector((0,AXY,zz)),d)
+    if hit is not None: return Vector((hit.x,hit.y-AXY,0)).length
+    zz+=0.01
+  if _turn<3:
+    from mathutils import Matrix
+    rs=[r_old(z,Matrix.Rotation(a,3,'Z')@d,_turn+1) for a in (0.25*(_turn+1),-0.25*(_turn+1))]
+    rs=[r for r in rs if r]
+    if rs: return sum(rs)/len(rs)
+  return None
+for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+# --- source
+if S_['SRC_BLEND'].lower().endswith(('.glb','.gltf')):   # a Meshy head (or any GLB): take the named mesh, else the biggest
+  bpy.ops.import_scene.gltf(filepath=S_['SRC_BLEND'])
+  ms=[x for x in bpy.data.objects if x.type=='MESH']
+  o=next((x for x in ms if x.name==S_['SRC_OBJECT']),None) or max(ms,key=lambda x:len(x.data.vertices))
+  for x in list(bpy.data.objects):
+    if x is not o: bpy.data.objects.remove(x)
+else:
+  with bpy.data.libraries.load(S_['SRC_BLEND']) as (s,d): d.objects=[S_['SRC_OBJECT']]
+  o=d.objects[0]; bpy.context.scene.collection.objects.link(o)
+mw=o.matrix_world.copy(); o.parent=None; o.matrix_world=mw; o.modifiers.clear()
+for g in list(o.vertex_groups): o.vertex_groups.remove(g)
+o.shape_key_clear() if o.data.shape_keys else None
+bpy.context.view_layer.objects.active=o; o.select_set(True)
+bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+if E('DECIMATE',0)>0 and len(o.data.polygons)>E('DECIMATE',0):   # Meshy heads come at 100-150k faces: cut to a working size first
+  dm=o.modifiers.new('dec','DECIMATE'); dm.ratio=E('DECIMATE',0)/len(o.data.polygons)
+  bpy.ops.object.modifier_apply(modifier=dm.name)
+  print('decimated to',len(o.data.polygons),'faces')
+img=next(n.image for n in o.data.materials[0].node_tree.nodes if n.type=='TEX_IMAGE')
+S=img.size[0]; P=np.empty(S*S*4,np.float32); img.pixels.foreach_get(P); P=P.reshape(S,S,4)
+bm=bmesh.new(); bm.from_mesh(o.data); uvl=bm.loops.layers.uv.active
+bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z<E('KEEP_Z',1.45)],context='FACES')
+if E('WELD',0)>0:   # scans exported split at UV seams: weld so the head is one piece again
+  bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=E('WELD',0))
+bm.faces.ensure_lookup_table()
+def fcol(f):
+  cs=[P[min(S-1,int(l[uvl].uv.y*S)),min(S-1,int(l[uvl].uv.x*S)),:3] for l in f.loops]
+  return np.median(cs,0)
+# --- classes: 0 skin, 1 hair, 2 clothes
+F=list(bm.faces); cls=np.ones(len(F),int); idx={f:i for i,f in enumerate(F)}
+for i,f in enumerate(F):
+  c=fcol(f); lum=c@[.3,.59,.11]; sat=colorsys.rgb_to_hsv(*c)[1]; z=f.calc_center_median().z
+  hue=colorsys.rgb_to_hsv(*c)[0]
+  if E('CLOTH_HUE_LO',9)<=hue<=E('CLOTH_HUE_HI',9) and sat>0.3: cls[i]=1   # a coloured head piece (bandana): kept with the hair
+  elif lum>E('SKIN_LUM',0.22) and sat>E('SKIN_SAT',0.18): cls[i]=0
+  elif sat<E('CLOTH_SAT',0.17) and z<E('CLOTH_Z',1.63): cls[i]=2
+nb=[[idx[g] for e in f.edges for g in e.link_faces if g is not f] for f in F]
+for it in range(3):
+  new=cls.copy()
+  for i,n in enumerate(nb):
+    if n:
+      c=np.bincount(cls[n],minlength=3)
+      if c.max()>len(n)*0.6: new[i]=c.argmax()
+  cls=new
+for i,f in enumerate(F):                    # dark bits inside the face (brows, lashes, lips) stay skin
+  c=f.calc_center_median()
+  if cls[i]==1 and c.y<E('FACE_Y',-0.10): cls[i]=0
+FZ=E('FRONT_Z',1.52)
+print('kept classes skin/hair/cloth',np.bincount(cls,minlength=3),'faces',len(F))
+dead=[f for i,f in enumerate(F) if cls[i]==2 or (cls[i]==0 and f.calc_center_median().z<FZ)]
+for i,f in enumerate(F): f.material_index=0 if cls[i]==0 else 1
+bmesh.ops.delete(bm,geom=dead,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+# keep the largest connected piece (drops drawstrings, loose flecks)
+bm.faces.ensure_lookup_table(); seen=set(); comps=[]
+for f in bm.faces:
+  if f in seen: continue
+  comp=[f]; st=[f]; seen.add(f)
+  while st:
+    g=st.pop()
+    for e in g.edges:
+      for h in e.link_faces:
+        if h not in seen: seen.add(h); st.append(h); comp.append(h)
+  comps.append(comp)
+comps.sort(key=len,reverse=True)
+bmesh.ops.delete(bm,geom=[f for c in comps[1:] for f in c],context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+print('kept faces',len(bm.faces),'pieces dropped',len(comps)-1)
+if os.environ.get('PROBE'):
+  import collections
+  lo=collections.defaultdict(lambda:9); 
+  for v in bm.verts:
+    a=round(math.degrees(math.atan2(v.co.x,-(v.co.y+0.03)))/15)*15; lo[a]=min(lo[a],round(v.co.z,3))
+  for a in sorted(lo): print('PROBE',a,lo[a])
+  raise SystemExit
+# scans can have patches wound inside out (they render see-through in the game): make winding consistent
+bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+HC0=sum((v.co for v in bm.verts),Vector())/len(bm.verts)
+out_=sum(1 for f in bm.faces if (f.calc_center_median()-HC0).dot(f.normal)>0)
+if out_<len(bm.faces)/2: bmesh.ops.reverse_faces(bm,faces=bm.faces[:])
+print('normals made consistent, outward',max(out_,len(bm.faces)-out_),'of',len(bm.faces))
+# --- align onto the MC head
+s=E('ALIGN_S',1.0); off=Vector((E('ALIGN_DX',0),E('ALIGN_DY',0),E('ALIGN_DZ',0)))
+for v in bm.verts: v.co=v.co*s+off
+# --- nape: behind the ears the scan is a hood-shaped mess (hair lip over a cavity). Everything there
+# below the hairline is removed; the neck columns then grow a clean nape from the hair's edge.
+NZ=E('NAPE_Z',-9); NT=math.radians(E('NAPE_T',100))
+if NZ>0:
+  def th_(c): return abs(math.atan2(c.x,-(c.y-AXY)))
+  cutn=[f for f in bm.faces if th_(f.calc_center_median())>NT and f.calc_center_median().z<NZ]
+  bmesh.ops.delete(bm,geom=cutn,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+  # drop anything left floating
+  bm.faces.ensure_lookup_table(); seen=set(); comps=[]
+  for f in bm.faces:
+    if f in seen: continue
+    comp=[f]; st=[f]; seen.add(f)
+    while st:
+      g=st.pop()
+      for e in g.edges:
+        for h in e.link_faces:
+          if h not in seen: seen.add(h); st.append(h); comp.append(h)
+    comps.append(comp)
+  comps.sort(key=len,reverse=True)
+  bmesh.ops.delete(bm,geom=[f for c in comps[1:] for f in c],context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+  print('nape cleared',len(cutn),'faces')
+# --- the lower edge: longest boundary loop
+cand=[e for e in bm.edges if e.is_boundary]
+left=set(cand); loops=[]
+while left:
+  e=left.pop(); loop={e}; st=[e]
+  while st:
+    x=st.pop()
+    for v in x.verts:
+      for y in v.link_edges:
+        if y in left: left.discard(y); loop.add(y); st.append(y)
+  loops.append(loop)
+# the neck's bottom edge is the lowest open loop (others: hair's lower edge, small holes)
+def mz(L): vs={v for e in L for v in e.verts}; return sum(v.co.z for v in vs)/len(vs)
+loops.sort(key=mz)
+if NZ>0: loops.sort(key=lambda L:-sum(e.calc_length() for e in L))   # nape cleared: neck and nape edge are one long loop
+if os.environ.get('NECK_LOOP')=='skin':   # long hair hangs below the neck: the neck edge is the longest loop along skin
+  loops.sort(key=lambda L:-sum(e.calc_length() for e in L if e.link_faces and e.link_faces[0].material_index==0))
+bnd=list(loops[0]); bv={v for e in bnd for v in e.verts}
+cx=sum(v.co.x for v in bv)/len(bv); cy=sum(v.co.y for v in bv)/len(bv)
+print('boundary loops',len(loops),'neck edge',len(bnd),'centre x %.4f y %.4f (body neck axis y %.4f) z %.3f'%(cx,cy,AXY,mz(bnd)))
+# --- close the other holes (the hood covered the nape: the scan has no skin there). Each fill is
+# subdivided and relaxed into a curved patch; low fills become skin (neck patch), high ones dark hair.
+filled=[]; hairfill=[]; FL=bm.faces.layers.int.new('fill')
+for k,L in enumerate(loops[1:],1):
+  L=[e for e in L if e.is_valid and e.is_boundary]
+  if not L or sum(e.calc_length() for e in L)>E('FILL_MAX',0.25): continue   # the hair's own lower edge is not a hole
+  r=bmesh.ops.holes_fill(bm,edges=L,sides=0); nf=r['faces']
+  if not nf: continue
+  r=bmesh.ops.triangulate(bm,faces=nf,quad_method='BEAUTY',ngon_method='BEAUTY'); nf=r['faces']
+  for f in nf: f[FL]=k
+  ie=list({e for f in nf for e in f.edges if all(g in nf for g in e.link_faces)})
+  if ie: bmesh.ops.subdivide_edges(bm,edges=ie,cuts=2,use_grid_fill=True)
+  nf=[f for f in bm.faces if f[FL]==k]
+  iv=[v for v in {v for f in nf for v in f.verts} if not v.is_boundary and all(g in nf for g in v.link_faces)]
+  for _ in range(40): bmesh.ops.smooth_vert(bm,verts=iv,factor=0.7,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+  HC=Vector((0,AXY-0.03,E('JAW_Z',1.62)+0.06))       # rough head centre: fills face away from it
+  for f in nf:
+    f.normal_update()
+    if (f.calc_center_median()-HC).dot(f.normal)<0: f.normal_flip()
+  c=sum((f.calc_center_median() for f in nf),Vector())/len(nf)
+  skin=c.z<E('JAW_Z',-9)+E('JAW_K',0)*(c.y-E('JAW_Y',0))+E('FILL_SKIN',0.05)
+  for f in nf: f.material_index=0 if skin else 1; f.smooth=True
+  (filled if skin else hairfill).extend(nf)
+# dark hair fills take one hair texel
+hf=[f for f in bm.faces if f.material_index==1 and f not in set(hairfill)]
+if hairfill and hf:
+  ref=min(hf,key=lambda f:float(fcol(f)@np.array([.3,.59,.11]))).loops[0][uvl].uv.copy()
+  for f in hairfill:
+    for l in f.loops: l[uvl].uv=ref
+print('holes filled: skin',len(filled),'hair',len(hairfill))
+if os.environ.get('PROBE3'):
+  for k,L in enumerate(loops[:12]):
+    vs={v for e in L if e.is_valid for v in e.verts}
+    if not vs: continue
+    th=[math.degrees(math.atan2(v.co.x,-(v.co.y-AXY))) for v in vs]
+    print('PROBE3 loop',k,len(L),'z %.3f-%.3f'%(min(v.co.z for v in vs),max(v.co.z for v in vs)),'theta',round(min(th)),round(max(th)),'still open',sum(1 for e in L if e.is_valid and e.is_boundary))
+  rest=[e for e in bm.edges if e.is_boundary]
+  print('PROBE3 open edges now',len(rest))
+  bk=[e for e in rest if abs(math.atan2(e.verts[0].co.x,-(e.verts[0].co.y-AXY)))>2.3]
+  print('PROBE3 open edges at the back',len(bk),'z',sorted(round(e.verts[0].co.z,3) for e in bk)[:5],sorted(round(e.verts[0].co.z,3) for e in bk)[-5:])
+bm.normal_update()
+if os.environ.get('PROBE2'):
+  for L in loops[:6]:
+    vs={v for e in L for v in e.verts}; a=[math.degrees(math.atan2(v.co.x,-(v.co.y-0.04))) for v in vs]; z=[v.co.z for v in vs]
+    import collections; hb=collections.defaultdict(list)
+    for v in vs: hb[int((math.degrees(math.atan2(v.co.x,-(v.co.y-0.0)))+180)//30)].append(round(v.co.z-E('ALIGN_DZ',0),3))
+    print('PROBE2 bins',{k*30-180:(min(x),max(x),len(x)) for k,x in sorted(hb.items())})
+    print('PROBE2',len(L),'ang',round(min(a)),round(max(a)),'z',round(min(z),3),round(max(z),3),'len',round(sum(e.calc_length() for e in L),3))
+  raise SystemExit
+# --- grow the neck: each edge vertex runs straight down to NECK_Z, easing onto the old neck line
+ZN=E('NECK_Z',1.555); RINGS=int(E('PREP_RINGS',8))
+def theta(co): return math.atan2(co.x,-(co.y-AXY))
+rings={}
+# target: the scan's own neck, an ellipse fitted to the front half of its neck tube just under the jaw
+fz=E('NECK_FIT_Z',1.63)
+fv=[v.co for v in bm.verts if fz<v.co.z<fz+0.03 and abs(math.atan2(v.co.x,-(v.co.y-AXY)))<math.radians(80)
+    and any(f.material_index==0 for f in v.link_faces)]
+NCX=sum(c.x for c in fv)/len(fv); NRX=(max(c.x for c in fv)-min(c.x for c in fv))/2*E('NECK_W',1.0)
+# front of the neck from the scan (his throat), back from the body's neck (so the graft below has no step)
+NFY=min(c.y for c in fv); NBY=AXY+(r_old(ZN,Vector((0,1,0))) or 0.07)
+NCY=(NFY+NBY)/2; NRY=(NBY-NFY)/2
+print('neck fit: centre x %.3f y %.3f, half width %.3f, half depth %.3f (body neck axis y %.4f)'%(NCX,NCY,NRX,NRY,AXY))
+def column(v):
+  if v in rings: return rings[v]
+  col=[v]; z0=v.co.z; p0=Vector((v.co.x,v.co.y))
+  d=Vector((v.co.x-NCX,(v.co.y-NCY)*NRX/NRY)); d.normalize()
+  pt=Vector((NCX+d.x*NRX,NCY+d.y*NRY))
+  k0=1
+  if any(f.material_index==1 for f in v.link_faces):
+    # the hair's lower edge: first step straight in, under the hair (its thickness), then the nape
+    q=p0+(pt-p0).normalized()*min(E('HAIR_THICK',0.02),(pt-p0).length*0.6)
+    col.append(bm.verts.new((q.x,q.y,z0-0.004))); p0=q; z0-=0.004; k0=2; underhair.add(col[-1])
+  for k in range(k0,RINGS+1):
+    t=(k-k0+1)/(RINGS-k0+1); z=z0+(ZN-z0)*t**E('NECK_DROP',1.0); u=1-(1-t)**E('NECK_EASE',2.5); p=p0+(pt-p0)*u
+    col.append(bm.verts.new((p.x,p.y,z)))
+  rings[v]=col; return col
+underhair=set()
+newf=[]; hairunder=[]
+for e in bnd:
+  f=e.link_faces[0]; a,b=e.verts
+  la=next(l for l in f.loops if l.vert==a); lb=next(l for l in f.loops if l.vert==b)
+  if la.link_loop_next.vert==b: a,b,la,lb=b,a,lb,la
+  ca,cb=column(a),column(b)
+  for k in range(RINGS):
+    nf=bm.faces.new((ca[k],cb[k],cb[k+1],ca[k+1])); nf.smooth=True
+    if k==0 and (ca[1] in underhair or cb[1] in underhair): nf.material_index=1; hairunder.append(nf)
+    else: nf.material_index=0; newf.append(nf)
+ext=[v for cl in rings.values() for v in cl[1:] if v not in underhair]
+for _ in range(int(E('PREP_RELAX',10))):
+  bmesh.ops.smooth_vert(bm,verts=ext,factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+bm.normal_update()
+if hairunder:
+  hf0=[f for f in bm.faces if f.material_index==1 and f not in set(hairunder)]
+  hs=sorted(hf0,key=lambda f:float(fcol(f)@np.array([.3,.59,.11])))
+  ref=hs[len(hs)//4].calc_center_median() and None
+  # a texel at the centre of a typical dark hair face (corners can sit on island edges)
+  fr=hs[len(hs)//4]; ref=sum((l[uvl].uv for l in fr.loops),Vector((0,0)))/len(fr.loops)
+  for f in hairunder:
+    for l in f.loops: l[uvl].uv=ref
+print('neck faces',len(newf),'under-hair faces',len(hairunder))
+# --- neck skin patch: colour per direction from the skin just above each edge vertex
+from PIL import Image as PI,ImageDraw as PD
+R=256; msk=PI.new('L',(R,R),0); dr=PD.Draw(msk); NF=set(newf)
+for f in bm.faces:
+  if f not in NF: dr.polygon([(l[uvl].uv.x*R,l[uvl].uv.y*R) for l in f.loops],fill=255,outline=255)
+from scipy.ndimage import binary_dilation,gaussian_filter1d
+M=binary_dilation(np.array(msk)>0,iterations=2); ii=np.pad(M.astype(np.int32).cumsum(0).cumsum(1),((1,0),(1,0)))
+best=None
+for PW,PH in ((48,16),(40,12),(32,10),(24,8)):
+  for y in range(1,R-PH-1):
+    for x in range(1,R-PW-1):
+      if ii[y+PH,x+PW]-ii[y,x+PW]-ii[y+PH,x]+ii[y,x]==0: best=(x,y); break
+    if best: break
+  if best: break
+assert best,'no free texture space'
+px0,py0=best[0]*S//R,best[1]*S//R; pw,ph=PW*S//R,PH*S//R
+NA=pw; TH=np.linspace(-math.pi*1.15,math.pi*1.15,NA)
+# jaw plane (aligned coords): z = JAW_Z + JAW_K*(y - JAW_Y). Skin below it is the scan's neck, which
+# was under the hood and is shadowed: it is moved onto the patch too. Front of the neck can stay real.
+JZ,JY,JK=E('JAW_Z',-9),E('JAW_Y',0),E('JAW_K',0)
+def jaw(co): return JZ+JK*(co.y-JY)
+sk=[(theta(f.calc_center_median()),f.calc_center_median().z,fcol(f),f) for f in bm.faces if f.material_index==0 and f not in NF]
+col=np.zeros((NA,3)); ok=np.zeros(NA,bool)
+for j,t in enumerate(TH):
+  acc=[c for th,z,c,f in sk if abs(math.remainder(th-t,2*math.pi))<0.25 and 0.004<z-jaw(f.calc_center_median())<E('JAW_BAND',0.03)]
+  if len(acc)>=3: col[j]=np.median(np.array(acc),0); ok[j]=True
+lum=col@np.array([.3,.59,.11]); med=np.median(lum[ok]); ok&=lum>med*0.85
+good=np.where(ok)[0]
+for j in range(NA):
+  if not ok[j]:
+    dd=np.array([math.remainder(TH[g]-TH[j],2*math.pi) for g in good]); w=1/(np.abs(dd)+1e-3)**2
+    col[j]=(col[good]*w[:,None]).sum(0)/w.sum()
+low=[f for th,z,c,f in sk if all(l.vert.co.z<jaw(l.vert.co)+0.004 for l in f.loops)]
+# hair that hangs well below the jaw line at the back (the scan's nape flap) is cut
+HT=E('HAIR_TRIM',0.01)   # -1 keeps long hair (twists, locs) that hangs below the jaw
+spk=[f for f in bm.faces if HT>=0 and f.material_index==1 and all(l.vert.co.z<jaw(l.vert.co)-HT for l in f.loops)]
+bmesh.ops.delete(bm,geom=spk,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+low+=[f for f in filled if f.is_valid]
+print('nape hair spikes trimmed',len(spk))
+print('neck faces retextured',len(low))
+col=gaussian_filter1d(col,sigma=NA*0.02,axis=0,mode='wrap')
+rng=np.random.default_rng(5); nz=gaussian_filter1d(gaussian_filter1d(rng.normal(0,1,(ph,pw)),1.2,0),1.2,1)
+patch=np.repeat(col[None],ph,0)*(1+0.02*nz/np.std(nz))[...,None]
+P[py0:py0+ph,px0:px0+pw,:3]=np.clip(patch,0,1)
+ZT=max([v.co.z for v in rings]+[l.vert.co.z for f in low for l in f.loops]); m=4/S
+for nf in newf+low:
+  ts=[theta(l.vert.co) for l in nf.loops]
+  if max(ts)-min(ts)>math.pi: ts=[t+2*math.pi if t<0 else t for t in ts]
+  for l,t in zip(nf.loops,ts):
+    u=(px0+(t-TH[0])/(TH[-1]-TH[0])*(pw-1))/S; vv=(py0+(ZT-l.vert.co.z)/(ZT-ZN)*(ph-1))/S
+    l[uvl].uv=(min(max(u,px0/S+m),(px0+pw)/S-m),min(max(vv,py0/S+m),(py0+ph)/S-m))
+# --- one level of smooth subdivision: the scan is coarse and reads faceted under game lights
+# --- write: materials and images the way graft2 expects
+me=bpy.data.meshes.new(S_.get('OUT_OBJECT','Head')); bm.to_mesh(me); bm.free()
+for p in me.polygons: p.use_smooth=True
+if E('SUBDIV',1)>0:
+  tmpo=bpy.data.objects.new('t',me); bpy.context.scene.collection.objects.link(tmpo)
+  md=tmpo.modifiers.new('s','SUBSURF'); md.levels=int(E('SUBDIV',1)); md.uv_smooth='PRESERVE_BOUNDARIES'
+  dg=bpy.context.evaluated_depsgraph_get(); me2=bpy.data.meshes.new_from_object(tmpo.evaluated_get(dg))
+  bpy.data.objects.remove(tmpo); me2.name=me.name; me=me2
+  print('subdivided to',len(me.polygons),'faces')
+base=bpy.data.images.new('Likeness_Base',S,S); base.pixels.foreach_set(P.ravel()); base.pack()
+nrm=bpy.data.images.new('Likeness_Normal',S,S,is_data=True)   # data first: changing colour space later drops the pixels
+nn=np.zeros((S,S,4),np.float32); nn[...]=(0.5,0.5,1,1); nrm.pixels.foreach_set(nn.ravel()); nrm.pack()
+def mat(name,rough):
+  m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; bs=nt.nodes['Principled BSDF']
+  tb=nt.nodes.new('ShaderNodeTexImage'); tb.image=base; nt.links.new(tb.outputs['Color'],bs.inputs['Base Color'])
+  tn=nt.nodes.new('ShaderNodeTexImage'); tn.image=nrm; nm=nt.nodes.new('ShaderNodeNormalMap')
+  nt.links.new(tn.outputs['Color'],nm.inputs['Color']); nt.links.new(nm.outputs['Normal'],bs.inputs['Normal'])
+  bs.inputs['Roughness'].default_value=rough; bs.inputs['Specular IOR Level'].default_value=E('SPEC',0.25); return m
+me.materials.append(mat('Likeness_Skin',E('SKIN_ROUGH',0.72))); me.materials.append(mat('Likeness_Hair',E('HAIR_ROUGH',0.9)))
+for x in list(bpy.data.objects): bpy.data.objects.remove(x)
+out=bpy.data.objects.new(S_.get('OUT_OBJECT','Head'),me)
+bpy.context.scene.collection.objects.link(out)
+bpy.ops.wm.save_as_mainfile(filepath=S_['OUT_BLEND'])
+print('saved',S_['OUT_BLEND'],len(me.vertices),'verts; neck axis y',round(AXY,4))
