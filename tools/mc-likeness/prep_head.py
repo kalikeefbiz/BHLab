@@ -60,6 +60,10 @@ for g in list(o.vertex_groups): o.vertex_groups.remove(g)
 o.shape_key_clear() if o.data.shape_keys else None
 bpy.context.view_layer.objects.active=o; o.select_set(True)
 bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+if E('WELD',0)>0 and E('DECIMATE',0)>0:   # weld UV-seam splits before decimation so decimate does not tear islands apart
+  bm0=bmesh.new(); bm0.from_mesh(o.data)
+  bmesh.ops.remove_doubles(bm0,verts=bm0.verts[:],dist=E('WELD',0))
+  bm0.to_mesh(o.data); bm0.free()
 if E('DECIMATE',0)>0 and len(o.data.polygons)>E('DECIMATE',0):   # Meshy heads come at 100-150k faces: cut to a working size first
   dm=o.modifiers.new('dec','DECIMATE'); dm.ratio=E('DECIMATE',0)/len(o.data.polygons)
   bpy.ops.object.modifier_apply(modifier=dm.name)
@@ -277,13 +281,16 @@ for f in bm.faces:
 from scipy.ndimage import binary_dilation,gaussian_filter1d
 M=binary_dilation(np.array(msk)>0,iterations=2); ii=np.pad(M.astype(np.int32).cumsum(0).cumsum(1),((1,0),(1,0)))
 best=None
-for PW,PH in ((48,16),(40,12),(32,10),(24,8)):
+for PW,PH in ((48,16),(40,12),(32,10),(24,8),(16,6)):
   for y in range(1,R-PH-1):
     for x in range(1,R-PW-1):
       if ii[y+PH,x+PW]-ii[y,x+PW]-ii[y+PH,x]+ii[y,x]==0: best=(x,y); break
     if best: break
   if best: break
-assert best,'no free texture space'
+if best is None:
+  PW,PH=24,8
+  occ=ii[PH+1:R-1,PW+1:R-1]-ii[1:R-PH-1,PW+1:R-1]-ii[PH+1:R-1,1:R-PW-1]+ii[1:R-PH-1,1:R-PW-1]
+  by,bx=np.unravel_index(np.argmin(occ),occ.shape); best=(int(bx)+1,int(by)+1)
 px0,py0=best[0]*S//R,best[1]*S//R; pw,ph=PW*S//R,PH*S//R
 NA=pw; TH=np.linspace(-math.pi*1.15,math.pi*1.15,NA)
 # jaw plane (aligned coords): z = JAW_Z + JAW_K*(y - JAW_Y). Skin below it is the scan's neck, which

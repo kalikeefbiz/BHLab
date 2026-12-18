@@ -1,5 +1,6 @@
 // Select once per page, before constructing FK, contact cache or replay buffers.
 export const heavy = new URLSearchParams(globalThis.location?.search).get('body') === 'H01'
+  || globalThis.document?.querySelector?.('meta[name=body]')?.content === 'H01'
 export const stanceWidth = heavy ? 0.163 : 0.145
 export const hipWidth = heavy ? 0.11 : 0.094
 export function shift(name) {
