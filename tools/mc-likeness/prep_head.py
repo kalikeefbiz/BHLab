@@ -60,6 +60,10 @@ for g in list(o.vertex_groups): o.vertex_groups.remove(g)
 o.shape_key_clear() if o.data.shape_keys else None
 bpy.context.view_layer.objects.active=o; o.select_set(True)
 bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+if E('WELD',0)>0 and E('DECIMATE',0)>0:   # weld UV-seam splits before decimation so decimate does not tear islands apart
+  bm0=bmesh.new(); bm0.from_mesh(o.data)
+  bmesh.ops.remove_doubles(bm0,verts=bm0.verts[:],dist=E('WELD',0))
+  bm0.to_mesh(o.data); bm0.free()
 if E('DECIMATE',0)>0 and len(o.data.polygons)>E('DECIMATE',0):   # Meshy heads come at 100-150k faces: cut to a working size first
   dm=o.modifiers.new('dec','DECIMATE'); dm.ratio=E('DECIMATE',0)/len(o.data.polygons)
   bpy.ops.object.modifier_apply(modifier=dm.name)
@@ -93,6 +97,21 @@ for it in range(3):
 for i,f in enumerate(F):                    # dark bits inside the face (brows, lashes, lips) stay skin
   c=f.calc_center_median()
   if cls[i]==1 and c.y<E('FACE_Y',-0.10): cls[i]=0
+# SKIN_MIN_PIECE: skin-coloured flecks inside the hair (gaps between curls) are small separate pieces
+# of "skin": pieces under this many faces become hair
+if E('SKIN_MIN_PIECE',0)>0:
+  seen=set(); nflip=0
+  for i0 in range(len(F)):
+    if cls[i0]!=0 or i0 in seen: continue
+    comp=[i0]; st=[i0]; seen.add(i0)
+    while st:
+      j=st.pop()
+      for k in nb[j]:
+        if cls[k]==0 and k not in seen: seen.add(k); st.append(k); comp.append(k)
+    if len(comp)<E('SKIN_MIN_PIECE',0):
+      for j in comp: cls[j]=1
+      nflip+=len(comp)
+  print('kept classes: skin flecks moved to hair',nflip)
 FZ=E('FRONT_Z',1.52)
 print('kept classes skin/hair/cloth',np.bincount(cls,minlength=3),'faces',len(F))
 dead=[f for i,f in enumerate(F) if cls[i]==2 or (cls[i]==0 and f.calc_center_median().z<FZ)]
@@ -231,9 +250,19 @@ NCX=sum(c.x for c in fv)/len(fv); NRX=(max(c.x for c in fv)-min(c.x for c in fv)
 NFY=min(c.y for c in fv); NBY=AXY+(r_old(ZN,Vector((0,1,0))) or 0.07)
 NCY=(NFY+NBY)/2; NRY=(NBY-NFY)/2
 print('neck fit: centre x %.3f y %.3f, half width %.3f, half depth %.3f (body neck axis y %.4f)'%(NCX,NCY,NRX,NRY,AXY))
+# NECK_SMOOTH (radians): the columns start from a smoothed copy of the edge (the hair's ragged lower
+# edge at the back makes every curl tip its own ridge down the nape otherwise)
+NSM=E('NECK_SMOOTH',0); SMO={}
+if NSM>0:
+  bvl=list({v for e in bnd if e.is_valid for v in e.verts}); bth=np.array([math.atan2(v.co.x-NCX,-(v.co.y-NCY)) for v in bvl]); bxyz=np.array([v.co[:] for v in bvl])
+  for v,t in zip(bvl,bth):
+    dd=np.abs(np.remainder(bth-t+math.pi,2*math.pi)-math.pi); w=np.exp(-(dd/NSM)**2)
+    SMO[v]=(bxyz*w[:,None]).sum(0)/w.sum()
 def column(v):
   if v in rings: return rings[v]
   col=[v]; z0=v.co.z; p0=Vector((v.co.x,v.co.y))
+  if v in SMO:
+    sx,sy,sz=SMO[v]; z0=sz; p0=Vector((sx,sy))
   d=Vector((v.co.x-NCX,(v.co.y-NCY)*NRX/NRY)); d.normalize()
   pt=Vector((NCX+d.x*NRX,NCY+d.y*NRY))
   k0=1
@@ -260,6 +289,39 @@ ext=[v for cl in rings.values() for v in cl[1:] if v not in underhair]
 for _ in range(int(E('PREP_RELAX',10))):
   bmesh.ops.smooth_vert(bm,verts=ext,factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
 bm.normal_update()
+if NSM>0:
+  # every column point is put on one smooth surface, a function of angle and height only: from the
+  # smoothed edge (radius and height) down to the neck ellipse, so crossing columns make no ridges
+  hroot={v for v in bvl if any(f.material_index==1 for f in v.link_faces)}   # only the hair's edge is ragged
+  HR=list(hroot); bth2=np.array([math.atan2(v.co.x-NCX,-(v.co.y-NCY)) for v in HR])
+  brr=np.array([math.hypot(v.co.x-NCX,v.co.y-NCY) for v in HR]); bzz=np.array([v.co.z for v in HR])
+  def edge_at(t):
+    dd=np.abs(np.remainder(bth2-t+math.pi,2*math.pi)-math.pi); w=np.exp(-(dd/NSM)**2); w/=w.sum()
+    return float(brr@w),float(bzz@w)
+  def ell_r(t):
+    dx,dy=math.sin(t),-math.cos(t); return 1/math.sqrt((dx/NRX)**2+(dy/NRY)**2)
+  cache={}; PROJ=set()
+  for v0,cl in rings.items():
+    if v0 not in hroot: continue
+    for v in cl[1:]:
+      t=math.atan2(v.co.x-NCX,-(v.co.y-NCY)); key=round(t,3)
+      if key not in cache: cache[key]=edge_at(t)
+      rt,zt=cache[key]; rt-=E('HAIR_THICK',0.02)*0.5
+      sfr=min(1,max(0,(zt-v.co.z)/max(1e-4,zt-ZN))); u=1-(1-sfr)**E('NECK_EASE',2.5)
+      r=rt+(ell_r(t)-rt)*u
+      v.co.x=NCX+math.sin(t)*r; v.co.y=NCY-math.cos(t)*r; PROJ.add(v)
+  # columns that landed on (nearly) the same spot are welded, and the slivers between them dissolved
+  pv=[v for v in PROJ if v.is_valid]
+  bmesh.ops.remove_doubles(bm,verts=pv,dist=E('NECK_WELD',0.004))
+  bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=1e-5)
+  newf=[f for f in newf if f.is_valid]; PROJ={v for v in PROJ if v.is_valid}
+  bm.normal_update()
+  # where the ragged edge doubles back, its columns fold over each other: those faces point into the
+  # neck and darken the smoothed shading in stripes.
+  fold=[f for f in newf if any(l.vert in PROJ for l in f.loops) and (Vector((f.calc_center_median().x-NCX,f.calc_center_median().y-NCY,0))).dot(f.normal)<0]
+  # on the one smooth surface a folded strip lies on top of its neighbours: turn it to face out too
+  bmesh.ops.reverse_faces(bm,faces=fold); bm.normal_update()
+  print('neck folds turned out',len(fold))
 if hairunder:
   hf0=[f for f in bm.faces if f.material_index==1 and f not in set(hairunder)]
   hs=sorted(hf0,key=lambda f:float(fcol(f)@np.array([.3,.59,.11])))
@@ -277,13 +339,16 @@ for f in bm.faces:
 from scipy.ndimage import binary_dilation,gaussian_filter1d
 M=binary_dilation(np.array(msk)>0,iterations=2); ii=np.pad(M.astype(np.int32).cumsum(0).cumsum(1),((1,0),(1,0)))
 best=None
-for PW,PH in ((48,16),(40,12),(32,10),(24,8)):
+for PW,PH in ((48,16),(40,12),(32,10),(24,8),(16,6)):
   for y in range(1,R-PH-1):
     for x in range(1,R-PW-1):
       if ii[y+PH,x+PW]-ii[y,x+PW]-ii[y+PH,x]+ii[y,x]==0: best=(x,y); break
     if best: break
   if best: break
-assert best,'no free texture space'
+if best is None:
+  PW,PH=24,8
+  occ=ii[PH+1:R-1,PW+1:R-1]-ii[1:R-PH-1,PW+1:R-1]-ii[PH+1:R-1,1:R-PW-1]+ii[1:R-PH-1,1:R-PW-1]
+  by,bx=np.unravel_index(np.argmin(occ),occ.shape); best=(int(bx)+1,int(by)+1)
 px0,py0=best[0]*S//R,best[1]*S//R; pw,ph=PW*S//R,PH*S//R
 NA=pw; TH=np.linspace(-math.pi*1.15,math.pi*1.15,NA)
 # jaw plane (aligned coords): z = JAW_Z + JAW_K*(y - JAW_Y). Skin below it is the scan's neck, which
@@ -296,6 +361,7 @@ for j,t in enumerate(TH):
   acc=[c for th,z,c,f in sk if abs(math.remainder(th-t,2*math.pi))<0.25 and 0.004<z-jaw(f.calc_center_median())<E('JAW_BAND',0.03)]
   if len(acc)>=3: col[j]=np.median(np.array(acc),0); ok[j]=True
 lum=col@np.array([.3,.59,.11]); med=np.median(lum[ok]); ok&=lum>med*0.85
+ok&=np.abs(np.angle(np.exp(1j*TH)))<E('NECK_BACKA',9)   # behind this angle the scan skin is under hair/hood: fill from the sides
 good=np.where(ok)[0]
 for j in range(NA):
   if not ok[j]:
@@ -320,8 +386,41 @@ for nf in newf+low:
   for l,t in zip(nf.loops,ts):
     u=(px0+(t-TH[0])/(TH[-1]-TH[0])*(pw-1))/S; vv=(py0+(ZT-l.vert.co.z)/(ZT-ZN)*(ph-1))/S
     l[uvl].uv=(min(max(u,px0/S+m),(px0+pw)/S-m),min(max(vv,py0/S+m),(py0+ph)/S-m))
+# HAIR_DARKEN: Meshy paints skin-coloured gaps between curls; texels used only by hair faces that read
+# as skin are pulled to the hair's own dark colour (value = how far, 0..1), so no scalp shows through
+if E('HAIR_DARKEN',0)>0:
+  from PIL import Image as PI2,ImageDraw as PD2
+  mh=PI2.new('L',(S,S),0); ms=PI2.new('L',(S,S),0); dh,ds=PD2.Draw(mh),PD2.Draw(ms)
+  for f in bm.faces:
+    pts=[(l[uvl].uv.x*S,l[uvl].uv.y*S) for l in f.loops]
+    (dh if f.material_index==1 else ds).polygon(pts,fill=255)
+  # texels only hair faces use
+  hm=(np.array(mh)>0)&~(np.array(ms)>0)
+  rgb=P[...,:3]; lum_=rgb@np.array([.3,.59,.11],np.float32)
+  dark=np.median(rgb[hm&(lum_<np.percentile(lum_[hm],40))],0)
+  w=np.clip((lum_-E('HAIR_DARK_LUM',0.12))/0.10,0,1)*hm*E('HAIR_DARKEN',0)
+  from scipy.ndimage import gaussian_filter
+  w=gaussian_filter(w.astype(np.float32),1.0)
+  P[...,:3]=rgb*(1-w[...,None])+dark*w[...,None]
+  # hair faces that still sample skin (their UVs sit in the skin's texture) take one dark hair texel
+  hfs=[f for f in bm.faces if f.material_index==1]
+  hl=np.array([float(fcol(f)@np.array([.3,.59,.11])) for f in hfs])
+  fr=hfs[int(np.argsort(hl)[len(hl)//5])]; ref=sum((l[uvl].uv for l in fr.loops),Vector((0,0)))/len(fr.loops)
+  nre=0
+  for f,L in zip(hfs,hl):
+    if L>E('HAIR_DARK_LUM',0.12)+0.06:
+      for l in f.loops: l[uvl].uv=ref
+      nre+=1
+  print('hair darkened texels',int((w>0.5).sum()),'faces moved to dark hair',nre)
+# HAIR_SMOOTH: relax the hair surface (Meshy curls come out as sharp spikes; a few passes round them into coils)
+if E('HAIR_SMOOTH',0)>0:
+  hv=[v for v in bm.verts if v.link_faces and all(f.material_index==1 for f in v.link_faces) and not v.is_boundary]
+  for _ in range(int(E('HAIR_SMOOTH',0))):
+    bmesh.ops.smooth_vert(bm,verts=hv,factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+  print('hair smoothed',len(hv),'verts')
 # --- one level of smooth subdivision: the scan is coarse and reads faceted under game lights
 # --- write: materials and images the way graft2 expects
+bm.faces.index_update(); DBG={f.index for f in newf if f.is_valid}
 me=bpy.data.meshes.new(S_.get('OUT_OBJECT','Head')); bm.to_mesh(me); bm.free()
 for p in me.polygons: p.use_smooth=True
 if E('SUBDIV',1)>0:
@@ -340,6 +439,10 @@ def mat(name,rough):
   nt.links.new(tn.outputs['Color'],nm.inputs['Color']); nt.links.new(nm.outputs['Normal'],bs.inputs['Normal'])
   bs.inputs['Roughness'].default_value=rough; bs.inputs['Specular IOR Level'].default_value=E('SPEC',0.25); return m
 me.materials.append(mat('Likeness_Skin',E('SKIN_ROUGH',0.72))); me.materials.append(mat('Likeness_Hair',E('HAIR_ROUGH',0.9)))
+if os.environ.get('DEBUG_NECK'):
+  me.materials.append(bpy.data.materials.new('dbg'))
+  for p_ in me.polygons:
+    if p_.index in DBG: p_.material_index=2
 for x in list(bpy.data.objects): bpy.data.objects.remove(x)
 out=bpy.data.objects.new(S_.get('OUT_OBJECT','Head'),me)
 bpy.context.scene.collection.objects.link(out)

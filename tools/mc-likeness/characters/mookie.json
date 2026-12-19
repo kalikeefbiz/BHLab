@@ -1,0 +1,91 @@
+{
+  "_about": "Mookie on Astra's body. Existing Meshy head from Hood-Hero-Lab/art/incoming/mookie/meshy/head.glb via prep_head.py.",
+  "name": "Mookie",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "HEAD_BLEND": "/tmp/work/mookie/mk_head.blend",
+  "HEAD_OBJECT": "MK_Head",
+  "CUT": 1.56,
+  "DZ": -0.025,
+  "ZB": 1.462,
+  "G": 1.1,
+  "T0": 0.45,
+  "NAPE": 1.64,
+  "NAPE2": 1.62,
+  "NAPER": 0.085,
+  "NAPEH": 0.08,
+  "NAPEA": 1.5,
+  "BACKA": 2.2,
+  "SCY": -0.005,
+  "DY": -0.044,
+  "SX": 1.06,
+  "NECK_AXIS_Z": -0.0093,
+  "NECK_GIRTH": 1.1,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.38,
+  "PREP_SRC_BLEND": "$HOOD_HERO_LAB/art/incoming/mookie/meshy/head.glb",
+  "PREP_SRC_OBJECT": "Mesh_0",
+  "PREP_DECIMATE": 0,
+  "PREP_WELD": 0.002,
+  "PREP_ALIGN_DX": 0.0,
+  "PREP_ALIGN_DY": 0.028,
+  "PREP_ALIGN_DZ": 1.59,
+  "PREP_ALIGN_S": 0.2,
+  "PREP_KEEP_Z": -0.35,
+  "PREP_FRONT_Z": -0.22,
+  "PREP_CLOTH_Z": -0.15,
+  "PREP_FACE_Y": -0.2,
+  "PREP_SKIN_LUM": 0.1,
+  "PREP_NECK_Z": 1.5,
+  "PREP_JAW_Z": 1.565,
+  "PREP_JAW_Y": -0.085,
+  "PREP_JAW_K": 0.48,
+  "SMOOTH_NORMALS": 20,
+  "FRAG_KEEP": 1,
+  "PREP_NAPE_Z": 1.645,
+  "PREP_NAPE_T": 100,
+  "PREP_HAIR_TRIM": -1,
+  "PREP_NECK_FIT_Z": 1.575,
+  "PREP_PREP_RELAX": 12,
+  "PREP_NECK_DROP": 1.3,
+  "PREP_NECK_EASE": 4,
+  "PREP_HAIR_THICK": 0.025,
+  "WARDROBE": {
+    "skin": [
+      118,
+      78,
+      55
+    ],
+    "hoodie": [
+      24,
+      24,
+      26
+    ],
+    "vest": null,
+    "denim": [
+      28,
+      28,
+      30
+    ],
+    "shoes": [
+      [
+        37,
+        73,
+        184
+      ],
+      [
+        240,
+        240,
+        244
+      ]
+    ],
+    "gold": [
+      205,
+      205,
+      212
+    ]
+  },
+  "PREP_SUBDIV": 0,
+  "PREP_NECK_SMOOTH": 0.2,
+  "PREP_HAIR_SMOOTH": 4,
+  "PREP_NECK_BACKA": 1.7
+}

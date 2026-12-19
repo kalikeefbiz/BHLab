@@ -13,6 +13,7 @@ import {Pose} from './pose.js'
 const cast=document.querySelector('meta[name=model]')?.content
 const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url),
  flacco:new URL('../flacco/Flacco.glb',import.meta.url),quanny:new URL('../quanny/Quanny.glb',import.meta.url),
+ mookie:new URL('../mookie/Mookie.glb',import.meta.url),lildeuce:new URL('../lil-deuce/LilDeuce.glb',import.meta.url),justice:new URL('../justice/Justice.glb',import.meta.url),mega:new URL('../mega/Mega.glb',import.meta.url),
  female:new URL('../female/F01.glb',import.meta.url),femalebody:new URL('../female/F01-body.glb',import.meta.url)}
 // A cast page may offer extra looks by hash (female/#body loads femalebody).
 const tag=location.hash.slice(1),look=cast?(tag&&files[cast+tag]?cast+tag:cast):tag

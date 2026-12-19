@@ -66,3 +66,16 @@ Handoff for the next characters: `docs/handoff/gemini-characters.md`. Meshy head
 
 Then copy the page folder (see `flacco/index.html`: one `<meta name="model">` line), add it to
 `vite.config.ts` and to the `files` list in `hero/studio.js`, and run `qa.cjs` with `LOOKS=<name>`.
+
+## Meshy heads: settings that keep them clean (2026-12-19)
+- `PREP_DECIMATE 0` and `PREP_SUBDIV 0`: keep the Meshy head at its own density. Welding and then decimating
+  mixes texture islands on faces that span a seam (patchy cheeks, a lost goatee). A low-poly source can keep `SUBDIV 1`.
+- `PREP_NECK_SMOOTH 0.2` (radians): the nape columns hung from the hair's ragged edge are put on one smooth
+  surface (angle and height only), welded where they meet, so the back of the neck has no ridges.
+- `PREP_NECK_BACKA 1.7`: behind this angle the neck colour comes from the sides (the scan skin there is under hair).
+- `PREP_JAW_Z`: lower it (about 1.565, Justice 1.545) to keep the real chin, goatee and neck tattoos instead of the plain patch.
+- `PREP_HAIR_SMOOTH 4`: rounds Meshy's spiky curls a little. `PREP_HAIR_DARKEN 0.9` + `PREP_SKIN_MIN_PIECE 300`:
+  skin-coloured flecks inside the hair become hair.
+- graft2's neck patch now avoids texels the hair uses (paint under the hair showed as skin flecks in the curls),
+  and `wardrobe.py` paints MC 03's own curls out of the hood lining.
+
