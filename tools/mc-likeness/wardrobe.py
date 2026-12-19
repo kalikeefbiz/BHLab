@@ -50,6 +50,17 @@ if view!='tee' and 'hoodie' in cfg:
     sheen=np.clip((bulge-0.8)*4,0,1)*0.05
     leather=np.clip(c('vest')[None,None]*shade[...,None]+sheen[...,None],0,1)
     put(v,leather,1)
+# MC 03's own curls hang over the hood in the photos, so they were printed onto the hood lining and
+# collar of every character: paint them over with the hoodie colour (flat fleece shading)
+if view!='tee' and 'hoodie' in cfg:
+  bg=(sat<0.12)&(lum>0.3)&(lum<0.55)
+  if view=='back': reg=(Y>0.085)&(Y<0.185)&(X>0.34)&(X<0.66)
+  else: reg=(Y>0.075)&(Y<0.15)&(((X>0.28)&(X<0.40))|((X>0.60)&(X<0.72)))
+  curls=reg&~bg&~white&~(skin&(Y<0.09))
+  if view=='front': curls&=~skin
+  ref=np.median(lum[hood]) if hood.any() else 0.08
+  base=np.clip(c('hoodie')*(0.85+0.15*np.clip(blur(lum,6)/ref,0,2)/2)[...,None],0,1)
+  put(curls,base,2)
 if 'denim' in cfg and legs.any():
   ref=np.median(lum[legs]); d=c('denim')
   # keep the wash pattern: lighter where the source is lighter

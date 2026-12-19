@@ -153,8 +153,8 @@ def uvhit(o,d):
 from PIL import Image as PI,ImageDraw as PD
 R=256; msk=PI.new('L',(R,R),0); dr=PD.Draw(msk)
 NF=set(newf)
-for f in bm.faces:
-  if f.material_index!=0 or f in NF: continue
+for f in bm.faces:   # hair faces too: they share the texture, and paint under them shows as skin flecks in the hair
+  if f in NF: continue
   dr.polygon([(l[uvl].uv.x*R,l[uvl].uv.y*R) for l in f.loops],fill=255,outline=255)
 M=np.array(msk)>0
 from scipy.ndimage import binary_dilation

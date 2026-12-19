@@ -24,21 +24,21 @@
   "BASECUT": 1.38,
   "PREP_SRC_BLEND": "$HOOD_HERO_LAB/art/incoming/lil-deuce/meshy/head.glb",
   "PREP_SRC_OBJECT": "Mesh_0",
-  "PREP_DECIMATE": 30000,
+  "PREP_DECIMATE": 0,
   "PREP_WELD": 0.002,
   "PREP_ALIGN_DX": 0.0,
   "PREP_ALIGN_DY": 0.026,
   "PREP_ALIGN_DZ": 1.595,
-  "PREP_ALIGN_S": 0.20,
+  "PREP_ALIGN_S": 0.2,
   "PREP_KEEP_Z": -0.35,
   "PREP_FRONT_Z": -0.22,
   "PREP_CLOTH_Z": -0.15,
-  "PREP_FACE_Y": -0.20,
-  "PREP_SKIN_LUM": 0.10,
+  "PREP_FACE_Y": -0.2,
+  "PREP_SKIN_LUM": 0.1,
   "PREP_CLOTH_HUE_LO": 0.5,
   "PREP_CLOTH_HUE_HI": 0.75,
   "PREP_NECK_Z": 1.5,
-  "PREP_JAW_Z": 1.59,
+  "PREP_JAW_Z": 1.565,
   "PREP_JAW_Y": -0.085,
   "PREP_JAW_K": 0.48,
   "SMOOTH_NORMALS": 20,
@@ -85,5 +85,8 @@
       205,
       212
     ]
-  }
+  },
+  "PREP_SUBDIV": 0,
+  "PREP_NECK_SMOOTH": 0.2,
+  "PREP_NECK_BACKA": 1.7
 }
