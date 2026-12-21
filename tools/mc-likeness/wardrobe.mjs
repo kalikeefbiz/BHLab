@@ -21,6 +21,9 @@ if(cfg.gold){ // chain only: the zipper pulls keep the shared silver
 }
 if(cfg.skin){ // hands: tint the hand material toward the character's skin (MC 03's hands measure ~[160,103,88])
   const src=cfg.skin_source||[160,103,88], hm=root.listMaterials().find(m=>m.getName()==='skin')
-  hm?.setBaseColorFactor([...cfg.skin.map((v,i)=>Math.pow(Math.min(1.5,v/src[i]),2.2)),1])
+  // The hands usually sample the front garment image, which wardrobe.py has already recoloured to
+  // the target skin. Tinting again doubles the shift and turned every hand yellow (2026-12-21).
+  if(hm&&done.has(hm.getBaseColorTexture())) hm.setBaseColorFactor([1,1,1,1])
+  else hm?.setBaseColorFactor([...cfg.skin.map((v,i)=>Math.pow(Math.min(1.5,v/src[i]),2.2)),1])
 }
 await io.write(out,doc); console.log('wrote',out)
