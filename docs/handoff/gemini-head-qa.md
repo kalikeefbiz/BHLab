@@ -28,6 +28,23 @@ The details are in `tools/mc-likeness/README.md` under "Meshy heads". Mookie, Li
 - [ ] Hoodie off, back view: nape smooth, no streaks, ridges, bands or flaps. No gap or crease behind the ear
 - [ ] Hair: no skin flecks, no scalp poking through, nothing floating
 - [ ] Inside of the hood is plain fleece, with nothing printed on it
-- [ ] Face, neck and hands are one skin tone
+- [ ] Face, neck and hands are one skin tone: set `WARDROBE.skin` from the face, not by eye
+- [ ] `likeness.cjs` sheet made and opened full size: the build reads as the same person as the reference (face shape, nose, lips, hairline, hair volume, ethnicity), the head is in proportion to the body, and nothing from the scan (bandana, hood, collar) is painted onto the neck
 - [ ] Every source file the build needs is pushed (no `/tmp` paths in the JSON, Meshy heads committed)
 - [ ] Your report lists anything still wrong as open, with a screenshot
+
+## The review gate (added 2026-12-21)
+PR #14 (Mega, Dizzy, Joker, Baby Canon) was merged after a full-body check only. At full-body size on a phone the heads looked fine; up close Keith found Joker didn't look like his reference and his head was a different skin tone from his body, Baby Canon's bandana was printed down his neck with a hood shard at the collar, Mega's nape had a seam and a black collar shard, Mega's head was too big for the H01 body, and every character's hands were yellow. The reviewer (Claude) missed all of it. From now on:
+
+1. **The author** attaches, for every character in the PR, the `likeness.cjs` sheet and the `qa.cjs` hoodie-off back view:
+   ```
+   ID=<page id> REF=$HOOD_HERO_LAB/art/reference/characters/<id> OUT=/tmp/likeness node tools/mc-likeness/likeness.cjs
+   ```
+   (Copy the script to `/tmp` first if Playwright can't find its browser from the repo folder.)
+2. **The reviewer** opens each sheet at full size and answers four questions in the PR. Any "no" means the character is **open**, not merged:
+   - Would someone who knows the reference recognise him from the portrait? (face shape, nose, lips, hairline, hair volume, facial hair, ethnicity)
+   - Are face, neck, arms and hands one skin tone?
+   - Is the head in proportion to the body (heavy bodies included)?
+   - Rear view: is the nape clean, with no seam, band, shard, flap or painted-on clothing?
+3. **Posed check** for any non-standard body (H01): run `posqa.cjs` with `TEE=1` for Aim and Aim 2H and look for arms passing through the torso and swollen elbows.
+4. A character that fails stays out of the merge. Merge the ones that pass and list the rest as open.
