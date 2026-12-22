@@ -376,11 +376,16 @@
     {
       "id": "climb",
       "name": "Climb a tall fence",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/climb.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 5ddfed7, src/strip/player/moves.ts)",
       "inCity": "player",
-      "note": "Keith said yes on December 22, on the condition we fine-tune later. Held back because the left elbow bends too far (166°) for two frames as they drop off the far side. Approve once that is fixed."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (The elbow on the drop was fixed after he looked.)",
+        "hash": "sha256:67036394bb011b3c81b23acad8b561d8aeb5f49664c5279b878c37b396a9b0f6"
+      }
     },
     {
       "id": "jump",
