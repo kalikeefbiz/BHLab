@@ -28,7 +28,20 @@ export async function read(part, file = BASE) {
     const I = prim.getIndices(), at = i => I ? I.getScalar(i) : i
     for (let t = 0; t < (I ? I.getCount() : P.getCount()); t += 3) { const v = [map[at(t)], map[at(t + 1)], map[at(t + 2)]]; if (new Set(v).size === 3) tris.push({ v, mat }) }
   }
-  return { verts, tris }
+  return outward({ verts, tris })
+}
+
+/** Some of the base clothes are inside out and drawn double-sided: turn each piece to face outward. */
+function outward(mesh) {
+  for (const piece of pieces(mesh)) {
+    const V = piece.map(t => mesh.tris[t].v.map(i => mesh.verts[i].p)), c = [0, 1, 2].map(k => V.reduce((s, t) => s + t[0][k], 0) / V.length)
+    let volume = 0
+    for (const t of V) { const [a, b, d] = t.map(p => p.map((x, k) => x - c[k])); volume += a[0] * (b[1] * d[2] - b[2] * d[1]) + a[1] * (b[2] * d[0] - b[0] * d[2]) + a[2] * (b[0] * d[1] - b[1] * d[0]) }
+    if (volume < 0) for (const t of piece) { const { v } = mesh.tris[t]; mesh.tris[t].v = [v[0], v[2], v[1]] }
+    const n = smoothNormals(mesh.verts, piece.map(t => mesh.tris[t])), used = new Set(piece.flatMap(t => mesh.tris[t].v))
+    for (const i of used) { const o = mesh.verts[i]; if (n[i][0] * o.n[0] + n[i][1] * o.n[1] + n[i][2] * o.n[2] < 0) { o.n = o.n.map(x => -x); o.m = o.m.map(x => -x) } }
+  }
+  return mesh
 }
 
 /** Connected pieces, largest first: arrays of triangle numbers. */
@@ -105,11 +118,12 @@ export async function write(out, parts, materials) {
       I.push(key.get(k))
     })
     const acc = (type, arr) => doc.createAccessor().setType(type).setArray(arr).setBuffer(buffer)
+    const small = (arr, max, Type) => Type.from(arr, x => Math.round(x * max))
     const prim = doc.createPrimitive().setMaterial(mats[part.material]).setIndices(acc('SCALAR', new Uint16Array(I)))
       .setAttribute('POSITION', acc('VEC3', new Float32Array(P))).setAttribute('NORMAL', acc('VEC3', new Float32Array(N)))
-      .setAttribute('JOINTS_0', acc('VEC4', new Uint8Array(J))).setAttribute('WEIGHTS_0', acc('VEC4', new Float32Array(W)))
-    if (materials[part.material].image || materials[part.material].normal) prim.setAttribute('TEXCOORD_0', acc('VEC2', new Float32Array(U)))
-    if (!part.stiff) for (let t = 0; t < 13; t++) prim.addTarget(doc.createPrimitiveTarget().setAttribute('POSITION', acc('VEC3', Float32Array.from(N, (n, i) => n * M[i / 3 | 0][t]))))
+      .setAttribute('JOINTS_0', acc('VEC4', new Uint8Array(J))).setAttribute('WEIGHTS_0', acc('VEC4', small(W, 65535, Uint16Array)).setNormalized(true))
+    if (materials[part.material].image || materials[part.material].normal) prim.setAttribute('TEXCOORD_0', acc('VEC2', small(U, 65535, Uint16Array)).setNormalized(true))
+    if (!part.stiff) for (let t = 0; t < 13; t++) prim.addTarget(doc.createPrimitiveTarget().setAttribute('POSITION', acc('VEC3', Float32Array.from(N, (n, i) => Math.abs(M[i / 3 | 0][t]) < 2e-5 ? 0 : n * M[i / 3 | 0][t])).setSparse(true)))
     by.get(part.name).addPrimitive(prim); report.push(`${part.name}/${part.material} ${I.length / 3} tris`)
     if (P.length / 3 > 65535) throw Error('too many points for 16-bit indices')
   }

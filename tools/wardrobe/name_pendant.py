@@ -1,7 +1,7 @@
 """Make a nameplate pendant's outline from a script font.
 
   pip install fonttools shapely
-  python3 tools/wardrobe/name_pendant.py <font.woff|ttf> "Mega" wardrobe/pendants/mega.json [--bold 27] [--tilt 8] [--no-swoosh]
+  python3 tools/wardrobe/name_pendant.py <font.woff|ttf> "Mega" wardrobe/pendants/mega.json [--bold 42] [--tilt 8] [--no-swoosh]
 
 Writes two sets of outlines, in units where the pendant is 1 wide and centred: `plate` (the gold edge)
 and `face` (the stones, set just inside it). wardrobe/chain.js gives them depth. Mega's uses Norican
@@ -17,7 +17,7 @@ from shapely.ops import unary_union
 
 ap = argparse.ArgumentParser()
 ap.add_argument('font'); ap.add_argument('text'); ap.add_argument('out')
-ap.add_argument('--bold', type=float, default=27, help='thicken the strokes, in 1/1000 em')
+ap.add_argument('--bold', type=float, default=42, help='thicken the strokes, in 1/1000 em')
 ap.add_argument('--rim', type=float, default=.011, help='gold edge round the stones, as a share of the width')
 ap.add_argument('--tilt', type=float, default=8, help='degrees the name climbs to the right')
 ap.add_argument('--no-swoosh', action='store_true')

@@ -35,23 +35,23 @@ export function polar(verts, tris, axis = () => [0, AXIS], A = 180, H = 200, lo,
   }
 }
 
-export async function jacket({ open, collar = {}, name = 'TrackJacket' }) {
+export async function jacket({ open, collar = {}, push = 0.055, name = 'TrackJacket' }) {
   const hood = await read('Hoodie'), P = pieces(hood).map(t => t.map(i => hood.tris[i])), body = polar(hood.verts, P[0])
   const at = (th, y) => { const r = body.r(th, y); return [r * Math.sin(th), y, AXIS + r * Math.cos(th)] }
   // the front edge: x of the opening by height -> angle
   const edge = y => { let th = 0.35; for (let i = 0; i < 40; i++) { const r = body.r(Math.max(th, 0.33), y); th = (th + Math.asin(Math.min(0.95, table(open, y) / r))) / 2 } return th }
   const COLS = 84, ROWS = 40, verts = [], tris = [], id = (i, j) => j * (COLS + 1) + i
-  const C = { base: 0.108, front: 0.074, height: 0.062, flare: 0.022, neck: 1.505, ...collar }
+  const C = { base: 0.108, front: 0.074, height: 0.062, flare: 0.022, neck: 1.53, ...collar }
   // each column runs up the body to the neck line; rows are spaced along the cloth, not by height
-  const neckAt = th => C.neck - 0.028 * ramp(0.9, 0.2, th) + 0.004 * ramp(2, 3.1, th)
+  const footAt = t => C.base * Math.sin(t) ** 2 + (Math.cos(t) > 0 ? C.front : C.base * 0.93) * Math.cos(t) ** 2
+  // the body ends where the shoulder has narrowed to the collar's foot
+  const neckAt = th => { let y = 1.42; while (y < C.neck && body.r(th, y) > footAt(th)) y += 0.001; return y }
   const rowsOf = (f, sg) => {
     const th = y => { const e = edge(Math.min(y, 1.45)); return e + (Math.PI - e) * f }, y1 = neckAt(th(1.45)), line = [], M = 200
     let len = 0, prev
     for (let k = 0; k <= M; k++) {
       const y = body.lo + (y1 - body.lo) * k / M, t = th(y); let p = at(t, y)
-      // the last stretch turns into the collar's foot
-      const e = ramp(1.44, y1, y), r = Math.hypot(p[0], p[2] - AXIS), foot = C.base * Math.sin(t) ** 2 + (Math.cos(t) > 0 ? C.front : C.base * 0.93) * Math.cos(t) ** 2
-      const q = Math.max(r * (1 - e) + foot * e, Math.min(r, foot)); p = [q * Math.sin(t), y, AXIS + q * Math.cos(t)]
+      const r = Math.max(footAt(t), Math.hypot(p[0], p[2] - AXIS)); p = [r * Math.sin(t), y, AXIS + r * Math.cos(t)]
       if (prev) len += Math.hypot(...p.map((v, i) => v - prev[i])); prev = p; line.push({ p, t, y, len })
     }
     return Array.from({ length: ROWS + 1 }, (_, j) => { const s = len * j / ROWS; let k = 1; while (k < M && line[k].len < s) k++; const a = line[k - 1], b = line[k], u = Math.min(1, (s - a.len) / (b.len - a.len || 1)); return { p: a.p.map((v, i) => (v + (b.p[i] - v) * u) * (i ? 1 : sg)), t: (a.t + (b.t - a.t) * u) * sg, y: a.y + (b.y - a.y) * u } })
@@ -110,11 +110,12 @@ export async function jacket({ open, collar = {}, name = 'TrackJacket' }) {
       const a = p.reduce((x, v, k) => x + (v - J[0][k]) * d1[k], 0) / l1, b = p.reduce((x, v, k) => x + (v - J[1][k]) * d2[k], 0) / l2
       const k = ramp(-0.05, 0.05, a - l1), along = a * (1 - k) + (l1 + b) * k, dir = d1.map((v, i) => v / l1 * (1 - k) + d2[i] / l2 * k), foot = J[0].map((v, i) => (v + d1[i] / l1 * a) * (1 - k) + (J[1][i] + d2[i] / l2 * b) * k)
       const o = p.map((v, i) => v - foot[i]), out = [s * -dir[1] * s, dir[0], 0], L2 = Math.hypot(...out), top = s * (o[0] * -dir[1] + o[1] * dir[0]) / L2
-      return [Math.atan2(o[2], top), along]
+      return [Math.atan2(o[2], top), along, dir]
     }
     const map = new Map(), V = [], F = S.map(t => ({ v: t.v.map(i => { if (!map.has(i)) { map.set(i, V.length); V.push({ ...hood.verts[i] }) } return map.get(i) }) }))
     const n = smoothNormals(V, F), q = V.map(v => place(v.p)), lo = Math.min(...q.map(x => x[1])), hi = Math.max(...q.map(x => x[1]))
-    V.forEach((v, i) => { v.p = v.p.map((x, k) => x + n[i][k] * 0.003) })
+    // pushed up the forearm: the cloth bunches from the elbow down, and the cuff opens to the thicker arm there
+    V.forEach((v, i) => { const [, a, dir] = q[i], k = ramp(0.22, hi, a), shift = push * k; v.p = v.p.map((x, j) => x - dir[j] * shift + v.n[j] * (0.003 + 0.007 * k * (push / 0.055))) })
     for (const t of F) { const a = t.v.map(i => q[i][0]); for (let k = 1; k < 3; k++) a[k] -= Math.round((a[k] - a[0]) / TAU) * TAU; const m = (a[0] + a[1] + a[2]) / 3, sh = -Math.round(m / TAU) * TAU; t.uv = t.v.map((i, k) => into(ATLAS.sleeve, (q[i][1] - lo) / (hi - lo), Math.min(1, Math.max(0, (a[k] + sh) / TAU + 0.5)))) }
     parts.push({ name, material: 'cloth', verts: V, tris: F, normals: n })
   }

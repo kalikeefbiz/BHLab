@@ -2,12 +2,12 @@
 // It returns ordinary skinned geometry for hero/deform.js, in two parts: `gold` (metal) and `ice` (stones).
 // Every link is stiff: all of its points share the bone weights of the cloth under it.
 //
-// spec: { link: 'cuban' | 'rope' | 'tennis', width, drop, iced, metal: '#hex', pendant: { shape, width, depth } }
+// spec: { link: 'cuban' | 'rope' | 'tennis', width, drop, iced, metal: METALS name or '#hex', pendant: { shape, width, depth } }
 // (metres; see items.js for the catalogue)
 import * as T from 'three'
 import { Surface, drape, stations, dot, sub, cross, unit } from './drape.js'
 
-class Build {
+export class Build {
   constructor() { this.parts = { gold: part(), ice: part() } }
   /** Add one stiff piece. pts, nrm, uv are flat arrays in the piece's own frame; f places it. */
   add(kind, { pos, nrm, uv, idx }, f, w, hang = 0) {
@@ -33,6 +33,10 @@ class Build {
     return out
   }
 }
+/** Metal names used in items.js. */
+export const METALS = { gold: '#d8a052', white: '#d9dbe0', rose: '#d08a6c', black: '#2c2b30' }
+export const metalOf = m => METALS[m] || m || METALS.gold
+
 const part = () => ({ pos: [], nrm: [], uv: [], idx: [], ji: [], jw: [], hang: [] })
 
 /** A closed tube along a ring of centres, with a cross-section [[across, up, iced], ...]. Splits stones from metal. */
@@ -82,13 +86,13 @@ const LINKS = {
     const wire = w * 0.37, tall = w * 0.13, pitch = w * 0.56, a = pitch * 0.86, b = (w - wire) / 2
     const s = iced ? 1 : 0, r = wire / 2
     const section = [[-r * 0.74, tall * 0.86, s], [0, tall * 1.08, s], [r * 0.74, tall * 0.86, s], [r, 0, 0], [0, -tall * 0.7, 0], [-r, 0, 0]]
-    return { pitch, thick: tall * 1.9, ...ring(t => [a * Math.cos(t) + pitch * 0.42 * Math.sin(t), b * Math.sin(t), tall * 0.9 * Math.sin(2 * t)], section, 18) }
+    return { pitch, thick: tall * 1.9, ...ring(t => [a * Math.cos(t) + pitch * 0.42 * Math.sin(t), b * Math.sin(t), tall * 0.9 * Math.sin(2 * t)], section, w < 0.016 ? 13 : 18) }
   },
   // small round links set close, turned a little each time by makeChain
   rope(w) {
-    const r = w * 0.2, pitch = w * 0.34
-    const section = [...Array(6)].map((_, k) => [Math.cos(k / 6 * 2 * Math.PI) * r, Math.sin(k / 6 * 2 * Math.PI) * r, 0])
-    return { pitch, thick: w * 0.5, twist: 0.7, ...ring(t => [w * 0.34 * Math.cos(t) + w * 0.2 * Math.sin(t), (w / 2 - r) * Math.sin(t), w * 0.2 * Math.sin(2 * t)], section, 12) }
+    const r = w * 0.2, pitch = w * 0.5
+    const section = [...Array(4)].map((_, k) => [Math.cos(k / 2 * Math.PI) * r, Math.sin(k / 2 * Math.PI) * r, 0])
+    return { pitch, thick: w * 0.5, twist: 0.9, ...ring(t => [w * 0.42 * Math.cos(t) + w * 0.2 * Math.sin(t), (w / 2 - r) * Math.sin(t), w * 0.2 * Math.sin(2 * t)], section, 9) }
   },
   // a line of single stones in cups
   tennis(w) {
@@ -115,7 +119,7 @@ function plate(shape, width, depth) {
   const body = flat(new T.ExtrudeGeometry(outline(shape.plate), { depth: depth / k - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1, curveSegments: 1 }).translate(0, 0, bevel))
   const top = flat(new T.ShapeGeometry(outline(shape.face)))
   for (const m of [body, top]) m.pos = m.pos.map(v => v * k)
-  for (let i = 2; i < top.pos.length; i += 3) top.pos[i] = depth + 0.0004
+  for (let i = 2; i < top.pos.length; i += 3) top.pos[i] = depth + 0.0008
   top.uv = []; for (let i = 0; i < top.pos.length; i += 3) top.uv.push(top.pos[i], top.pos[i + 1])
   return { body, top }
 }
@@ -139,7 +143,7 @@ function bail(w, wide, tall, deep) {
 /** meshes: [{ geometry, top }] the chain lies on, in the wearer's rest pose. */
 export function makeChain(spec, meshes) {
   const surface = meshes instanceof Surface ? meshes : new Surface(meshes), out = new Build()
-  const link = LINKS[spec.link](spec.width, spec.iced), path = drape(surface, { drop: spec.drop, thick: link.thick * 0.5 + 0.002, load: spec.pendant ? 3 : 0 })
+  const link = LINKS[spec.link](spec.width, spec.iced), path = drape(surface, { drop: spec.drop, thick: link.thick * 0.5 + 0.002, load: spec.pendant ? 1.5 : 0 })
   let length = 0; path.forEach((p, i) => { length += Math.hypot(...sub(path[(i + 1) % path.length], p)) })
   const count = Math.round(length / link.pitch / 2) * 2, { list } = stations(surface, path, count)
   list.forEach((s, i) => {

@@ -11,6 +11,7 @@ button.active{background:#ff673b;color:#171718}
 footer{bottom:max(14px,env(safe-area-inset-bottom));flex-direction:column;gap:10px}
 nav{display:flex;background:#19191c;border-radius:32px;padding:4px;box-shadow:0 6px 18px #0002}nav button:not(.active){background:none;color:#fff}
 #tools{display:flex;gap:5px;background:#eeeeebbb;border-radius:26px}
+#chains{pointer-events:auto;max-width:100%;overflow-x:auto;scrollbar-width:none}#chains button{white-space:nowrap;flex:none}
 #labels .tag{position:fixed;left:0;top:0;height:auto;min-height:44px;padding:2px 4px;background:none;font:11px Arial;text-align:center;white-space:nowrap}
 .tag b{display:block;font-size:12px}
 #status{position:fixed;top:46%;width:100%;text-align:center}
@@ -19,5 +20,5 @@ nav{display:flex;background:#19191c;border-radius:32px;padding:4px;box-shadow:0 
 <div id="labels"></div>
 <header><div><strong>HOOD HERO</strong><small id="name">BODY TYPES</small></div><button id="back" hidden>All</button><button id="men">Men</button><button id="women">Women</button></header>
 <div id="status">Loading the bodies…</div>
-<footer><div id="tools"><button id="layer">Hoodie</button><button id="pause">Pause</button><button id="turn">Rotate</button></div><nav id="arms" aria-label="Pistol"><button class="active">No gun</button><button>Gun low</button><button>Aim</button><button>Aim 2H</button></nav><nav id="moves" aria-label="Movement"><button class="active">Idle</button><button>Walk</button><button>Run</button><button>Guard</button></nav></footer>
+<footer><div id="tools"><button id="layer">Hoodie</button><button id="jewel">Chains</button><button id="pause">Pause</button><button id="turn">Rotate</button></div><nav id="chains" aria-label="Chain" hidden></nav><nav id="arms" aria-label="Pistol"><button class="active">No gun</button><button>Gun low</button><button>Aim</button><button>Aim 2H</button></nav><nav id="moves" aria-label="Movement"><button class="active">Idle</button><button>Walk</button><button>Run</button><button>Guard</button></nav></footer>
 <script type="module" src="./main.js"></script></html>

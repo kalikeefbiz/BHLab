@@ -10,9 +10,13 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { names } from '../character/3/rig.js'
 import { ITEMS, SLOTS } from './items.js'
+import { chain, watch, cap } from './makers.js'
+import { gold } from './metal.js'
 
 /** Pieces built in code: name -> (spec, surfaces, closet) => SkinnedMesh-like list ({geometry, material, name}). */
-export const MAKERS = {}
+export const MAKERS = { chain, watch, cap }
+// A part may also have finish(mesh), called once it is adapted. The list may have tick(dt, rig) for things that
+// swing, and undo() for changes it made to the wearer (a cap flattens hair).
 
 const files = import.meta.glob('./*.glb', { query: '?url', import: 'default', eager: true })
 const cache = new Map()
@@ -23,6 +27,7 @@ async function load(file) {
   if (!cache.has(file)) cache.set(file, new GLTFLoader().loadAsync(files['./' + file]).then(({ scene }) => {
     const parts = []
     scene.traverse(o => { if (o.isSkinnedMesh) parts.push(o) })
+    for (const p of parts) if (p.material.name === 'jewel-gold') p.material = gold()
     for (const { name, skeleton, geometry } of parts) {
       const map = skeleton.bones.map(b => joint[b.name.replace('.', '')])
       if (map.some(i => i === undefined)) throw Error(`${file} ${name}: joints are not Astra's`)
@@ -39,6 +44,7 @@ export class Closet {
     this.model = model; this.adapt = adapt
     this.fit = fit            // (parts, item) => parts reshaped to this wearer's body (wardrobe/fit.js)
     this.worn = new Map()     // id -> meshes
+    this.live = new Map()     // id -> a made piece's own tick() and undo()
     this.off = new Set()      // worn, but opened or lowered for now (show())
     this.busy = Promise.resolve()
     this.base = []            // the character's own meshes, as 'Hoodie' and 'Hoodie/front'
@@ -50,6 +56,8 @@ export class Closet {
     })
   }
   get meshes() { return [...this.worn.values()].flat() }
+  /** Once a frame, after the pose: lets pendants swing. rig: whatever draws this wearer (Motion's rig or a BodyRig). */
+  tick(dt, rig) { for (const p of this.live.values()) p.tick?.(dt, rig) }
   inSlot(slot) { return [...this.worn.keys()].find(id => ITEMS[id].slot === slot) }
 
   /** Put on a list, in slot order. */
@@ -78,11 +86,13 @@ export class Closet {
       if (!MAKERS[item.make]) throw Error(`${id}: no maker "${item.make}"`)
       parts = MAKERS[item.make](item.spec, this.surfaces(), this)
     } else parts = this.fit(parts, item)
+    if (parts.tick || parts.undo) this.live.set(id, parts)
     this.worn.set(id, parts.map(part => {
       // the geometry is shared by everyone wearing the piece, so each wearer adapts a copy
       const geometry = part.geometry.clone()
       const mesh = this.adapt({ geometry, material: part.material, name: part.name })
       mesh.name = part.name; mesh.userData.piece = id
+      part.finish?.(mesh)
       mesh.renderOrder = part.material.transparent ? 1 : 0
       this.model.add(mesh)
       return mesh
@@ -90,6 +100,7 @@ export class Closet {
   }
   #drop(id) {
     for (const m of this.worn.get(id)) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); m.customDepthMaterial?.dispose() }
+    this.live.get(id)?.undo?.(); this.live.delete(id)
     this.worn.delete(id); this.off.delete(id)
   }
   /** Visible cloth and skin a made piece can lie on. */
