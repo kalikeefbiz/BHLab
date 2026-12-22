@@ -18,74 +18,134 @@
     {
       "id": "male-average",
       "name": "Average man",
-      "status": "in-review",
-      "page": "bodies/#male-average"
+      "status": "approved",
+      "page": "bodies/#male-average",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "male-lean",
       "name": "Skinny man",
-      "status": "in-review",
-      "page": "bodies/#male-lean"
+      "status": "approved",
+      "page": "bodies/#male-lean",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "male-young",
       "name": "Young man",
-      "status": "in-review",
-      "page": "bodies/#male-young"
+      "status": "approved",
+      "page": "bodies/#male-young",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "male-short",
       "name": "Short man",
-      "status": "in-review",
-      "page": "bodies/#male-short"
+      "status": "approved",
+      "page": "bodies/#male-short",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "male-heavy",
       "name": "Heavy man",
-      "status": "in-review",
-      "page": "bodies/#male-heavy"
+      "status": "approved",
+      "page": "bodies/#male-heavy",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "male-older",
       "name": "Older man",
-      "status": "in-review",
-      "page": "bodies/#male-older"
+      "status": "approved",
+      "page": "bodies/#male-older",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "male-older-heavy",
       "name": "Older heavy man",
-      "status": "in-review",
-      "page": "bodies/#male-older-heavy"
+      "status": "approved",
+      "page": "bodies/#male-older-heavy",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "female-average",
       "name": "Average woman",
-      "status": "in-review",
-      "page": "bodies/#female-average"
+      "status": "approved",
+      "page": "bodies/#female-average",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "female-young",
       "name": "Young woman",
-      "status": "in-review",
-      "page": "bodies/#female-young"
+      "status": "approved",
+      "page": "bodies/#female-young",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "female-short",
       "name": "Short, curvy woman",
-      "status": "in-review",
-      "page": "bodies/#female-short"
+      "status": "approved",
+      "page": "bodies/#female-short",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "female-heavy",
       "name": "Heavy woman",
-      "status": "in-review",
-      "page": "bodies/#female-heavy"
+      "status": "approved",
+      "page": "bodies/#female-heavy",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "female-older",
       "name": "Older woman",
-      "status": "in-review",
-      "page": "bodies/#female-older"
+      "status": "approved",
+      "page": "bodies/#female-older",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     }
   ],
   "characters": [
@@ -192,95 +252,168 @@
     {
       "id": "idle",
       "name": "Stand",
-      "status": "in-review",
-      "live": true
+      "status": "approved",
+      "live": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "walk",
       "name": "Walk",
-      "status": "in-review",
-      "live": true
+      "status": "approved",
+      "live": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "run",
       "name": "Run",
-      "status": "in-review",
-      "live": true
+      "status": "approved",
+      "live": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "guard",
       "name": "Guard",
-      "status": "in-review",
-      "live": true
+      "status": "approved",
+      "live": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
+      }
     },
     {
       "id": "look-around",
       "name": "Look around",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/look-around.json",
-      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:9256f46acd90923a596b61c200fe149b9f24210f77a03d5b430e93529f05f702"
+      }
     },
     {
       "id": "check-phone",
       "name": "Check phone",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/check-phone.json",
-      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:0a08600edd2bb7f0a2a4bb7c4fc77116b66d4310436e5de4f457ebe19b5dd763"
+      }
     },
     {
       "id": "hands-in-pockets",
       "name": "Hands in pockets",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/hands-in-pockets.json",
-      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:806eb94a6f041cc2153f05680da84e13f92f7d5337c180bf6443f984b8512adf"
+      }
     },
     {
       "id": "hand-to-head",
       "name": "Hand to head",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/hand-to-head.json",
-      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:67b2b21221f1260ce9392db21873307991e9f7b06e496c14ed0c4a33ca86ec8f"
+      }
     },
     {
       "id": "stroll",
       "name": "Slow stroll",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/stroll.json",
       "source": "100STYLE motion capture (Hood-Hero-Lab BODY_MALE_V1.md section 11)",
-      "credit": "Motion capture: 100STYLE dataset, Mason, Starke and Komura (2022), CC BY 4.0, retargeted. https://doi.org/10.5281/zenodo.8127870"
+      "credit": "Motion capture: 100STYLE dataset, Mason, Starke and Komura (2022), CC BY 4.0, retargeted. https://doi.org/10.5281/zenodo.8127870",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:89daa26855b8403b28a7eddbc8300a939926aa3a300bc727dd566cd723623dde"
+      }
     },
     {
       "id": "vault",
       "name": "Vault a yard fence",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/vault.json",
       "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
-      "inCity": "player"
+      "inCity": "player",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:161c67df1c5aaeec22d22804aa0efb5017c5b62256387966cefa446a5fdb5b28"
+      }
     },
     {
       "id": "climb",
       "name": "Climb a tall fence",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/climb.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 5ddfed7, src/strip/player/moves.ts)",
       "inCity": "player",
-      "note": "Known: the left elbow bends too far (166°) for two frames as they drop off the far side."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (The elbow on the drop was fixed after he looked.)",
+        "hash": "sha256:67036394bb011b3c81b23acad8b561d8aeb5f49664c5279b878c37b396a9b0f6"
+      }
     },
     {
       "id": "jump",
       "name": "Jump on the spot",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/jump.json",
       "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
-      "inCity": "player"
+      "inCity": "player",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:33d6395ca64ff3b5019fa20a656b72e67edb005792dbe52cc7f4df0d11a9dc7d"
+      }
     },
     {
       "id": "running-jump",
       "name": "Running jump",
-      "status": "in-review",
+      "status": "approved",
       "file": "public/library/moves/running-jump.json",
       "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
-      "inCity": "player"
+      "inCity": "player",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-22",
+        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
+        "hash": "sha256:dab44b01b9816d7fcc982327fb6d8ea212118eb3dccfe2eddca974a21829acdc"
+      }
     }
   ],
   "places": [
