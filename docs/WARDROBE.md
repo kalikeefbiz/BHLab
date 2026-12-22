@@ -1,0 +1,62 @@
+# The wardrobe
+
+Clothes and jewelry are separate from the characters. Nothing here is part of a character's own model, so a piece can come off, go to somebody else, or stay on when a head is rebuilt.
+
+| File | What it is |
+| --- | --- |
+| `wardrobe/items.js` | Every piece (`ITEMS`) and who wears what (`OUTFITS`) |
+| `wardrobe/wear.js` | `Closet`: puts pieces on a character and takes them off, also while they move |
+| `wardrobe/fit.js` | Reshapes a piece cut on the athletic body for any of the 13 [body types](../bodies/README.md) |
+| `wardrobe/makers.js` | Pieces built in code to fit the wearer: chains, watch, cap |
+| `wardrobe/chain.js`, `drape.js`, `metal.js` | Links and pendants, how a chain hangs, and the gold and stones |
+| `tools/wardrobe/` | The scripts that make the files, and `npm run test:wardrobe` |
+
+```js
+const closet = new Closet(model, skin => adapt(skin, rig, palette, follow), { fit: fitTo('male-heavy') })
+await closet.outfit(OUTFITS.mega)
+await closet.remove('mega-chain')      // stolen
+await closet.wear('mega-chain')        // returned; or call it on somebody else's closet
+closet.tick(dt, rig)                   // every frame, after the pose: pendants swing
+```
+
+## Chains
+
+A chain has no model file. When it goes on, it is dropped round that person's neck and settles on what they are wearing, and its length is worked out for them. So one entry fits every body, man or woman, and any shirt. It lies inside an open jacket. For an outer piece worn shut, set `closed: true` on that piece and the chain lies on top.
+
+See them on everyone: `/bodies/?chain=mega-chain`, then **Chains**.
+
+**Add a chain:** one row in `items.js`.
+
+```js
+'joker-gold': { slot: 'neck', label: 'Joker', make: 'chain', spec: { link: 'rope', width: 0.007, drop: 0.1 } },
+```
+
+- `link`: `cuban`, `rope` or `tennis`. `iced: true` sets stones in Cuban links.
+- `width`: across the chain. `drop`: how far the front hangs below the pit of the neck. Both in metres.
+- `metal`: `gold` (default), `white`, `rose`, `black`, or a colour.
+- `pendant`: `{ shape, width, depth }`, where `shape` is a file in `wardrobe/pendants/`.
+
+**Add a name pendant:**
+
+```sh
+pip install fonttools shapely
+python3 tools/wardrobe/name_pendant.py <script font> "Quanny" wardrobe/pendants/quanny.json
+```
+
+Use a font whose licence allows it. Mega's is Norican (SIL Open Font License).
+
+## Clothes
+
+Cut every piece on the athletic A01 body, on Astra's 68 joints. `fit.js` does the rest. `tools/wardrobe/garment.mjs` reads the base clothes and writes a finished file; `jacket.mjs` and `cargos.mjs` are examples that can be reused with other cloth. Mega's pieces:
+
+```sh
+npm install --prefix tools/wardrobe
+python3 tools/wardrobe/mega_cloth.py && node tools/wardrobe/mega.mjs
+```
+
+The print on Mega's jacket and cap is our own M lattice. The artwork shows a real designer's pattern, which we don't copy.
+
+## Not done
+
+- The city does not use this yet. `Hood-Hero-Lab` needs `wardrobe/` and `bodies/` beside its copy of the runtime in `src/astra/`, and the story's record of who holds Mega's chain should call `wear` and `remove`.
+- A second chain at once: there is one `neck` slot.

@@ -6,6 +6,8 @@ import { Pose, STOUT, TRIM } from '../hero/pose.js'
 import { names } from '../character/3/rig.js'
 import { BodyRig } from './fit.js'
 import { reshape, reweight, clothOf } from './shape.js'
+import { Closet } from '../wardrobe/wear.js'
+import { fitTo } from '../wardrobe/fit.js'
 
 const still = new T.Vector2()
 
@@ -38,6 +40,8 @@ export class Body {
     this.root.add(this.model)
     this.palette = new T.DataTexture(this.rig.palette, 2 * names.length, 1, T.RGBAFormat, T.FloatType)
     this.meshes = base.map(part => this.wear(part))
+    // pieces from wardrobe/items.js, on and off at any time: body.closet.wear('mega-chain')
+    this.closet = new Closet(this.model, part => adapt(part, this.rig, this.palette, still), { fit: fitTo(type) })
   }
   wear(part) {
     const { skin, J, W } = part, src = skin.geometry, geo = new T.BufferGeometry()
@@ -78,10 +82,11 @@ export class Body {
     this.model.position.copy(centre).negate()
     this.palette.image.data = this.rig.skin()
     this.palette.needsUpdate = true
-    for (const m of this.meshes) m.userData.weights.value.set(this.rig.morph)
+    this.closet.tick(dt, this.rig)
+    for (const m of [...this.meshes, ...this.closet.meshes]) m.userData.weights.value.set(this.rig.morph)
   }
   dispose() {
-    for (const m of this.meshes) { m.geometry.dispose(); m.material.dispose(); m.customDepthMaterial.dispose() }
+    for (const m of [...this.meshes, ...this.closet.meshes]) { m.geometry.dispose(); m.material.dispose(); m.customDepthMaterial.dispose() }
     this.palette.dispose()
   }
 }

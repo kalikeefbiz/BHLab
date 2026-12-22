@@ -1,15 +1,27 @@
 // Everything a character can wear, and who wears what. Each piece is its own GLB (or is made in code),
 // put on when the page opens, so it can come off again and a new head never touches it.
 //
-//   slot   ink, legs, feet, top, waist, outer, face, wrist, neck: one piece per slot, put on in this order
+//   slot   ink, legs, feet, top, waist, outer, face, head, wrist, neck: one piece per slot, put on in this order
 //   file   wardrobe/<file>: skinned meshes on Astra's 68 joints, fitted to `body` (A01 unless it says H01)
-//   make   instead of file: the name of a maker in wear.js MAKERS, with its `spec`
+//   make   instead of file: the name of a maker in makers.js, with its `spec`. Made pieces fit any body by themselves
+//   closed an outer piece worn shut: chains lie over it instead of inside it
 //   skin   true: bare skin in neutral grey, tinted to the wearer's own hands and neck when it goes on
 //   toggle labels for the page's layer button, [on, off]
 //   hides  base meshes this piece replaces: 'Hoodie', or one part of a mesh as 'Base/thread' (mesh/material)
-export const SLOTS = ['ink', 'legs', 'feet', 'top', 'waist', 'outer', 'face', 'wrist', 'neck']
+export const SLOTS = ['ink', 'legs', 'feet', 'top', 'waist', 'outer', 'face', 'head', 'wrist', 'neck']
 
 export const ITEMS = {
+  // Mega (Hood-Hero-Lab art/source/hood-hero/mega-*.jpeg)
+  'mega-cargos': { slot: 'legs', file: 'mega-cargos.glb', hides: ['Denim'] },
+  'mega-jacket': { slot: 'outer', file: 'mega-jacket.glb', hides: ['Hoodie', 'Chain'], toggle: ['Jacket', 'Tee'] },
+  'mega-cap': { slot: 'head', make: 'cap', spec: { print: 'mega-cap' } },
+  'iced-watch': { slot: 'wrist', make: 'watch', spec: { side: 'left', width: 0.017, face: 0.021 } },
+  // Chains. Anyone can wear any of them. width and drop in metres; pendant.shape is a file in wardrobe/pendants
+  'mega-chain': { slot: 'neck', label: 'Mega', make: 'chain', spec: { link: 'cuban', width: 0.030, drop: 0.095, iced: true, pendant: { shape: 'mega', width: 0.20, depth: 0.014 } } },
+  'cuban-iced': { slot: 'neck', label: 'Iced Cuban', make: 'chain', spec: { link: 'cuban', width: 0.018, drop: 0.07, iced: true } },
+  'cuban-gold': { slot: 'neck', label: 'Gold Cuban', make: 'chain', spec: { link: 'cuban', width: 0.014, drop: 0.09 } },
+  'rope-gold': { slot: 'neck', label: 'Gold rope', make: 'chain', spec: { link: 'rope', width: 0.008, drop: 0.13 } },
+  'tennis': { slot: 'neck', label: 'Tennis', make: 'chain', spec: { link: 'tennis', width: 0.0062, drop: 0.05, iced: true, metal: 'white' } },
   // Joker (built by tools/wardrobe/pieces.py, as are the next two)
   'joker-skin': { slot: 'ink', file: 'joker-skin.glb', body: 'A01', skin: true, hides: ['Base'] },
   'joker-cargos': { slot: 'legs', file: 'joker-cargos.glb', body: 'A01', hides: ['Denim'] },
@@ -30,6 +42,7 @@ export const ITEMS = {
 
 // page model name (<meta name="model">) -> pieces. A character who is not listed keeps the base clothes.
 export const OUTFITS = {
+  mega: ['mega-cargos', 'mega-jacket', 'mega-cap', 'iced-watch', 'mega-chain'],
   joker: ['joker-skin', 'joker-cargos', 'joker-shoes', 'joker-tank', 'joker-bandana'],
   dizzy: ['dizzy-jeans', 'dizzy-shoes', 'dizzy-tee', 'dizzy-jacket'],
   babycanon: ['canon-arms', 'canon-cargos', 'canon-shoes', 'canon-hoodie'],

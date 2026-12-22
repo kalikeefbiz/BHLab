@@ -7,6 +7,7 @@ import {names,V} from '../character/3/rig.js'
 import {Pose} from './pose.js'
 import {Closet} from '../wardrobe/wear.js'
 import {OUTFITS,ITEMS} from '../wardrobe/items.js'
+import {fitTo} from '../wardrobe/fit.js'
 // Head and hair versions, chosen by the page's hash:
 //   (none)  likeness head with MC 03's curl cards refitted
 //   #scan   likeness head with its own scanned curls
@@ -80,7 +81,7 @@ const surfaces=skins.map(skin=>{
  return mesh
 })
 // The character's own clothes (wardrobe/items.js) go on over the base ones. ?base shows the base clothes.
-const closet=new Closet(model,skin=>adapt(skin,m.rig,shared,follow))
+const closet=new Closet(model,skin=>adapt(skin,m.rig,shared,follow),{fit:fitTo(document.querySelector('meta[name=body]')?.content||'A01')})
 if(!new URLSearchParams(location.search).has('base'))await closet.outfit(OUTFITS[cast]).catch(e=>console.error('outfit',e))
 $('#status').remove()
 $('#focus').onclick=e=>{close=!close;e.target.textContent=close?'Full body':mode===4?'Hand':'Portrait';frame()}
@@ -114,6 +115,7 @@ renderer.setAnimationLoop(now=>{
  if(!pose.saved)pose.apply(m.rig,paused?0:dt*(slow?.25:1),time,mode===0||mode===3)
  const palette=m.rig.skin()
  model.position.copy(m.pos).negate()
+ if(!paused)closet.tick(dt*(slow?.25:1),m.rig)
  shared.image.data=palette; shared.needsUpdate=true
  for(const mesh of [...surfaces,...closet.meshes]){
   const u=mesh.userData
@@ -133,6 +135,14 @@ let jacketOn=true
 $('#layer').onclick=e=>{jacketOn=!jacketOn
  if(outer)closet.show(outer,jacketOn);else jacket.visible=jacketOn
  e.target.textContent=layers[jacketOn?1:0]}
+
+// The chain comes off and goes back on by itself.
+const neck=closet.inSlot('neck')
+if(neck&&ITEMS[neck].make){
+ const b=document.createElement('button');b.id='chain';b.textContent='Chain off';$('#layer').after(b)
+ $('#tools').style.whiteSpace='nowrap';if(innerWidth<430)for(const e of document.querySelectorAll('#tools button'))e.style.padding='0 9px'
+ b.onclick=async()=>{const on=closet.inSlot('neck');b.textContent=on?'Chain on':'Chain off';await(on?closet.remove(neck):closet.wear(neck))}
+}
 
 $('#size').onclick=e=>{
  const wide=m.prop===0
