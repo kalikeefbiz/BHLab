@@ -1,6 +1,7 @@
 // Reads and writes the library's registry, public/library/library.json. Every tool and test goes through here.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { TYPES } from '../../bodies/types.js'
 
 export const ROOT = new URL('../../', import.meta.url)
 const FILE = new URL('public/library/library.json', ROOT)
@@ -39,5 +40,8 @@ export function problems(lib) {
       else if (here && a.approval.hash !== hash(a.file)) say('the file changed after it was approved. Put it back in review: npm run library -- review ' + a.id)
     } else if (a.approval) say('has an approval but is not approved')
   }
+  // bodies/types.js defines the bodies; the library only says what Keith thinks of each.
+  for (const t of TYPES) if (!lib.bodies.some((b) => b.id === t.id)) out.push(`${t.id}: is in bodies/types.js but not in the library`)
+  for (const b of lib.bodies) if (!TYPES.some((t) => t.id === b.id)) out.push(`${b.id}: is not in bodies/types.js`)
   return out
 }

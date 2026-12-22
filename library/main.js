@@ -4,6 +4,7 @@
 import { BASE, el, studioBar } from '../src/platform/shell'
 import { declareMode } from '../src/platform/mode'
 import { Stage } from './stage.js'
+import { typeOf } from '../bodies/types.js'
 import './library.css'
 
 const TABS = [['characters', 'Characters'], ['bodies', 'Bodies'], ['moves', 'Animations'], ['places', 'Places']]
@@ -34,19 +35,13 @@ let shown = params.get('m') && !params.get('c') ? move : who
 
 const stage = new Stage(canvas)
 const bodyOf = (a) => lib.bodies.find((b) => b.id === (a.body ?? a.id))
-/** character/3/profile.js picks the heavy frame when a page opens, so changing frame means opening the page again. */
-const frame = (a) => (bodyOf(a).code === 'H01' ? 'H01' : null)
-
-function remember() {
-  const q = new URLSearchParams({ c: who.id, m: move.id, tab })
-  if (frame(who)) q.set('body', frame(who))
-  return `?${q}`
-}
+const remember = () => `?${new URLSearchParams({ c: who.id, m: move.id, tab })}`
 const badge = (a) => el('span', { class: 'lib-badge', 'data-status': a.status }, STATUS[a.status])
 const link = (href, text, more = {}) => el('a', { href, ...more }, text)
 
 function describe() {
   const a = shown, lines = [], links = []
+  if (lib.bodies.includes(a)) lines.push(`${typeOf(a.id).height.toFixed(2)} m tall.`)
   if (a.approval) lines.push(`${a.approval.by}, ${new Date(a.approval.date + 'T12:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}: ${a.approval.note}`)
   if (a.note) lines.push(a.note)
   if (lib.characters.includes(a)) lines.push(`Body: ${bodyOf(a).name}.${a.inCity ? ' In the city.' : ''}`)
@@ -76,11 +71,7 @@ function draw() {
 async function choose(a) {
   shown = a
   if (lib.moves.includes(a)) move = a
-  else if (everyone.includes(a)) {
-    const other = frame(a) !== frame(who)
-    who = a
-    if (other) return location.assign(remember())
-  }
+  else if (everyone.includes(a)) who = a
   history.replaceState(null, '', remember())
   draw()
   await show()
@@ -91,7 +82,9 @@ async function show() {
   try {
     if (stage.id !== body.id) {
       state.textContent = `Loading ${body.name}…`
-      await stage.load(body.id, address(body.file), bodyOf(body).scale)
+      const type = typeOf(bodyOf(body).id)
+      if (lib.bodies.includes(body)) await stage.loadBody(body.id, type)
+      else await stage.load(body.id, address(body.file), type)
     }
     const clip = act.file && (await fetch(address(act.file)).then((r) => r.json()))
     if (mine !== turn) return // something else was picked while this loaded
@@ -103,5 +96,5 @@ async function show() {
   }
 }
 window.__library = { stage, get showing() { return { who: who.id, move: move.id, loaded: stage.id, playing: stage.move } } }
-if (frame(who) !== params.get('body')) location.replace(remember())
-else { draw(); await show() }
+draw()
+await show()
