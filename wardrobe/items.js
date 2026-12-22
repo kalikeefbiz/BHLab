@@ -17,7 +17,7 @@ export const ITEMS = {
   'mega-cap': { slot: 'head', make: 'cap', spec: { print: 'mega-cap' } },
   'iced-watch': { slot: 'wrist', make: 'watch', spec: { side: 'left', width: 0.017, face: 0.021 } },
   // Chains. Anyone can wear any of them. width and drop in metres; pendant.shape is a file in wardrobe/pendants
-  'mega-chain': { slot: 'neck', label: 'Mega', make: 'chain', spec: { link: 'cuban', width: 0.030, drop: 0.095, iced: true, pendant: { shape: 'mega', width: 0.20, depth: 0.014 } } },
+  'mega-chain': { slot: 'neck', label: 'Mega', make: 'chain', spec: { link: 'cuban', width: 0.030, drop: 0.095, iced: true, pendant: { shape: 'mega', width: 0.20, depth: 0.022 } } },
   'cuban-iced': { slot: 'neck', label: 'Iced Cuban', make: 'chain', spec: { link: 'cuban', width: 0.018, drop: 0.07, iced: true } },
   'cuban-gold': { slot: 'neck', label: 'Gold Cuban', make: 'chain', spec: { link: 'cuban', width: 0.014, drop: 0.09 } },
   'rope-gold': { slot: 'neck', label: 'Gold rope', make: 'chain', spec: { link: 'rope', width: 0.008, drop: 0.13 } },

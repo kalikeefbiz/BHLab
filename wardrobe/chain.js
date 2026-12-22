@@ -125,6 +125,15 @@ function plate(shape, width, depth) {
   top.uv = []; for (let i = 0; i < top.pos.length; i += 3) top.uv.push(top.pos[i], top.pos[i + 1])
   return { body, top }
 }
+/** How high the plate reaches within `half` of its centre line: the lowest of the tops there, so nothing is left hanging. */
+function topAt(plate, half) {
+  const tops = [-half, 0, half].map(x => {
+    let top = -9
+    for (const { outline: o } of plate) o.forEach(([x0, y0], i) => { const [x1, y1] = o[(i + 1) % o.length]; if ((x0 - x) * (x1 - x) <= 0 && x0 !== x1) top = Math.max(top, y0 + (y1 - y0) * (x - x0) / (x1 - x0)) })
+    return top
+  })
+  return Math.min(...tops)
+}
 /** The tapered loop that carries the pendant over the chain. */
 function bail(w, wide, tall, deep) {
   const pos = [], nrm = [], uv = [], gold = [], ice = [], K = 20
@@ -161,7 +170,8 @@ export function makeChain(spec, meshes) {
 
 function hangPendant(out, surface, spec, link, path) {
   const { shape, width, depth } = spec.pendant, low = path[path.length / 2], tall = shape.height * width
-  const ring = spec.width * 1.45, drop = ring * 0.5 + tall * 0.5 - tall * (spec.pendant.tuck ?? 0.12)
+  // the bail's lower end goes into the plate, wherever the plate's edge is under it
+  const ring = spec.width * 1.75, wide = spec.width * 0.92, bite = ring * 0.08, drop = ring * 0.76 - bite + topAt(shape.plate, wide * 0.3 / width) * width
   // lie against the chest: tilt with it, then stand off until no part of the plate goes into the cloth
   const spots = []
   for (let i = -4; i <= 4; i++) for (let j = -2; j <= 2; j++) spots.push([i / 8 * width, j / 4 * tall])
@@ -174,7 +184,7 @@ function hangPendant(out, surface, spec, link, path) {
   const p = [0, y0, off + 0.0025], w = surface.weights([0, y0 + tall * 0.35, off], 0.03), f = { p, t, b, n }
   const { body, top: stones } = plate(shape, width, depth)
   out.add('gold', body, f, w, 1); out.add('ice', stones, f, w, 1)
-  const loop = bail(spec.width, spec.width * 0.92, ring, link.thick * 2 + 0.012), up = [low[0], low[1] - ring * 0.18, low[2] + 0.001]
+  const loop = bail(spec.width, wide, ring, link.thick * 2 + 0.012), up = [low[0], low[1] - ring * 0.26, low[2] + 0.001]
   const g = { p: up, t, b, n }
   for (const kind of ['gold', 'ice']) out.add(kind, loop[kind], g, w, 0.35)
 }

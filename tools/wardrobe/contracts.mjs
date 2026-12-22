@@ -2,9 +2,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { BufferGeometry, BufferAttribute } from 'three'
+import { BufferGeometry, BufferAttribute, HalfFloatType } from 'three'
 import { ITEMS, OUTFITS, SLOTS } from '../../wardrobe/items.js'
 import { makeChain } from '../../wardrobe/chain.js'
+import { gold, ice } from '../../wardrobe/metal.js'
 import { Surface } from '../../wardrobe/drape.js'
 import { TYPES } from '../../bodies/types.js'
 import { reshape } from '../../bodies/shape.js'
@@ -79,4 +80,8 @@ test('every chain fits every body: on the chest, not in it, and round the neck',
       assert.ok(triangles < 24000, `${what}: ${triangles} triangles`)
     } }
   }
+})
+
+test('metal reflects its studio on an iPhone, which cannot blend full-float textures', () => {
+  for (const m of [gold(), ice()]) assert.equal(m.envMap.type, HalfFloatType)
 })

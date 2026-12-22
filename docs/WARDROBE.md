@@ -48,7 +48,7 @@ pip install fonttools shapely
 python3 tools/wardrobe/name_pendant.py <script font> "Quanny" wardrobe/pendants/quanny.json
 ```
 
-Use a font whose licence allows it. Mega's is Norican (SIL Open Font License).
+Use a font whose licence allows it. Mega's is Lobster (SIL Open Font License).
 
 ## Clothes
 
