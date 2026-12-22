@@ -34,6 +34,30 @@ async function load(file) {
   return cache.get(file)
 }
 
+// Skin pieces are painted around this grey (tools/wardrobe/pieces.py), as linear light.
+const GREY = ((186 / 255 + 0.055) / 1.055) ** 2.4
+
+/** Average colour (linear) a mesh shows on the vertices that pass `pick`, read from its own texture. */
+function tone(mesh, pick = () => true) {
+  const { map, color } = mesh.material, { position: P, uv } = mesh.geometry.attributes, sum = [0, 0, 0]
+  if (!map?.image || !uv) return color.toArray()
+  const c = document.createElement('canvas'), w = c.width = 512, h = c.height = Math.round(512 * map.image.height / map.image.width)
+  const ctx = c.getContext('2d', { willReadFrequently: true })
+  ctx.drawImage(map.image, 0, 0, w, h)
+  const px = ctx.getImageData(0, 0, w, h).data, seen = []
+  for (let i = 0; i < P.count; i++) {
+    if (!pick(P.getX(i), P.getY(i), P.getZ(i))) continue
+    const x = Math.min(w - 1, Math.max(0, uv.getX(i) * w | 0)), y = Math.min(h - 1, Math.max(0, uv.getY(i) * h | 0)), k = 4 * (y * w + x)
+    seen.push([px[k], px[k + 1], px[k + 2]])
+  }
+  if (!seen.length) return null
+  // the middle half by brightness: leaves out nails, creases, stubble and stray texels
+  seen.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2])
+  const mid = seen.slice(seen.length >> 2, Math.max(1, seen.length - (seen.length >> 2)))
+  for (const v of mid) v.forEach((n, i) => { n /= 255; sum[i] += n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4 })
+  return sum.map((v, i) => v / mid.length * color.toArray()[i])
+}
+
 export class Closet {
   constructor(model, adapt, { fit = parts => parts } = {}) {
     this.model = model; this.adapt = adapt
@@ -82,11 +106,30 @@ export class Closet {
       // the geometry is shared by everyone wearing the piece, so each wearer adapts a copy
       const geometry = part.geometry.clone()
       const mesh = this.adapt({ geometry, material: part.material, name: part.name })
+      // tools/wardrobe packs the correctives the way deform.js draws them, a fifth of the size of morph targets
+      for (let k = 0; k < 4; k++) if (geometry.attributes['_correct' + k]) {
+        geometry.setAttribute('correct' + k, geometry.attributes['_correct' + k]); geometry.deleteAttribute('_correct' + k)
+      }
+      if (item.skin) this.#complexion(mesh)
       mesh.name = part.name; mesh.userData.piece = id
       mesh.renderOrder = part.material.transparent ? 1 : 0
       this.model.add(mesh)
       return mesh
     }))
+  }
+  /** Tint a skin piece: the hands' tone along the arms, easing into the neck's at the collar. */
+  #complexion(mesh) {
+    const find = re => this.base.find(b => b.keys.some(k => re.test(k)))?.mesh
+    const hands = find(/^Hands.*\/skin$/i), head = find(/Head.*\/.*skin/i)
+    const h = (hands && tone(hands)) || [0.2, 0.1, 0.06]
+    const n = (head && tone(head, (x, y) => y > 1.47 && y < 1.53)) || h
+    const P = mesh.geometry.attributes.position, C = new Float32Array(3 * P.count)
+    for (let i = 0; i < P.count; i++) {
+      const u = Math.min(1, Math.max(0, (Math.abs(P.getX(i)) - 0.07) / 0.13)), w = u * u * (3 - 2 * u)
+      for (let k = 0; k < 3; k++) C[3 * i + k] = (n[k] * (1 - w) + h[k] * w) / GREY
+    }
+    mesh.geometry.setAttribute('color', new T.BufferAttribute(C, 3))
+    mesh.material.vertexColors = true
   }
   #drop(id) {
     for (const m of this.worn.get(id)) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); m.customDepthMaterial?.dispose() }
