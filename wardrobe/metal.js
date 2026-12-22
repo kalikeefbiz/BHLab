@@ -8,15 +8,16 @@ let room, stones
 /** Soft boxes in a dark room: what the metal mirrors. */
 function studio() {
   if (room) return room
-  const W = 128, H = 64, d = new Float32Array(W * H * 4)
+  const W = 128, H = 64, d = new Uint16Array(W * H * 4)
   const boxes = [[0.12, 0.66, 0.05, 0.13, 7], [0.40, 0.72, 0.07, 0.07, 9], [0.62, 0.60, 0.03, 0.2, 6], [0.86, 0.70, 0.06, 0.09, 8], [0.27, 0.45, 0.02, 0.12, 3], [0.75, 0.42, 0.025, 0.1, 3], [0.5, 0.40, 0.05, 0.03, 2.5]]
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const u = i / W, v = j / H; let l = 0.14 + 0.62 * T.MathUtils.smoothstep(v, 0.38, 0.62) + 0.3 * T.MathUtils.smoothstep(v, 0.6, 1), warm = 0
+    const u = i / W, v = j / H; let l = 0.14 + 0.62 * T.MathUtils.smoothstep(v, 0.3, 0.55) + 0.3 * T.MathUtils.smoothstep(v, 0.6, 1), warm = 0
     for (const [x, y, a, b, k] of boxes) { const q = Math.max(Math.abs(((u - x + 1.5) % 1) - 0.5) / a, Math.abs(v - y) / b); l += k * T.MathUtils.smoothstep(1.25 - q, 0, 0.4) }
     warm = v < 0.35 ? 0.12 : 0
-    d.set([l + warm, l + warm * 0.6, l * 1.03, 1], (j * W + i) * 4)
+    d.set([l + warm, l + warm * 0.6, l * 1.03, 1].map(T.DataUtils.toHalfFloat), (j * W + i) * 4)
   }
-  room = new T.DataTexture(d, W, H, T.RGBAFormat, T.FloatType)
+  // half floats: iPhones cannot blend full-float textures, and the metal would mirror black
+  room = new T.DataTexture(d, W, H, T.RGBAFormat, T.HalfFloatType)
   room.mapping = T.EquirectangularReflectionMapping; room.magFilter = room.minFilter = T.LinearFilter; room.needsUpdate = true
   return room
 }
