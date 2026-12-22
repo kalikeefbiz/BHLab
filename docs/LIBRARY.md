@@ -43,7 +43,7 @@ Every body has the same 68 joints, with the same names, order and rest pose. So 
    - `--facing 180`: it faces backwards.
    - `--credit "..."`: the licence asks for a credit.
 3. **Read the checks.** It measures feet going through the floor, joints bent too far, single-frame flips and sliding feet. `LOOK` means look at it. `FAIL` stops it being saved.
-4. **Look at it** on the page, on a slim, a heavy and a female body. Checks can't see a hand going through a belly.
+4. **Look at it** on the page, on a skinny, a heavy, a short and a female body. `node tools/female/check-types.mjs <id>` measures hands sinking into hips and feet leaving the floor on all 13 (run `npm install --prefix tools/female` once).
 5. **Open a pull request and send Keith the link:** `library/?m=lean-wall&tab=moves`. Record what he says.
 
 The importer knows Mixamo, Hood Hero's older skeleton, Meshy's and Rigify's. For another one, add its joint names to `toolkit/profiles/humanoid/aliases/`.
@@ -60,16 +60,18 @@ A take that comes out different goes back in review.
 
 ## Adding a character or a body
 
-Add a row to `library.json` in the same pull request as the model, with status `in-review`. A head must also pass [the head check](handoff/gemini-head-qa.md) first. A character names the body it stands on.
+Add a row to `library.json` in the same pull request, with status `in-review`. A character names its model file and the body it stands on, and its head must pass [the head check](handoff/gemini-head-qa.md) first. A body is defined in `bodies/types.js` ([guide](../bodies/README.md)); its row here only holds the status, and `npm test` fails if the two lists differ.
 
 ## Using an animation in a game
 
 ```js
 layer.restore(rig)                    // before the motion's next step
 motion.tick(dt, input)
-layer.apply(rig, dt, ground, heading) // then the body's own shape, then weapon poses
+layer.apply(rig, dt, ground, heading)
+body.follow(rig)                      // BodyRig, bodies/fit.js: fits it to this character's body
+                                      // then weapon poses, on body
 ```
 
 Start one with `layer.play(new Clip(json))`. It eases in, and a one-shot eases out by itself.
 
-**Not done yet:** Hood Hero's city doesn't read the library. Its Astra characters use the same skeleton, so it needs `library/clip.js`, the approved files and something to say when each one plays.
+**Not done yet:** Hood Hero's city doesn't read the library. Its Astra characters use the same skeleton, so it needs `library/clip.js`, `bodies/`, the approved files and something to say when each one plays.

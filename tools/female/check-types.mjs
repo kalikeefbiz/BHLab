@@ -1,6 +1,7 @@
 // Check every body type while it moves: joints match, feet stay on the ground, and the hands and forearms
 // don't sink into the hips or stomach. One A01 motion drives them all, as on the page.
-// Usage (repo root, after npm install in tools/female): node tools/female/check-types.mjs
+// Usage (repo root, after npm install in tools/female): node tools/female/check-types.mjs [library animation id, or all]
+// With an id it checks that animation from public/library/moves instead of idle, walk and run.
 import assert from 'node:assert/strict'
 import {NodeIO} from '@gltf-transform/core'
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions'
@@ -9,6 +10,8 @@ import {reshape, reweight, clothOf} from '../../bodies/shape.js'
 import {BodyRig} from '../../bodies/fit.js'
 import {Motion} from '../../character/3/motion.js'
 import {names, V, Q, Rig} from '../../character/3/rig.js'
+import {readFileSync, readdirSync} from 'node:fs'
+import {Clip, ClipLayer} from '../../library/clip.js'
 
 const root = (await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(new URL('../../bodies/base.glb', import.meta.url).pathname)).getRoot()
 const parts = root.listNodes().filter(n => n.getMesh() && n.getSkin()).flatMap(n => n.getMesh().listPrimitives().map(p => {
@@ -31,8 +34,16 @@ function skin(pal, p, i, inf, out) { // dual quaternion, as hero/deform.js
   return out.set(p[3 * i], p[3 * i + 1], p[3 * i + 2]).applyQuaternion(qr).add(t)
 }
 // record the A01 motion once
-const frames = {}
-for (const [move, speed] of [['idle', 0], ['walk', 1.36], ['run', 4.25]]) {
+const frames = {}, moves = new URL('../../public/library/moves/', import.meta.url), want = process.argv[2]
+if (want) for (const file of readdirSync(moves).filter(f => want === 'all' || f === want + '.json')) {
+  const clip = new Clip(JSON.parse(readFileSync(new URL(file, moves), 'utf8'))), m = new Motion(0), layer = new ClipLayer()
+  layer.play(clip, {fade: 0, hold: true}); frames[clip.id] = []
+  for (let t = 0; t < clip.duration; t += clip.duration / 24) {
+    layer.t = t; layer.apply(m.rig, 0, V(), 0)
+    const rig = new Rig(); rig.copy(m.rig); frames[clip.id].push(rig); layer.restore(m.rig)
+  }
+}
+else for (const [move, speed] of [['idle', 0], ['walk', 1.36], ['run', 4.25]]) {
   const m = new Motion(0); m.world.radius = m.bound = 1e6; frames[move] = []
   for (let t = 0; t < 270; t++) {
     m.tick(1 / 90, {move: V(0, 0, +!!speed), speed: speed || 1.36, look: 0})

@@ -24,10 +24,12 @@ test("@gl library: one animation moves from character to character, with each on
   await loaded(page, "female-average", "check-phone");
   await expect(page.locator(".lib-card")).toContainText("In review");
 
-  // Mega stands on the heavy frame, which the page has to open again for; the animation comes along.
+  await page.locator('[data-id="male-short"]').click();
+  await loaded(page, "male-short", "check-phone");
+
+  // Mega stands on the heavy body; the animation comes along.
   await page.getByRole("tab", { name: "Characters" }).click();
   await page.locator('[data-id="mega"]').click();
-  await page.waitForURL(/body=H01/);
   await loaded(page, "mega", "check-phone");
   await expect(page.locator(".lib-card")).toContainText("Needs changes");
   expect((await showing(page)).who).toBe("mega");

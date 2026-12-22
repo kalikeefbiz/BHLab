@@ -1,10 +1,13 @@
 // Draws one character on Astra's live motion with library clips laid over it, the same way the city will.
+// The motion and the clip run once, on the A01 rig; BodyRig then fits the result to the body being shown.
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { adapt } from '../hero/deform.js'
 import { Motion } from '../character/3/motion.js'
 import { names, V } from '../character/3/rig.js'
+import { BodyRig } from '../bodies/fit.js'
+import { Body, loadBase } from '../bodies/crew.js'
 import { Clip, ClipLayer } from './clip.js'
 
 const STEP = 1 / 90
@@ -16,6 +19,8 @@ export class Stage {
   layer = new ClipLayer()
   surfaces = []
   model = null
+  /** The body being shown, fitted from the motion every frame. */
+  rig = null
   debt = 0
   rest = 0
   constructor(canvas) {
@@ -65,35 +70,50 @@ export class Stage {
     this.debt = 0
   }
 
-  async load(id, url, scale) {
+  /** A bare body type, reshaped from the one file they all share. */
+  async loadBody(id, type) {
+    const base = await (this.base ??= loadBase(new URL('../bodies/base.glb', import.meta.url).href).catch((e) => { this.base = null; throw e }))
+    this.clear()
+    this.body = new Body(type, base)
+    this.body.jacket(false)
+    this.wear(id, type, this.body.rig, this.body.model)
+  }
+  wear(id, type, rig, model) {
+    this.rig = rig
+    this.model = model
+    this.world.scale.setScalar(type.scale)
+    this.world.add(model)
+    this.id = id
+  }
+  /** A finished character, on the body type it stands on. */
+  async load(id, url, type) {
     const model = (await new GLTFLoader().loadAsync(url)).scene
     this.clear()
+    const rig = new BodyRig(type)
     const skins = []
     model.traverse((n) => { if (n.isSkinnedMesh) skins.push(n) })
-    this.palette = new T.DataTexture(this.motion.rig.palette, 2 * names.length, 1, T.RGBAFormat, T.FloatType)
+    this.palette = new T.DataTexture(rig.palette, 2 * names.length, 1, T.RGBAFormat, T.FloatType)
     const still = new T.Vector2()
     this.surfaces = skins.map((skin) => {
-      const mesh = adapt(skin, this.motion.rig, this.palette, still)
+      const mesh = adapt(skin, rig, this.palette, still)
       skin.parent.add(mesh)
       skin.removeFromParent()
       return mesh
     })
-    this.model = model
-    this.world.scale.setScalar(scale)
-    this.world.add(model)
-    this.id = id
+    this.wear(id, type, rig, model)
   }
   /** Phones have little graphics memory: let the last character go before showing the next. */
   clear() {
-    this.model?.traverse((n) => {
+    if (this.body) this.body.dispose() // its textures belong to the shared base, which stays
+    else this.model?.traverse((n) => {
       if (!n.isMesh) return
       n.geometry.dispose()
       for (const m of [n.material].flat()) { for (const v of Object.values(m)) if (v?.isTexture) { v.dispose(); v.source.data?.close?.() } m.dispose() }
       n.customDepthMaterial?.dispose()
     })
     this.model?.removeFromParent()
-    this.palette?.dispose()
-    this.model = null
+    if (!this.body) this.palette?.dispose()
+    this.body = this.palette = this.rig = this.model = null
     this.id = null
     this.surfaces = []
   }
@@ -135,10 +155,11 @@ export class Stage {
     // Play a one-shot again after a beat, so it can be watched over and over.
     if (this.layer.done && (this.rest += dt) > 0.7) { this.rest = 0; this.layer.t = 0 }
     const hips = V(0, 0.937).applyQuaternion(m.rig.b.root.q).add(m.rig.root).sub(at)
-    if (this.model) {
-      this.palette.image.data = m.rig.skin()
+    if (this.body) this.body.follow(m.rig, at, dt, 0, true)
+    else if (this.model) {
+      this.palette.image.data = this.rig.follow(m.rig).skin()
       this.palette.needsUpdate = true
-      for (const mesh of this.surfaces) mesh.userData.weights.value.set(m.rig.morph)
+      for (const mesh of this.surfaces) mesh.userData.weights.value.set(this.rig.morph)
       this.model.position.copy(at).negate()
     }
     // Keep a travelling body in view by moving the ground, never the camera a person is holding.

@@ -4,12 +4,10 @@
   "bodies": [
     {
       "id": "male-athletic",
-      "code": "A01",
       "name": "Athletic man",
       "status": "approved",
       "file": "public/astra/field.glb",
       "page": "character/3/",
-      "scale": 1,
       "approval": {
         "by": "Keith",
         "date": "2026-12-18",
@@ -18,22 +16,76 @@
       }
     },
     {
+      "id": "male-average",
+      "name": "Average man",
+      "status": "in-review",
+      "page": "bodies/#male-average"
+    },
+    {
+      "id": "male-lean",
+      "name": "Skinny man",
+      "status": "in-review",
+      "page": "bodies/#male-lean"
+    },
+    {
+      "id": "male-young",
+      "name": "Young man",
+      "status": "in-review",
+      "page": "bodies/#male-young"
+    },
+    {
+      "id": "male-short",
+      "name": "Short man",
+      "status": "in-review",
+      "page": "bodies/#male-short"
+    },
+    {
       "id": "male-heavy",
-      "code": "H01",
       "name": "Heavy man",
       "status": "in-review",
-      "file": "public/astra/H01/field.glb",
-      "page": "character/3/?body=H01",
-      "scale": 1
+      "page": "bodies/#male-heavy"
+    },
+    {
+      "id": "male-older",
+      "name": "Older man",
+      "status": "in-review",
+      "page": "bodies/#male-older"
+    },
+    {
+      "id": "male-older-heavy",
+      "name": "Older heavy man",
+      "status": "in-review",
+      "page": "bodies/#male-older-heavy"
     },
     {
       "id": "female-average",
-      "code": "F01",
       "name": "Average woman",
       "status": "in-review",
-      "file": "female/F01.glb",
-      "page": "female/",
-      "scale": 0.935
+      "page": "bodies/#female-average"
+    },
+    {
+      "id": "female-young",
+      "name": "Young woman",
+      "status": "in-review",
+      "page": "bodies/#female-young"
+    },
+    {
+      "id": "female-short",
+      "name": "Short, curvy woman",
+      "status": "in-review",
+      "page": "bodies/#female-short"
+    },
+    {
+      "id": "female-heavy",
+      "name": "Heavy woman",
+      "status": "in-review",
+      "page": "bodies/#female-heavy"
+    },
+    {
+      "id": "female-older",
+      "name": "Older woman",
+      "status": "in-review",
+      "page": "bodies/#female-older"
     }
   ],
   "characters": [
