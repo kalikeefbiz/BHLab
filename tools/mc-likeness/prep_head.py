@@ -68,9 +68,16 @@ if E('DECIMATE',0)>0 and len(o.data.polygons)>E('DECIMATE',0):   # Meshy heads c
   dm=o.modifiers.new('dec','DECIMATE'); dm.ratio=E('DECIMATE',0)/len(o.data.polygons)
   bpy.ops.object.modifier_apply(modifier=dm.name)
   print('decimated to',len(o.data.polygons),'faces')
-img=next(n.image for n in o.data.materials[0].node_tree.nodes if n.type=='TEX_IMAGE')
+img=next((n.image for n in o.data.materials[0].node_tree.nodes if n.type=='TEX_IMAGE' and any(l.to_socket.name=='Base Color' for l in n.outputs[0].links)),None) or next(n.image for n in o.data.materials[0].node_tree.nodes if n.type=='TEX_IMAGE')
 S=img.size[0]; P=np.empty(S*S*4,np.float32); img.pixels.foreach_get(P); P=P.reshape(S,S,4)
 bm=bmesh.new(); bm.from_mesh(o.data); uvl=bm.loops.layers.uv.active
+if any(E(k,0)!=0 for k in ('PRE_DX','PRE_DY','PRE_DZ','ROT_X','ROT_Y','ROT_Z')):
+  from mathutils import Matrix
+  p0=Vector((E('PRE_DX',0),E('PRE_DY',0),E('PRE_DZ',0)))
+  R=(Matrix.Rotation(math.radians(E('ROT_Z',0)),3,'Z')
+    @Matrix.Rotation(math.radians(E('ROT_X',0)),3,'X')
+    @Matrix.Rotation(math.radians(E('ROT_Y',0)),3,'Y'))
+  for v in bm.verts: v.co=R@(v.co+p0)
 bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z<E('KEEP_Z',1.45)],context='FACES')
 if E('WELD',0)>0:   # scans exported split at UV seams: weld so the head is one piece again
   bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=E('WELD',0))
@@ -78,14 +85,20 @@ bm.faces.ensure_lookup_table()
 def fcol(f):
   cs=[P[min(S-1,int(l[uvl].uv.y*S)),min(S-1,int(l[uvl].uv.x*S)),:3] for l in f.loops]
   return np.median(cs,0)
+def is_bandana_col(c):
+  if E('BANDANA_HUE_LO',9)>1: return False
+  h,sat,_=colorsys.rgb_to_hsv(*c); lum=c@[.3,.59,.11]
+  return E('BANDANA_HUE_LO',9)<=h<=E('BANDANA_HUE_HI',9) and sat>E('BANDANA_SAT',0.48) and lum>0.14
 # --- classes: 0 skin, 1 hair, 2 clothes
 F=list(bm.faces); cls=np.ones(len(F),int); idx={f:i for i,f in enumerate(F)}
 for i,f in enumerate(F):
-  c=fcol(f); lum=c@[.3,.59,.11]; sat=colorsys.rgb_to_hsv(*c)[1]; z=f.calc_center_median().z
+  c=fcol(f); lum=c@[.3,.59,.11]; sat=colorsys.rgb_to_hsv(*c)[1]; fm=f.calc_center_median(); z=fm.z
   hue=colorsys.rgb_to_hsv(*c)[0]
-  if E('CLOTH_HUE_LO',9)<=hue<=E('CLOTH_HUE_HI',9) and sat>0.3: cls[i]=1   # a coloured head piece (bandana): kept with the hair
+  cz=E('CLOTH_BACK_Z',E('CLOTH_Z',1.63)) if fm.y>E('CLOTH_BACK_Y',0.05) else E('CLOTH_Z',1.63)
+  if is_bandana_col(c): cls[i]=1   # face bandana: trimmed cleanly at the jaw after alignment
+  elif E('CLOTH_HUE_LO',9)<=hue<=E('CLOTH_HUE_HI',9) and sat>0.3: cls[i]=1   # a coloured head piece (cap/bandana): kept with the hair
   elif lum>E('SKIN_LUM',0.22) and sat>E('SKIN_SAT',0.18): cls[i]=0
-  elif sat<E('CLOTH_SAT',0.17) and z<E('CLOTH_Z',1.63): cls[i]=2
+  elif sat<E('CLOTH_SAT',0.17) and z<cz: cls[i]=2
 nb=[[idx[g] for e in f.edges for g in e.link_faces if g is not f] for f in F]
 for it in range(3):
   new=cls.copy()
@@ -94,9 +107,11 @@ for it in range(3):
       c=np.bincount(cls[n],minlength=3)
       if c.max()>len(n)*0.6: new[i]=c.argmax()
   cls=new
-for i,f in enumerate(F):                    # dark bits inside the face (brows, lashes, lips) stay skin
-  c=f.calc_center_median()
-  if cls[i]==1 and c.y<E('FACE_Y',-0.10): cls[i]=0
+for i,f in enumerate(F):                    # dark bits inside the face (brows, lashes, lips) stay skin, unless diamond studs or bandana
+  c=f.calc_center_median(); col=fcol(f); lum=col@[.3,.59,.11]; sat=colorsys.rgb_to_hsv(*col)[1]
+  if is_bandana_col(col): cls[i]=1
+  elif abs(c.x)>E('STUD_X',0.20) and lum>0.48 and sat<0.22: cls[i]=1   # diamond ear studs stay untouched
+  elif cls[i]==1 and c.y<E('FACE_Y',-0.10): cls[i]=0
 # SKIN_MIN_PIECE: skin-coloured flecks inside the hair (gaps between curls) are small separate pieces
 # of "skin": pieces under this many faces become hair
 if E('SKIN_MIN_PIECE',0)>0:
@@ -144,15 +159,78 @@ HC0=sum((v.co for v in bm.verts),Vector())/len(bm.verts)
 out_=sum(1 for f in bm.faces if (f.calc_center_median()-HC0).dot(f.normal)>0)
 if out_<len(bm.faces)/2: bmesh.ops.reverse_faces(bm,faces=bm.faces[:])
 print('normals made consistent, outward',max(out_,len(bm.faces)-out_),'of',len(bm.faces))
-# --- align onto the MC head
-s=E('ALIGN_S',1.0); off=Vector((E('ALIGN_DX',0),E('ALIGN_DY',0),E('ALIGN_DZ',0)))
-for v in bm.verts: v.co=v.co*s+off
+# --- align onto the MC head (optional anisotropic ALIGN_SX/SY/SZ)
+s=E('ALIGN_S',1.0); sx,sy,sz=E('ALIGN_SX',s),E('ALIGN_SY',s),E('ALIGN_SZ',s)
+off=Vector((E('ALIGN_DX',0),E('ALIGN_DY',0),E('ALIGN_DZ',0)))
+for v in bm.verts: v.co=Vector((v.co.x*sx,v.co.y*sy,v.co.z*sz))+off
+# optional smooth likeness shaping in aligned metres (nose width, lip fullness, jaw roundness, hair crown volume)
+if any(E(k,0)!=0 for k in ('NOSE_WIDE','LIP_FULL','JAW_WIDE','HAIR_CROWN')):
+  nw,lf,jw,hc=E('NOSE_WIDE',0),E('LIP_FULL',0),E('JAW_WIDE',0),E('HAIR_CROWN',0)
+  nz0,ny0=E('NOSE_Z',1.655),E('NOSE_Y',-0.115)
+  lz0,ly0=E('LIP_Z',1.628),E('LIP_Y',-0.108)
+  hz0=E('HAIR_CROWN_Z',1.72)
+  for v in bm.verts:
+    x,y,z=v.co.x,v.co.y,v.co.z
+    if nw:
+      bn=math.exp(-(((z-nz0)/0.020)**2+((y-ny0)/0.026)**2+(abs(x)/0.028)**2))
+      x+=math.copysign(nw,x)*(abs(x)/0.022)*bn
+    if lf:
+      bl=math.exp(-(((z-lz0)/0.017)**2+((y-ly0)/0.022)**2+(x/0.028)**2))
+      y-=lf*bl; z+=(z-lz0)*0.18*(lf/0.005)*bl
+    if jw:
+      bj=math.exp(-(((z-(lz0-0.012))/0.055)**2+((y+0.055)/0.065)**2))
+      x*=(1+jw*bj)
+    if hc and any(f.material_index==1 for f in v.link_faces):
+      t=min(1,max(0,(z-(hz0-0.035))/0.065)); s_=t*t*(3-2*t)
+      x*=1+hc*0.75*s_; y=AXY+(y-AXY)*(1+hc*0.75*s_); z+=hc*0.11*s_
+    v.co=Vector((x,y,z))
+# --- face bandana mask: slice smoothly along the jawline and in front of the ears so the bandana ends
+# cleanly at the jaw, removing the scan's lower bib, knot wing and hoodie collar
+bandana_faces=set()
+if E('BANDANA_JAW_Z',-9)>0:
+  bjz,bjy,bjk=E('BANDANA_JAW_Z',1.575),E('BANDANA_JAW_Y',-0.090),E('BANDANA_JAW_K',0.34)
+  bby,bez,bmx=E('BANDANA_BACK_Y',-0.004),E('BANDANA_EAR_Z',1.622),E('BANDANA_MAX_X',0.072)
+  # smooth bisect along the jaw plane on the lower head
+  lg=[x for x in list(bm.verts)+list(bm.edges)+list(bm.faces)
+      if (x.co.z if hasattr(x,'co') else (x.calc_center_median().z if hasattr(x,'calc_center_median') else min(v.co.z for v in x.verts)))<bez+0.02]
+  bmesh.ops.bisect_plane(bm,geom=lg,plane_co=(0,bjy,bjz),plane_no=(0,-bjk,1))
+  lg2=[x for x in list(bm.verts)+list(bm.edges)+list(bm.faces)
+       if (x.co.z if hasattr(x,'co') else (x.calc_center_median().z if hasattr(x,'calc_center_median') else min(v.co.z for v in x.verts)))<bez]
+  bmesh.ops.bisect_plane(bm,geom=lg2,plane_co=(0,bby,0),plane_no=(0,1,0))
+  bm.faces.ensure_lookup_table()
+  def bjaw(c): return bjz+bjk*(c.y-bjy)+E('BANDANA_JAW_X2',1.8)*(c.x**2)
+  drop=[]
+  for f in bm.faces:
+    c=f.calc_center_median(); col=fcol(f)
+    in_mask=(c.y<=bby+1e-4) and (c.z>=bjaw(c)-1e-4) and (abs(c.x)<=bmx) and (c.z<bez+0.065)
+    if is_bandana_col(col):
+      if in_mask: f.material_index=1; bandana_faces.add(f)
+      else: drop.append(f)
+    elif c.z<bjaw(c)-1e-4 and c.y<=bby+0.02: drop.append(f)
+    elif c.z<bez and abs(c.x)>bmx: drop.append(f)   # hoodie collar / knot wing outside the jaw
+    elif c.z<bez-0.012 and c.y>bby and f.material_index==1: drop.append(f)   # dark hoodie collar behind jaw
+    elif in_mask and c.z<bez-0.005 and f.material_index==1: f.material_index=1; bandana_faces.add(f)   # dark paisley ink inside bandana
+  bmesh.ops.delete(bm,geom=list(set(drop)),context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+  bm.faces.ensure_lookup_table(); seen=set(); comps=[]
+  for f in bm.faces:
+    if f in seen: continue
+    comp=[f]; st=[f]; seen.add(f)
+    while st:
+      g=st.pop()
+      for e in g.edges:
+        for h in e.link_faces:
+          if h not in seen: seen.add(h); st.append(h); comp.append(h)
+    comps.append(comp)
+  comps.sort(key=len,reverse=True)
+  bmesh.ops.delete(bm,geom=[f for c in comps[1:] for f in c],context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+  bandana_faces={f for f in bandana_faces if f.is_valid}
+  print('bandana mask faces',len(bandana_faces),'collar/bib dropped',len(drop))
 # --- nape: behind the ears the scan is a hood-shaped mess (hair lip over a cavity). Everything there
 # below the hairline is removed; the neck columns then grow a clean nape from the hair's edge.
 NZ=E('NAPE_Z',-9); NT=math.radians(E('NAPE_T',100))
 if NZ>0:
   def th_(c): return abs(math.atan2(c.x,-(c.y-AXY)))
-  cutn=[f for f in bm.faces if th_(f.calc_center_median())>NT and f.calc_center_median().z<NZ]
+  cutn=[f for f in bm.faces if f not in bandana_faces and th_(f.calc_center_median())>NT and f.calc_center_median().z<NZ]
   bmesh.ops.delete(bm,geom=cutn,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
   # drop anything left floating
   bm.faces.ensure_lookup_table(); seen=set(); comps=[]
@@ -167,6 +245,7 @@ if NZ>0:
     comps.append(comp)
   comps.sort(key=len,reverse=True)
   bmesh.ops.delete(bm,geom=[f for c in comps[1:] for f in c],context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+  bandana_faces={f for f in bandana_faces if f.is_valid}
   print('nape cleared',len(cutn),'faces')
 # --- the lower edge: longest boundary loop
 cand=[e for e in bm.edges if e.is_boundary]
@@ -208,9 +287,17 @@ for k,L in enumerate(loops[1:],1):
     f.normal_update()
     if (f.calc_center_median()-HC).dot(f.normal)<0: f.normal_flip()
   c=sum((f.calc_center_median() for f in nf),Vector())/len(nf)
-  skin=c.z<E('JAW_Z',-9)+E('JAW_K',0)*(c.y-E('JAW_Y',0))+E('FILL_SKIN',0.05)
+  front_face=(c.y<AXY-0.045 and c.z<E('FACE_FILL_Z',1.69))
+  skin=front_face or (c.z<E('JAW_Z',-9)+E('JAW_K',0)*(c.y-E('JAW_Y',0))+E('FILL_SKIN',0.05))
   for f in nf: f.material_index=0 if skin else 1; f.smooth=True
-  (filled if skin else hairfill).extend(nf)
+  if front_face:
+    ruv=[l[uvl].uv.copy() for e in L if e.is_valid for f_ in e.link_faces if f_ not in nf and f_.material_index==0 for l in f_.loops if l.vert in e.verts]
+    if ruv:
+      muv=sum(ruv,Vector((0,0)))/len(ruv)
+      for f in nf:
+        for l in f.loops: l[uvl].uv=muv
+  else:
+    (filled if skin else hairfill).extend(nf)
 # dark hair fills take one hair texel
 hf=[f for f in bm.faces if f.material_index==1 and f not in set(hairfill)]
 if hairfill and hf:
@@ -244,11 +331,31 @@ rings={}
 # target: the scan's own neck, an ellipse fitted to the front half of its neck tube just under the jaw
 fz=E('NECK_FIT_Z',1.63)
 fv=[v.co for v in bm.verts if fz<v.co.z<fz+0.03 and abs(math.atan2(v.co.x,-(v.co.y-AXY)))<math.radians(80)
-    and any(f.material_index==0 for f in v.link_faces)]
+    and any(f.material_index==0 or f in bandana_faces for f in v.link_faces)]
+if not fv:
+  fv=[v.co for v in {v for e in bnd for v in e.verts} if abs(math.atan2(v.co.x,-(v.co.y-AXY)))<math.radians(85)]
 NCX=sum(c.x for c in fv)/len(fv); NRX=(max(c.x for c in fv)-min(c.x for c in fv))/2*E('NECK_W',1.0)
 # front of the neck from the scan (his throat), back from the body's neck (so the graft below has no step)
-NFY=min(c.y for c in fv); NBY=AXY+(r_old(ZN,Vector((0,1,0))) or 0.07)
+NFY=min(c.y for c in fv)+(E('BANDANA_THICK',0.004) if bandana_faces else 0.0); NBY=AXY+(r_old(ZN,Vector((0,1,0))) or 0.07)
 NCY=(NFY+NBY)/2; NRY=(NBY-NFY)/2
+# optional smooth taper of scan trapezius/collar flare on pure-skin vertices below NECK_TAPER_Z
+if E('NECK_TAPER_Z',-9)>0:
+  ntz,nty,ntb=E('NECK_TAPER_Z',1.61),E('NECK_TAPER_Y',-0.045),E('NECK_TAPER_BOT',1.565)
+  ntall=E('NECK_TAPER_ALL_Z',-9)
+  for v in bm.verts:
+    if not v.link_faces or (v.co.z>=ntall and any(f.material_index!=0 for f in v.link_faces)): continue
+    if v.co.z>=ntz or v.co.y<=nty: continue
+    tz=min(1.0,max(0.0,(ntz-v.co.z)/max(1e-3,ntz-ntb)))
+    ty=min(1.0,max(0.0,(v.co.y-nty)/0.035))
+    u=tz*tz*(3-2*tz)*ty
+    ang=math.atan2(v.co.x-NCX,-(v.co.y-NCY))
+    dx_,dy_=math.sin(ang),-math.cos(ang)
+    er=1.0/math.sqrt((dx_/NRX)**2+(dy_/NRY)**2)
+    cur=math.hypot(v.co.x-NCX,v.co.y-NCY)
+    if cur>er:
+      nr=cur+(er-cur)*u
+      v.co.x=NCX+dx_*nr; v.co.y=NCY+dy_*nr
+  bm.normal_update()
 print('neck fit: centre x %.3f y %.3f, half width %.3f, half depth %.3f (body neck axis y %.4f)'%(NCX,NCY,NRX,NRY,AXY))
 # NECK_SMOOTH (radians): the columns start from a smoothed copy of the edge (the hair's ragged lower
 # edge at the back makes every curl tip its own ridge down the nape otherwise)
@@ -256,6 +363,7 @@ NSM=E('NECK_SMOOTH',0); SMO={}
 if NSM>0:
   bvl=list({v for e in bnd if e.is_valid for v in e.verts}); bth=np.array([math.atan2(v.co.x-NCX,-(v.co.y-NCY)) for v in bvl]); bxyz=np.array([v.co[:] for v in bvl])
   for v,t in zip(bvl,bth):
+    if not any(f.material_index==1 and f not in bandana_faces for f in v.link_faces): continue
     dd=np.abs(np.remainder(bth-t+math.pi,2*math.pi)-math.pi); w=np.exp(-(dd/NSM)**2)
     SMO[v]=(bxyz*w[:,None]).sum(0)/w.sum()
 def column(v):
@@ -266,7 +374,11 @@ def column(v):
   d=Vector((v.co.x-NCX,(v.co.y-NCY)*NRX/NRY)); d.normalize()
   pt=Vector((NCX+d.x*NRX,NCY+d.y*NRY))
   k0=1
-  if any(f.material_index==1 for f in v.link_faces):
+  if bandana_faces and any(f in bandana_faces for f in v.link_faces):
+    # tuck skin neck slightly inside the bandana hem so the cloth sits over skin, not painted on it
+    q=p0+(pt-p0).normalized()*min(E('BANDANA_THICK',0.004),(pt-p0).length*0.5)
+    col.append(bm.verts.new((q.x,q.y,z0-0.002))); p0=q; z0-=0.002; k0=2
+  elif any(f.material_index==1 for f in v.link_faces):
     # the hair's lower edge: first step straight in, under the hair (its thickness), then the nape
     q=p0+(pt-p0).normalized()*min(E('HAIR_THICK',0.02),(pt-p0).length*0.6)
     col.append(bm.verts.new((q.x,q.y,z0-0.004))); p0=q; z0-=0.004; k0=2; underhair.add(col[-1])
@@ -292,38 +404,39 @@ bm.normal_update()
 if NSM>0:
   # every column point is put on one smooth surface, a function of angle and height only: from the
   # smoothed edge (radius and height) down to the neck ellipse, so crossing columns make no ridges
-  hroot={v for v in bvl if any(f.material_index==1 for f in v.link_faces)}   # only the hair's edge is ragged
-  HR=list(hroot); bth2=np.array([math.atan2(v.co.x-NCX,-(v.co.y-NCY)) for v in HR])
-  brr=np.array([math.hypot(v.co.x-NCX,v.co.y-NCY) for v in HR]); bzz=np.array([v.co.z for v in HR])
-  def edge_at(t):
-    dd=np.abs(np.remainder(bth2-t+math.pi,2*math.pi)-math.pi); w=np.exp(-(dd/NSM)**2); w/=w.sum()
-    return float(brr@w),float(bzz@w)
-  def ell_r(t):
-    dx,dy=math.sin(t),-math.cos(t); return 1/math.sqrt((dx/NRX)**2+(dy/NRY)**2)
-  cache={}; PROJ=set()
-  for v0,cl in rings.items():
-    if v0 not in hroot: continue
-    for v in cl[1:]:
-      t=math.atan2(v.co.x-NCX,-(v.co.y-NCY)); key=round(t,3)
-      if key not in cache: cache[key]=edge_at(t)
-      rt,zt=cache[key]; rt-=E('HAIR_THICK',0.02)*0.5
-      sfr=min(1,max(0,(zt-v.co.z)/max(1e-4,zt-ZN))); u=1-(1-sfr)**E('NECK_EASE',2.5)
-      r=rt+(ell_r(t)-rt)*u
-      v.co.x=NCX+math.sin(t)*r; v.co.y=NCY-math.cos(t)*r; PROJ.add(v)
-  # columns that landed on (nearly) the same spot are welded, and the slivers between them dissolved
-  pv=[v for v in PROJ if v.is_valid]
-  bmesh.ops.remove_doubles(bm,verts=pv,dist=E('NECK_WELD',0.004))
-  bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=1e-5)
-  newf=[f for f in newf if f.is_valid]; PROJ={v for v in PROJ if v.is_valid}
-  bm.normal_update()
-  # where the ragged edge doubles back, its columns fold over each other: those faces point into the
-  # neck and darken the smoothed shading in stripes.
-  fold=[f for f in newf if any(l.vert in PROJ for l in f.loops) and (Vector((f.calc_center_median().x-NCX,f.calc_center_median().y-NCY,0))).dot(f.normal)<0]
-  # on the one smooth surface a folded strip lies on top of its neighbours: turn it to face out too
-  bmesh.ops.reverse_faces(bm,faces=fold); bm.normal_update()
-  print('neck folds turned out',len(fold))
+  hroot={v for v in bvl if any(f.material_index==1 and f not in bandana_faces for f in v.link_faces)}   # only the hair's edge is ragged
+  if hroot:
+    HR=list(hroot); bth2=np.array([math.atan2(v.co.x-NCX,-(v.co.y-NCY)) for v in HR])
+    brr=np.array([math.hypot(v.co.x-NCX,v.co.y-NCY) for v in HR]); bzz=np.array([v.co.z for v in HR])
+    def edge_at(t):
+      dd=np.abs(np.remainder(bth2-t+math.pi,2*math.pi)-math.pi); w=np.exp(-(dd/NSM)**2); w/=w.sum()
+      return float(brr@w),float(bzz@w)
+    def ell_r(t):
+      dx,dy=math.sin(t),-math.cos(t); return 1/math.sqrt((dx/NRX)**2+(dy/NRY)**2)
+    cache={}; PROJ=set()
+    for v0,cl in rings.items():
+      if v0 not in hroot: continue
+      for v in cl[1:]:
+        t=math.atan2(v.co.x-NCX,-(v.co.y-NCY)); key=round(t,3)
+        if key not in cache: cache[key]=edge_at(t)
+        rt,zt=cache[key]; rt-=E('HAIR_THICK',0.02)*0.5
+        sfr=min(1,max(0,(zt-v.co.z)/max(1e-4,zt-ZN))); u=1-(1-sfr)**E('NECK_EASE',2.5)
+        r=rt+(ell_r(t)-rt)*u
+        v.co.x=NCX+math.sin(t)*r; v.co.y=NCY-math.cos(t)*r; PROJ.add(v)
+    # columns that landed on (nearly) the same spot are welded, and the slivers between them dissolved
+    pv=[v for v in PROJ if v.is_valid]
+    bmesh.ops.remove_doubles(bm,verts=pv,dist=E('NECK_WELD',0.004))
+    bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=1e-5)
+    newf=[f for f in newf if f.is_valid]; PROJ={v for v in PROJ if v.is_valid}
+    bm.normal_update()
+    # where the ragged edge doubles back, its columns fold over each other: those faces point into the
+    # neck and darken the smoothed shading in stripes.
+    fold=[f for f in newf if any(l.vert in PROJ for l in f.loops) and (Vector((f.calc_center_median().x-NCX,f.calc_center_median().y-NCY,0))).dot(f.normal)<0]
+    # on the one smooth surface a folded strip lies on top of its neighbours: turn it to face out too
+    bmesh.ops.reverse_faces(bm,faces=fold); bm.normal_update()
+    print('neck folds turned out',len(fold))
 if hairunder:
-  hf0=[f for f in bm.faces if f.material_index==1 and f not in set(hairunder)]
+  hf0=[f for f in bm.faces if f.material_index==1 and f not in set(hairunder) and f not in bandana_faces]
   hs=sorted(hf0,key=lambda f:float(fcol(f)@np.array([.3,.59,.11])))
   ref=hs[len(hs)//4].calc_center_median() and None
   # a texel at the centre of a typical dark hair face (corners can sit on island edges)
@@ -355,22 +468,37 @@ NA=pw; TH=np.linspace(-math.pi*1.15,math.pi*1.15,NA)
 # was under the hood and is shadowed: it is moved onto the patch too. Front of the neck can stay real.
 JZ,JY,JK=E('JAW_Z',-9),E('JAW_Y',0),E('JAW_K',0)
 def jaw(co): return JZ+JK*(co.y-JY)
-sk=[(theta(f.calc_center_median()),f.calc_center_median().z,fcol(f),f) for f in bm.faces if f.material_index==0 and f not in NF]
+sk=[(theta(f.calc_center_median()),f.calc_center_median().z,fcol(f),f)
+    for f in bm.faces if f.material_index==0 and f not in NF and not is_bandana_col(fcol(f))]
 col=np.zeros((NA,3)); ok=np.zeros(NA,bool)
+bsz=E('BANDANA_SAMPLE_Z',-9)
+bnd_pts=[(theta(v.co),v.co.z) for v in rings]
 for j,t in enumerate(TH):
-  acc=[c for th,z,c,f in sk if abs(math.remainder(th-t,2*math.pi))<0.25 and 0.004<z-jaw(f.calc_center_median())<E('JAW_BAND',0.03)]
+  if bsz>0:
+    acc=[c for th,z,c,f in sk if abs(math.remainder(th-t,2*math.pi))<0.45 and bsz<z<bsz+0.065 and c@[.3,.59,.11]>0.18]
+  elif E('NECK_SAMPLE_EDGE',0)>0:
+    near=[zb for tb,zb in bnd_pts if abs(math.remainder(tb-t,2*math.pi))<0.22]
+    ze=float(np.median(near)) if near else JZ
+    acc=[c for th,z,c,f in sk if abs(math.remainder(th-t,2*math.pi))<0.25 and 0.002<z-ze<E('JAW_BAND',0.025)]
+  else:
+    acc=[c for th,z,c,f in sk if abs(math.remainder(th-t,2*math.pi))<0.25 and 0.004<z-jaw(f.calc_center_median())<E('JAW_BAND',0.03)]
   if len(acc)>=3: col[j]=np.median(np.array(acc),0); ok[j]=True
-lum=col@np.array([.3,.59,.11]); med=np.median(lum[ok]); ok&=lum>med*0.85
+lum=col@np.array([.3,.59,.11]); med=np.median(lum[ok]); ok&=lum>med*E('NECK_MIN_LUM',0.85)
 ok&=np.abs(np.angle(np.exp(1j*TH)))<E('NECK_BACKA',9)   # behind this angle the scan skin is under hair/hood: fill from the sides
 good=np.where(ok)[0]
 for j in range(NA):
   if not ok[j]:
     dd=np.array([math.remainder(TH[g]-TH[j],2*math.pi) for g in good]); w=1/(np.abs(dd)+1e-3)**2
     col[j]=(col[good]*w[:,None]).sum(0)/w.sum()
-low=[f for th,z,c,f in sk if all(l.vert.co.z<jaw(l.vert.co)+0.004 for l in f.loops)]
+low=[f for th,z,c,f in sk if c@[.3,.59,.11]>=E('LOW_MIN_LUM',0.0) and all(l.vert.co.z<jaw(l.vert.co)+0.004 for l in f.loops)]
+def is_stud(f):
+  c=f.calc_center_median(); col_=fcol(f); lum_=col_@[.3,.59,.11]; sat_=colorsys.rgb_to_hsv(*col_)[1]
+  return abs(c.x)>0.055 and lum_>0.45 and sat_<0.24
 # hair that hangs well below the jaw line at the back (the scan's nape flap) is cut
 HT=E('HAIR_TRIM',0.01)   # -1 keeps long hair (twists, locs) that hangs below the jaw
-spk=[f for f in bm.faces if HT>=0 and f.material_index==1 and all(l.vert.co.z<jaw(l.vert.co)-HT for l in f.loops)]
+TZ=E('TRIM_Z',1.58)
+spk=[f for f in bm.faces if HT>=0 and f.material_index==1 and f not in bandana_faces and not is_stud(f)
+     and (all(l.vert.co.z<jaw(l.vert.co)-HT for l in f.loops) or min(l.vert.co.z for l in f.loops)<TZ)]
 bmesh.ops.delete(bm,geom=spk,context='FACES'); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
 low+=[f for f in filled if f.is_valid]
 print('nape hair spikes trimmed',len(spk))
@@ -379,8 +507,8 @@ col=gaussian_filter1d(col,sigma=NA*0.02,axis=0,mode='wrap')
 rng=np.random.default_rng(5); nz=gaussian_filter1d(gaussian_filter1d(rng.normal(0,1,(ph,pw)),1.2,0),1.2,1)
 patch=np.repeat(col[None],ph,0)*(1+0.02*nz/np.std(nz))[...,None]
 P[py0:py0+ph,px0:px0+pw,:3]=np.clip(patch,0,1)
-ZT=max([v.co.z for v in rings]+[l.vert.co.z for f in low for l in f.loops]); m=4/S
-for nf in newf+low:
+ZT=max([v.co.z for v in rings if v.is_valid]+[l.vert.co.z for f in low if f.is_valid for l in f.loops]); m=4/S
+for nf in [f for f in newf+low if f.is_valid]:
   ts=[theta(l.vert.co) for l in nf.loops]
   if max(ts)-min(ts)>math.pi: ts=[t+2*math.pi if t<0 else t for t in ts]
   for l,t in zip(nf.loops,ts):
@@ -393,17 +521,19 @@ if E('HAIR_DARKEN',0)>0:
   mh=PI2.new('L',(S,S),0); ms=PI2.new('L',(S,S),0); dh,ds=PD2.Draw(mh),PD2.Draw(ms)
   for f in bm.faces:
     pts=[(l[uvl].uv.x*S,l[uvl].uv.y*S) for l in f.loops]
-    (dh if f.material_index==1 else ds).polygon(pts,fill=255)
-  # texels only hair faces use
+    (dh if (f.material_index==1 and f not in bandana_faces and not is_stud(f)) else ds).polygon(pts,fill=255)
+  # texels only hair faces use (excluding bright low-saturation ear studs)
   hm=(np.array(mh)>0)&~(np.array(ms)>0)
   rgb=P[...,:3]; lum_=rgb@np.array([.3,.59,.11],np.float32)
+  mx_,mn_=rgb.max(2),rgb.min(2); sat_=(mx_-mn_)/(mx_+1e-4)
+  hm&=~((lum_>0.42)&(sat_<0.22))
   dark=np.median(rgb[hm&(lum_<np.percentile(lum_[hm],40))],0)
   w=np.clip((lum_-E('HAIR_DARK_LUM',0.12))/0.10,0,1)*hm*E('HAIR_DARKEN',0)
   from scipy.ndimage import gaussian_filter
   w=gaussian_filter(w.astype(np.float32),1.0)
   P[...,:3]=rgb*(1-w[...,None])+dark*w[...,None]
   # hair faces that still sample skin (their UVs sit in the skin's texture) take one dark hair texel
-  hfs=[f for f in bm.faces if f.material_index==1]
+  hfs=[f for f in bm.faces if f.material_index==1 and f not in bandana_faces and not is_stud(f)]
   hl=np.array([float(fcol(f)@np.array([.3,.59,.11])) for f in hfs])
   fr=hfs[int(np.argsort(hl)[len(hl)//5])]; ref=sum((l[uvl].uv for l in fr.loops),Vector((0,0)))/len(fr.loops)
   nre=0
@@ -414,7 +544,7 @@ if E('HAIR_DARKEN',0)>0:
   print('hair darkened texels',int((w>0.5).sum()),'faces moved to dark hair',nre)
 # HAIR_SMOOTH: relax the hair surface (Meshy curls come out as sharp spikes; a few passes round them into coils)
 if E('HAIR_SMOOTH',0)>0:
-  hv=[v for v in bm.verts if v.link_faces and all(f.material_index==1 for f in v.link_faces) and not v.is_boundary]
+  hv=[v for v in bm.verts if v.link_faces and all(f.material_index==1 and f not in bandana_faces and not is_stud(f) for f in v.link_faces) and not v.is_boundary]
   for _ in range(int(E('HAIR_SMOOTH',0))):
     bmesh.ops.smooth_vert(bm,verts=hv,factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
   print('hair smoothed',len(hv),'verts')
