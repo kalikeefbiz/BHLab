@@ -1,11 +1,12 @@
 // The body types page. One motion plays on every body; one model file is reshaped into all of them.
-//   #men, #women   line-ups      #<body id>   one body
+//   #men, #women   line-ups      #<body id>   one body      ?chain=<item id>   everyone in a chain (wardrobe/items.js)
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { Motion } from '../character/3/motion.js'
 import { V } from '../character/3/rig.js'
 import { TYPES } from './types.js'
 import { loadBase, Body } from './crew.js'
+import { ITEMS } from '../wardrobe/items.js'
 
 const $ = s => document.querySelector(s)
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(23, 1, 0.05, 60)
@@ -24,6 +25,7 @@ const plane = new T.PlaneGeometry(1.2, 0.7).rotateX(-Math.PI / 2)
 
 const made = new Map(), labels = $('#labels')
 let base, shown = [], view = '', m = new Motion(), mode = 0, time = 0, debt = 0, last = performance.now(), jackets = false, paused = false
+let chain = new URLSearchParams(location.search).get('chain') || ''; if (ITEMS[chain]?.slot !== 'neck') chain = ''
 
 function spots(list) {
   // rows that fit the screen: four across on a phone, all in one row on a wide screen
@@ -80,6 +82,7 @@ async function show() {
     if (!made.has(list[i].id)) await new Promise(r => setTimeout(r)) // let the page draw between bodies
     if (now !== turn) return
     const b = body(list[i])
+    await dress(b); if (now !== turn) return
     place(b, at[i]); b.jacket(jackets); b.pose.set(gun)
     scene.add(b.root, b.shadow)
     if (!one) labels.append(b.tag)
@@ -89,6 +92,24 @@ async function show() {
   yaw = 0; frame()
   document.body.dataset.ready = view
 }
+
+// chains: the same piece, sized to each body as it goes on
+const chains = Object.keys(ITEMS).filter(id => ITEMS[id].slot === 'neck' && ITEMS[id].make)
+async function dress(b) {
+  const now = b.closet.inSlot('neck')
+  if (now === (chain || undefined)) return
+  await (chain ? b.closet.wear(chain) : b.closet.remove(now)); b.jacket(jackets)
+}
+async function wearAll(id) {
+  chain = id; [...$('#chains').children].forEach(b => b.classList.toggle('active', b.dataset.id === (id || '')))
+  for (const b of shown) { if (chain !== id) return; await dress(b); await new Promise(r => setTimeout(r)) }
+}
+for (const id of ['', ...chains]) {
+  const b = document.createElement('button'); b.dataset.id = id; b.textContent = id ? ITEMS[id].label : 'No chain'; b.classList.toggle('active', id === chain)
+  b.onclick = () => wearAll(id); $('#chains').append(b)
+}
+$('#jewel').onclick = () => { $('#chains').hidden = !$('#chains').hidden; $('#arms').hidden = !$('#chains').hidden }
+if (chain) $('#jewel').click()
 
 let gun = 'off'
 const pick = (nav, i) => { nav.querySelector('.active')?.classList.remove('active'); nav.children[i].classList.add('active') }
