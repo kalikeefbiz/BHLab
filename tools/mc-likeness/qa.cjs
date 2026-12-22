@@ -8,7 +8,7 @@ const views=[['front',0,0,0],['q34',-110,30,0],['side',-200,0,0],['back',400,0,0
 for(const look of looks) for(const tee of [false,true]) for(const [name,dx,dy,zoom] of views){
   await p.goto(process.env.URL+'#'+look); await p.reload();
   await p.waitForSelector('#status',{state:'detached',timeout:90000}); await p.waitForTimeout(1200); await p.click('#pause');
-  if(tee) await p.click('#layer');
+  if(tee&&await p.isVisible('#layer')) await p.click('#layer');
   await p.click('#focus');
   await p.mouse.move(195,400); await p.mouse.down(); await p.mouse.move(195+dx,400+dy,{steps:20}); await p.mouse.up();
   for(let i=0;i<zoom;i++){await p.mouse.wheel(0,120);await p.waitForTimeout(40);}
