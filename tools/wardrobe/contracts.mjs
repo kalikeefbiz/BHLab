@@ -29,12 +29,14 @@ function glb(path) {
   }))
 }
 
+const chainsOf = i => i.make === 'chain' ? [i.spec] : i.make === 'set' ? i.spec.filter(([m]) => m === 'chain').map(([, s]) => s) : []
+
 test('every piece has a slot and exists, and every outfit is made of known pieces', () => {
   for (const [id, item] of Object.entries(ITEMS)) {
     assert.ok(SLOTS.includes(item.slot), `${id}: slot ${item.slot}`)
     assert.ok(item.file || item.make, `${id} has neither a file nor a maker`)
     if (item.file) assert.ok(existsSync(at('wardrobe/' + item.file)), `${id}: ${item.file} is missing`)
-    if (item.spec?.pendant) assert.ok(existsSync(at(`wardrobe/pendants/${item.spec.pendant.shape}.json`)), `${id}: no pendant outline`)
+    for (const { pendant } of chainsOf(item)) if (pendant) assert.ok(existsSync(at(`wardrobe/pendants/${pendant.shape}.json`)), `${id}: no pendant outline`)
   }
   for (const [who, ids] of Object.entries(OUTFITS)) {
     for (const id of ids) assert.ok(ITEMS[id], `${who} wears "${id}", which is not in ITEMS`)
@@ -61,8 +63,8 @@ test('every chain fits every body: on the chest, not in it, and round the neck',
       const o = g.clone(); o.setAttribute('position', new BufferAttribute(r.position, 3)); o.setAttribute('normal', new BufferAttribute(r.normal, 3))
       return { geometry: o, top: /Head/.test(name) ? 1.55 : undefined }
     }), surface = new Surface(meshes)
-    for (const [id, item] of Object.entries(ITEMS).filter(([, i]) => i.make === 'chain')) {
-      const spec = structuredClone(item.spec); if (spec.pendant) spec.pendant.shape = JSON.parse(readFileSync(at(`wardrobe/pendants/${spec.pendant.shape}.json`)))
+    for (const [id, item] of Object.entries(ITEMS)) { let triangles = 0; for (const one of chainsOf(item)) {
+      const spec = structuredClone(one); if (spec.pendant) spec.pendant.shape = JSON.parse(readFileSync(at(`wardrobe/pendants/${spec.pendant.shape}.json`)))
       const made = makeChain(spec, surface), what = `${id} on ${type.id}`
       assert.ok(made.length > 0.4 && made.length < 1.2, `${what}: ${made.length.toFixed(2)} m long`)
       assert.ok(Math.abs(made.pivot[1] - (1.475 - spec.drop)) < 0.012, `${what}: hangs at ${made.pivot[1].toFixed(3)}`)
@@ -73,7 +75,8 @@ test('every chain fits every body: on the chest, not in it, and round the neck',
       }
       assert.ok(sunk / count < 0.03, `${what}: ${(sunk / count * 100).toFixed(1)}% is inside the body`)
       assert.ok(back < -0.03, `${what} does not reach round the neck`)
-      assert.ok(made.triangles < 24000, `${what}: ${made.triangles} triangles`)
-    }
+      triangles += made.triangles
+      assert.ok(triangles < 24000, `${what}: ${triangles} triangles`)
+    } }
   }
 })

@@ -22,6 +22,13 @@ export const ITEMS = {
   'cuban-gold': { slot: 'neck', label: 'Gold Cuban', make: 'chain', spec: { link: 'cuban', width: 0.014, drop: 0.09 } },
   'rope-gold': { slot: 'neck', label: 'Gold rope', make: 'chain', spec: { link: 'rope', width: 0.008, drop: 0.13 } },
   'tennis': { slot: 'neck', label: 'Tennis', make: 'chain', spec: { link: 'tennis', width: 0.0062, drop: 0.05, iced: true, metal: 'white' } },
+  'joker-chain': { slot: 'neck', label: 'Joker', make: 'chain', spec: { link: 'cuban', width: 0.0105, drop: 0.11, pendant: { shape: 'crest', width: 0.030, depth: 0.005 } } },
+  // make: 'set' wears several made pieces as one: layered chains, or something on each wrist
+  'dizzy-chains': { slot: 'neck', label: 'Dizzy', make: 'set', spec: [
+    ['chain', { link: 'cuban', width: 0.0068, drop: 0.05, lift: 0.0055 }],
+    ['chain', { link: 'cuban', width: 0.0068, drop: 0.085, lift: 0.006 }],
+    ['chain', { link: 'cuban', width: 0.0085, drop: 0.125, lift: 0.0065, pendant: { shape: 'medal', width: 0.030, depth: 0.005 } }]] },
+  'iced-wrists': { slot: 'wrist', make: 'set', spec: [['watch', { side: 'left', width: 0.015, face: 0.018 }], ['watch', { side: 'right', width: 0.013 }]] },
   // Joker (built by tools/wardrobe/pieces.py, as are the next two)
   'joker-skin': { slot: 'ink', file: 'joker-skin.glb', body: 'A01', skin: true, hides: ['Base'] },
   'joker-cargos': { slot: 'legs', file: 'joker-cargos.glb', body: 'A01', hides: ['Denim'] },
@@ -43,7 +50,7 @@ export const ITEMS = {
 // page model name (<meta name="model">) -> pieces. A character who is not listed keeps the base clothes.
 export const OUTFITS = {
   mega: ['mega-cargos', 'mega-jacket', 'mega-cap', 'iced-watch', 'mega-chain'],
-  joker: ['joker-skin', 'joker-cargos', 'joker-shoes', 'joker-tank', 'joker-bandana'],
-  dizzy: ['dizzy-jeans', 'dizzy-shoes', 'dizzy-tee', 'dizzy-jacket'],
-  babycanon: ['canon-arms', 'canon-cargos', 'canon-shoes', 'canon-hoodie'],
+  joker: ['joker-skin', 'joker-cargos', 'joker-shoes', 'joker-tank', 'joker-bandana', 'iced-wrists', 'joker-chain'],
+  dizzy: ['dizzy-jeans', 'dizzy-shoes', 'dizzy-tee', 'dizzy-jacket', 'dizzy-chains'],
+  babycanon: ['canon-arms', 'canon-cargos', 'canon-shoes', 'canon-hoodie', 'iced-wrists'],
 }

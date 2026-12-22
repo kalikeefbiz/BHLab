@@ -3,6 +3,7 @@
 // Every link is stiff: all of its points share the bone weights of the cloth under it.
 //
 // spec: { link: 'cuban' | 'rope' | 'tennis', width, drop, iced, metal: METALS name or '#hex', pendant: { shape, width, depth } }
+// lift: stand further off the cloth: thin chains need it, and so does the upper of two layers
 // (metres; see items.js for the catalogue)
 import * as T from 'three'
 import { Surface, drape, stations, dot, sub, cross, unit } from './drape.js'
@@ -83,10 +84,11 @@ function face(m, gold, ice) {
 const LINKS = {
   // plump curb links that lean over each other: right end up on one side of the chain, down on the other
   cuban(w, iced) {
-    const wire = w * 0.37, tall = w * 0.13, pitch = w * 0.56, a = pitch * 0.86, b = (w - wire) / 2
+    const fine = w < 0.009 // too small for its shape to be seen: longer links, fewer sides
+    const wire = w * 0.37, tall = w * (fine ? 0.2 : 0.13), pitch = w * (fine ? 0.78 : 0.56), a = pitch * 0.86, b = (w - wire) / 2
     const s = iced ? 1 : 0, r = wire / 2
-    const section = [[-r * 0.74, tall * 0.86, s], [0, tall * 1.08, s], [r * 0.74, tall * 0.86, s], [r, 0, 0], [0, -tall * 0.7, 0], [-r, 0, 0]]
-    return { pitch, thick: tall * 1.9, ...ring(t => [a * Math.cos(t) + pitch * 0.42 * Math.sin(t), b * Math.sin(t), tall * 0.9 * Math.sin(2 * t)], section, w < 0.016 ? 13 : 18) }
+    const section = fine ? [[0, tall, s], [r, 0, 0], [0, -tall * 0.7, 0], [-r, 0, 0]] : [[-r * 0.74, tall * 0.86, s], [0, tall * 1.08, s], [r * 0.74, tall * 0.86, s], [r, 0, 0], [0, -tall * 0.7, 0], [-r, 0, 0]]
+    return { pitch, thick: tall * 1.9, ...ring(t => [a * Math.cos(t) + pitch * 0.42 * Math.sin(t), b * Math.sin(t), tall * 0.9 * Math.sin(2 * t)], section, fine ? 6 : w < 0.016 ? 12 : 18) }
   },
   // small round links set close, turned a little each time by makeChain
   rope(w) {
@@ -143,7 +145,7 @@ function bail(w, wide, tall, deep) {
 /** meshes: [{ geometry, top }] the chain lies on, in the wearer's rest pose. */
 export function makeChain(spec, meshes) {
   const surface = meshes instanceof Surface ? meshes : new Surface(meshes), out = new Build()
-  const link = LINKS[spec.link](spec.width, spec.iced), path = drape(surface, { drop: spec.drop, thick: link.thick * 0.5 + 0.002, load: spec.pendant ? 1.5 : 0 })
+  const link = LINKS[spec.link](spec.width, spec.iced), path = drape(surface, { drop: spec.drop, thick: link.thick * 0.5 + 0.002 + (spec.lift || 0), load: spec.pendant ? 1.5 : 0 })
   let length = 0; path.forEach((p, i) => { length += Math.hypot(...sub(path[(i + 1) % path.length], p)) })
   const count = Math.round(length / link.pitch / 2) * 2, { list } = stations(surface, path, count)
   list.forEach((s, i) => {

@@ -26,7 +26,7 @@ const jewels = (parts, metal, finish) => Object.entries(parts).map(([k, geometry
 function chest(meshes) {
   return meshes.filter(m => {
     const piece = m.userData.piece && ITEMS[m.userData.piece]
-    if (piece) return piece.slot === 'top' || (piece.slot === 'outer' && piece.closed)
+    if (piece) return piece.slot === 'top' || piece.skin || (piece.slot === 'outer' && piece.closed)
     return /Crewneck|Base|Tee|Body/.test(nameOf(m)) || isSkin(m)
   }).map(m => ({ geometry: m.geometry, top: isHead(m) ? 1.55 : undefined }))
 }
@@ -59,11 +59,18 @@ export function chain(spec, meshes) {
   return parts
 }
 
-/** A bracelet watch, iced all over, on the left or right wrist. */
+/** Several made pieces worn as one: layered chains, or something on each wrist. spec: [[maker, spec], ...] */
+export function set(spec, meshes, closet) {
+  const made = spec.map(([maker, s]) => ({ chain, watch })[maker](s, meshes, closet)), parts = made.flat()
+  parts.tick = (dt, rig) => made.forEach(p => p.tick?.(dt, rig))
+  return parts
+}
+
+/** A bracelet watch, iced all over, on the left or right wrist. Without a `face` it is a plain bracelet. */
 export function watch(spec, meshes) {
   const g = spec.side === 'right' ? '.R' : '.L', hand = names.indexOf('hand' + g), twist = names.indexOf('twist' + g), fore = names.indexOf('forearm' + g), P = [], W = []
   for (const m of meshes) {
-    if (m.userData.piece || /Hoodie/.test(nameOf(m))) continue
+    if (m.userData.piece ? !ITEMS[m.userData.piece].skin : /Hoodie/.test(nameOf(m))) continue
     const { position: p, skinIndex: J, skinWeight: w } = m.geometry.attributes
     for (let i = 0; i < p.count; i++) { let h = 0, t = 0; for (let k = 0; k < 4; k++) { const j = J.getComponent(i, k), x = w.getComponent(i, k); if (j === hand) h += x; if (j === twist || j === fore) t += x } if (h + t > 0.9) (h > 0.5 ? W : P).push([p.getX(i), p.getY(i), p.getZ(i), h]) }
   }
@@ -89,10 +96,11 @@ export function watch(spec, meshes) {
   const put = (b, f) => { out.add('gold', b.side, f, w); out.add(b.iced ? 'ice' : 'gold', b.top, f, w) }
   for (let i = 0; i < LINKS; i++) {
     const a = i / LINKS * 2 * Math.PI, r = rad(a), e = 0.05, dir = x => n.map((v, k) => v * Math.cos(x) + side[k] * Math.sin(x)), at = x => dir(x).map((v, k) => c[k] + v * rad(x))
-    if (Math.abs(a > Math.PI ? a - 2 * Math.PI : a) < 0.42) continue
-    const t = unit(sub(at(a + e), at(a - e))), nn = unit(cross(t, d).map((v, k) => v)), o = dot(nn, dir(a)) < 0 ? nn.map(v => -v) : nn, step = r * 2 * Math.PI / LINKS / 2 * 0.94, taper = 0.72 + 0.28 * Math.abs(Math.cos(a / 2))
+    if (spec.face && Math.abs(a > Math.PI ? a - 2 * Math.PI : a) < 0.42) continue
+    const t = unit(sub(at(a + e), at(a - e))), nn = unit(cross(t, d).map((v, k) => v)), o = dot(nn, dir(a)) < 0 ? nn.map(v => -v) : nn, step = r * 2 * Math.PI / LINKS / 2 * 0.94, taper = spec.face ? 0.72 + 0.28 * Math.abs(Math.cos(a / 2)) : 1
     for (const [y, half, high] of [[0, 0.30, 0.0024], [0.62, 0.27, 0.0019], [-0.62, 0.27, 0.0019]]) { const b = cross(o, t); put(box(step, wide * half / 1.2 * taper, high, 0.0005, true), { p: at(a).map((v, k) => v + o[k] * 0.0022 + b[k] * y * wide * 0.8 * taper), t, b, n: o }) }
   }
+  if (!spec.face) return jewels(out.done(), metalOf(spec.metal))
   // case, stone bezel, pale dial with twelve markers and hands
   const f = { p: n.map((v, k) => c[k] + v * (rad(0) + 0.0005)), t: cross(d, n), b: d, n }, K = 28, case_ = { pos: [], nrm: [], uv: [], idx: [] }, bezel = { pos: [], nrm: [], uv: [], idx: [] }, r0 = spec.face
   const lathe = (m, prof) => { const o = m.pos.length / 3; for (let i = 0; i <= K; i++) { const a = i / K * 2 * Math.PI; prof.forEach(([r, z, nr, nz]) => { m.pos.push(r * Math.cos(a), r * Math.sin(a), z); m.nrm.push(nr * Math.cos(a), nr * Math.sin(a), nz); m.uv.push(r * Math.cos(a), r * Math.sin(a)) }) } for (let i = 0; i < K; i++) for (let j = 0; j + 1 < prof.length; j++) { const p = o + i * prof.length + j, q = p + prof.length; m.idx.push(p, q, p + 1, p + 1, q, q + 1) } }
