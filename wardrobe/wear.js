@@ -10,11 +10,11 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { names } from '../character/3/rig.js'
 import { ITEMS, SLOTS } from './items.js'
-import { chain, watch, cap } from './makers.js'
+import { chain, watch, cap, set } from './makers.js'
 import { gold } from './metal.js'
 
 /** Pieces built in code: name -> (spec, surfaces, closet) => SkinnedMesh-like list ({geometry, material, name}). */
-export const MAKERS = { chain, watch, cap }
+export const MAKERS = { chain, watch, cap, set }
 // A part may also have finish(mesh), called once it is adapted. The list may have tick(dt, rig) for things that
 // swing, and undo() for changes it made to the wearer (a cap flattens hair).
 

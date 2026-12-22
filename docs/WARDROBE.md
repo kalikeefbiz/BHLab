@@ -28,13 +28,18 @@ See them on everyone: `/bodies/?chain=mega-chain`, then **Chains**.
 **Add a chain:** one row in `items.js`.
 
 ```js
-'joker-gold': { slot: 'neck', label: 'Joker', make: 'chain', spec: { link: 'rope', width: 0.007, drop: 0.1 } },
+'thick-rope': { slot: 'neck', label: 'Thick rope', make: 'chain', spec: { link: 'rope', width: 0.012, drop: 0.1 } },
 ```
 
 - `link`: `cuban`, `rope` or `tennis`. `iced: true` sets stones in Cuban links.
 - `width`: across the chain. `drop`: how far the front hangs below the pit of the neck. Both in metres.
 - `metal`: `gold` (default), `white`, `rose`, `black`, or a colour.
+- `lift`: stands the chain a few millimetres further off the cloth. Chains under 9 mm need about 0.0055, or they sink into a moving shirt.
 - `pendant`: `{ shape, width, depth }`, where `shape` is a file in `wardrobe/pendants/`.
+
+**Wear several at once:** `make: 'set'` takes a list of `[maker, spec]` and wears them as one piece. `dizzy-chains` layers three chains; `iced-wrists` is a watch on the left and a bracelet (a `watch` with no `face`) on the right.
+
+**Other pendants:** `tools/wardrobe/charms.py` draws the ones that are not names (Joker's crest, Dizzy's medal).
 
 **Add a name pendant:**
 
@@ -59,4 +64,4 @@ The print on Mega's jacket and cap is our own M lattice. The artwork shows a rea
 ## Not done
 
 - The city does not use this yet. `Hood-Hero-Lab` needs `wardrobe/` and `bodies/` beside its copy of the runtime in `src/astra/`, and the story's record of who holds Mega's chain should call `wear` and `remove`.
-- A second chain at once: there is one `neck` slot.
+- Taking one chain out of a set: a set goes on and off together, as there is one `neck` slot.
