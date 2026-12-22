@@ -11,7 +11,7 @@ const mn=['idle','walk','run'];
 for(const g of guns) for(const mv of moves){
   await p.goto(process.env.URL+(process.env.URL.includes('?')?'&':'?')+'gun='+g+(process.env.LOOK?'#'+process.env.LOOK:''));
   await p.waitForSelector('#status',{state:'detached',timeout:90000});
-  if(process.env.TEE) await p.click('#layer');
+  if(process.env.TEE) && await p.isVisible('#layer')) await p.click('#layer');
   if(mv) await p.click(`#moves button:nth-child(${mv+1})`);
   await p.waitForTimeout(2500); await p.click('#pause'); await p.waitForTimeout(300);
   for(const [name,dx,dy] of views){
