@@ -22,7 +22,7 @@ test("@gl library: one animation moves from character to character, with each on
   await page.getByRole("tab", { name: "Bodies" }).click();
   await page.locator('[data-id="female-average"]').click();
   await loaded(page, "female-average", "check-phone");
-  await expect(page.locator(".lib-card")).toContainText("In review");
+  await expect(page.locator(".lib-card")).toContainText("Approved");
 
   await page.locator('[data-id="male-short"]').click();
   await loaded(page, "male-short", "check-phone");
