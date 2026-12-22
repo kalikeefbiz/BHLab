@@ -202,25 +202,24 @@
       "name": "Vault a yard fence",
       "status": "in-review",
       "file": "public/library/moves/vault.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab e9820af, src/strip/player/moves.ts)",
-      "inCity": "player",
-      "note": "Known: a wrist flips for single frames as the hand plants. A fix is on its way."
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "inCity": "player"
     },
     {
       "id": "climb",
       "name": "Climb a tall fence",
       "status": "in-review",
       "file": "public/library/moves/climb.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab e9820af, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
       "inCity": "player",
-      "note": "Known: a wrist flips for single frames as the hands plant. A fix is on its way."
+      "note": "Known: the left elbow bends too far (166°) for two frames as they drop off the far side."
     },
     {
       "id": "jump",
       "name": "Jump on the spot",
       "status": "in-review",
       "file": "public/library/moves/jump.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab c06b2d3, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
       "inCity": "player"
     },
     {
@@ -228,7 +227,7 @@
       "name": "Running jump",
       "status": "in-review",
       "file": "public/library/moves/running-jump.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab c06b2d3, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
       "inCity": "player"
     }
   ],
