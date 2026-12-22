@@ -5,6 +5,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Motion} from '../character/3/motion.js'
 import {names,V} from '../character/3/rig.js'
 import {Pose} from './pose.js'
+import {Closet} from '../wardrobe/wear.js'
+import {OUTFITS,ITEMS} from '../wardrobe/items.js'
 // Head and hair versions, chosen by the page's hash:
 //   (none)  likeness head with MC 03's curl cards refitted
 //   #scan   likeness head with its own scanned curls
@@ -77,6 +79,9 @@ const surfaces=skins.map(skin=>{
  skin.removeFromParent()
  return mesh
 })
+// The character's own clothes (wardrobe/items.js) go on over the base ones. ?base shows the base clothes.
+const closet=new Closet(model,skin=>adapt(skin,m.rig,shared,follow))
+if(!new URLSearchParams(location.search).has('base'))await closet.outfit(OUTFITS[cast]).catch(e=>console.error('outfit',e))
 $('#status').remove()
 $('#focus').onclick=e=>{close=!close;e.target.textContent=close?'Full body':mode===4?'Hand':'Portrait';frame()}
 $('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'}
@@ -110,7 +115,7 @@ renderer.setAnimationLoop(now=>{
  const palette=m.rig.skin()
  model.position.copy(m.pos).negate()
  shared.image.data=palette; shared.needsUpdate=true
- for(const mesh of surfaces){
+ for(const mesh of [...surfaces,...closet.meshes]){
   const u=mesh.userData
   u.weights.value.set(m.rig.morph)
  }
@@ -119,9 +124,15 @@ renderer.setAnimationLoop(now=>{
  prop.position.copy(m.object.p);prop.quaternion.copy(m.object.q)
  orbit.update(dt);renderer.render(scene,camera)
 })
-const jacket=model.getObjectByName('Hoodie')
-if(!jacket)$('#layer').hidden=true
-$('#layer').onclick=e=>{jacket.visible=!jacket.visible;e.target.textContent=jacket.visible?'Tee':'Hoodie'}
+// The first button takes the outer layer off: the outfit's own, or the base hoodie.
+const outer=closet.inSlot('outer'),jacket=model.getObjectByName('Hoodie')
+const layers=ITEMS[outer]?.toggle||['Hoodie','Tee']
+$('#layer').textContent=layers[1]
+if(!outer&&(!jacket||closet.inSlot('top')))$('#layer').hidden=true
+let jacketOn=true
+$('#layer').onclick=e=>{jacketOn=!jacketOn
+ if(outer)closet.show(outer,jacketOn);else jacket.visible=jacketOn
+ e.target.textContent=layers[jacketOn?1:0]}
 
 $('#size').onclick=e=>{
  const wide=m.prop===0
@@ -166,7 +177,7 @@ function toggle(id,apply){
   apply(state);menu(false)
  }
 }
-toggle('#wire',v=>surfaces.forEach(mesh=>mesh.material.wireframe=v))
+toggle('#wire',v=>[...surfaces,...closet.meshes].forEach(mesh=>mesh.material.wireframe=v))
 toggle('#quarter',v=>slow=v)
 toggle('#daylight',v=>{
  key.position.set(...(v?[4,8,2]:[-3,5,4]))
