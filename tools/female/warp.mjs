@@ -7,7 +7,7 @@ import {warp} from './shape.mjs'
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
 // which garment profile a mesh uses for the bust (see SHAPE.cloth)
-const clothOf = (mesh, mat) => /Hoodie/.test(mesh) ? 'hoodie' : /Crewneck|Chain/.test(mesh) ? 'tee' : 'body'
+const clothOf = (mesh, mat) => /Hoodie/.test(mesh) ? 'hoodie' : /Crewneck|Chain/.test(mesh) ? 'tee' : /Denim/.test(mesh) ? 'denim' : 'body'
 
 // Soften the male muscle lines (pecs, abs, serratus) on the bare body: Laplacian relax of the front
 // and sides of the torso. Only the bare body uses it; garments never sat in those grooves.

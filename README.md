@@ -16,6 +16,7 @@ subjects to it through the same manifest interface.
 [Motion Lab II](character/2/) adds a physical skeleton, interactive balance trials and replay. See the [experiment guide](docs/MOTION-II.md).
 [Motion Lab III](character/3/) is the independent Astra human foundation. See the [interactive milestone archive](https://kalikeefbiz.github.io/BHLab/astra/), [integration guide](docs/MOTION-III.md), [validation record](public/astra/REPORT.md) and [complete package](https://kalikeefbiz.github.io/BHLab/astra/Astra.zip).
 [H01 heavy male](https://kalikeefbiz.github.io/BHLab/character/3/?body=H01) adds an alternate body in Motion Lab III. [Source and runtime files](https://kalikeefbiz.github.io/BHLab/astra/H01/H01.zip) · [Integration notes](docs/H01.md)
+[Body types](https://kalikeefbiz.github.io/BHLab/bodies/): thirteen NPC bodies on Astra's skeleton, all playing the same motion ([guide](bodies/README.md)).
 [Somatic](https://kalikeefbiz.github.io/BHLab/character/somatic/) is the zero-clip physically simulated human character lab and reusable engine ([`src/somatic/`](src/somatic/index.ts), [guide](docs/SOMATIC.md)).
 
 Laboratories:

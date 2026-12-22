@@ -22,13 +22,16 @@ export const ONE_HAND = {pelvis: 34, lumbar: 12, spine: 12, chest: 10, lean: 11,
 // H01 (heavy) adjustments: the chest and belly are deeper and the arms thicker, so the free fist
 // sits further forward and the elbows further out to clear the torso, and the warped neck tips the
 // head back, so it is pitched down to keep the eyes on the aim line.
-export const HEAVY = heavy ? {fist: 0.27, fistDrop: -0.16, fistIn: 0.07, elbowOut: 1.1, look: 0.28, look2: 0.07, guard: 0.12, drop: 0.025, wide: 0.8}
-  : {fist: 0.15, fistDrop: -0.10, fistIn: 0, elbowOut: 0.4, look: 0, look2: 0, guard: 0, drop: ONE_HAND.drop2, wide: 1}
+export const STOUT = {fist: 0.27, fistDrop: -0.16, fistIn: 0.07, elbowOut: 1.1, look: 0.28, look2: 0.07, guard: 0.12, drop: 0.025, wide: 0.8}
+export const TRIM = {fist: 0.15, fistDrop: -0.10, fistIn: 0, elbowOut: 0.4, look: 0, look2: 0, guard: 0, drop: ONE_HAND.drop2, wide: 1}
+export const HEAVY = heavy ? STOUT : TRIM
 
 export const GRIP = {along: 0.085, palm: 0.02, up: 0.008, rake: 0.3, radius: 0.017}
 
 export class Pose {
-  constructor() {
+  // fit: STOUT or TRIM for this character; by default the page's own body (profile.js)
+  constructor(fit = HEAVY) {
+    this.fit = fit
     this.kind = 'off'        // stance asked for
     this.from = 'off'        // stance being left
     this.u = 1               // 0..1 progress of the change
@@ -77,7 +80,7 @@ export class Pose {
     const feet = {}
     if (still) for (const sd of ['L', 'R']) feet[sd] = rig.b['foot.' + sd].p.clone()
     if (plant > 0) {
-      rig.root.y -= HEAVY.drop * plant
+      rig.root.y -= this.fit.drop * plant
       add('pelvis', rot(0, ONE_HAND.pelvis * D * plant, 0))
     }
     if (still && k2 > 0) rig.root.y -= 0.025 * k2
@@ -87,13 +90,13 @@ export class Pose {
     add('spine', rot(0.04 * k2, ONE_HAND.spine * D * k, 0))
     add('chest', rot((-ONE_HAND.back * D) * k + 0.05 * k2, ONE_HAND.chest * D * k, -ONE_HAND.lean * D * k))
     add('neck', rot(0.05 * k2, ONE_HAND.neck * D * k, 0.10 * k))
-    add('head', rot((0.08 + HEAVY.look2) * k2 + (0.03 + HEAVY.look) * k, ONE_HAND.head * D * k, 0.08 * k))
+    add('head', rot((0.08 + this.fit.look2) * k2 + (0.03 + this.fit.look) * k, ONE_HAND.head * D * k, 0.08 * k))
     rig.fk()
     if (still) {
       const ground = rig.root.clone(); ground.y = 0
       for (const sd of ['L', 'R']) {
         const [x, z, toe] = ONE_HAND.feet[sd]
-        const spot = ground.clone().add(V(x * HEAVY.wide, 0, z * HEAVY.wide).applyQuaternion(face)); spot.y = feet[sd].y
+        const spot = ground.clone().add(V(x * this.fit.wide, 0, z * this.fit.wide).applyQuaternion(face)); spot.y = feet[sd].y
         const goal = feet[sd].clone().lerp(spot, plant)
         const heading = face.clone().multiply(rot(0, (sd === 'L' ? 1 : -1) * toe * D * plant, 0))
         const knee = V(0, 0, 1).applyQuaternion(heading).addScaledVector(V(sd === 'L' ? 1 : -1, 0, 0).applyQuaternion(heading), 0.25)
@@ -152,9 +155,9 @@ export class Pose {
     // free arm
     const L2 = rig.b['upperArm.L']
     if (w.one > 0) {
-      const target = rig.b['upperArm.R'].p.clone().addScaledVector(V(0, 0, 1).applyQuaternion(rig.b.chest.q), HEAVY.fist)
-        .addScaledVector(Y, HEAVY.fistDrop).addScaledVector(V(1, 0, 0).applyQuaternion(rig.b.chest.q), HEAVY.fistIn)
-      const elbowDown = V(0, -1, 0).addScaledVector(V(1, 0, 0).applyQuaternion(rig.b.chest.q), HEAVY.elbowOut)
+      const target = rig.b['upperArm.R'].p.clone().addScaledVector(V(0, 0, 1).applyQuaternion(rig.b.chest.q), this.fit.fist)
+        .addScaledVector(Y, this.fit.fistDrop).addScaledVector(V(1, 0, 0).applyQuaternion(rig.b.chest.q), this.fit.fistIn)
+      const elbowDown = V(0, -1, 0).addScaledVector(V(1, 0, 0).applyQuaternion(rig.b.chest.q), this.fit.elbowOut)
       const across = target.clone().sub(L2.p).normalize()
       this.arm(rig, 1, target, palm(1, across.clone().addScaledVector(Y, 0.9).normalize(), V(0, 0, 1).applyQuaternion(rig.b.chest.q)),
         elbowDown, face.clone().multiply(rot(0, 0, -PI / 6)), w.one)
@@ -164,7 +167,7 @@ export class Pose {
       const gh = rig.b['hand.R']
       const target = gh.p.clone().addScaledVector(side, -0.045).addScaledVector(up, -0.032).addScaledVector(muzzle, -0.005)
       this.arm(rig, 1, target, palm(1, along.clone().addScaledVector(side, 0.35).addScaledVector(up, -0.2).normalize(), side.clone().negate().addScaledVector(up, -0.75).normalize()),
-        V(-right.x * (1 + 4 * HEAVY.guard), -1, -right.z * (1 + 4 * HEAVY.guard)), face.clone().multiply(rot(-PI / 2)).multiply(rot(0, 0, -PI / 6)), w.two)
+        V(-right.x * (1 + 4 * this.fit.guard), -1, -right.z * (1 + 4 * this.fit.guard)), face.clone().multiply(rot(-PI / 2)).multiply(rot(0, 0, -PI / 6)), w.two)
       fingers(rig, 1, {curl: 1, grip: w.two, radius: 0.026, time: t, opposition: w.two})
     }
     rig.fk()

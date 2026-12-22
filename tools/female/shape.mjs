@@ -44,14 +44,14 @@ function segment(n) {
   if (!b) { const p = bind[parent[n]]; b = a.map((v, i) => v + (v - p[i]) * 0.6) }
   return [a, b]
 }
-const SEG = Object.fromEntries(Object.keys(bind).map(n => [n, segment(n)]))
+export const SEG = Object.fromEntries(Object.keys(bind).map(n => [n, segment(n)]))
 const base = n => n.replace(/\.[LR]$/, '')
 
 const g = (a, w) => Math.exp(-((a / w) ** 2))
 const step = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 const band = (lo0, lo1, hi1, hi0, x) => step(lo0, lo1, x) * (1 - step(hi1, hi0, x))
 
-function project(p, [a, b]) {
+export function project(p, [a, b]) {
   const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
   const L = d[0] * d[0] + d[1] * d[1] + d[2] * d[2]
   const t = Math.min(1, Math.max(0, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / L))
