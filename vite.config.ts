@@ -37,6 +37,7 @@ export default defineConfig({
         joker: "joker/index.html",
         babycanon: "baby-canon/index.html",
         female: "female/index.html",
+        bodies: "bodies/index.html",
         experimental: "experimental/index.html",
         prototype: "experimental/v3/index.html",
         showcase: "showcase/index.html",

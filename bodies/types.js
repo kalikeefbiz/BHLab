@@ -1,0 +1,73 @@
+// The Black House body types: one row per body. This table is the source of truth (page, build script
+// and library all read it). Every type is Astra's A01 body reshaped, on the same 68 joints, names,
+// order and rest rotations, so any animation made for A01 plays on all of them (see fit.js).
+//
+//   base       which finished shape it starts from: A01 (athletic man), F01 (woman), H01 (heavy man)
+//   height     standing height in metres; the body is drawn at height / 1.834
+//   shoulder   metres each shoulder joint moves out (+) or in (-)
+//   hip        metres each hip joint moves out or in
+//   girth      thickness of each limb part (1 = as the base)
+//   torso      [height on the A01 body, width factor, depth factor], blended smoothly between rows
+//   belly      metres the stomach comes forward; bellyY = its height
+//   neck, head thickness and size factors
+//   female     changes to the F01 shaping (tools/female/shape.mjs SHAPE)
+//   stoop      0..1, rounded upper back with the head carried forward (posture, not shape)
+//   arms       degrees the arms hang further out, to clear a wider body
+//   wear       clothes colours on the review page
+export const A01_HEIGHT = 1.834
+
+const limbs = (upperArm, forearm, hand, thigh, shin) => ({ upperArm, forearm, twist: (forearm + hand) / 2, hand, thigh, shin })
+// H01's own frame (character/3/profile.js): wider shoulders and hips
+const H01 = { base: 'H01', shoulder: 0.032, hip: 0.016 }
+
+export const TYPES = [
+  { id: 'male-athletic', code: 'A01', label: 'Athletic', sex: 'male', base: 'A01', height: 1.834, wear: ['#ffffff', '#ffffff', '#ffffff'] },
+  { id: 'male-average', label: 'Average', sex: 'male', base: 'A01', height: 1.77, shoulder: -0.008, hip: 0.002,
+    girth: limbs(0.92, 0.94, 0.97, 0.97, 0.95),
+    torso: [[0.86, 1.03, 1.03], [1.0, 1.15, 1.08], [1.1, 1.19, 1.1], [1.3, 1.0, 1.0]], belly: 0.045, neck: 0.94, arms: 1.5,
+    wear: ['#7f93ad', '#c9d2dc', '#9aa7bd'] },
+  { id: 'male-lean', label: 'Skinny', sex: 'male', base: 'A01', height: 1.84, shoulder: -0.026, hip: -0.014,
+    girth: limbs(0.6, 0.68, 0.9, 0.62, 0.66),
+    torso: [[0.86, 0.82, 0.78], [1.0, 0.77, 0.76], [1.1, 0.74, 0.74], [1.3, 0.76, 0.74]], neck: 0.74, arms: -2.5,
+    wear: ['#a8483c', '#e6ded0', '#5d6370'] },
+  { id: 'male-young', label: 'Young', sex: 'male', base: 'A01', height: 1.68, shoulder: -0.034, hip: -0.012,
+    girth: limbs(0.72, 0.79, 0.93, 0.76, 0.78),
+    torso: [[0.86, 0.9, 0.88], [1.0, 0.91, 0.9], [1.1, 0.92, 0.88], [1.3, 0.84, 0.84]], neck: 0.76, head: 1.08, arms: -2,
+    wear: ['#e0b04a', '#f2efe6', '#8fa3c4'] },
+  { id: 'male-short', label: 'Short', sex: 'male', base: 'A01', height: 1.58, shoulder: 0.012, hip: 0.008,
+    girth: limbs(1.22, 1.2, 1.08, 1.24, 1.2),
+    torso: [[0.86, 1.16, 1.14], [1.0, 1.27, 1.17], [1.1, 1.3, 1.17], [1.3, 1.12, 1.12]], belly: 0.03, neck: 1.06, head: 1.13, arms: 4,
+    wear: ['#4d7a57', '#d8d3c2', '#6d6a64'] },
+  { id: 'male-heavy', code: 'H01', label: 'Heavy', sex: 'male', ...H01, height: 1.834, arms: 5, stout: true, wear: ['#6b5a4c', '#d9d9d9', '#77777d'] },
+  { id: 'male-older', label: 'Older', sex: 'male', base: 'A01', height: 1.72, shoulder: -0.016, hip: 0,
+    girth: limbs(0.8, 0.87, 0.98, 0.84, 0.86),
+    torso: [[0.86, 0.97, 0.9], [1.0, 1.07, 1.0], [1.1, 1.08, 1.02], [1.3, 0.92, 0.95]], belly: 0.038, bellyY: 1.05, neck: 0.88, head: 1.02, stoop: 0.8, arms: 1,
+    wear: ['#8a8f7a', '#cfc9b8', '#8b7f70'] },
+  { id: 'male-older-heavy', label: 'Older heavy', sex: 'male', ...H01, height: 1.73,
+    girth: limbs(0.88, 0.92, 1, 0.9, 0.9), neck: 0.95, stoop: 0.65, arms: 5, stout: true,
+    wear: ['#39506e', '#b9c3cf', '#565b66'] },
+  { id: 'female-average', code: 'F01', label: 'Average', sex: 'female', base: 'F01', height: 1.71, shoulder: -0.02, arms: 1,
+    wear: ['#d98f9a', '#f4e6e4', '#a9b8d0'] },
+  { id: 'female-young', label: 'Young', sex: 'female', base: 'F01', height: 1.63, shoulder: -0.028, hip: -0.006,
+    girth: limbs(0.86, 0.9, 0.95, 0.86, 0.88),
+    torso: [[0.86, 0.92, 0.9], [1.0, 0.92, 0.9], [1.1, 0.95, 0.9], [1.3, 0.9, 0.88]], head: 1.05, neck: 0.95, female: { breast: 0.044, hips: 0.09 },
+    wear: ['#9c86c9', '#efe9f6', '#c5cfe2'] },
+  { id: 'female-short', label: 'Short, curvy', sex: 'female', base: 'F01', height: 1.55, shoulder: -0.02, hip: 0.006,
+    girth: limbs(1.06, 1.04, 1, 1.13, 1.08),
+    torso: [[0.86, 1.1, 1.12], [1.0, 1.06, 1.06], [1.1, 0.98, 1], [1.3, 1.01, 1.02]], head: 1.07, female: { hips: 0.2, seat: 0.022, breast: 0.074 }, arms: 3,
+    wear: ['#2f8f8b', '#e2f0ee', '#5b6478'] },
+  { id: 'female-heavy', label: 'Heavy', sex: 'female', base: 'F01', height: 1.66, shoulder: 0.008, hip: 0.018,
+    girth: limbs(1.42, 1.22, 1.06, 1.34, 1.24),
+    torso: [[0.86, 1.22, 1.24], [1.0, 1.36, 1.3], [1.1, 1.42, 1.3], [1.3, 1.2, 1.22]], belly: 0.05, bellyY: 1.04, neck: 1.22, head: 1.03,
+    female: { breast: 0.084, seat: 0.02 }, arms: 7, stout: true, wear: ['#b5557c', '#f0dfe6', '#4f5870'] },
+  { id: 'female-older', label: 'Older', sex: 'female', base: 'F01', height: 1.59, shoulder: -0.022, hip: 0.004,
+    girth: limbs(1.04, 0.98, 1, 0.98, 0.94),
+    torso: [[0.86, 1.06, 1.04], [1.0, 1.2, 1.1], [1.1, 1.24, 1.12], [1.3, 1.06, 1.06]], belly: 0.03, bellyY: 1.05, head: 1.03,
+    female: { breast: 0.056 }, stoop: 0.85, arms: 3, wear: ['#7c8f6a', '#ece6d3', '#8d8791'] },
+].map(t => ({ shoulder: 0, hip: 0, arms: 0, stoop: 0, ...t, scale: t.height / A01_HEIGHT }))
+
+export const typeOf = id => {
+  const t = TYPES.find(t => t.id === id || (t.code && t.code === id))
+  if (!t) throw Error(`No body type "${id}". Known: ${TYPES.map(t => t.id).join(', ')}`)
+  return t
+}
