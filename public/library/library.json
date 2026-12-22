@@ -1,0 +1,247 @@
+{
+  "format": "bh-library",
+  "version": 1,
+  "bodies": [
+    {
+      "id": "male-athletic",
+      "code": "A01",
+      "name": "Athletic man",
+      "status": "approved",
+      "file": "public/astra/field.glb",
+      "page": "character/3/",
+      "scale": 1,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-18",
+        "note": "Reuse Astra's body for every man.",
+        "hash": "sha256:5f68c8181a115e76ab7b5eb4c5736c2947854e5fce8011c47b54b390a5469c2e"
+      }
+    },
+    {
+      "id": "male-heavy",
+      "code": "H01",
+      "name": "Heavy man",
+      "status": "in-review",
+      "file": "public/astra/H01/field.glb",
+      "page": "character/3/?body=H01",
+      "scale": 1
+    },
+    {
+      "id": "female-average",
+      "code": "F01",
+      "name": "Average woman",
+      "status": "in-review",
+      "file": "female/F01.glb",
+      "page": "female/",
+      "scale": 0.935
+    }
+  ],
+  "characters": [
+    {
+      "id": "mc",
+      "name": "The MC",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "hero/MC-scan.glb",
+      "page": "hero/#scan",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-18",
+        "note": "Head approved December 16. On December 18 Keith had this version replace the old MC in the city.",
+        "hash": "sha256:da70fad8470b60d42930d0f8ea56eca08322f8247f3892b3fdfcc86f8921609e"
+      }
+    },
+    {
+      "id": "quanny",
+      "name": "Quanny",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "quanny/Quanny.glb",
+      "page": "quanny/",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-18",
+        "note": "Good enough for a playtest. The yellow hands Keith flagged on December 21 have been fixed since.",
+        "hash": "sha256:c918b1c54aabefb419a1aa0107351d8df62ab1fff8d39528a553a4db60db7680"
+      }
+    },
+    {
+      "id": "mookie",
+      "name": "Mookie",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "mookie/Mookie.glb",
+      "page": "mookie/"
+    },
+    {
+      "id": "lil-deuce",
+      "name": "Lil Deuce",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "lil-deuce/LilDeuce.glb",
+      "page": "lil-deuce/"
+    },
+    {
+      "id": "justice",
+      "name": "Justice",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "justice/Justice.glb",
+      "page": "justice/"
+    },
+    {
+      "id": "flacco",
+      "name": "Flacco",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "flacco/Flacco.glb",
+      "page": "flacco/"
+    },
+    {
+      "id": "dizzy",
+      "name": "Dizzy",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "dizzy/Dizzy.glb",
+      "page": "dizzy/",
+      "note": "Known: loose flaps at the bottom edge of the neck."
+    },
+    {
+      "id": "mega",
+      "name": "Mega",
+      "body": "male-heavy",
+      "status": "needs-changes",
+      "file": "mega/Mega.glb",
+      "page": "mega/",
+      "note": "Keith, December 21: head about 25% too big, seam at the back of the neck, black shard at the collar."
+    },
+    {
+      "id": "joker",
+      "name": "Joker",
+      "body": "male-athletic",
+      "status": "needs-changes",
+      "file": "joker/Joker.glb",
+      "page": "joker/",
+      "note": "Keith, December 21: does not look like the reference, and the head and body are different skin tones."
+    },
+    {
+      "id": "baby-canon",
+      "name": "Baby Canon",
+      "body": "male-athletic",
+      "status": "needs-changes",
+      "file": "baby-canon/BabyCanon.glb",
+      "page": "baby-canon/",
+      "note": "Keith, December 21: the bandana is deformed and painted down the neck."
+    }
+  ],
+  "moves": [
+    {
+      "id": "idle",
+      "name": "Stand",
+      "status": "in-review",
+      "live": true
+    },
+    {
+      "id": "walk",
+      "name": "Walk",
+      "status": "in-review",
+      "live": true
+    },
+    {
+      "id": "run",
+      "name": "Run",
+      "status": "in-review",
+      "live": true
+    },
+    {
+      "id": "guard",
+      "name": "Guard",
+      "status": "in-review",
+      "live": true
+    },
+    {
+      "id": "look-around",
+      "name": "Look around",
+      "status": "in-review",
+      "file": "public/library/moves/look-around.json",
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+    },
+    {
+      "id": "check-phone",
+      "name": "Check phone",
+      "status": "in-review",
+      "file": "public/library/moves/check-phone.json",
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+    },
+    {
+      "id": "hands-in-pockets",
+      "name": "Hands in pockets",
+      "status": "in-review",
+      "file": "public/library/moves/hands-in-pockets.json",
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+    },
+    {
+      "id": "hand-to-head",
+      "name": "Hand to head",
+      "status": "in-review",
+      "file": "public/library/moves/hand-to-head.json",
+      "source": "Meshy text-to-motion, made on Keith's account 2026-12-07 (Hood-Hero-Lab BODY_MALE_V1.md section 16)"
+    },
+    {
+      "id": "stroll",
+      "name": "Slow stroll",
+      "status": "in-review",
+      "file": "public/library/moves/stroll.json",
+      "source": "100STYLE motion capture (Hood-Hero-Lab BODY_MALE_V1.md section 11)",
+      "credit": "Motion capture: 100STYLE dataset, Mason, Starke and Komura (2022), CC BY 4.0, retargeted. https://doi.org/10.5281/zenodo.8127870"
+    },
+    {
+      "id": "vault",
+      "name": "Vault a yard fence",
+      "status": "in-review",
+      "file": "public/library/moves/vault.json",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "inCity": "player"
+    },
+    {
+      "id": "climb",
+      "name": "Climb a tall fence",
+      "status": "in-review",
+      "file": "public/library/moves/climb.json",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "inCity": "player",
+      "note": "Known: the left elbow bends too far (166°) for two frames as they drop off the far side."
+    },
+    {
+      "id": "jump",
+      "name": "Jump on the spot",
+      "status": "in-review",
+      "file": "public/library/moves/jump.json",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "inCity": "player"
+    },
+    {
+      "id": "running-jump",
+      "name": "Running jump",
+      "status": "in-review",
+      "file": "public/library/moves/running-jump.json",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "inCity": "player"
+    }
+  ],
+  "places": [
+    {
+      "id": "lil-bit-lane",
+      "name": "Lil Bit Lane",
+      "status": "approved",
+      "url": "https://kalikeefbiz.github.io/Hood-Hero-Lab/strip.html?sandbox",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-17",
+        "note": "Approved as the benchmark for the other streets."
+      }
+    }
+  ]
+}

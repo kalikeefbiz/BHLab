@@ -24,6 +24,13 @@ const motion = el("a", {class:"home-motion", href: BASE + "character/3/"},
   el("span", {class:"home-open"}, "Open showroom", icon("arrow")),
 );
 
+const library = el("a", {class:"home-motion", href: BASE + "library/"},
+  el("span", {class:"bh-caps"}, "Library"),
+  el("strong", {}, "Bodies, characters and animations"),
+  el("span", {}, "What is approved, and what is still in review"),
+  el("span", {class:"home-open"}, "Open library", icon("arrow")),
+);
+
 const labs = el("section", { class: "home-section", "aria-labelledby": "labs-h" },
   el("div", { class: "home-section-h" }, el("h2", { id: "labs-h" }, "Laboratories"), el("p", { class: "bh-prose" }, "Two active laboratories. The others set the architectural direction and share its shell, viewport and validation model.")));
 const grid = el("div", { class: "home-labs" });
@@ -66,7 +73,7 @@ const footer = el("footer", { class: "home-footer" },
   el("span", { class: "bh-mono", id: "build" }, ""),
 );
 
-document.body.append(bar, el("main", { class: "home", id: "main" }, hero, motion, labs, projects, standard), footer);
+document.body.append(bar, el("main", { class: "home", id: "main" }, hero, library, motion, labs, projects, standard), footer);
 
 fetch(`${BASE}build-info.json`).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.commit) document.getElementById("build")!.textContent = `build ${String(j.commit).slice(0, 7)}`; }).catch(() => {});
 

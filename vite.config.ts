@@ -21,6 +21,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: "index.html",
+        library: "library/index.html",
         heartwell: "heartwell/index.html",
         character: "character/index.html",
         second: "character/2/index.html",

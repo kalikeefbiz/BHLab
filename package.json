@@ -8,7 +8,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build && npm run heartwell:kit && node scripts/build-info.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "vitest run && npm run test:astra",
+    "test": "vitest run && npm run test:astra && npm run test:library",
     "test:e2e": "playwright test",
     "heartwell:kit": "node heartwell/export.mjs",
     "heartwell:capture": "node heartwell/capture.mjs",
@@ -17,6 +17,8 @@
     "baseline": "node scripts/character-baseline.mjs",
     "test:astra": "node --test tools/astra/contracts.mjs",
     "astra:measure": "node tools/astra/measure.mjs",
+    "test:library": "node --test tools/library/contracts.mjs",
+    "library": "node tools/library/cli.mjs",
     "astra:kit": "python3 tools/astra/package.py"
   },
   "dependencies": {
