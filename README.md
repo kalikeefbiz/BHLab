@@ -7,6 +7,7 @@ subjects to it through the same manifest interface.
 | Route | What |
 | --- | --- |
 | `/` | Studio home: the laboratories, subject providers and the shared standard (Studio Mode) |
+| [`/library/`](https://kalikeefbiz.github.io/BHLab/library/) | **Library**: every body, character, animation and place, with Keith's verdict on each, and any animation played on any character ([how things get in](docs/LIBRARY.md)) |
 | `/character/` | **Motion Lab** (procedural athlete, [controls and implementation](docs/MOTION.md)). [Validation studio](character/?studio) for anatomy, rigging, skinning, deformation, clothing and animation. Eleven-test production gate (Studio Mode) |
 | [`/character/somatic/`](https://kalikeefbiz.github.io/BHLab/character/somatic/) | **Somatic** physically simulated human character engine ([`src/somatic/`](src/somatic/index.ts), [architecture & agent usage guide](docs/SOMATIC.md)): 16-segment XPBD body, capture-point balance, staged get-up, reflexes and physique-driven SDF skinning |
 | `/showcase/` | Curated showcase of validated technology (Showcase Mode, a separate bundle) |
@@ -44,6 +45,7 @@ The Character Lab loads subjects over the network, from the asset base in each p
 - [Integrating a project (subject manifests)](docs/INTEGRATION.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Character Lab](docs/CHARACTER_LAB.md)
+- [Library: approved assets and adding animations](docs/LIBRARY.md)
 - [Testing and parity](docs/TESTING.md)
 
 ## Deploy

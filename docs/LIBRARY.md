@@ -1,0 +1,75 @@
+# The library
+
+**Live:** https://kalikeefbiz.github.io/BHLab/library/
+
+BH Lab's one list of approved assets: bodies, characters, animations and places. If it isn't approved here, don't build on it as if it were. The page also plays any animation on any character, so a new one can be judged on every body at once.
+
+| File | What it is |
+| --- | --- |
+| `public/library/library.json` | The list: every asset, its file, its status and Keith's words |
+| `public/library/moves/` | The animations, one file each |
+| `library/clip.js` | Plays an animation over the live motion. The part a game copies |
+| `library/index.html`, `main.js`, `stage.js` | The page |
+| `tools/library/` | The commands below, the importer and the checks |
+
+## Statuses
+
+- **Approved:** Keith approved it. The entry says when and what he said, and keeps a fingerprint of the file.
+- **In review:** built, and waiting for Keith.
+- **Needs changes:** Keith turned it down. The note says why.
+
+Only Keith approves. An agent records his approval and never gives one, and passing the checks is not approval. If an approved file changes, `npm test` fails until it goes back in review or Keith approves the new version.
+
+```sh
+npm run library -- list
+npm run library -- approve <id> --by Keith --date 2026-12-22 --note "What he said"
+npm run library -- needs-changes <id> --note "What is wrong"
+npm run library -- review <id>
+```
+
+## Adding an animation to everyone
+
+Every body has the same 68 joints, with the same names, order and rest pose. So an animation is converted **once**, and every character has it.
+
+1. **Get the file:** `.fbx`, `.glb` or `.bvh`. Check that the licence lets us ship it.
+   - From Mixamo, choose **FBX Binary**, **With Skin**, **30 fps** and keyframe reduction **none**. Without the skin the file loses its rest pose. With reduced keys the arms can flip.
+2. **Add it:**
+   ```sh
+   npm run library -- add-move lean.fbx --id lean-wall --name "Lean on a wall" --source "Mixamo, Leaning"
+   ```
+   - `--loop`: it repeats, like a walk.
+   - `--in-place`: remove the travel, because the game moves the character.
+   - `--clip <name>`: which one, if the file holds several.
+   - `--facing 180`: it faces backwards.
+   - `--credit "..."`: the licence asks for a credit.
+3. **Read the checks.** It measures feet going through the floor, joints bent too far, single-frame flips and sliding feet. `LOOK` means look at it. `FAIL` stops it being saved.
+4. **Look at it** on the page, on a slim, a heavy and a female body. Checks can't see a hand going through a belly.
+5. **Open a pull request and send Keith the link:** `library/?m=lean-wall&tab=moves`. Record what he says.
+
+The importer knows Mixamo, Hood Hero's older skeleton, Meshy's and Rigify's. For another one, add its joint names to `toolkit/profiles/humanoid/aliases/`.
+
+### The player's moves
+
+The vault, climb and jumps are written in Hood-Hero-Lab (`src/strip/player/moves.ts`), because in the game they adjust to each fence. The library holds one take of each. Refresh them after they change there:
+
+```sh
+node --experimental-strip-types tools/library/bake-city.mjs ../Hood-Hero-Lab
+```
+
+A take that comes out different goes back in review.
+
+## Adding a character or a body
+
+Add a row to `library.json` in the same pull request as the model, with status `in-review`. A head must also pass [the head check](handoff/gemini-head-qa.md) first. A character names the body it stands on.
+
+## Using an animation in a game
+
+```js
+layer.restore(rig)                    // before the motion's next step
+motion.tick(dt, input)
+layer.apply(rig, dt, ground, heading) // then the body's own shape, then weapon poses
+```
+
+Start one with `layer.play(new Clip(json))`. It eases in, and a one-shot eases out by itself.
+
+**Not done yet:** Hood Hero's city doesn't read the library. Its Astra characters use the same skeleton, so it needs `library/clip.js`, the approved files and something to say when each one plays.

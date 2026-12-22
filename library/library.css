@@ -1,0 +1,32 @@
+/* The library: the stage stays in view and the lists scroll beside it, or under it on a phone. */
+.lib { height: 100dvh; margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.lib main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 0; }
+.lib-stage { position: relative; min-height: 0; overflow: hidden; background: #1b1c20; }
+.lib-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.lib-state { position: absolute; inset: auto 0 var(--bh-4); margin: 0; text-align: center; font-size: var(--bh-fs-md); color: var(--bh-text); pointer-events: none; }
+.lib-side { min-height: 0; overflow-y: auto; border-left: 1px solid var(--bh-line); background: var(--bh-surface-0); padding-bottom: env(safe-area-inset-bottom); }
+.lib-now { position: absolute; top: var(--bh-3); left: var(--bh-4); margin: 0; font-size: var(--bh-fs-sm); color: var(--bh-text-2); pointer-events: none; }
+.lib-card { display: grid; gap: var(--bh-2); padding: var(--bh-5) var(--bh-4) var(--bh-2); }
+.lib-card-h { display: flex; align-items: center; justify-content: space-between; gap: var(--bh-3); }
+.lib-card h1 { margin: 0; font-size: var(--bh-fs-xl); font-weight: 600; letter-spacing: -0.01em; }
+.lib-card p { margin: 0; font-size: var(--bh-fs-md); line-height: 1.5; color: var(--bh-text-2); overflow-wrap: anywhere; }
+.lib-links { display: flex; flex-wrap: wrap; gap: var(--bh-5); }
+.lib-links:empty { display: none; }
+.lib-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--bh-fs-md); font-weight: 500; color: var(--bh-brass-strong); text-underline-offset: 3px; }
+.lib-tabs { position: sticky; top: 0; z-index: 1; display: flex; background: var(--bh-surface-0); border-block: 1px solid var(--bh-line); }
+.lib-tabs button { flex: 1 1 auto; min-height: 48px; padding: 0 var(--bh-2); border: 0; border-bottom: 2px solid transparent; background: none; color: var(--bh-text-3); font: 500 var(--bh-fs-md) var(--bh-font); cursor: pointer; }
+.lib-tabs button[aria-selected="true"] { color: var(--bh-text); border-bottom-color: var(--bh-brass); }
+.lib-list { list-style: none; margin: 0; padding: 0; }
+.lib-list button { width: 100%; min-height: 52px; padding: 0 var(--bh-4); display: flex; align-items: center; justify-content: space-between; gap: var(--bh-3); border: 0; border-bottom: 1px solid var(--bh-line); background: none; color: var(--bh-text); font: 500 15px var(--bh-font); text-align: left; cursor: pointer; }
+.lib-list button[aria-pressed="true"] { background: var(--bh-surface-3); }
+@media (hover: hover) { .lib-list button:hover { background: var(--bh-surface-2); } }
+.lib button:focus-visible, .lib a:focus-visible { outline: 2px solid var(--bh-brass-strong); outline-offset: -2px; }
+.lib-badge { flex: none; padding: 3px 9px; border-radius: 99px; font-size: var(--bh-fs-sm); font-weight: 500; white-space: nowrap; }
+.lib-badge[data-status="approved"] { color: #a9cb9e; background: var(--bh-ok-wash); }
+.lib-badge[data-status="in-review"] { color: #e0b968; background: var(--bh-watch-wash); }
+.lib-badge[data-status="needs-changes"] { color: #ec917d; background: var(--bh-high-wash); }
+@media (max-width: 899px) {
+  .lib main { grid-template-columns: none; grid-template-rows: 44dvh minmax(0, 1fr); }
+  .lib-side { border-left: 0; border-top: 1px solid var(--bh-line); }
+  .lib-card { padding: var(--bh-4) var(--bh-4) 0; }
+}
