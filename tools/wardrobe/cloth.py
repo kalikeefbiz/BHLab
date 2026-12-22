@@ -144,11 +144,12 @@ def four(full):
     return J.astype(np.uint16), (W / W.sum(1, keepdims=True)).astype(np.float32)
 
 
-def bytes4(W):
-    """Weights as bytes that still add up to exactly 1."""
+def bytes4(J, W):
+    """Joints and weights as bytes: adding up to exactly 1, and still strongest first after rounding."""
     w = np.round(W * 255).astype(int)
     w[:, 0] += 255 - w.sum(1)
-    return w.astype(np.uint8)
+    o = np.argsort(-w, axis=1, kind='stable')
+    return np.take_along_axis(J, o, 1).astype(np.uint8), np.take_along_axis(w, o, 1).astype(np.uint8)
 
 
 def join(*meshes):
@@ -447,7 +448,8 @@ def write(path, parts, like):
         if mat.get('blend'):
             g['alphaMode'] = 'BLEND'
         j['materials'].append(g)
-        t = dict(POSITION=acc(m.P.astype(np.float32), 'VEC3', span=True), NORMAL=acc(m.N.astype(np.float32), 'VEC3'), JOINTS_0=acc(m.J.astype(np.uint8), 'VEC4'), WEIGHTS_0=acc(bytes4(m.W), 'VEC4', norm=True))
+        J, W = bytes4(m.J, m.W)
+        t = dict(POSITION=acc(m.P.astype(np.float32), 'VEC3', span=True), NORMAL=acc(m.N.astype(np.float32), 'VEC3'), JOINTS_0=acc(J, 'VEC4'), WEIGHTS_0=acc(W, 'VEC4', norm=True))
         if 'U' in m.a:
             t['TEXCOORD_0'] = acc(m.U.astype(np.float32), 'VEC2')
         if np.abs(m.C).max() > 1e-6:
