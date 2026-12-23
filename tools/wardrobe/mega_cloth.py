@@ -1,19 +1,12 @@
-"""Paint Mega's cloth: python3 tools/wardrobe/mega_cloth.py  (needs numpy, scipy, pillow).
-Writes tools/wardrobe/cloth/mega-*.jpg, laid out as jacket.mjs expects. The lattice print is our
-own (an M in a diamond), standing in for the designer pattern in the artwork. Folds are painted as height,
-which gives both the shading and the slope image."""
+"""Mega's print and his cap: python3 tools/wardrobe/mega_cloth.py -> wardrobe/prints/mega-cap.jpg (needs numpy, scipy, pillow).
+The lattice is our own (an M in a diamond), standing in for the designer pattern in the artwork. jackets.py prints it too."""
 import os
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, map_coordinates
 
-OUT = os.path.join(os.path.dirname(__file__), 'cloth'); os.makedirs(OUT, exist_ok=True)
-N = 1024; rng = np.random.default_rng(7)
+N = 1024
 INK, WARM, TAN, GOLD, RIB = [np.array(c, np.float32) for c in ([27, 22, 21], [66, 45, 32], [178, 132, 84], [214, 160, 74], [20, 17, 17])]
-
-
-def noise(h, w, sx, sy, seed):
-    r = np.random.default_rng(seed).standard_normal((h, w)).astype(np.float32); g = gaussian_filter(r, (sy, sx), mode='wrap'); return g / (g.std() + 1e-6)
 
 
 def weave(h, w): return 1 + 0.035 * np.random.default_rng(3).standard_normal((h, w)).astype(np.float32)
@@ -38,59 +31,10 @@ def lattice(h, w, mmx, mmy, cell=44.0):
     return map_coordinates(t, [v, u], order=1, mode='wrap')
 
 
-def slope(H, strength):
-    gy, gx = np.gradient(H); n = np.dstack([-gx * strength, gy * strength, np.ones_like(H)]); n /= np.linalg.norm(n, axis=2, keepdims=True); return n * 127.5 + 127.5
-
-
 def lay(img, mask, col): img[:] = img * (1 - mask[..., None]) + col * mask[..., None]
 
 
 def band(x, a, b, s=1.5): return np.clip((x - a) / s + .5, 0, 1) * np.clip((b - x) / s + .5, 0, 1)
-
-
-def save(name, rgb, H, strength, q=86, half=True):
-    Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(f'{OUT}/{name}.jpg', quality=q)
-    n = Image.fromarray(np.clip(slope(H, strength), 0, 255).astype(np.uint8)); (n.resize((n.width // 2, n.height // 2), Image.LANCZOS) if half else n).save(f'{OUT}/{name}-n.jpg', quality=88)
-
-
-def jacket():
-    A = np.zeros((N, N, 3), np.float32); A[:] = INK; H = np.zeros((N, N), np.float32)
-    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
-    # body: 0..0.55 down, collar foot at the top, hem at the bottom; about 1.02 m round, 0.70 m tall
-    h = int(.55 * N); w = N; mx, my = 1020 / w, 700 / h
-    L = lattice(h, w, mx, my); B = A[:h]; lay(B, L * .8, WARM)
-    f = .9 * noise(h, w, 26, 60, 1) + .55 * noise(h, w, 60, 12, 2) + .35 * noise(h, w, 10, 26, 3)
-    v = y[:h] / h; u = x[:h] / w
-    f *= .5 + .7 * np.clip((v - .15) * 2, 0, 1); H[:h] = f
-    # stripe from the collar over each shoulder to the sleeve
-    for c in (.19, .81):
-        m = band(np.abs(u - c) * w, -99, 15 + 0 * u, 2) * (v < .34)
-        lay(B, band(np.abs(u - c) * w, -99, 17.5, 2) * (v < .34), INK * .6); lay(B, m, TAN)
-    # ribbed hem, and a pocket welt each side
-    rib = v > .925; r = .5 + .5 * np.sin(u * w * 2 * np.pi / 7); B[rib] = (RIB * (.7 + .6 * r[..., None]))[rib]; H[:h][rib] = (r * 1.2)[rib]
-    B *= (1 - .55 * np.exp(-((v - .925) * h / 3) ** 2))[..., None]
-    for s in (0, 1):
-        px = (.085 if s == 0 else .915) * w; t = np.clip((v - .66) / .20, 0, 1); cx = px + (1 if s == 0 else -1) * (t * 34 - 6)
-        lay(B, band(np.abs(x[:h] - cx), -99, 3.2) * (v > .66) * (v < .86), GOLD * .85); lay(B, band(np.abs(x[:h] - cx), -99, 1.1) * (v > .66) * (v < .86), INK * .3)
-    # sleeve: along the arm left to right (0.64 m), round it top to bottom, outside of the arm in the middle
-    y0, w2 = int(.56 * N), int(.62 * N); h2 = N - y0; S = A[y0:, :w2]; u = x[y0:, :w2] / w2; v = (y[y0:, :w2] - y0) / h2
-    L = lattice(w2, h2, 440 / h2, 640 / w2).T; lay(S, L * .8, WARM)
-    H[y0:, :w2] = .7 * noise(h2, w2, 9, 40, 5) + .4 * noise(h2, w2, 24, 18, 6)
-    wob = 3 * np.sin(u * 40) + 2 * np.sin(u * 93 + 1); d = np.abs((v - .5) * h2 + wob)
-    on = (u < .55) | ((u > .575) & (u < .88)); lay(S, band(d, -99, 22, 2) * on, INK * .6); lay(S, band(d, -99, 19, 2) * on, TAN)
-    cuff = u > .905; r = .5 + .5 * np.sin(v * h2 * 2 * np.pi / 7); S[cuff] = (RIB * (.7 + .6 * r[..., None]))[cuff]; H[y0:, :w2][cuff] = (r * 1.2)[cuff]
-    S *= (1 - .5 * np.exp(-((u - .905) * w2 / 3) ** 2))[..., None]
-    # shading from the folds, then the plain pieces
-    lit = np.clip(1 + .16 * H, .62, 1.45); lit[:, w2:][y0:] = 1; A *= (lit * weave(N, N))[..., None]
-    b = lambda a: [int(round(q * N)) for q in a]
-    X0, Y0, X1, Y1 = b([.625, .56, 1, .68]); A[Y0:Y1, X0:X1] = INK * 1.05 * weave(Y1 - Y0, X1 - X0)[..., None]
-    X0, Y0, X1, Y1 = b([.64, .68, .82, .86]); A[Y0:Y1, X0:X1] = np.array([24, 19, 18]) * weave(Y1 - Y0, X1 - X0)[..., None]
-    X0, Y0, X1, Y1 = b([.625, .87, 1, .96]); z = np.zeros((Y1 - Y0, X1 - X0, 3), np.float32); z[:] = GOLD
-    yy = np.arange(Y0, Y1) / N; xx = np.arange(X0, X1); t = (yy - .90) / .03
-    teeth = (np.sin((xx - .64 * N) / (.35 * N) * 2 * np.pi * 7) > -.1)[None] * ((t > .08) & (t < .55))[:, None]
-    z[(t < .06) | (t > .85)] = INK * .8; z[((t > .08) & (t < .55))] = GOLD * .35; z[teeth] = GOLD * 1.12; A[Y0:Y1, X0:X1] = z
-    H = gaussian_filter(H, 1); H[y0:, w2:] = 0
-    save('mega-jacket', A, H, 1.5)
 
 
 def cap():
@@ -105,9 +49,9 @@ def cap():
     b = (u < .6) & (v > .6); lay(A, b * band(v * S, .945 * S, 9e9, 2), TAN)
     for q in (.70, .76, .82, .88): lay(A, b * band(np.abs(v - q) * S, -99, 1), INK * .6)
     A[(u > .62) & (v > .6)] = np.array([26, 20, 18]); A[(u > .85) & (v > .85)] = TAN
-    P = os.path.join(OUT, '../../../wardrobe/prints'); os.makedirs(P, exist_ok=True)
+    P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../wardrobe/prints'); os.makedirs(P, exist_ok=True)
     Image.fromarray(np.clip(A * weave(S, S)[..., None], 0, 255).astype(np.uint8)).save(P + '/mega-cap.jpg', quality=84)
 
 
 if __name__ == '__main__':
-    jacket(); cap()
+    cap()

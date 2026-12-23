@@ -72,12 +72,7 @@ Use a font whose licence allows it. Mega's is Lobster (SIL Open Font License).
 
 ## Clothes
 
-Cut every piece on the athletic A01 body, on Astra's 68 joints. `fit.js` does the rest. Trousers and sneakers are cut and draped as real cloth: a new pair is one entry in `tools/wardrobe/outfits.py`, explained in `tools/wardrobe/README.md`. Mega's jacket and cap come from an older route:
-
-```sh
-npm install --prefix tools/wardrobe
-python3 tools/wardrobe/mega_cloth.py && node tools/wardrobe/mega.mjs
-```
+Cut every piece on the athletic A01 body, on Astra's 68 joints. `fit.js` does the rest. All clothes are cut and draped as real cloth: a new pair of trousers is one entry in `tools/wardrobe/outfits.py`, a new jacket or hoodie one in `tools/wardrobe/jackets.py`, both explained in `tools/wardrobe/README.md`. Mega's cap is made in code (`makers.js`) with a print from `tools/wardrobe/mega_cloth.py`.
 
 The print on Mega's jacket and cap is our own M lattice. The artwork shows a real designer's pattern, which we don't copy.
 

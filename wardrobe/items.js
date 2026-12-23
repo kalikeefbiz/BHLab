@@ -55,7 +55,7 @@ export const ITEMS = {
   'canon-arms': { slot: 'ink', file: 'canon-arms.glb', body: 'A01', skin: true, hides: ['Base/tee'] },
   'canon-cargos': { slot: 'legs', file: 'canon-cargos.glb', body: 'A01', hides: ['Denim'] },
   'canon-shoes': { slot: 'feet', file: 'canon-shoes.glb', body: 'A01', hides: ['LowTops'] },
-  'canon-hoodie': { slot: 'top', file: 'canon-hoodie.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain'] },
+  'canon-hoodie': { slot: 'top', file: 'canon-hoodie.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain', 'Base/thread'] },
 }
 
 // page model name (<meta name="model">) -> pieces. A character who is not listed keeps the base clothes.

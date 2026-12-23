@@ -209,7 +209,7 @@ export class Closet {
       for (let k = 0; k < 4; k++) if (geometry.attributes['_correct' + k]) {
         geometry.setAttribute('correct' + k, geometry.attributes['_correct' + k]); geometry.deleteAttribute('_correct' + k)
       }
-      if (this.swap) cloth(mesh, item)
+      if (this.swap || item.slot === 'top' || item.slot === 'outer') cloth(mesh, item)
       if (item.skin) this.#complexion(mesh)
       mesh.name = part.name; mesh.userData.piece = id
       part.finish?.(mesh)
@@ -271,8 +271,13 @@ export class Closet {
   }
   #settle(slot, fresh = false) {
     this.#show()
-    if (this.swap) {
-      const outer = this.inSlot('outer'), rows = outer && !this.off.has(outer) ? opening(this.#drawn(outer)) : null
+    const outer = this.inSlot('outer'), rows = outer && !this.off.has(outer) ? opening(this.#drawn(outer)) : null
+    // the tee under a jacket: a piece, or for somebody in fixed clothes the one that came with the model
+    if (!this.swap) {
+      const tee = this.base.filter(b => b.keys.includes('Crewneck')).map(b => b.mesh)
+      if (outer) for (const mesh of tee) cloth(mesh, { slot: 'top' })
+      for (const mesh of [...tee, ...(this.worn.get(this.inSlot('top')) || [])]) mesh.userData.under?.(rows, 0.06)   // cut for each other, so it can go in deeper
+    } else {
       for (const id of this.worn.keys()) if (ITEMS[id].slot === 'top' || (ITEMS[id].slot === 'ink' && ITEMS[id].file)) for (const mesh of this.#drawn(id)) mesh.userData.under(rows)
     }
     // a chain lies on the clothes, so it is made again when they change
