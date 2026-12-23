@@ -5,10 +5,11 @@ import { readFileSync, existsSync } from 'node:fs'
 import { BufferGeometry, BufferAttribute, HalfFloatType } from 'three'
 import { ITEMS, OUTFITS, SLOTS } from '../../wardrobe/items.js'
 import { PLACES, RACK, START, inPlace, pieces, put, read, tidy } from '../../wardrobe/rack.js'
+import { HOODS, KIT, PEOPLE, lookOf } from '../../wardrobe/gangs.js'
 import { makeChain } from '../../wardrobe/chain.js'
 import { gold, ice } from '../../wardrobe/metal.js'
 import { Surface } from '../../wardrobe/drape.js'
-import { TYPES } from '../../bodies/types.js'
+import { FIGURES, TYPES } from '../../bodies/types.js'
 import { reshape } from '../../bodies/shape.js'
 import { names } from '../../character/3/rig.js'
 
@@ -138,4 +139,19 @@ test('pieces stay light enough for a phone', () => {
       assert.ok(Math.max(w, h) <= max, `${file} ${m.name}: a ${w} x ${h} picture, at most ${max}`)
     }
   }
+})
+
+test('every gang member can wear his look in every hood', () => {
+  for (const id in PEOPLE) {
+    assert.ok(FIGURES[id], `${id} has no figure in bodies/types.js`)
+    assert.ok(HOODS[PEOPLE[id].gang], `${id}: no such hood`)
+    assert.ok(Object.values(PEOPLE[id].look).some(r => r?.endsWith(':hood')), `${id} wears nothing in his hood's colour`)
+    assert.ok(existsSync(at(`gang/people/${id}.glb`)), `${id} has no model`)
+    for (const hood in HOODS) {
+      const worn = Object.values(lookOf(id, hood)).filter(Boolean), made = pieces(lookOf(id, hood))
+      assert.equal(made.filter(p => ITEMS[p.id].slot !== 'ink').length, worn.length, `${id} loses a piece in ${hood}`)
+      worn.forEach(ref => { if (ref.endsWith(':' + hood)) assert.ok(made.some(p => p.dye?.colour === HOODS[hood].cloth), `${ref} is not dyed`) })
+    }
+  }
+  for (const id of Object.values(KIT).flat()) assert.ok(ITEMS[id], `${id} is not in the wardrobe`)
 })

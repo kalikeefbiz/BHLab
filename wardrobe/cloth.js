@@ -46,7 +46,7 @@ export function cloth(mesh, item) {
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>
 uniform float lift, waist, throat, under, seam, open[${2 * ROWS}];`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-if (under > 0. && position.y < ${HIGH.toFixed(2)}) {
+if (under > 0. && under < 2. && position.y < ${HIGH.toFixed(2)}) {
   // go in behind the jacket's edge and hem instead of lying level with them: straight in, or a wrinkled top crumples
   int row = clamp(int(floor((position.y - ${LOW.toFixed(2)}) / ${(HIGH - LOW).toFixed(2)} * ${ROWS}.)), 0, ${ROWS - 1});
   float edge = open[row + (position.x > 0. ? 0 : ${ROWS})];
@@ -85,7 +85,8 @@ if (dyeOn > 0.) {
   m.customProgramCacheKey = () => 'cloth'
   m.needsUpdate = true
   mesh.userData.lift = (metres = usual) => { u.waist.value = metres }
-  mesh.userData.under = (rows, seam = SEAM) => { u.under.value = rows ? 1 : 0; u.seam.value = seam; if (rows) u.open.value.set(rows) }
+  // hide: only leave out what the jacket covers, and don't move the rest (a chain)
+  mesh.userData.under = (rows, seam = SEAM, hide = false) => { u.under.value = rows ? hide ? 2 : 1 : 0; u.seam.value = seam; if (rows) u.open.value.set(rows) }
   // on: the materials that take the colour (all, if left out). key: only cloth of about this colour takes it, reach: how far off it may be (0.2)
   mesh.userData.dye = (dye, tone) => {
     const takes = dye && (!dye.on || dye.on.includes(m.name))

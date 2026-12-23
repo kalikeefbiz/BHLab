@@ -23,6 +23,7 @@ export default defineConfig({
         home: "index.html",
         library: "library/index.html",
         closet: "closet/index.html",
+        gang: "gang/index.html",
         heartwell: "heartwell/index.html",
         character: "character/index.html",
         second: "character/2/index.html",

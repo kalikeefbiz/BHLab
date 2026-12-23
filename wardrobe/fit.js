@@ -24,6 +24,12 @@ export function ownShape(id) {
   return skin => { if (map) skin.geometry = shaped({ ...type, base: 'A01' }, skin.geometry, clothOf(skin.parent?.name + skin.name), map) }
 }
 
+/** A character whose whole model is still cut on A01 (gang/people), put on any body type, clothes and skin alike. */
+export function fromA01(id) {
+  const type = typeof id === 'string' ? typeOf(id) : id
+  return skin => { skin.geometry = shaped(type, skin.geometry, clothOf(skin.parent?.name + skin.name)) }
+}
+
 function shaped(type, src, cloth, map) {
   const g = new T.BufferGeometry(), P = src.attributes.position, N = src.attributes.normal, J = src.attributes.skinIndex, W = src.attributes.skinWeight, n = P.count
   for (const k in src.attributes) g.setAttribute(k, src.attributes[k]); g.setIndex(src.index)

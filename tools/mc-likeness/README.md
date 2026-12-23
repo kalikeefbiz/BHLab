@@ -97,6 +97,8 @@ For scans that come with their own neck and shoulders (all the Meshy heads made 
 - Settings are described at the top of `bust.py`. Start from `mr-lewis.json`; usually only S, Y, Z, STRETCH and the hair and
   skin limits need changing. `WARDROBE.skin` tints the arms and hands: set it by comparing arms and neck in the page's light
   (the printed skin tone came out too light for Mr. Lewis).
+- Touch-ups per character: `NAPE` (bull necks), `SPECKS` (stray dark flecks), `TIPS` / `LIPS` (colour off its reference). See the top of `bust.py`.
+- Leave colours you don't use out of `WARDROBE`: an empty one (`null`) blackens the hands.
 - `lighten.mjs` thins the head to FACES triangles and drops base clothes he never wears (DROP).
 - Shoulders come straight down onto the body. Pulling them to the nearest skin bunches them on the back of the neck.
 - Check both rear three-quarter views, the throat, and arms beside neck, standing and running.

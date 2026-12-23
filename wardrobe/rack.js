@@ -7,6 +7,7 @@
 //   localStorage.fit = JSON.stringify(next.look)              // a look is plain text, one entry per slot
 //   look = tidy(JSON.parse(localStorage.fit), owned)          // anything unknown or not owned falls back
 import { ITEMS } from './items.js'
+import { HOODS } from './gangs.js'
 
 /** What the player picks, in the order the page shows. `must`: never empty. */
 export const PLACES = {
@@ -108,7 +109,7 @@ export function pieces(look) {
   const list = []
   for (const place in PLACES) if (look[place]) {
     const { id, colour } = read(look[place]), { colours, tucks, bare, covered, dye } = RACK[id], skin = look.outer && covered || bare
-    list.push({ id, dye: colour ? { ...dye, colour: colours[colour][1] } : null, lift: tucks && about(look.legs).loops ? TUCKED : undefined })
+    list.push({ id, dye: colour ? { ...dye, colour: colours?.[colour]?.[1] || HOODS[colour].cloth } : null, lift: tucks && about(look.legs).loops ? TUCKED : undefined })
     if (skin) list.push({ id: skin, dye: null })
   }
   return list

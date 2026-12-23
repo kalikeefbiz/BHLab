@@ -1,0 +1,33 @@
+{
+  "_about": "K3's 2026-12-23 scan (Hood-Hero-Lab #221/#224), joined below the collarbones by bust.py. Bare: he wears his gang's wardrobe (wardrobe/gangs.js).",
+  "name": "K3",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/k3/meshy/head.glb",
+  "S": 0.222,
+  "X": 0,
+  "Y": -0.004,
+  "Z": 1.6165,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.01,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      142,
+      96,
+      65
+    ]
+  }
+}
