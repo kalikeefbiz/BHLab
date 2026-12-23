@@ -84,3 +84,19 @@ Then copy the page folder (see `flacco/index.html`: one `<meta name="model">` li
 - graft2's neck patch now avoids texels the hair uses (paint under the hair showed as skin flecks in the curls),
   and `wardrobe.py` paints MC 03's own curls out of the hood lining.
 
+
+## Scanned busts: the low join (bust.py)
+
+For scans that come with their own neck and shoulders (all the Meshy heads made from 2026-12-23 on), use this instead of
+`prep.sh` + `build.sh`:
+
+    HOOD_HERO_LAB=../Hood-Hero-Lab tools/mc-likeness/build-bust.sh tools/mc-likeness/characters/mr-lewis.json mr-lewis/MrLewis.glb
+
+- The scan keeps its own neck and its skin to the collarbones, and eases onto the body below the jaw. The join is under
+  the collar, so there is no neck seam to hide. The scan's shoulders are not used: ours bend, and clothes are cut on them.
+- Settings are described at the top of `bust.py`. Start from `mr-lewis.json`; usually only S, Y, Z, STRETCH and the hair and
+  skin limits need changing. `WARDROBE.skin` tints the arms and hands: set it by comparing arms and neck in the page's light
+  (the printed skin tone came out too light for Mr. Lewis).
+- `lighten.mjs` thins the head to FACES triangles and drops base clothes he never wears (DROP).
+- Shoulders come straight down onto the body. Pulling them to the nearest skin bunches them on the back of the neck.
+- Check both rear three-quarter views, the throat, and arms beside neck, standing and running.

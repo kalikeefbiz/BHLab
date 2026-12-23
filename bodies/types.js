@@ -71,6 +71,8 @@ export const TYPES = [
 export const FIGURES = {
   // Keith, 2026-12-23: head and neck too small for the body
   joker: { type: 'male-athletic', head: 1.1, neck: 1.12, girth: limbs(0.93, 0.95, 1, 1, 1) },
+  // sixties, solid build; his neck is his own, so the older bodies' thin one is left out
+  mrlewis: { type: 'male-average', height: 1.78, neck: 1.1, build: { slope: 1, chest: 0.4, collar: 0.6 } },
 }
 
 export const typeOf = id => {

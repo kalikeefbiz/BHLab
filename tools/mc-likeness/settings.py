@@ -3,7 +3,7 @@ Path values may use $HOOD_HERO_LAB (your Hood-Hero-Lab checkout) and may be rela
 import json,os,sys,shlex
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 os.environ.setdefault('HOOD_HERO_LAB',os.path.join(os.path.dirname(ROOT),'Hood-Hero-Lab'))
-PATHS={'BASE','HEAD_BLEND','PREP_SRC_BLEND'}
+PATHS={'BASE','HEAD_BLEND','PREP_SRC_BLEND','SRC'}
 d=json.load(open(sys.argv[1])); mode=sys.argv[2]
 def val(k,v):
   if k in PATHS:

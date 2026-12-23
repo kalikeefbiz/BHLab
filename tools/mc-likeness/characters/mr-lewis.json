@@ -1,0 +1,12 @@
+{
+  "_about": "Mr. Lewis from his 2026-12-23 scan (Hood-Hero-Lab #212 images, #215 head), joined below the collarbones by bust.py. His own jacket, shirt and apron are still to come.",
+  "name": "Mr. Lewis",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/mr-lewis/meshy/head.glb",
+  "S": 0.235, "X": 0, "Y": 0.005, "Z": 1.62,
+  "EASE_TOP": 1.565, "EASE_LOW": 1.51, "STRETCH": 0.022,
+  "LOW": 1.415, "WIDE": 0.155,
+  "DROP": ["Hoodie", "Chain"], "FACES": 70000,
+  "NECK_AXIS_Z": -0.0093, "COLLAR_GAP": 0.004, "BASECUT": 1.43,
+  "WARDROBE": { "skin": [122, 81, 54], "hoodie": [92, 74, 60], "vest": null, "denim": [84, 70, 56], "shoes": null, "gold": [218, 176, 82] }
+}

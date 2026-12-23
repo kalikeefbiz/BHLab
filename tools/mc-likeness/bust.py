@@ -1,0 +1,207 @@
+"""Put a scanned bust (head, neck and shoulders in one mesh, e.g. a Meshy head with a tank top) on the dressed body.
+
+The scan keeps its own face, hair, neck and skin down to the collarbones. Below the jaw it eases onto the body's
+surface, so by the time it reaches a collar it IS the body's shape: clothes fit, and the join is under them.
+The tank top's texels are repainted with the skin around them. Replaces prep_head.py + graft2.py for these scans.
+
+    eval settings; python3 -I bust.py      (build-bust.sh does this)
+
+Settings (environment, Blender metres, +Z up, -Y front):
+  BASE, SRC         dressed body GLB; bust GLB
+  S, X, Y, Z        scale and place of the scan on the body
+  EASE_TOP, EASE_LOW   above EASE_TOP the scan is untouched; below EASE_LOW it lies on the body
+  STRETCH           metres the scan's collarbones move down to the body's (the neck gets that much longer)
+  NECK_R            beside the neck, skin further out than this is shoulder: it lies on the body too
+  LOW, WIDE         the patch ends this low, and this far out to each side
+  HAIR_SAT, FACE_Y, FACE_Z   hair is greyer than this, and behind / above the face
+  SKIN_SAT          cloth is greyer than this
+"""
+import bpy, os, sys, numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from scipy.sparse import coo_matrix, diags
+from scipy.spatial import cKDTree
+from scipy.ndimage import distance_transform_edt, gaussian_filter
+from PIL import Image, ImageDraw
+E = lambda k, d: float(os.environ.get(k, d))
+WORK = os.environ.get('WORK', '/tmp/work')
+ramp = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+
+def arrays(o):
+    me = o.data; V = np.empty(3 * len(me.vertices)); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
+    M = np.array(o.matrix_world); V = V @ M[:3, :3].T + M[:3, 3]
+    me.calc_loop_triangles(); T = np.empty(3 * len(me.loop_triangles), int); me.loop_triangles.foreach_get('vertices', T)
+    L = np.empty(3 * len(me.loop_triangles), int); me.loop_triangles.foreach_get('loops', L)
+    return V, T.reshape(-1, 3), L.reshape(-1, 3)
+
+# ---- the scan, placed on the body
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=os.environ['SRC'])
+o = max((x for x in bpy.data.objects if x.type == 'MESH'), key=lambda x: len(x.data.vertices))
+V, T, L = arrays(o)
+UV = np.empty(2 * len(o.data.loops)); o.data.uv_layers.active.data.foreach_get('uv', UV); UV = UV.reshape(-1, 2)[L]   # tri, corner, 2
+nodes = [n for n in o.data.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE']
+def linked(n, name):
+    todo = [n]
+    while todo:
+        for out in todo.pop().outputs:
+            for l in out.links:
+                if l.to_socket.name == name: return True
+                if l.to_node.type in ('NORMAL_MAP', 'SEPARATE_COLOR'): todo.append(l.to_node)
+def pixels(img):
+    w, h = img.size; a = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(a); return a.reshape(h, w, 4)[::-1, :, :3].copy()  # top row first
+COL = pixels(next(n.image for n in nodes if linked(n, 'Base Color'))); NRM = pixels(next(n.image for n in nodes if linked(n, 'Normal')))
+S = COL.shape[0]
+V = V * E('S', .245) + [E('X', 0), E('Y', 0), E('Z', 1.62)]
+
+# ---- the body it goes on
+for x in list(bpy.data.objects): bpy.data.objects.remove(x)
+bpy.ops.import_scene.gltf(filepath=os.environ['BASE'])
+arm = next(x for x in bpy.data.objects if x.type == 'ARMATURE')
+H, B = bpy.data.objects['Head'], bpy.data.objects['Base']
+def weights(x):
+    names = [g.name for g in x.vertex_groups]; W = np.zeros((len(x.data.vertices), len(names)))
+    for v in x.data.vertices:
+        for g in v.groups: W[v.index, g.group] = g.weight
+    return names, W
+(hv, ht, _), (bv, bt, _) = arrays(H), arrays(B)
+hn, hw = weights(H); bn, bw = weights(B)
+joints = sorted(set(hn) | set(bn)); put = lambda n, W: (lambda O: (O.__setitem__((slice(None), [joints.index(k) for k in n]), W), O)[1])(np.zeros((len(W), len(joints))))
+bodyV = np.vstack([hv, bv]); bodyT = np.vstack([ht[(hv[ht][:, :, 2] < 1.585).all(1)], bt[(bv[bt][:, :, 2] > 1.2).all(1)] + len(hv)])
+bodyW = np.vstack([put(hn, hw), put(bn, bw)])
+AXY = float(np.mean([f(hv[(abs(hv[:, 2] - 1.54) < .012)][:, 1]) for f in (np.min, np.max)]))
+
+# ---- where the neck is stretched, and what is kept
+top, low = E('EASE_TOP', 1.565), E('EASE_LOW', 1.51)
+V[:, 2] -= E('STRETCH', .02) * ramp(top + .012, top - .055, V[:, 2])
+c = V[T].mean(1)
+keep = (c[:, 2] > E('LOW', 1.44)) & (abs(c[:, 0]) < E('WIDE', .13))
+T, UV = T[keep], UV[keep]
+# one point per place: the file splits points along texture seams
+key, weld = np.unique(np.round(V / 2e-5).astype(np.int64), axis=0, return_inverse=True); weld = weld.ravel()
+P = np.zeros((len(key), 3)); P[weld] = V; F = weld[T]
+ok = (F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2]); F, UV = F[ok], UV[ok]
+def graph(F, n):
+    i = np.concatenate([F[:, a] for a in (0, 1, 2)] * 2); j = np.concatenate([F[:, a] for a in (1, 2, 0)] + [F[:, a] for a in (2, 0, 1)])
+    A = coo_matrix((np.ones(len(i)), (i, j)), (n, n)).tocsr(); A.data[:] = 1; return A
+from scipy.sparse.csgraph import connected_components
+A = graph(F, len(P)); _, comp = connected_components(A); main = np.bincount(comp[F[:, 0]]).argmax()
+F, UV = F[comp[F[:, 0]] == main], UV[comp[F[:, 0]] == main]
+used, back = np.unique(F, return_inverse=True); P, F = P[used], back.reshape(-1, 3); A = graph(F, len(P))
+AVG = diags(1 / np.maximum(1, np.asarray(A.sum(1)).ravel())) @ A
+print('kept faces', len(F), 'points', len(P), 'neck axis y %.4f' % AXY)
+
+# ---- colours: what is hair, what is the tank top
+def sample(uv): return COL[np.clip(((1 - uv[..., 1]) * S).astype(int), 0, S - 1), np.clip((uv[..., 0] * S).astype(int), 0, S - 1)]
+fc = np.median(np.concatenate([sample(UV), sample(UV.mean(1))[:, None]], 1), 1)
+sat = 1 - fc.min(1) / np.maximum(1e-6, fc.max(1)); lum = fc @ [.3, .59, .11]; c = P[F].mean(1)
+hair = ((sat < E('HAIR_SAT', .33)) | (lum < E('HAIR_LUM', .12))) & (c[:, 2] > E('HAIR_LOW', 1.6)) & ((c[:, 1] > E('FACE_Y', -.03)) | (c[:, 2] > E('FACE_Z', 1.765)))
+cloth = (sat < E('SKIN_SAT', .28)) & (c[:, 2] < E('CLOTH_TOP', 1.56))
+def spread(m, hi, lo, n=4):       # majority of the faces around, through the points
+    for _ in range(n):
+        v = np.bincount(F.ravel(), np.repeat(m, 3).astype(float), len(P)) / np.maximum(1, np.bincount(F.ravel(), minlength=len(P)))
+        m = v[F].mean(1) > (lo if _ else hi)
+    return m
+hair = spread(hair, .5, .5)
+cloth = spread(cloth, .4, .12, 8) & ~hair      # a margin: the band next to the hem carries its shadow
+print('hair', hair.sum(), 'cloth', cloth.sum())
+
+# ---- ease the neck onto the body
+tree = BVHTree.FromPolygons([Vector(p) for p in bodyV], [tuple(map(int, t)) for t in bodyT])
+# how much each point belongs to the body: all of it below the ease, and all of the shoulders beside the neck
+r = np.hypot(P[:, 0], P[:, 1] - AXY); side = ramp(E('NECK_R', .066), E('NECK_R', .066) + .03, r) * ramp(top + .02, top - .012, P[:, 2])
+w = np.maximum(ramp(top, low, P[:, 2]), side); idx = np.where(P[:, 2] < top + .02)[0]
+near = P.copy(); src = np.zeros((len(P), len(joints)))
+for i in idx:
+    q, n, f, d = tree.find_nearest(Vector(P[i])); q = np.array(q)
+    out = q - [0, AXY, 1.42]
+    n = np.array(n); n = n if n @ out > 0 else -n
+    near[i] = q + n * .0008
+    if side[i] > 0:                         # shoulders come straight down: the nearest skin is the neck, and they would bunch there
+        hit = tree.ray_cast(Vector(P[i]), Vector((0, 0, -1)), .12)[0]
+        if hit is not None and hit.z > 1.40: near[i] += side[i] * (np.array(hit) + [0, 0, .0008] - near[i])
+move = (near - P) * w[:, None]
+for _ in range(int(E('SMOOTH', 160))):      # the scan's hem and the body's layers leave steps: smooth the move, not the face
+    m = AVG @ move; move[idx] = (.5 * move + .5 * m)[idx]
+Q = P + move
+# below the ease the surface is the body's: relax what is left of the tank's ribbing, then lay it down again
+flat = ramp(.05, .5, w)[:, None]
+for _ in range(int(E('RELAX', 160))): Q = Q + .5 * flat * (AVG @ Q - Q)
+lay = np.maximum(ramp(low + .03, low + .005, Q[:, 2]), ramp(.6, .95, w))
+# bare at the throat, so just over the body there; a touch under it on the shoulders, so thin cloth clears
+lift = .0008 - .0048 * ramp(.045, .065, abs(Q[:, 0])) - .002 * ramp(AXY, AXY + .03, Q[:, 1]) * ramp(.065, .045, abs(Q[:, 0]))
+down = np.zeros_like(Q)
+for i in np.where(lay > 0)[0]:
+    q, n, f, d = tree.find_nearest(Vector(Q[i])); q, n = np.array(q), np.array(n)
+    n = n if n @ (q - [0, AXY, 1.42]) > 0 else -n
+    down[i] = lay[i] * (q + n * lift[i] - Q[i])
+Q = Q + down
+round_ = ramp(0, .4, lay)[:, None]           # the body's own layers end in a step there: round it off
+for _ in range(int(E('ROUND', 90))): Q = Q + .5 * round_ * (AVG @ Q - Q)
+P = Q
+
+# ---- paint: the tank's texels take the skin around them
+if cloth.any():
+    vc = np.zeros((len(P), 3)); good = ~cloth & ~hair & (c[:, 2] < E('PAINT_TOP', 1.575)) & (sat > .3)
+    lg = fc @ [.3, .59, .11]; good &= lg > np.median(lg[good]) * .8
+    kd = cKDTree(P[F[good]].mean(1)); d, j = kd.query(P, 60); g = 1 / (d + .004) ** 2; vc = (fc[good][j] * g[..., None]).sum(1) / g.sum(1)[:, None]
+    for _ in range(40): vc = AVG @ vc
+    # a triangle at a time: its corners' colours, drawn into its place in the picture, with a margin past the seam
+    im = np.zeros((S, S, 3), np.float32); hit = np.zeros((S, S), bool)
+    for t in np.where(cloth)[0]:
+        p = np.stack([UV[t][:, 0] * S, (1 - UV[t][:, 1]) * S], 1) - .5
+        x0, y0 = np.floor(p.min(0)).astype(int); x1, y1 = np.ceil(p.max(0)).astype(int) + 1
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(S, x1), min(S, y1)
+        if x1 <= x0 or y1 <= y0: continue
+        X, Y = np.meshgrid(np.arange(x0, x1), np.arange(y0, y1)); a, b, d_ = p
+        D = (b[1] - d_[1]) * (a[0] - d_[0]) + (d_[0] - b[0]) * (a[1] - d_[1])
+        if abs(D) < 1e-9: continue
+        l0 = ((b[1] - d_[1]) * (X - d_[0]) + (d_[0] - b[0]) * (Y - d_[1])) / D; l1 = ((d_[1] - a[1]) * (X - d_[0]) + (a[0] - d_[0]) * (Y - d_[1])) / D; l2 = 1 - l0 - l1
+        m = (l0 > -.05) & (l1 > -.05) & (l2 > -.05)
+        im[y0:y1, x0:x1][m] = (l0[..., None] * vc[F[t, 0]] + l1[..., None] * vc[F[t, 1]] + l2[..., None] * vc[F[t, 2]])[m]; hit[y0:y1, x0:x1] |= m
+    other = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(other)
+    for u in UV[~cloth]: dr.polygon([(a * S, (1 - b) * S) for a, b in u], fill=1)
+    d, (iy, ix) = distance_transform_edt(~hit, return_indices=True); pad = (d < 7) & (hit | (np.array(other) == 0))
+    rng = np.random.default_rng(1); grain = gaussian_filter(rng.normal(0, 1, (S, S)), 1.1); grain *= .018 / grain.std()
+    COL[pad] = np.clip(im[iy, ix] * (1 + grain[..., None]), 0, 1)[pad]; NRM[pad] = (.5, .5, 1)
+# the tone the body's hands and arms should have
+sk = ~cloth & ~hair & (c[:, 2] < 1.56) & (sat > .3); tone = np.median(fc[sk], 0)
+print('skin tone', (tone * 255).round().astype(int).tolist())
+
+# ---- weights: from the body's own surface, smoothed where its two meshes meet
+def carry(P, V, T, W, shift=0):
+    t = BVHTree.FromPolygons([Vector(p) for p in V], [tuple(map(int, x)) for x in T]); out = np.zeros((len(P), W.shape[1]))
+    for i, p in enumerate(P):
+        q, n, f, d = t.find_nearest(Vector((p[0], p[1], p[2] + shift))); tri = T[f]
+        g = 1 / np.maximum(1e-6, np.linalg.norm(V[tri] - np.array(q), axis=1)); out[i] = (W[tri] * g[:, None]).sum(0) / g.sum()
+    return out
+W = carry(P, bodyV, bodyT, bodyW); hi = P[:, 2] > 1.56
+W[hi] = 0; W[hi] = carry(P[hi], hv, ht, put(hn, hw))
+hp = np.unique(F[hair]); W[hp] = 0; W[hp, joints.index('head')] = 1
+band = ramp(1.60, 1.57, P[:, 2])[:, None]
+for _ in range(40): W = W + .5 * band * (AVG @ W - W)
+order = np.argsort(-W, 1)[:, :4]; Wn = np.take_along_axis(W, order, 1); Wn /= Wn.sum(1, keepdims=True)
+
+# ---- write it for transplant.mjs
+def image(name, a, space):
+    im = bpy.data.images.new(name, S, S, alpha=False); im.colorspace_settings.name = space
+    im.pixels.foreach_set(np.concatenate([a[::-1], np.ones((S, S, 1), np.float32)], 2).astype(np.float32).ravel()); im.update(); im.pack(); return im
+ib, inn = image('Head_BaseColor', COL, 'sRGB'), image('Head_Normal', NRM, 'Non-Color')
+def material(name, rough):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value = rough
+    a = nt.nodes.new('ShaderNodeTexImage'); a.image = ib; nt.links.new(a.outputs[0], bs.inputs['Base Color'])
+    b = nt.nodes.new('ShaderNodeTexImage'); b.image = inn; nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = E('NORMAL', 1)
+    nt.links.new(b.outputs[0], nm.inputs['Color']); nt.links.new(nm.outputs[0], bs.inputs['Normal']); return m
+me = bpy.data.meshes.new('Bust_Head'); me.from_pydata(P.tolist(), [], F.tolist())
+me.materials.append(material('Likeness_Skin', E('ROUGH', .74))); me.materials.append(material('Likeness_Hair', .9))
+me.uv_layers.new(name='UVMap').data.foreach_set('uv', UV.astype(np.float32).ravel())
+me.polygons.foreach_set('material_index', hair.astype(np.int32)); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.update()
+nh = bpy.data.objects.new('NewHead', me); bpy.context.scene.collection.objects.link(nh)
+gs = [nh.vertex_groups.new(name=n) for n in joints]
+for i in range(len(P)):
+    for j, x in zip(order[i], Wn[i]):
+        if x > 1e-4: gs[j].add([i], float(x), 'REPLACE')
+nh.parent = arm; nh.modifiers.new('Armature', 'ARMATURE').object = arm
+for x in bpy.data.objects: x.select_set(x in (nh, arm))
+bpy.ops.export_scene.gltf(filepath=WORK + '/newhead.glb', export_format='GLB', use_selection=True, export_morph=False, export_animations=False, export_image_format='JPEG', export_jpeg_quality=88)
+print('saved', len(P), 'points')
