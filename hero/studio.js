@@ -27,7 +27,6 @@ const size=+(document.querySelector('meta[name=scale]')?.content||1)
 const $=s=>document.querySelector(s),url=(files[look]||files.cards).href
 $('a').href=url
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=new T.WebGLRenderer({alpha:true,antialias:true})
-document.body.append(renderer.domElement)
 renderer.setPixelRatio(Math.min(2,devicePixelRatio))
 const orbit=new OrbitControls(camera,renderer.domElement)
 orbit.minDistance=.4;orbit.maxDistance=10;orbit.maxPolarAngle=2.1
@@ -42,6 +41,7 @@ function frame(){
  camera.updateProjectionMatrix();orbit.update()
 }
 window.onresize=frame;frame()
+document.body.append(renderer.domElement) // only once sized: its default 600 px would widen a phone's page, and innerWidth with it
 const key=new T.DirectionalLight(0xfff4e9,1.6);key.position.set(-3,5,4)
 const rim=new T.DirectionalLight(0xddeaff,2);rim.position.set(2,3,-4)
 scene.add(key,rim,new T.HemisphereLight(0xffffff,0xe7dbd5,2.1))
