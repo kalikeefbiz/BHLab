@@ -59,6 +59,9 @@ Meshy-style scans come as one mesh: skin, hair and clothes fused, one texture. T
 3. `node wardrobe.mjs characters/<name>.json /tmp/work/<name>_head.glb <page>/<Name>.glb` recolours
    MC 03's garment images (`wardrobe.py`): skin on arms and hands, hoodie, an optional quilted vest,
    jeans, and a metal colour for the chain. Settings are the `WARDROBE` key.
+4. Heavy body (H01) only: `node fit-tee.mjs <page>/<Name>.glb`. It fills the photo's grey backdrop, which the
+   wider body reaches at the sides of the tee, and removes the arm skin hidden in the sleeves, which would
+   push through the cloth when the arm is raised.
 
 Paths in settings files may use `$HOOD_HERO_LAB` and be relative to the BHLab root (`settings.py`).
 The dressed body is `base/MC03-dressed.glb`. `PREP_HAIR_TRIM -1` keeps long hair below the jaw.
@@ -68,6 +71,8 @@ Then copy the page folder (see `flacco/index.html`: one `<meta name="model">` li
 `vite.config.ts` and to the `files` list in `hero/studio.js`, and run `qa.cjs` with `LOOKS=<name>`.
 
 ## Meshy heads: settings that keep them clean (2026-12-19)
+- `PREP_NECK_BLEND 0.05` (metres): the grown neck starts from the scan's own colour just above the join, at every
+  angle, and eases into the neck tone over this height. Use it when a line shows where the scan ends (Dizzy).
 - `PREP_DECIMATE 0` and `PREP_SUBDIV 0`: keep the Meshy head at its own density. Welding and then decimating
   mixes texture islands on faces that span a seam (patchy cheeks, a lost goatee). A low-poly source can keep `SUBDIV 1`.
 - `PREP_NECK_SMOOTH 0.2` (radians): the nape columns hung from the hair's ragged edge are put on one smooth
