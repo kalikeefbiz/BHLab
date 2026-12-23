@@ -76,7 +76,7 @@ export const FIGURES = {
   // The Blocc Boys (gang/). Scanned necks and heads are their own size already, so the types' changes to them are undone
   'big-riq': { type: 'male-heavy', height: 1.85 },
   dooda: { type: 'male-lean', height: 1.75, neck: 0.95 },
-  'j-money': { type: 'male-average', height: 1.78, neck: 1 },
+  'j-money': { type: 'male-athletic', height: 1.78, neck: 1 },
   bam: { type: 'male-athletic', height: 1.8, neck: 1.05 },
   trell: { type: 'male-average', height: 1.82, neck: 1 },
   boogie: { type: 'male-lean', height: 1.8, neck: 0.95 },
