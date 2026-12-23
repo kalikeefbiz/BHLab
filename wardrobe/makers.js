@@ -59,6 +59,31 @@ export function chain(spec, meshes) {
   return parts
 }
 
+/** Lets a hanging cloth piece (item.swing) lag behind the leg and fall back on it. Heights and lengths in metres:
+ *  spec: { top: where it is held, length, out: [x, z] away from the body, side: the leg it hangs on } */
+export function sway(parts, { top, length, out, side }) {
+  const swing = new T.Vector2(), v = new T.Vector2(), face = new T.Vector2(...out).normalize(), at = new T.Vector3(), last = new T.Vector3(), speed = new T.Vector3(), q = new T.Quaternion(); let ready = 0
+  const made = parts.map(({ name, geometry, material }) => ({ name, geometry, material, finish: mesh => wrap(mesh, 'sway', shader => {
+    shader.uniforms.swing = { value: swing }
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform vec2 swing;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nfloat hang = clamp((${top.toFixed(4)} - position.y) / ${length.toFixed(4)}, 0., 1.2); hang *= hang;\ntransformed += vec3(swing.x, 0., swing.y) * hang; transformed.y += dot(swing, swing) * hang * 1.5;`)
+  }) }))
+  made.tick = (dt, rig) => {
+    if (!dt) return
+    const hip = rig.b.pelvis, knee = rig.b['shin' + side]; at.copy(hip.p).lerp(knee.p, 0.5); q.copy(hip.q).invert()
+    const now = at.clone().sub(last).divideScalar(dt), push = now.clone().sub(speed).divideScalar(dt).applyQuaternion(q).clampLength(0, 40); last.copy(at); speed.copy(now)
+    if (ready++ < 3 || now.length() > 12) { swing.set(0, 0); v.set(0, 0); return }
+    const steps = Math.max(1, Math.ceil(dt / 0.008)), h = dt / steps
+    for (let i = 0; i < steps; i++) {
+      v.x += (-push.x * 0.3 - 70 * swing.x - 7 * v.x) * h; v.y += (-push.z * 0.3 - 70 * swing.y - 7 * v.y) * h
+      swing.addScaledVector(v, h)
+      const inward = swing.dot(face); if (inward < 0) { swing.addScaledVector(face, -inward); const w = v.dot(face); if (w < 0) v.addScaledVector(face, -1.2 * w) }
+    }
+    swing.clampLength(0, 0.07)
+  }
+  return made
+}
+
 /** Several made pieces worn as one: layered chains, or something on each wrist. spec: [[maker, spec], ...] */
 export function set(spec, meshes, closet) {
   const made = spec.map(([maker, s]) => ({ chain, watch })[maker](s, meshes, closet)), parts = made.flat()

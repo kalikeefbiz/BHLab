@@ -1,7 +1,7 @@
-"""The cut of Joker's cargos as a woven grid: where each point starts, how long the cloth between points really is, and
+"""The cut of a pair of trousers as a woven grid: where each point starts, how long the cloth between points really is, and
 where each point lies on the flat pattern (which is also its place in the texture).
 
-cargos() is 12 mm cloth, for finding the folds. cargos(fine=2) is 6 mm cloth, laid on the first one's result by refine().
+trousers() is 12 mm cloth, for finding the folds. trousers(fine=2) is 6 mm cloth, laid on the first one's result by refine().
 """
 import numpy as np
 from scipy.interpolate import RectBivariateSpline
@@ -10,7 +10,7 @@ from cloth import ramp
 TAU = 2 * np.pi
 STEP = .012
 NA, NB = 46, 14              # columns round the outside of a leg (front middle to back middle), and across its inner side
-ROWS, CROTCH = 85, 14        # rows waist to hem, and the row where the legs part
+ROWS, CROTCH = 85, 14        # rows waist to hem (more rows: longer trousers, more folds), and the row where the legs part
 KNEE = CROTCH + 26           # the spare length starts below this row
 WAIST, FORK, HEM = .962, .785, .098
 CUFF = 3                     # rows of elastic at the ankle
@@ -32,27 +32,32 @@ def leg_loop(y, girth, na, nb):
     return _even(pt(np.linspace((1 - f) * np.pi, -(1 - f) * np.pi, 200)), na), _even(pt(np.linspace(-(1 - f) * np.pi, -(1 + f) * np.pi, 80)), nb)
 
 
-def hip_loop(y, na):
+def hip_loop(y, na, seat=1.):
     a = np.interp(y, [.78, .86, .92, .97], [.212, .206, .192, .178])
     zf = np.interp(y, [.785, .82, .87, .92, .97], [.070, .108, .124, .124, .121])
     zb = np.interp(y, [.785, .82, .87, .92, .97], [-.092, -.140, -.156, -.150, -.130])
     t = np.linspace(0, np.pi, 300)
     s, c = np.sin(t), np.cos(t)
-    return _even(np.c_[a * np.sign(s) * np.abs(s) ** .85, np.where(c > 0, zf, zb) * np.abs(c) ** .85], na)
+    q = np.c_[a * np.sign(s) * np.abs(s) ** .85, np.where(c > 0, zf, zb) * np.abs(c) ** .85]
+    return _even((q - [0, -.012]) * seat + [0, -.012], na)
 
 
-def cargos(fine=1, girths=GIRTHS, slack=.1, seed=3):
-    """dict: P start, F quads, pin, K part (0 leg, 1 pocket), S (side, row, column) in 12 mm steps, lines and diag for
+def trousers(fine=1, girths=GIRTHS, slack=.1, seed=3, rows=ROWS, cuff=CUFF, bag=BAG, hem=HEM, seat=1.):
+    """girths: round a leg from the fork to the hem, metres. cuff: rows of elastic, 0 for an open hem. bag: the cargo
+    pocket, or None. hem: height of the hem before it falls. seat: room round the hips.
+
+    Returns a dict: P start, F quads, pin, K part (0 leg, 1 pocket), S (side, row, column) in 12 mm steps, lines and diag for
     drape.Cloth, grids {side: (outer, inner), (side, 1): pocket} of point numbers."""
+    ROWS, CUFF = rows, cuff
     rows, crotch, na, nb, cuff, step = ROWS * fine, CROTCH * fine, NA * fine, NB * fine, CUFF * fine, STEP / fine
     I = np.arange(rows + 1) / fine                       # in 12 mm rows
-    yc = np.interp(I, [0, CROTCH, KNEE, ROWS], [WAIST, FORK, FORK - (KNEE - CROTCH) * STEP * .93, HEM])
-    girth = np.interp(I / ROWS, [0, .2, .45, .7, .9, 1 - (CUFF + 1) / ROWS, 1 - CUFF / ROWS, 1], [*girths, .35, .33])
+    yc = np.interp(I, [0, CROTCH, KNEE, ROWS], [WAIST, FORK, FORK - (KNEE - CROTCH) * STEP * .93, hem])
+    girth = np.interp(I / ROWS, [0, .2, .45, .7, .9, 1 - (CUFF + 1) / ROWS, 1 - CUFF / ROWS, 1], [*girths, *((.35, .33) if CUFF else (girths[-1],) * 2)])
     A, B = np.zeros((rows + 1, na + 1, 3)), np.zeros((rows + 1, nb + 1, 3))
     A[:, :, 1] = B[:, :, 1] = yc[:, None]
     u = np.linspace(0, 1, nb + 1)
     for i in range(rows + 1):
-        q = hip_loop(max(yc[i], FORK), na)
+        q = hip_loop(max(yc[i], FORK), na, seat)
         if i <= crotch:
             A[i, :, 0], A[i, :, 2] = q.T
             B[i, :, 2] = q[-1, 1] + (q[0, 1] - q[-1, 1]) * u
@@ -101,7 +106,7 @@ def cargos(fine=1, girths=GIRTHS, slack=.1, seed=3):
             if i <= crotch:
                 lines.append((ia[i], span(A, i), False))
             else:
-                w = np.interp(I[i], [CROTCH, CROTCH + 11, ROWS - CUFF - 1, ROWS - CUFF], [1, 1, 1, .6]) * girth[min(i, rows - cuff - fine)] / ((NA + NB) * STEP)
+                w = np.interp(I[i], [CROTCH, CROTCH + 11, ROWS - CUFF - 1, ROWS - CUFF], [1, 1, 1, .6 if CUFF else 1]) * girth[min(i, rows - cuff - fine)] / ((NA + NB) * STEP)
                 lines.append((np.r_[ia[i], ib[i, 1:-1]], w * step * (1 + slack * wear(i, np.arange(na + nb), side)), True))
         for j in range(na + 1):
             down[:crotch] = np.linalg.norm(np.diff(A[:crotch + 1, j], axis=0), axis=1)
@@ -113,7 +118,10 @@ def cargos(fine=1, girths=GIRTHS, slack=.1, seed=3):
         across = lambda g: [(p, q, l if s_ > crotch else np.linalg.norm(np.subtract(P[p], P[q]))) for (p, q, l), s_ in zip(cross(g, step * 1.42), np.tile(np.repeat(np.arange(rows), na), 2))]
         diag += across(ia) + cross(ib[crotch:], step * 1.42)
         # the cargo pocket, sewn to the leg on all sides and cut a little bigger, so it stands off and sags
-        r0, r1, c0, c1 = (k * fine for k in BAG)
+        grids[side] = (ia, ib)
+        if not bag:
+            continue
+        r0, r1, c0, c1 = (k * fine for k in bag)
         g = ia[r0:r1 + 1, c0:c1 + 1].copy()
         for i in range(1, r1 - r0):
             for j in range(1, c1 - c0):
@@ -123,9 +131,10 @@ def cargos(fine=1, girths=GIRTHS, slack=.1, seed=3):
         F += quad(g)
         lines += [(g[i], step * 1.06, False) for i in range(1, r1 - r0)] + [(g[:, j], step * 1.05, False) for j in range(1, c1 - c0)]
         diag += cross(g, step * 1.5)
-        grids[side], grids[side, 1] = (ia, ib), g
+        grids[side, 1] = g
     P = np.array(P)
-    return dict(P=P, S=np.array(S, float), K=np.array(K), F=np.array(F), pin=np.array(pin), lines=lines, diag=np.array(diag), grids=grids, fine=fine)
+    return dict(P=P, S=np.array(S, float), K=np.array(K), F=np.array(F), pin=np.array(pin), lines=lines, diag=np.array(diag), grids=grids,
+                fine=fine, rows=ROWS, cuff=CUFF, bag=bag)
 
 
 def refine(rough, X, fine):
@@ -139,7 +148,8 @@ def refine(rough, X, fine):
     for side in (-1, 1):
         # round the whole leg at once, so no seam shows where outer and inner cloth meet
         c0, c1 = CROTCH * rough['fine'], CROTCH * fine['fine']
-        lay(rough['grids'][side, 1], fine['grids'][side, 1])
+        if rough['bag']:
+            lay(rough['grids'][side, 1], fine['grids'][side, 1])
         (a, b), (p, q) = rough['grids'][side], fine['grids'][side]
         wrap = lambda a, b: np.c_[b[:, -5 - 1:-1], a, b[:, 1:], a[:, 1:6]]
         r = wrap(a[c0:], b[c0:])

@@ -7,12 +7,14 @@
 //   closed an outer piece worn shut: chains lie over it instead of inside it
 //   skin   true: bare skin in neutral grey, tinted to the wearer's own hands and neck when it goes on
 //   toggle labels for the page's layer button, [on, off]
+//   swing  cloth that hangs free and lags behind the leg (sway in makers.js)
 //   hides  base meshes this piece replaces: 'Hoodie', or one part of a mesh as 'Base/thread' (mesh/material)
 export const SLOTS = ['ink', 'legs', 'feet', 'top', 'waist', 'outer', 'face', 'head', 'wrist', 'neck']
 
 export const ITEMS = {
   // Mega (Hood-Hero-Lab art/source/hood-hero/mega-*.jpeg)
   'mega-cargos': { slot: 'legs', file: 'mega-cargos.glb', hides: ['Denim'] },
+  'mega-shoes': { slot: 'feet', file: 'mega-shoes.glb', body: 'A01', hides: ['LowTops'] },
   'mega-jacket': { slot: 'outer', file: 'mega-jacket.glb', hides: ['Hoodie', 'Chain'], toggle: ['Jacket', 'Tee'] },
   'mega-cap': { slot: 'head', make: 'cap', spec: { print: 'mega-cap' } },
   'iced-watch': { slot: 'wrist', make: 'watch', spec: { side: 'left', width: 0.017, face: 0.021 } },
@@ -29,17 +31,12 @@ export const ITEMS = {
     ['chain', { link: 'cuban', width: 0.0068, drop: 0.085, lift: 0.006 }],
     ['chain', { link: 'cuban', width: 0.0085, drop: 0.125, lift: 0.0065, pendant: { shape: 'medal', width: 0.030, depth: 0.005 } }]] },
   'iced-wrists': { slot: 'wrist', make: 'set', spec: [['watch', { side: 'left', width: 0.015, face: 0.018 }], ['watch', { side: 'right', width: 0.013 }]] },
-  // Joker (built by tools/wardrobe/pieces.py, as are the next two)
+  // Joker. Trousers, sneakers, tank and bandana are draped cloth (tools/wardrobe/outfits.py); the rest is pieces.py
   'joker-skin': { slot: 'ink', file: 'joker-skin.glb', body: 'A01', skin: true, hides: ['Base'] },
   'joker-cargos': { slot: 'legs', file: 'joker-cargos.glb', body: 'A01', hides: ['Denim'] },
   'joker-shoes': { slot: 'feet', file: 'joker-shoes.glb', body: 'A01', hides: ['LowTops'] },
   'joker-tank': { slot: 'top', file: 'joker-tank.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain'] },
-  'joker-bandana': { slot: 'waist', file: 'joker-bandana.glb', body: 'A01' },
-  // Joker's second outfit, cut and draped as cloth (tools/wardrobe/joker_fresh.py). On trial beside the first
-  'joker2-cargos': { slot: 'legs', file: 'joker2-cargos.glb', body: 'A01', hides: ['Denim'] },
-  'joker2-shoes': { slot: 'feet', file: 'joker2-shoes.glb', body: 'A01', hides: ['LowTops'] },
-  'joker2-tank': { slot: 'top', file: 'joker2-tank.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain'] },
-  'joker2-bandana': { slot: 'waist', file: 'joker2-bandana.glb', body: 'A01' },
+  'joker-bandana': { slot: 'waist', file: 'joker-bandana.glb', body: 'A01', swing: { top: 0.93, length: 0.33, out: [-0.45, 0.9], side: '.R' } },
   // Dizzy
   'dizzy-jeans': { slot: 'legs', file: 'dizzy-jeans.glb', body: 'A01', hides: ['Denim'] },
   'dizzy-shoes': { slot: 'feet', file: 'dizzy-shoes.glb', body: 'A01', hides: ['LowTops'] },
@@ -54,9 +51,8 @@ export const ITEMS = {
 
 // page model name (<meta name="model">) -> pieces. A character who is not listed keeps the base clothes.
 export const OUTFITS = {
-  mega: ['mega-cargos', 'mega-jacket', 'mega-cap', 'iced-watch', 'mega-chain'],
+  mega: ['mega-cargos', 'mega-shoes', 'mega-jacket', 'mega-cap', 'iced-watch', 'mega-chain'],
   joker: ['joker-skin', 'joker-cargos', 'joker-shoes', 'joker-tank', 'joker-bandana', 'iced-wrists', 'joker-chain'],
-  joker2: ['joker-skin', 'joker2-cargos', 'joker2-shoes', 'joker2-tank', 'joker2-bandana', 'iced-wrists', 'joker-chain'],
   dizzy: ['dizzy-jeans', 'dizzy-shoes', 'dizzy-tee', 'dizzy-jacket', 'dizzy-chains'],
   babycanon: ['canon-arms', 'canon-cargos', 'canon-shoes', 'canon-hoodie', 'iced-wrists'],
 }

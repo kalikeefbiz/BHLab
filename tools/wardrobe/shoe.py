@@ -130,7 +130,7 @@ def build(nf=88):
     return m
 
 
-def overlay(f, t, P):
+def overlay(f, t, P, which=False):
     """(coverage, seam distance in metres-ish) of the raised yellow panels: toe guard, eyestay, heel."""
     a = np.abs(f - .5)                                       # 0 at the toe, .5 at the heel
     toe = (.46 - 1.9 * np.clip(a - .06, 0, 1) ** 1.25 * 1.6 + .02) - t     # low guard round the toe, running back along the sole
@@ -138,11 +138,14 @@ def overlay(f, t, P):
     eye = np.minimum(t - (.66 + .10 * ramp(.10, .02, a)), .262 - a)          # round the eyelets
     leg = np.minimum(.030 - np.abs(a - .235 - .05 * (t - .7)), .72 - t)      # strap from the eyelets down to the sole
     heel = np.where(a > .33, np.minimum(a - .385 - .055 * np.sin(t * 2.6), .90 - t), -1)
-    d = np.maximum(np.maximum(toe, eye), np.maximum(leg * 3.2, heel * 3))
-    return ramp(-.004, .012, d), d
+    parts = np.stack([toe, eye, leg * 3.2, heel * 3])
+    d = parts.max(0)
+    return (ramp(-.004, .012, d), d, parts.argmax(0)) if which else (ramp(-.004, .012, d), d)
 
 
-def paint(tones):
+def paint(tones, blocks=None, warm=(.58, .40, .24)):
+    """tones: overlays, panels, sole, lace, lining. blocks: a colour each for toe guard, eyestay, strap, heel and the toe
+    box between them, where the overlays are not all one colour. warm: what the overlays turn to in shadow."""
     body, panel, sole, lace, lining = tones
 
     def f_(P, N, a):
@@ -152,17 +155,21 @@ def paint(tones):
         x, y, z = P.T
         one = np.ones(len(P))
         lift = a['A']
-        cov, d = overlay(f, t, P)
+        cov, d, which = overlay(f, t, P, True)
         ab = np.abs(f - .5)
         grain = noise(P, (.0016, .0016, .0016), 2)
         crease = np.clip(1 - 4 * np.abs(noise(P, (.030, .02, .006), 2)), 0, 1) * line(ab - .10, .05) * line(t - .62, .2)
-        c = mix(tint(panel, 1 + .03 * grain), tint(body, 1 + .04 * grain), cov)
+        over, under = tint(body, 1 + .04 * grain), tint(panel, 1 + .03 * grain)
+        if blocks is not None:
+            over = np.asarray(blocks)[which] * (1 + .04 * grain)[:, None]
+            under = mix(under, tint(blocks[4], 1 + .03 * grain), ramp(.215, .205, ab))
+        c = mix(under, over, cov)
         gap = line(d + .004, .010)                            # the shadow a panel's cut edge throws
         st = line(d - .034, .0065) + line(d - .062, .0065)
         dash = ramp(-.3, .1, np.sin((x * .6 + z + y * .6) * TAU / .0036))
         stitch = np.clip(st, 0, 1) * dash * cov
         c = c * (1 - .42 * gap[:, None])
-        c = mix(c, tint(np.clip(body * 1.35 + .08, 0, 1), one), stitch * .8)
+        c = mix(c, np.clip(over * 1.35 + .08, 0, 1), stitch * .8)
         # breathing holes on the toe panel
         gx, gz = (x - CX) % .0085 - .00425, z % .0085 - .00425
         hole = ramp(.0019, .0013, np.hypot(gx, gz)) * (cov < .1) * (ab < .075) * (t > .50) * (t < .70)
@@ -188,6 +195,6 @@ def paint(tones):
         col = np.select([up[:, None], wall[:, None], (K == 2)[:, None], (K == 3)[:, None], (K == 4)[:, None]], [c, cs, ton, lc, so], tint(lining, .85 * one))
         hh = np.select([up, wall, K == 2, K == 4], [h, hs, .0008 * label, .0005 * np.sin(f * TAU * 48)], 0)
         s = (ramp(1.0, .15, lift) ** .8)[:, None]
-        warm = np.where((up & (cov > .5))[:, None], [.58, .40, .24], [.48, .43, .42])
-        return dict(color=col * (1 - s + s * warm), height=hh)
+        deep = np.where((up & (cov > .5))[:, None], warm, [.48, .43, .42])
+        return dict(color=col * (1 - s + s * deep), height=hh)
     return f_

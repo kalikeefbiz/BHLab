@@ -8,7 +8,8 @@ piece can come off, and a new head never touches an outfit.
 | `wardrobe/items.js` | Every piece (slot, file, what it hides) and who wears what |
 | `wardrobe/wear.js` | `Closet`: puts pieces on and takes them off, also while the character is moving |
 | `wardrobe/<piece>.glb` | The pieces |
-| `tools/wardrobe/pieces.py` | Builds Joker's, Dizzy's and Baby Canon's pieces |
+| `tools/wardrobe/outfits.py` | Builds everyone's trousers and sneakers, and Joker's tank and bandana, as draped cloth |
+| `tools/wardrobe/pieces.py` | The older tops (Dizzy's jacket and tee, Baby Canon's hoodie) and tattooed skin |
 | `tools/wardrobe/cloth.py` | Mesh tools: cut, weld, skinning transfer, unwrap, bake, write |
 | `tools/wardrobe/art.py` | Original artwork: paisley, tattoo sleeves, skyline print |
 
@@ -17,21 +18,38 @@ piece can come off, and a new head never touches an outfit.
 ## Build
 
     pip install numpy scipy pillow xatlas
-    cd tools/wardrobe && python3 pieces.py joker-tank     # one piece; no name builds all
-    DRAFT=1 python3 pieces.py joker-tank                  # half-size images, for trying things
+    cd tools/wardrobe && python3 pieces.py dizzy-tee      # one piece; no name builds all
+    DRAFT=1 python3 pieces.py dizzy-tee                   # half-size images, for trying things
 
-Build `joker-cargos` before `joker-bandana`, which hangs on them. Never commit a `DRAFT` build.
+Build `joker-cargos` before `joker-tank` and `joker-bandana`, which lie on them. Never commit a `DRAFT` build.
 
-## Draped clothes (Joker's second outfit)
+## Draped clothes: the way we make clothing now
 
-`joker_fresh.py` builds `joker2-*`: clothes that are cut bigger than the body and hung on it by a cloth solver, so the folds
-are real. On trial beside the first outfit until Keith picks one.
+Keith picked this over the first outfits on 2026-12-23. Clothes are cut bigger than the body and hung on it by a cloth
+solver, so the folds are real. Make new pieces this way. The older tops wait for the new male body, then follow.
 
     pip install numpy scipy pillow xatlas numba embreex
-    cd tools/wardrobe && python3 joker_fresh.py cargos tank bandana shoes      # in this order; about two minutes
+    cd tools/wardrobe && python3 outfits.py dizzy-jeans        # one piece; no name builds all
+
+**A new pair of trousers** is one `dict` in `outfits.py`; nothing else changes. Copy the nearest one:
+
+```python
+DIZZY_JEANS = dict(
+    name='dizzy-jeans', kind='jeans',                      # scooped and patch pockets; leave out for slash and welt
+    cut=dict(girths=(.62, .56, .475, .44, .43, .43),       # round the leg from the fork to the hem, metres
+             rows=75, hem=.100, cuff=0, bag=None, slack=.055, seat=.97),
+    cloth=..., worn=..., thread=..., shade=..., soft=2., art=washed)
+```
+
+- `rows`: length in 12 mm steps. An open hem reaches the shoe at 71; 74 to 79 gives a stack. With `cuff=3`, 85 is baggy.
+- `bag`: the cargo pocket, as rows and columns. `waist='elastic'`, or `belt='leather'` or `'plate'`.
+- `art`: a function that paints this pair's own wash, tears or piping by row and column. `washed` and `piped` are examples.
+
+**New sneakers** are one line in `SHOES`: five colours, and `blocks` when the overlays differ. The shape is our own.
 
 | File | What |
 | --- | --- |
+| `trousers.py` | Builds a pair of trousers from its `dict` |
 | `cut.py` | The trousers' cut: a woven grid, its real lengths, and its place on the flat pattern |
 | `drape.py` | The cloth solver and the body it falls on |
 | `shade.py` | Soft shadow in the folds, painted into the colour |
@@ -40,6 +58,11 @@ are real. On trial beside the first outfit until Keith picks one.
 - Fold size comes from `fold` (bigger number, softer cloth), the spare length, `slack` (uneven wear) and `grav`. Low gravity
   and high friction keep folds spread out; high gravity drops them all to the hem.
 - The solver runs on 12 mm cloth, then 6 mm. The game gets the 12 mm mesh with the fine one's normals and shadow.
+- An open hem is held while the leg folds, then let go onto the shoe. It takes part of the shoe's weights, and the top of
+  the sock takes the shin's, or a lifted heel comes through the cloth.
+- Loose cloth spreads the knee's bend over a wider stretch (`knee_slack`), or it creases into itself behind the knee.
+- The base suit's legs are left out under file trousers (`wear.js`), so nothing shows through them.
+- `swing` on an item lets hanging cloth lag behind the leg (`sway` in `wardrobe/makers.js`).
 - The slow steps are kept in `/tmp/joker-fresh`. Delete a `.pkl` there after changing what makes it.
 - Below the fork, a trouser leg takes weights from its own thigh only, or the inside tears when the legs part. The
   waistband takes the body's own weights, like the tank tucked into it.
