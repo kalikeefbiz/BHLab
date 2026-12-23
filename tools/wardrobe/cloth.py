@@ -9,8 +9,7 @@ write  one GLB that wardrobe/wear.js can load
 import io, json, struct
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter, distance_transform_edt, map_coordinates
-from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+from scipy.ndimage import distance_transform_edt, map_coordinates
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
@@ -363,27 +362,6 @@ def bake(m, paint, size=1024, bump=1.0):
         A[fill] = A[iy[fill], ix[fill]]
         res['color'] = img(np.dstack([color, A]))
     return res
-
-
-class Photo:
-    """One of MC 03's planar garment photos, read by body position. `m` is a mesh drawn with it."""
-
-    def __init__(self, image, m):
-        self.lum = np.asarray(image.convert('L')).astype(np.float32) / 255
-        q, first = np.unique(np.round(m.P[:, :2], 4), axis=0, return_index=True)
-        self.line = LinearNDInterpolator(q, m.U[first])
-        self.near = NearestNDInterpolator(q, m.U[first])
-
-    def at(self, field, P):
-        h, w = self.lum.shape
-        u = self.line(P[:, :2])
-        gap = np.isnan(u[:, 0])
-        u[gap] = self.near(P[gap, :2])
-        return map_coordinates(field, [u[:, 1] * h - 0.5, u[:, 0] * w - 0.5], order=1, mode='nearest')
-
-    def folds(self, fine=1.2, wide=26):
-        """The photo's folds alone: brightness without the large-scale light and the pixel noise."""
-        return gaussian_filter(self.lum, fine) / np.maximum(gaussian_filter(self.lum, wide), 0.02) - 1
 
 
 _lattice = np.random.default_rng(7).random((64, 64, 64)).astype(np.float32)

@@ -36,7 +36,7 @@ export const RACK = {
   'dizzy-tee': { name: 'Skyline tee', bare: 'bare-forearms', colour: ['White', '#e2dedc'] },
   'canon-hoodie': { name: 'Heavy pullover', bare: 'bare-forearms', thick: true, colour: ['Black', '#1e1d1e'], dye: { on: ['Pullover', 'Cords'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, sand: ['Sand', '#b39b7c'] } },
   'mc-hoodie': { name: 'Zip hoodie', colour: ['Black', '#1c1c1f'], dye: { on: ['front', 'back'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, forest: ['Forest', '#24402f'] } },
-  'dizzy-jacket': { name: 'Track jacket', colour: ['Mustard', '#c67e14'], dye: { on: ['Jacket'], key: '#c67e14' }, colours: { red: ['Red', '#9c2327'], royal: ['Royal', '#27479b'], forest: ['Forest', '#24563b'] } },
+  'dizzy-jacket': { name: 'Track jacket', colour: ['Mustard', '#d28a14'], dye: { on: ['Jacket'], key: '#d28a14' }, colours: { red: ['Red', '#9c2327'], royal: ['Royal', '#27479b'], forest: ['Forest', '#24563b'] } },
   'mega-jacket': { name: 'Lattice jacket', colour: ['Black and gold', '#241f1d'] },
   'mc-jeans': { name: 'Straight jeans', colour: ['Washed black', '#3a3a3d'], dye: {}, colours: { blue: ['Blue', '#3f5877'], light: ['Light wash', '#8299b3'] } },
   'dizzy-jeans': { name: 'Ripped jeans', colour: ['Black', '#2a2a2d'], dye: {}, colours: { blue: ['Blue', '#3a4d66'] } },

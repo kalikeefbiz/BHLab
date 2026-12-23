@@ -9,7 +9,8 @@ piece can come off, and a new head never touches an outfit.
 | `wardrobe/wear.js` | `Closet`: puts pieces on and takes them off, also while the character is moving |
 | `wardrobe/<piece>.glb` | The pieces |
 | `tools/wardrobe/outfits.py` | Builds everyone's trousers and sneakers, and Joker's tank and bandana, as draped cloth |
-| `tools/wardrobe/pieces.py` | The older tops (Dizzy's jacket and tee, Baby Canon's hoodie) and tattooed skin |
+| `tools/wardrobe/jackets.py` | Builds Dizzy's tee and jacket, Baby Canon's hoodie and Mega's track jacket, draped the same way |
+| `tools/wardrobe/pieces.py` | Tattooed skin, and what the builders share |
 | `tools/wardrobe/cloth.py` | Mesh tools: cut, weld, skinning transfer, unwrap, bake, write |
 | `tools/wardrobe/art.py` | Original artwork: paisley, tattoo sleeves, skyline print |
 
@@ -18,15 +19,15 @@ piece can come off, and a new head never touches an outfit.
 ## Build
 
     pip install numpy scipy pillow xatlas
-    cd tools/wardrobe && python3 pieces.py dizzy-tee      # one piece; no name builds all
-    DRAFT=1 python3 pieces.py dizzy-tee                   # half-size images, for trying things
+    cd tools/wardrobe && python3 jackets.py dizzy-tee     # one piece; no name builds all
+    DRAFT=1 python3 jackets.py dizzy-tee                  # half-size images, for trying things
 
 Build `joker-cargos` before `joker-tank` and `joker-bandana`, which lie on them. Never commit a `DRAFT` build.
 
 ## Draped clothes: the way we make clothing now
 
 Keith picked this over the first outfits on 2026-12-23. Clothes are cut bigger than the body and hung on it by a cloth
-solver, so the folds are real. Make new pieces this way. The older tops wait for the new male body, then follow.
+solver, so the folds are real. Make new pieces this way. 
 
     pip install numpy scipy pillow xatlas numba embreex
     cd tools/wardrobe && python3 outfits.py dizzy-jeans        # one piece; no name builds all
@@ -47,8 +48,26 @@ DIZZY_JEANS = dict(
 
 **New sneakers** are one line in `SHOES`: five colours, and `blocks` when the overlays differ. The shape is our own.
 
+**A new jacket or hoodie** is one `Cut` in `jackets.py` and a function that paints it:
+
+```python
+MEGA = Cut('mega-jacket', end=.80, cuff=.085,              # the sleeve stops at 80% of the arm, with that much ribbing
+           hood=False,                                     # a stand collar instead
+           body=.026, arms=.020, blouse=.060, push=.130,   # room off the skin; spare length over the hem and down the sleeve
+           front=(heights, half_widths),                   # an open zip; leave out for a pullover
+           under=lambda: standoff(...), clear=.026)        # the layer beneath, and how far to stay off it
+```
+
+- The sheet is one piece round the trunk and arms, in even cells, so it folds the same way everywhere.
+- Neckline, zip edge and ribbing are held; the rest hangs. Keep the room under the arms small, or a web of cloth grows there
+  and turns inside out when the arm comes down.
+- Under a jacket, only the strip of the tee in its opening is drawn (`under` in `wardrobe/cloth.js`).
+- Paint gets places in the cut, not where the cloth ended up, so seams and prints follow the folds.
+- After changing a top, run `node tools/wardrobe/mix.mjs --all`, then `node tools/wardrobe/thumbs.mjs <piece>`.
+
 | File | What |
 | --- | --- |
+| `tops.py` | The sheet for a top, how it hangs, and its folds and shadow |
 | `trousers.py` | Builds a pair of trousers from its `dict` |
 | `cut.py` | The trousers' cut: a woven grid, its real lengths, and its place on the flat pattern |
 | `drape.py` | The cloth solver and the body it falls on |
