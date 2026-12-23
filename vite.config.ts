@@ -37,6 +37,7 @@ export default defineConfig({
         mega: "mega/index.html",
         dizzy: "dizzy/index.html",
         joker: "joker/index.html",
+        mrLewis: "mr-lewis/index.html",
         babycanon: "baby-canon/index.html",
         female: "female/index.html",
         bodies: "bodies/index.html",

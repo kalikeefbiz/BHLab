@@ -64,4 +64,5 @@ export const OUTFITS = {
   joker: ['joker-skin', 'joker-cargos', 'joker-shoes', 'joker-tank', 'joker-bandana', 'iced-wrists', 'joker-chain'],
   dizzy: ['dizzy-jeans', 'dizzy-shoes', 'dizzy-tee', 'dizzy-jacket', 'dizzy-chains'],
   babycanon: ['canon-arms', 'canon-cargos', 'canon-shoes', 'canon-hoodie', 'iced-wrists'],
+  mrlewis: ['mc-jeans', 'mega-shoes', 'mc-tee'], // until his own jacket, shirt and apron are made
 }
