@@ -81,8 +81,11 @@ const surfaces=skins.map(skin=>{
  return mesh
 })
 // The character's own clothes (wardrobe/items.js) go on over the base ones. ?base shows the base clothes.
+// A character with a second outfit on trial opens in it, with a button back to the first. ?outfit=<name> opens in that one.
+const trial={joker:'joker2'}[cast],asked=new URLSearchParams(location.search).get('outfit')
+const fits=trial?(asked===cast?[cast,trial]:[trial,cast]):[asked&&OUTFITS[asked]?asked:cast]
 const closet=new Closet(model,skin=>adapt(skin,m.rig,shared,follow),{fit:fitTo(document.querySelector('meta[name=body]')?.content||'A01')})
-if(!new URLSearchParams(location.search).has('base'))await closet.outfit(OUTFITS[cast]).catch(e=>console.error('outfit',e))
+if(!new URLSearchParams(location.search).has('base'))await closet.outfit(OUTFITS[fits[0]]||OUTFITS[cast]).catch(e=>console.error('outfit',e))
 $('#status').remove()
 $('#focus').onclick=e=>{close=!close;e.target.textContent=close?'Full body':mode===4?'Hand':'Portrait';frame()}
 $('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'}
@@ -142,6 +145,13 @@ if(neck&&ITEMS[neck].make){
  const b=document.createElement('button');b.id='chain';b.textContent='Chain off';$('#layer').after(b)
  $('#tools').style.whiteSpace='nowrap';if(innerWidth<430)for(const e of document.querySelectorAll('#tools button'))e.style.padding='0 9px'
  b.onclick=async()=>{const on=closet.inSlot('neck');b.textContent=on?'Chain on':'Chain off';await(on?closet.remove(neck):closet.wear(neck))}
+}
+
+if(trial&&closet.worn.size){
+ const b=document.createElement('button'),name=f=>f===trial?'New fit':'Old fit';b.id='fit';b.textContent=name(fits[1]);$('#tools').prepend(b)
+ b.onclick=async()=>{b.disabled=true;b.textContent='…'
+  const bare=neck&&!closet.inSlot('neck'),want=OUTFITS[fits[1]].filter(id=>!closet.worn.has(id)&&!(bare&&ITEMS[id].slot==='neck'))
+  await closet.outfit(want).then(()=>fits.reverse(),e=>console.error('outfit',e));b.disabled=false;b.textContent=name(fits[1])}
 }
 
 $('#size').onclick=e=>{

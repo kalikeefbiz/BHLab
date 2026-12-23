@@ -313,7 +313,8 @@ def texels(m, size):
 
 
 def bake(m, paint, size=1024, bump=1.0):
-    """paint(P, N, attr) -> dict(color (n,3) sRGB 0..1, height (n,) metres[, alpha (n,)][, rough (n,)]).
+    """paint(P, N, attr) -> dict(color (n,3) sRGB 0..1, height (n,) metres[, alpha (n,)]
+    [, normal (n,3): the real surface's direction there, when the mesh is a lighter copy of it]).
     Returns the colour, normal and (when alpha is given) RGBA images."""
     mask, tri, bar = texels(m, size)
     # carry the paint a few texels past each island, so mip-mapped edges do not show the gap
@@ -337,6 +338,21 @@ def bake(m, paint, size=1024, bump=1.0):
     gy, gx = np.gradient(H, step)
     # a mirrored island turns its bumps over
     n = np.stack([-gx * bump, gy * bump, np.ones_like(H)], 2)
+    if 'normal' in out:
+        # which way the image's right and up run on the mesh, per triangle
+        d1, d2 = p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]
+        det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
+        det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]
+        t = tri[y, x]
+        right, up = ((d1 * e2[:, 1:] - d2 * e1[:, 1:]) / det)[t], ((d1 * e2[:, :1] - d2 * e1[:, :1]) / det)[t]
+        low, real = unit(attr['N']), unit(out['normal'])
+        right = unit(right - low * (right * low).sum(1, keepdims=True))
+        up = unit(up - low * (up * low).sum(1, keepdims=True))
+        z = np.maximum((real * low).sum(1), .25)
+        s = np.zeros_like(n)
+        s[y, x, 0], s[y, x, 1] = (real * right).sum(1) / z, (real * up).sum(1) / z
+        s[fill] = s[iy[fill], ix[fill]]
+        n[..., :2] += np.clip(s[..., :2], -2.5, 2.5)
     n[~mask & (dist > 6)] = (0, 0, 1)
     img = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
     res = dict(color=img(color), normal=img(unit(n) * 0.5 + 0.5), texel=step)

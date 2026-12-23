@@ -35,6 +35,11 @@ export const ITEMS = {
   'joker-shoes': { slot: 'feet', file: 'joker-shoes.glb', body: 'A01', hides: ['LowTops'] },
   'joker-tank': { slot: 'top', file: 'joker-tank.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain'] },
   'joker-bandana': { slot: 'waist', file: 'joker-bandana.glb', body: 'A01' },
+  // Joker's second outfit, cut and draped as cloth (tools/wardrobe/joker_fresh.py). On trial beside the first
+  'joker2-cargos': { slot: 'legs', file: 'joker2-cargos.glb', body: 'A01', hides: ['Denim'] },
+  'joker2-shoes': { slot: 'feet', file: 'joker2-shoes.glb', body: 'A01', hides: ['LowTops'] },
+  'joker2-tank': { slot: 'top', file: 'joker2-tank.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain'] },
+  'joker2-bandana': { slot: 'waist', file: 'joker2-bandana.glb', body: 'A01' },
   // Dizzy
   'dizzy-jeans': { slot: 'legs', file: 'dizzy-jeans.glb', body: 'A01', hides: ['Denim'] },
   'dizzy-shoes': { slot: 'feet', file: 'dizzy-shoes.glb', body: 'A01', hides: ['LowTops'] },
@@ -51,6 +56,7 @@ export const ITEMS = {
 export const OUTFITS = {
   mega: ['mega-cargos', 'mega-jacket', 'mega-cap', 'iced-watch', 'mega-chain'],
   joker: ['joker-skin', 'joker-cargos', 'joker-shoes', 'joker-tank', 'joker-bandana', 'iced-wrists', 'joker-chain'],
+  joker2: ['joker-skin', 'joker2-cargos', 'joker2-shoes', 'joker2-tank', 'joker2-bandana', 'iced-wrists', 'joker-chain'],
   dizzy: ['dizzy-jeans', 'dizzy-shoes', 'dizzy-tee', 'dizzy-jacket', 'dizzy-chains'],
   babycanon: ['canon-arms', 'canon-cargos', 'canon-shoes', 'canon-hoodie', 'iced-wrists'],
 }
