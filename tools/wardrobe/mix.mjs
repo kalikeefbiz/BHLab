@@ -22,7 +22,7 @@ await page.waitForFunction(() => window.wardrobe, null, { timeout: 60000 })
 const result = await page.evaluate(async ({ all, only, pictures }) => {
   const w = window.wardrobe, { T, ITEMS, RACK, closet, surfaces, renderer, camera, orbit, scene } = w
   const of = slot => Object.keys(RACK).filter(id => ITEMS[id].slot === slot)
-  const plain = { top: 'mc-tee', outer: null, legs: 'mc-jeans', feet: 'mc-lows', head: null, neck: null, wrist: null, waist: null }
+  const plain = { top: 'mc-tee', outer: null, legs: 'mc-jeans', feet: 'mega-shoes', head: null, neck: null, wrist: null, waist: null }
   const mixes = []
   for (const outer of of('outer')) for (const top of of('top')) if (!RACK[top].thick) mixes.push({ look: { ...plain, top, outer }, under: 'top', over: 'outer' })
   for (const top of of('top')) for (const legs of of('legs')) mixes.push({ look: { ...plain, top, legs }, ...(RACK[top].tucks && RACK[legs].loops ? { under: 'top', over: 'legs' } : { under: 'legs', over: 'top' }) })

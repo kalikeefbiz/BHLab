@@ -12,7 +12,7 @@ const made = await page.evaluate(async only => {
   const w = window.wardrobe, { T, ITEMS, RACK, closet, surfaces, renderer, camera, orbit, scene } = w, S = 800, out = {}
   w.hold(true); renderer.setPixelRatio(1); renderer.setSize(S, S, false); camera.aspect = 1; camera.near = 0.01; camera.updateProjectionMatrix(); orbit.minDistance = 0.01
   scene.children.find(o => o.isMesh).visible = false
-  const plain = { top: 'mc-tee', outer: null, legs: 'mc-jeans', feet: 'mc-lows', head: null, neck: null, wrist: null, waist: null }
+  const plain = { top: 'mc-tee', outer: null, legs: 'mc-jeans', feet: 'mega-shoes', head: null, neck: null, wrist: null, waist: null }
   for (const id of Object.keys(RACK)) {
     if (only.length && !only.includes(id)) continue
     const slot = ITEMS[id].slot, legs = slot === 'waist' ? Object.keys(RACK).find(i => RACK[i].loops) : plain.legs

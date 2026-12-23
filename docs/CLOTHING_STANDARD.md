@@ -59,7 +59,7 @@ A phone keeps what he is wearing plus the last three pieces taken off. The rest 
 
 ## What the game uses
 
-`wardrobe/rack.js` holds the rules and has no drawing in it. `put(look, slot, piece)` changes a look, `tidy(saved, owned)` makes a saved one safe and leaves out what the player doesn't own, and `closet.change(pieces(look))` puts it on. A look is plain text, one entry per slot (`"legs": "joker2-cargos:olive"`), so it can sit in a save.
+`wardrobe/rack.js` holds the rules and has no drawing in it. `put(look, slot, piece)` changes a look, `tidy(saved, owned)` makes a saved one safe and leaves out what the player doesn't own, and `closet.change(pieces(look))` puts it on. A look is plain text, one entry per slot (`"legs": "joker-cargos:olive"`), so it can sit in a save.
 
 Not connected yet: Hood-Hero-Lab's player still wears one fixed outfit, and its wardrobe state (`src/systems/Wardrobe.ts`) lists the older Round 5 clothes. Its four slots `top`, `bottom`, `footwear` and `outerwear` are `top`, `legs`, `feet` and `outer` here.
 

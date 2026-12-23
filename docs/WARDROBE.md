@@ -31,7 +31,7 @@ The main character's closet is made with `swap: true`. His own hoodie, tee, jean
 ```js
 const closet = new Closet(model, draw, { fit: fitTo('male-athletic'), swap: true })
 let look = tidy(saved, owned)                                  // rack.js
-const { look: next, notes } = put(look, 'legs', 'joker2-cargos:olive')
+const { look: next, notes } = put(look, 'legs', 'joker-cargos:olive')
 await closet.change(pieces(next))                              // all at once, when everything has loaded
 ```
 
@@ -72,7 +72,7 @@ Use a font whose licence allows it. Mega's is Lobster (SIL Open Font License).
 
 ## Clothes
 
-Cut every piece on the athletic A01 body, on Astra's 68 joints. `fit.js` does the rest. `tools/wardrobe/garment.mjs` reads the base clothes and writes a finished file; `jacket.mjs` and `cargos.mjs` are examples that can be reused with other cloth. Mega's pieces:
+Cut every piece on the athletic A01 body, on Astra's 68 joints. `fit.js` does the rest. Trousers and sneakers are cut and draped as real cloth: a new pair is one entry in `tools/wardrobe/outfits.py`, explained in `tools/wardrobe/README.md`. Mega's jacket and cap come from an older route:
 
 ```sh
 npm install --prefix tools/wardrobe

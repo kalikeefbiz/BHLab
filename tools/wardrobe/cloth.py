@@ -328,7 +328,8 @@ def bake(m, paint, size=1024, bump=1.0):
     color[y, x] = np.clip(out['color'], 0, 1)
     H = np.zeros((size, size), np.float32)
     H[y, x] = out.get('height', 0)
-    color[fill], H[fill] = color[iy[fill], ix[fill]], H[iy[fill], ix[fill]]
+    H[fill] = H[iy[fill], ix[fill]]
+    color = color[iy, ix]             # all the way, so no far mip or thin island picks up black
     # metres per texel, from the unwrapped area
     p, q = m.P[m.T], m.U[m.T] * size
     area = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1).sum()

@@ -2,7 +2,7 @@
 // Plain data and pure functions, no drawing, so a shop, a save file and the page all read the same rules.
 //
 //   let look = START
-//   const next = put(look, 'legs', 'joker2-cargos:olive')     // { look, notes }: notes say what else changed, and why
+//   const next = put(look, 'legs', 'joker-cargos:olive')     // { look, notes }: notes say what else changed, and why
 //   await closet.change(pieces(next.look))                    // wear.js puts it on
 //   localStorage.fit = JSON.stringify(next.look)              // a look is plain text, one entry per slot
 //   look = tidy(JSON.parse(localStorage.fit), owned)          // anything unknown or not owned falls back
@@ -32,20 +32,20 @@ export const PLACES = {
 const DARKS = { black: ['Black', '#1c1a1a'], navy: ['Navy', '#26324d'], olive: ['Olive', '#4c4f33'], burgundy: ['Burgundy', '#5c1f28'] }
 export const RACK = {
   'mc-tee': { name: 'Plain tee', bare: 'bare-forearms', colour: ['White', '#e9e7e6'], dye: {}, colours: { ...DARKS, grey: ['Grey', '#8b8781'], red: ['Red', '#a3262a'] } },
-  'joker2-tank': { name: 'Ribbed tank', bare: 'bare-arms', covered: 'bare-chest', tucks: true, colour: ['White', '#dedad4'], dye: {}, colours: { black: DARKS.black, grey: ['Grey', '#8b8781'], navy: DARKS.navy } },
+  'joker-tank': { name: 'Ribbed tank', bare: 'bare-arms', covered: 'bare-chest', tucks: true, colour: ['White', '#dedad4'], dye: {}, colours: { black: DARKS.black, grey: ['Grey', '#8b8781'], navy: DARKS.navy } },
   'dizzy-tee': { name: 'Skyline tee', bare: 'bare-forearms', colour: ['White', '#e2dedc'] },
   'canon-hoodie': { name: 'Heavy pullover', bare: 'bare-forearms', thick: true, colour: ['Black', '#1e1d1e'], dye: { on: ['Pullover', 'Cords'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, sand: ['Sand', '#b39b7c'] } },
   'mc-hoodie': { name: 'Zip hoodie', colour: ['Black', '#1c1c1f'], dye: { on: ['front', 'back'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, forest: ['Forest', '#24402f'] } },
   'dizzy-jacket': { name: 'Track jacket', colour: ['Mustard', '#c67e14'], dye: { on: ['Jacket'], key: '#c67e14' }, colours: { red: ['Red', '#9c2327'], royal: ['Royal', '#27479b'], forest: ['Forest', '#24563b'] } },
   'mega-jacket': { name: 'Lattice jacket', colour: ['Black and gold', '#241f1d'] },
   'mc-jeans': { name: 'Straight jeans', colour: ['Washed black', '#3a3a3d'], dye: {}, colours: { blue: ['Blue', '#3f5877'], light: ['Light wash', '#8299b3'] } },
-  'dizzy-jeans': { name: 'Ripped jeans', colour: ['Black', '#2a2a2d'], dye: {}, colours: { blue: ['Blue', '#3f5877'] } },
-  'joker2-cargos': { name: 'Baggy cargos', loops: true, colour: ['Khaki', '#9e7246'], dye: { key: '#9e7246' }, colours: { black: ['Black', '#242120'], olive: ['Olive', '#5d6040'], grey: ['Grey', '#75716b'], cream: ['Cream', '#c9bb9f'] } },
+  'dizzy-jeans': { name: 'Ripped jeans', colour: ['Black', '#2a2a2d'], dye: {}, colours: { blue: ['Blue', '#3a4d66'] } },
+  'joker-cargos': { name: 'Baggy cargos', loops: true, colour: ['Khaki', '#9e7246'], dye: { key: '#9e7246' }, colours: { black: ['Black', '#242120'], olive: ['Olive', '#5d6040'], grey: ['Grey', '#75716b'], cream: ['Cream', '#c9bb9f'] } },
   'canon-cargos': { name: 'Wide cargos', colour: ['Black', '#1f1e1f'], dye: {}, colours: { olive: ['Olive', '#4c4f33'], sand: ['Sand', '#a48d6c'] } },
-  'mega-cargos': { name: 'Belted cargos', colour: ['Black and gold', '#241f1d'] },
-  'mc-lows': { name: 'Low tops', colour: ['White', '#eceae6'], dye: { on: ['front', 'back'] }, colours: { black: ['Black', '#232326'], red: ['Red', '#a3262a'] } },
-  'joker2-shoes': { name: 'Court sneakers', colour: ['Yellow and white', '#e29e14'], dye: { key: '#e29e14' }, colours: { red: ['Red and white', '#b3272b'], royal: ['Royal and white', '#2450ad'], green: ['Green and white', '#24744a'], black: ['Black and white', '#242427'] } },
-  'dizzy-shoes': { name: 'High sneakers', colour: ['Yellow and black', '#de9e16'] },
+  'mega-cargos': { name: 'Belted cargos', loops: true, colour: ['Black and gold', '#241f1d'] },
+  'mega-shoes': { name: 'White leathers', colour: ['White', '#efeeec'] },
+  'joker-shoes': { name: 'Court sneakers', colour: ['Yellow and white', '#e29e14'], dye: { key: '#e29e14' }, colours: { red: ['Red and white', '#b3272b'], royal: ['Royal and white', '#2450ad'], green: ['Green and white', '#24744a'], black: ['Black and white', '#242427'] } },
+  'dizzy-shoes': { name: 'Two-tone sneakers', colour: ['Yellow and black', '#de9e16'] },
   'canon-shoes': { name: 'Blackout sneakers', colour: ['Black', '#1e1e1f'] },
   'mega-cap': { name: 'Lattice cap', colour: ['Black and gold', '#241f1d'] },
   'cuban-silver': { name: 'Thin silver', colour: ['Silver', '#d5d8dc'] },
@@ -55,13 +55,13 @@ export const RACK = {
   'tennis': { name: 'Tennis chain', colour: ['Iced white', '#e8eef4'] },
   'iced-watch': { name: 'Iced watch', colour: ['Iced gold', '#efe3c2'] },
   'iced-wrists': { name: 'Watch and bracelet', colour: ['Iced gold', '#efe3c2'] },
-  'joker2-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
+  'joker-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
 }
 
 const TUCKED = -0.006      // metres: where it touches the trousers, they win (cloth.js)
 
 /** What he wears in the story, and what an empty or broken save falls back to. */
-export const START = Object.freeze({ top: 'mc-tee', outer: 'mc-hoodie', legs: 'mc-jeans', feet: 'mc-lows', head: null, neck: 'cuban-silver', wrist: null, waist: null })
+export const START = Object.freeze({ top: 'mc-tee', outer: 'mc-hoodie', legs: 'mc-jeans', feet: 'mega-shoes', head: null, neck: 'cuban-silver', wrist: null, waist: null })
 
 /** 'mc-tee:navy' -> { id, colour }. */
 export const read = ref => { const [id, colour = null] = (ref || '').split(':'); return { id, colour } }

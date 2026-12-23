@@ -14,7 +14,7 @@ from cloth import outward
 class Solid:
     """Signed distance to a closed body on a grid, with its gradient."""
 
-    def __init__(self, meshes, lo, hi, h=.005):
+    def __init__(self, meshes, lo, hi, h=.005, floor=None):
         self.lo, self.h = np.asarray(lo, float), h
         n = np.ceil((np.asarray(hi) - lo) / h).astype(int) + 1
         G = np.stack(np.meshgrid(*[lo[k] + h * np.arange(n[k]) for k in range(3)], indexing='ij'), -1).reshape(-1, 3)
@@ -26,6 +26,8 @@ class Solid:
             d[k] = outward(G[k], m)[0]
             # far inside there is no close vertex; those points stay unknown and are never reached
             D = np.minimum(D, np.where(k, d, .08)).astype(np.float32)
+        if floor is not None:
+            D = np.minimum(D, G[:, 1] - floor).astype(np.float32)
         self.D = D.reshape(n)
         self.g = np.stack(np.gradient(self.D, h), -1).astype(np.float32)
 

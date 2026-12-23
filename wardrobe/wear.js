@@ -10,7 +10,7 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { names } from '../character/3/rig.js'
 import { ITEMS, SLOTS } from './items.js'
-import { chain, watch, cap, set } from './makers.js'
+import { chain, watch, cap, set, sway } from './makers.js'
 import { gold } from './metal.js'
 import { cloth, opening } from './cloth.js'
 
@@ -199,6 +199,7 @@ export class Closet {
       if (!MAKERS[item.make]) throw Error(`${id}: no maker "${item.make}"`)
       parts = MAKERS[item.make](item.spec, this.surfaces(), this)
     } else parts = this.fit(parts, item)
+    if (item.swing) parts = sway(parts, item.swing)
     if (parts.tick || parts.undo) this.live.set(id, parts)
     this.worn.set(id, parts.map(part => {
       // the geometry is shared by everyone wearing the piece, so each wearer adapts a copy
@@ -232,6 +233,16 @@ export class Closet {
     mesh.geometry.setAttribute('color', new T.BufferAttribute(C, 3))
     mesh.material.vertexColors = true
   }
+  /** Loose trousers are worn with no legs of the base suit inside them, or its shins come through when a knee bends. */
+  #legless(mesh, on) {
+    const g = mesh.geometry, all = g.userData.whole ||= g.index
+    if (on && !g.userData.upper) {
+      const P = g.attributes.position, keep = []
+      for (let i = 0; i < all.count; i += 3) { const t = [0, 1, 2].map(k => all.getX(i + k)); if (Math.max(...t.map(v => P.getY(v))) > 0.9) keep.push(...t) }
+      g.userData.upper = new T.BufferAttribute(new all.array.constructor(keep), 1)
+    }
+    g.setIndex(on ? g.userData.upper : all)
+  }
   #drop(id) {
     for (const m of this.worn.get(id)) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); m.customDepthMaterial?.dispose() }
     this.live.get(id)?.undo?.(); this.live.delete(id)
@@ -251,7 +262,11 @@ export class Closet {
     // someone who changes clothes wears their own only when they are chosen too
     const own = new Set()
     if (this.swap) for (const [id, item] of Object.entries(ITEMS)) if (item.own) for (const k of item.own) { hidden.add(k); if (this.worn.has(id) && !this.off.has(id)) own.add(k) }
-    for (const { mesh, keys } of this.base) mesh.visible = keys.some(k => own.has(k)) || !keys.some(k => hidden.has(k))
+    const legs = this.inSlot('legs'), draped = legs && ITEMS[legs].file
+    for (const { mesh, keys } of this.base) {
+      mesh.visible = keys.some(k => own.has(k)) || !keys.some(k => hidden.has(k))
+      if (keys.includes('Base/thread')) this.#legless(mesh, draped)
+    }
     for (const [id, meshes] of this.worn) for (const m of meshes) m.visible = !this.off.has(id)
   }
   #settle(slot, fresh = false) {

@@ -103,7 +103,7 @@ test('everything on the rack exists, has a picture, and can be dyed the colours 
 })
 
 test('any choice from any slot gives a look that can be worn, saved and read back', () => {
-  const looks = [START, { ...START, outer: null, top: 'canon-hoodie' }, { ...START, legs: 'joker2-cargos', waist: 'joker2-bandana' }]
+  const looks = [START, { ...START, outer: null, top: 'canon-hoodie' }, { ...START, legs: 'joker-cargos', waist: 'joker-bandana' }]
   for (const from of looks) for (const place in PLACES) for (const ref of choices(place)) {
     const { look, notes } = put(from, place, ref), what = `${ref} in ${place}`
     assert.equal(look[place], ref, `${what}: what he picked is what he gets`)
@@ -118,9 +118,9 @@ test('any choice from any slot gives a look that can be worn, saved and read bac
 })
 
 test('a broken save, or clothes he does not own, never leave him undressed', () => {
-  for (const bad of [null, {}, { legs: null }, { top: 'gone', legs: 7, feet: 'mc-lows:plaid', outer: 'constructor' }]) assert.ok(pieces(tidy(bad)).length >= 4)
-  const owned = ['mc-tee', 'mc-jeans', 'mc-lows']
-  assert.deepEqual(tidy({ ...START, top: 'joker2-tank', neck: 'cuban-iced' }, owned), { ...START, top: 'mc-tee', outer: null, neck: null })
+  for (const bad of [null, {}, { legs: null }, { top: 'gone', legs: 7, feet: 'mega-shoes:plaid', outer: 'constructor' }]) assert.ok(pieces(tidy(bad)).length >= 4)
+  const owned = ['mc-tee', 'mc-jeans', 'mega-shoes']
+  assert.deepEqual(tidy({ ...START, top: 'joker-tank', neck: 'cuban-iced' }, owned), { ...START, top: 'mc-tee', outer: null, neck: null })
 })
 
 test('pieces stay light enough for a phone', () => {

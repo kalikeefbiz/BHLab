@@ -1,6 +1,6 @@
 // The main character's wardrobe: pick clothes, see them on him, keep three fits.
 // What there is and what goes together: ../wardrobe/rack.js. Putting it on: ../wardrobe/wear.js.
-// ?wear=joker2-tank,mc-jeans:blue opens in that. The page's address never saves anything.
+// ?wear=joker-tank,mc-jeans:blue opens in that. The page's address never saves anything.
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -112,8 +112,8 @@ $('#move').querySelectorAll('button').forEach((b, i) => { b.onclick = () => moti
 const STORE = 'hood-hero-wardrobe-v1'
 const FIRST = [
   START,
-  { ...START, top: 'joker2-tank', outer: null, legs: 'joker2-cargos:olive', feet: 'joker2-shoes:black', neck: 'cuban-gold', wrist: 'iced-watch', waist: 'joker2-bandana:black' },
-  { ...START, top: 'mc-tee:black', outer: 'dizzy-jacket:royal', legs: 'joker2-cargos:cream', feet: 'joker2-shoes:royal', neck: 'cuban-iced' },
+  { ...START, top: 'joker-tank', outer: null, legs: 'joker-cargos:olive', feet: 'joker-shoes:black', neck: 'cuban-gold', wrist: 'iced-watch', waist: 'joker-bandana:black' },
+  { ...START, top: 'mc-tee:black', outer: 'dizzy-jacket:royal', legs: 'joker-cargos:cream', feet: 'joker-shoes:royal', neck: 'cuban-iced' },
 ]
 let fits = FIRST.map(f => ({ ...f })), at = 0, place = 'top', worn = null
 try {
