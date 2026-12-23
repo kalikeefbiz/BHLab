@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JS module
 import { ITEMS, OUTFITS, SLOTS } from "../../wardrobe/items.js";
 
-type Item = { slot: string; file?: string; make?: string };
+type Item = { slot: string; file?: string; make?: string; own?: string[] };
 const items = Object.entries(ITEMS as Record<string, Item>);
 const joints = Object.keys(JSON.parse(readFileSync("character/3/rig.json", "utf8")));
 
