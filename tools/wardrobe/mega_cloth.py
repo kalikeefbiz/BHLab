@@ -1,5 +1,5 @@
 """Paint Mega's cloth: python3 tools/wardrobe/mega_cloth.py  (needs numpy, scipy, pillow).
-Writes tools/wardrobe/cloth/mega-*.jpg, laid out as jacket.mjs and cargos.mjs expect. The lattice print is our
+Writes tools/wardrobe/cloth/mega-*.jpg, laid out as jacket.mjs expects. The lattice print is our
 own (an M in a diamond), standing in for the designer pattern in the artwork. Folds are painted as height,
 which gives both the shading and the slope image."""
 import os
@@ -93,32 +93,6 @@ def jacket():
     save('mega-jacket', A, H, 1.5)
 
 
-def cargos():
-    A = np.zeros((N, N, 3), np.float32); A[:] = np.array([31, 27, 27]); y, x = np.mgrid[0:N, 0:N].astype(np.float32); w = int(.62 * N)
-    u, v = x / w, y / N; H = np.zeros((N, N), np.float32)
-    # soft vertical drape at the thigh, stacked folds toward the shoe
-    a, b = noise(N, N, 14, 70, 11), noise(N, N, 60, 9, 12); k = np.clip((v - .45) / .5, 0, 1); H[:] = .75 * a * (1 - .6 * k) + (.25 + .9 * k) * b
-    side = np.abs(u - .5) * w; leg = x < w  # gold line down the outside, broken by the pocket
-    show = leg & ((v < .265) | (v > .47))
-    lay(A, band(side, -99, 5.5) * show, INK * .5); lay(A, band(side, -99, 3.4) * show, GOLD * .82)
-    # slanted hand pocket at the front hip
-    fx = (.285 + .5 * np.clip((v - .02) / .16, 0, 1) * .22) * w; m = leg & (v > .02) & (v < .18); lay(A, band(np.abs(x - fx), -99, 2.2) * m, GOLD * .8)
-    for c in (.06, .94): lay(A, band(np.abs(u - c) * w, -99, 1.2) * leg, INK * .35)
-    hem = leg & (v > .965); A[hem] *= .8; lay(A, band(np.abs(v - .963) * N, -99, 1.2) * leg, INK * .35)
-    b = lambda a: [int(round(q * N)) for q in a]
-    def cell(r, inset, lid):
-        X0, Y0, X1, Y1 = b(r); yy, xx = np.mgrid[0:Y1 - Y0, 0:X1 - X0].astype(np.float32); W_, H_ = X1 - X0, Y1 - Y0
-        S = A[Y0:Y1, X0:X1]; S[:] = np.array([33, 28, 28]); d = np.minimum(np.minimum(xx, W_ - 1 - xx) * 162 / W_, np.minimum(yy, H_ - 1 - yy) * (62 if lid else 175) / H_)
-        lay(S, band(d, inset, inset + 5.2, 1), GOLD * .9 if lid else INK * .5)
-        if not lid: lay(S, band(np.abs(xx - W_ / 2), -99, 9) * (yy > H_ * .30) * (yy < H_ * .47), GOLD * .9); lay(S, band(np.abs(xx - W_ / 2), -99, 3), TAN * .55)
-        H[Y0:Y1, X0:X1] = .5 * noise(H_, W_, 14, 14, 15)
-    cell([.64, .01, .99, .13], 13, True); cell([.64, .15, .99, .45], 10, False)
-    X0, Y0, X1, Y1 = b([.63, .46, 1, .54]); A[Y0:Y1, X0:X1] = np.array([19, 15, 14]); H[Y0:Y1, X0:X1] = 0
-    t = (np.arange(Y0, Y1) / N - .47) / .06; A[Y0:Y1, X0:X1][np.abs(np.abs(t - .5) - .36) < .025] = np.array([66, 48, 34])
-    A *= (np.clip(1 + .20 * H, .55, 1.5) * weave(N, N))[..., None]
-    save('mega-cargos', A, gaussian_filter(H, 1), 1.7)
-
-
 def cap():
     """Laid out as makers.js cap(): crown in the top 0.6 (front in the middle), brim lower left, plain lower right."""
     S = 1024; A = np.zeros((S, S, 3), np.float32); A[:] = np.array([44, 31, 24]); y, x = np.mgrid[0:S, 0:S].astype(np.float32); u, v = x / S, y / S
@@ -136,4 +110,4 @@ def cap():
 
 
 if __name__ == '__main__':
-    jacket(); cargos(); cap()
+    jacket(); cap()
