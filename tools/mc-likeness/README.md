@@ -98,6 +98,7 @@ For scans that come with their own neck and shoulders (all the Meshy heads made 
   skin limits need changing. `WARDROBE.skin` tints the arms and hands: set it by comparing arms and neck in the page's light
   (the printed skin tone came out too light for Mr. Lewis).
 - Touch-ups per character: `NAPE` (bull necks), `SPECKS` (stray dark flecks), `TIPS` / `LIPS` (colour off its reference). See the top of `bust.py`.
+- `GAPS` repairs stray lines in braids and long hair. Women are built the same way on the A01 body; their shape comes from `FIGURES` (softer shoulders: `build.slope`, narrower: `shoulder`).
 - Leave colours you don't use out of `WARDROBE`: an empty one (`null`) blackens the hands.
 - `lighten.mjs` thins the head to FACES triangles and drops base clothes he never wears (DROP).
 - Shoulders come straight down onto the body. Pulling them to the nearest skin bunches them on the back of the neck.

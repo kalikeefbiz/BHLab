@@ -5,6 +5,7 @@
 //   second  the colour that goes with it
 //   KIT     what every gang has in its own colour
 //   PEOPLE  one member: their gang, and a look for rack.js pieces(). Body: FIGURES in bodies/types.js, same id.
+//           gang: null is somebody from the neighbourhood who isn't in one; `who` says who she is.
 //           ':hood' becomes their gang's colour, so a look can be moved to another gang by changing one word
 export const HOODS = {
   blocks: { name: 'Blocc Boys', cloth: '#274b8f', second: '#e9e7e6' },
@@ -27,6 +28,9 @@ export const PEOPLE = {
   'baby-reek': { name: 'Baby Reek', gang: 'blocks', look: wear('mc-tee:black', null, 'joker-cargos:cream', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'rope-gold' }) },
   'tay-savage': { name: 'Tay Savage', gang: 'blocks', look: wear('joker-tank:black', 'mc-hoodie:hood', 'dizzy-jeans:blue', 'mega-shoes', { neck: 'cuban-silver' }) },
   k3: { name: 'K3', gang: 'blocks', look: wear('canon-hoodie', null, 'canon-cargos', 'joker-shoes:hood') },
+  // not in a gang
+  sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('joker-tank', null, 'joker-cargos:cream', 'mega-shoes', { neck: 'tennis' }) },
+  keisha: { name: 'Keisha', gang: null, who: 'Reservoir', look: wear('joker-tank', 'mc-hoodie:burgundy', 'mc-jeans', 'mega-shoes') },
 }
 
 /** A member's look in their hood's colour, ready for pieces() in rack.js. */

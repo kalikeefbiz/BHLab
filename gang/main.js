@@ -81,9 +81,10 @@ let turn = 0
 async function show() {
   const now = ++turn, id = PEOPLE[location.hash.slice(1)] ? location.hash.slice(1) : Object.keys(PEOPLE)[0]
   delete document.body.dataset.ready
-  const gang = hood || PEOPLE[id].gang
-  $('#name').textContent = `${HOODS[gang].name} / ${PEOPLE[id].name}`.toUpperCase()
-  document.body.style.setProperty('--hood', HOODS[gang].cloth)
+  const own = PEOPLE[id].gang, gang = own && (hood || own)
+  $('#name').textContent = `${own ? HOODS[gang].name : PEOPLE[id].who} / ${PEOPLE[id].name}`.toUpperCase()
+  document.body.style.setProperty('--hood', own ? HOODS[gang].cloth : '#8a5a44')
+  $('#hoods').style.visibility = own ? '' : 'hidden'
   press('#people', id); press('#hoods', gang)
   try {
     let next = him
@@ -92,7 +93,7 @@ async function show() {
     if (!await next.closet.change(pieces(lookOf(id, gang)))) return
     if (now !== turn) { if (next !== him) next.dispose(); return }
     if (next !== him) { const old = him; him = next; if (old) { scene.remove(old.root); old.dispose() } scene.add(him.root); look() }
-    $('#status').hidden = true; document.body.dataset.ready = `${id}:${gang}`
+    $('#status').hidden = true; document.body.dataset.ready = `${id}:${gang || ''}`
   } catch (e) {
     console.error('gang', e)
     if (now === turn) { $('#status').hidden = false; $('#status').textContent = 'That didn’t load. Check your connection and try again.' }
