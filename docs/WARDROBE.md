@@ -9,6 +9,9 @@ Clothes and jewelry are separate from the characters. Nothing here is part of a 
 | `wardrobe/fit.js` | Reshapes a piece cut on the athletic body for any of the 13 [body types](../bodies/README.md) |
 | `wardrobe/makers.js` | Pieces built in code to fit the wearer: chains, watch, cap |
 | `wardrobe/chain.js`, `drape.js`, `metal.js` | Links and pendants, how a chain hangs, and the gold and stones |
+| `wardrobe/rack.js` | What the main character can choose from, in which colours, and what goes with what |
+| `wardrobe/cloth.js` | Colours, and which layer wins where two touch, for someone who changes clothes |
+| `closet/` | The main character's wardrobe page |
 | `tools/wardrobe/` | The scripts that make the files, and `npm run test:wardrobe` |
 
 ```js
@@ -18,6 +21,23 @@ await closet.remove('mega-chain')      // stolen
 await closet.wear('mega-chain')        // returned; or call it on somebody else's closet
 closet.tick(dt, rig)                   // every frame, after the pose: pendants swing
 ```
+
+What a piece has to be: [the clothing standard](CLOTHING_STANDARD.md).
+
+## Someone who changes clothes
+
+The main character's closet is made with `swap: true`. His own hoodie, tee, jeans and shoes are then pieces like any other, and every piece can be mixed with every other:
+
+```js
+const closet = new Closet(model, draw, { fit: fitTo('male-athletic'), swap: true })
+let look = tidy(saved, owned)                                  // rack.js
+const { look: next, notes } = put(look, 'legs', 'joker-cargos:olive')
+await closet.change(pieces(next))                              // all at once, when everything has loaded
+```
+
+- **Layers:** two pieces that weren't made for each other cross by a few millimetres when he moves. Each layer is drawn as if a little nearer the camera than the one under it, and a top under a jacket is only drawn in the jacket's opening.
+- **Colours:** a dye keeps the cloth's own folds, fade and weave.
+- **Skin:** his hands and arms are matched to his neck.
 
 ## Chains
 

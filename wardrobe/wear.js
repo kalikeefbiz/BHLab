@@ -12,11 +12,32 @@ import { names } from '../character/3/rig.js'
 import { ITEMS, SLOTS } from './items.js'
 import { chain, watch, cap, set, sway } from './makers.js'
 import { gold } from './metal.js'
+import { cloth, opening } from './cloth.js'
 
 /** Pieces built in code: name -> (spec, surfaces, closet) => SkinnedMesh-like list ({geometry, material, name}). */
 export const MAKERS = { chain, watch, cap, set }
 // A part may also have finish(mesh), called once it is adapted. The list may have tick(dt, rig) for things that
 // swing, and undo() for changes it made to the wearer (a cap flattens hair).
+
+// What a phone holds. A piece nobody wears any more keeps its pictures for a while, in case it goes back on;
+// past SPARE of them the oldest is let go and is read from the browser's own cache next time.
+const SPARE = 3
+const wearers = new Map(), spare = []    // file -> how many wear it; files nobody wears, oldest first
+function keep(file, n) {
+  const now = (wearers.get(file) || 0) + n
+  wearers.set(file, now)
+  if (spare.includes(file)) spare.splice(spare.indexOf(file), 1)
+  if (now > 0) return
+  spare.push(file)
+  while (spare.length > SPARE) {
+    const old = spare.shift(), parts = cache.get(old)
+    cache.delete(old)
+    parts?.then(list => list.forEach(({ geometry, material: m }) => {
+      geometry.dispose(); m.dispose()
+      if (m.name !== 'jewel-gold') for (const t of [m.map, m.normalMap, m.roughnessMap, m.metalnessMap]) if (t) { t.dispose(); t.source.data?.close?.() }
+    }), () => {})
+  }
+}
 
 const files = import.meta.glob('./*.glb', { query: '?url', import: 'default', eager: true })
 const cache = new Map()
@@ -35,7 +56,7 @@ async function load(file) {
       if (map.some((j, i) => j !== i)) for (let i = 0; i < J.count; i++) for (let k = 0; k < 4; k++) J.setComponent(i, k, map[J.getComponent(i, k)])
     }
     return parts
-  }))
+  }).catch(e => { cache.delete(file); throw e }))     // a dropped connection must not lock a piece out
   return cache.get(file)
 }
 
@@ -64,8 +85,12 @@ function tone(mesh, pick = () => true) {
 }
 
 export class Closet {
-  constructor(model, adapt, { fit = parts => parts } = {}) {
-    this.model = model; this.adapt = adapt
+  /**
+   * swap: this wearer changes clothes (the player). Their own clothes become pieces like any other (`own` in
+   * items.js), pieces can be dyed, and layers are kept in order, so any mix the rules allow can be worn.
+   */
+  constructor(model, adapt, { fit = parts => parts, swap = false } = {}) {
+    this.model = model; this.adapt = adapt; this.swap = swap
     this.fit = fit            // (parts, item) => parts reshaped to this wearer's body (wardrobe/fit.js)
     this.worn = new Map()     // id -> meshes
     this.live = new Map()     // id -> a made piece's own tick() and undo()
@@ -78,6 +103,22 @@ export class Closet {
       const owners = [o.name, o.parent?.name].filter(Boolean)
       this.base.push({ mesh: o, keys: owners.flatMap(n => [n, `${n}/${o.material.name}`]) })
     })
+    this.dyes = new Map()     // id -> how it is dyed, or null
+    if (swap) for (const [id, item] of Object.entries(ITEMS)) if (item.own) for (const mesh of this.#own(id)) cloth(mesh, item)
+    if (swap) this.#oneSkin()
+  }
+  /** Hands, arms and neck come from three sources. With bare arms they are seen together, so match them to the neck. */
+  #oneSkin() {
+    const find = re => this.base.find(b => b.keys.some(k => re.test(k)))?.mesh
+    const neck = find(/Head.*\/.*skin/i), want = neck && tone(neck, (x, y) => y > 1.47 && y < 1.53)
+    if (neck) cloth(neck, { slot: 'throat' })
+    if (want) for (const re of [/^Hands.*\/skin$/i, /^Base\/tee$/]) {
+      const mesh = find(re), is = mesh && tone(mesh)
+      if (!is) continue
+      // as dark as the neck, but only halfway to its hue: palms and knuckles are pinker than a neck
+      const by = want.map((w, k) => w / is[k]), all = (by[0] + by[1] + by[2]) / 3
+      by.forEach((b, k) => { mesh.material.color[['r', 'g', 'b'][k]] *= Math.min(1.5, Math.max(0.5, Math.sqrt(b * all))) })
+    }
   }
   get meshes() { return [...this.worn.values()].flat() }
   /** Once a frame, after the pose: lets pendants swing. rig: whatever draws this wearer (Motion's rig or a BodyRig). */
@@ -89,15 +130,61 @@ export class Closet {
     await Promise.all(ids.map(id => ITEMS[id]?.file && load(ITEMS[id].file))) // download together
     for (const id of [...ids].sort((a, b) => SLOTS.indexOf(ITEMS[a].slot) - SLOTS.indexOf(ITEMS[b].slot))) await this.wear(id)
   }
+  /**
+   * Change into exactly these pieces: [{ id, dye, lift }], one per slot (rack.js works the list out). Everything is
+   * loaded first and then changed in one go, so nobody is ever seen half dressed. If something cannot be
+   * loaded, the clothes stay as they were and this rejects. A newer call replaces one still loading: that one
+   * resolves false.
+   */
+  async change(list) {
+    const turn = this.turn = (this.turn || 0) + 1
+    // hold on to what is coming, or taking something off could let it go again
+    const files = list.filter(({ id }) => ITEMS[id].file && !this.worn.has(id)).map(({ id }) => ITEMS[id].file)
+    for (const f of files) keep(f, 1)
+    try {
+      const got = new Map(await Promise.all(files.map(async f => [f, await load(f)])))
+      const done = await (this.busy = this.busy.catch(() => {}).then(() => {
+        if (turn !== this.turn) return false
+        const want = new Set(list.map(p => p.id)), touched = new Set()
+        const add = list.map(p => p.id).filter(id => !this.worn.has(id)).sort((a, b) => SLOTS.indexOf(ITEMS[a].slot) - SLOTS.indexOf(ITEMS[b].slot))
+        for (const id of add) if (ITEMS[id].file && !got.has(ITEMS[id].file)) return null   // came off while we waited
+        for (const id of [...this.worn.keys()]) if (!want.has(id)) { touched.add(ITEMS[id].slot); this.#drop(id) }
+        this.off.clear()
+        for (const id of add) {
+          touched.add(ITEMS[id].slot)
+          if (ITEMS[id].make) this.#show()              // it is laid on what is really there
+          this.#add(id, got.get(ITEMS[id].file))
+        }
+        for (const { id, dye = null, lift } of list) {
+          this.dye(id, dye)
+          for (const mesh of this.#drawn(id)) mesh.userData.lift(lift)
+        }
+        this.#settle([...touched].find(s => s === 'top' || s === 'outer'), add.some(id => ITEMS[id].slot === 'neck'))
+        return true
+      }))
+      return done === null ? this.change(list) : done
+    } finally { for (const f of files) keep(f, -1) }
+  }
+  /** Colour a worn piece: { colour, on, key } (rack.js), or null for the colour it was made in. */
+  dye(id, dye) {
+    this.dyes.set(id, dye)
+    for (const mesh of this.#drawn(id)) mesh.userData.dye?.(dye, tone)
+  }
+  #drawn(id) { return ITEMS[id].own ? this.#own(id) : this.worn.get(id) || [] }
+  /** The wearer's own meshes that a piece stands for. */
+  #own(id) { return this.base.filter(b => b.keys.some(k => ITEMS[id].own.includes(k))).map(b => b.mesh) }
+
   /** Put one piece on; whatever was in its slot comes off. Calls run one after another. */
   wear(id) { return this.busy = this.busy.catch(() => {}).then(() => this.#put(id)) }
   async #put(id) {
     const item = ITEMS[id]
     if (!item) throw Error(`No wardrobe piece "${id}"`)
-    const parts = item.file ? await load(item.file) : null
-    const old = this.inSlot(item.slot)
-    if (old) this.#drop(old)
-    this.#add(id, parts)
+    if (item.file) keep(item.file, 1)
+    try {
+      const parts = item.file ? await load(item.file) : null, old = this.inSlot(item.slot)
+      if (old) this.#drop(old)
+      this.#add(id, parts)
+    } finally { if (item.file) keep(item.file, -1) }
     this.#settle(item.slot)
   }
   remove(id) { return this.busy = this.busy.catch(() => {}).then(() => { if (this.worn.has(id)) { this.#drop(id); this.#settle(ITEMS[id].slot) } }) }
@@ -106,7 +193,9 @@ export class Closet {
 
   #add(id, parts) {
     const item = ITEMS[id]
-    if (item.make) {
+    if (item.file) keep(item.file, 1)
+    if (item.own) parts = []
+    else if (item.make) {
       if (!MAKERS[item.make]) throw Error(`${id}: no maker "${item.make}"`)
       parts = MAKERS[item.make](item.spec, this.surfaces(), this)
     } else parts = this.fit(parts, item)
@@ -120,6 +209,7 @@ export class Closet {
       for (let k = 0; k < 4; k++) if (geometry.attributes['_correct' + k]) {
         geometry.setAttribute('correct' + k, geometry.attributes['_correct' + k]); geometry.deleteAttribute('_correct' + k)
       }
+      if (this.swap) cloth(mesh, item)
       if (item.skin) this.#complexion(mesh)
       mesh.name = part.name; mesh.userData.piece = id
       part.finish?.(mesh)
@@ -131,7 +221,8 @@ export class Closet {
   /** Tint a skin piece: the hands' tone along the arms, easing into the neck's at the collar. */
   #complexion(mesh) {
     const find = re => this.base.find(b => b.keys.some(k => re.test(k)))?.mesh
-    const hands = find(/^Hands.*\/skin$/i), head = find(/Head.*\/.*skin/i)
+    // someone who changes clothes shows these arms one minute and their own the next: match those
+    const hands = (this.swap && find(/^Base\/tee$/)) || find(/^Hands.*\/skin$/i), head = find(/Head.*\/.*skin/i)
     const h = (hands && tone(hands)) || [0.2, 0.1, 0.06]
     const n = (head && tone(head, (x, y) => y > 1.47 && y < 1.53)) || h
     const P = mesh.geometry.attributes.position, C = new Float32Array(3 * P.count)
@@ -156,23 +247,40 @@ export class Closet {
     for (const m of this.worn.get(id)) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); m.customDepthMaterial?.dispose() }
     this.live.get(id)?.undo?.(); this.live.delete(id)
     this.worn.delete(id); this.off.delete(id)
+    if (ITEMS[id].own) this.dye(id, null)
+    this.dyes.delete(id)
+    if (ITEMS[id].file) keep(ITEMS[id].file, -1)
   }
   /** Visible cloth and skin a made piece can lie on. */
   surfaces() { return [...this.base.map(b => b.mesh), ...this.meshes].filter(m => m.visible) }
-  #settle(slot) {
+  /** Show what is worn and hide what it covers or replaces. */
+  #show() {
     // a jacket that is off for now still replaces the base hoodie
     const hidden = new Set([...this.worn.keys()].flatMap(id => [...(ITEMS[id].hides || []), ...(ITEMS[id].slot === 'neck' ? ['Chain'] : [])]))
+    // the base clothes' dark lining follows their cut only and comes through other trousers; chains are chosen
+    if (this.swap) { hidden.add('Base/thread'); hidden.add('Chain') }
+    // someone who changes clothes wears their own only when they are chosen too
+    const own = new Set()
+    if (this.swap) for (const [id, item] of Object.entries(ITEMS)) if (item.own) for (const k of item.own) { hidden.add(k); if (this.worn.has(id) && !this.off.has(id)) own.add(k) }
     const legs = this.inSlot('legs'), draped = legs && ITEMS[legs].file
     for (const { mesh, keys } of this.base) {
-      mesh.visible = !keys.some(k => hidden.has(k))
+      mesh.visible = keys.some(k => own.has(k)) || !keys.some(k => hidden.has(k))
       if (keys.includes('Base/thread')) this.#legless(mesh, draped)
     }
     for (const [id, meshes] of this.worn) for (const m of meshes) m.visible = !this.off.has(id)
+  }
+  #settle(slot, fresh = false) {
+    this.#show()
+    if (this.swap) {
+      const outer = this.inSlot('outer'), rows = outer && !this.off.has(outer) ? opening(this.#drawn(outer)) : null
+      for (const id of this.worn.keys()) if (ITEMS[id].slot === 'top' || (ITEMS[id].slot === 'ink' && ITEMS[id].file)) for (const mesh of this.#drawn(id)) mesh.userData.under(rows)
+    }
     // a chain lies on the clothes, so it is made again when they change
-    const neck = this.inSlot('neck')
-    if (neck && ITEMS[neck].make && (slot === 'top' || slot === 'outer')) {
+    const neck = this.inSlot('neck'), dye = this.dyes.get(neck)
+    if (neck && !fresh && ITEMS[neck].make && (slot === 'top' || slot === 'outer')) {
       const off = this.off.has(neck)
       this.#drop(neck); this.#add(neck)
+      if (dye) this.dye(neck, dye)
       if (off) { this.off.add(neck); for (const m of this.worn.get(neck)) m.visible = false }
     }
   }

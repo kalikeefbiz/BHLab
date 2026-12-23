@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JS module
 import { ITEMS, OUTFITS, SLOTS } from "../../wardrobe/items.js";
 
-type Item = { slot: string; file?: string; make?: string };
+type Item = { slot: string; file?: string; make?: string; own?: string[] };
 const items = Object.entries(ITEMS as Record<string, Item>);
 const joints = Object.keys(JSON.parse(readFileSync("character/3/rig.json", "utf8")));
 
@@ -11,7 +11,7 @@ describe("wardrobe", () => {
   it("lists only real slots and known pieces", () => {
     for (const [id, item] of items) {
       expect(SLOTS, id).toContain(item.slot);
-      expect(Boolean(item.file) !== Boolean(item.make), `${id} has a file or a maker`).toBe(true);
+      expect([item.file, item.make, item.own].filter(Boolean).length === 1, `${id} has one of a file, a maker or own meshes`).toBe(true);
     }
     for (const [who, ids] of Object.entries(OUTFITS as Record<string, string[]>)) {
       for (const id of ids) expect(ITEMS, `${who} wears ${id}`).toHaveProperty(id);

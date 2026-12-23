@@ -7,11 +7,19 @@
 //   closed an outer piece worn shut: chains lie over it instead of inside it
 //   skin   true: bare skin in neutral grey, tinted to the wearer's own hands and neck when it goes on
 //   toggle labels for the page's layer button, [on, off]
+//   own    instead of file: base meshes that are this piece, for a wearer who changes clothes (Closet { swap: true })
 //   swing  cloth that hangs free and lags behind the leg (sway in makers.js)
 //   hides  base meshes this piece replaces: 'Hoodie', or one part of a mesh as 'Base/thread' (mesh/material)
 export const SLOTS = ['ink', 'legs', 'feet', 'top', 'waist', 'outer', 'face', 'head', 'wrist', 'neck']
 
 export const ITEMS = {
+  // The main character's own clothes, part of his model. What a player can choose from is in rack.js
+  'mc-tee': { slot: 'top', own: ['Crewneck'] },
+  'mc-hoodie': { slot: 'outer', own: ['Hoodie'] },
+  'mc-jeans': { slot: 'legs', own: ['Denim'] },
+  'bare-arms': { slot: 'ink', file: 'bare-arms.glb', body: 'A01', skin: true },
+  'bare-chest': { slot: 'ink', file: 'bare-chest.glb', body: 'A01', skin: true },
+  'bare-forearms': { slot: 'ink', own: ['Base/tee'] },
   // Mega (Hood-Hero-Lab art/source/hood-hero/mega-*.jpeg)
   'mega-cargos': { slot: 'legs', file: 'mega-cargos.glb', hides: ['Denim'] },
   'mega-shoes': { slot: 'feet', file: 'mega-shoes.glb', body: 'A01', hides: ['LowTops'] },
@@ -24,6 +32,7 @@ export const ITEMS = {
   'cuban-gold': { slot: 'neck', label: 'Gold Cuban', make: 'chain', spec: { link: 'cuban', width: 0.014, drop: 0.09 } },
   'rope-gold': { slot: 'neck', label: 'Gold rope', make: 'chain', spec: { link: 'rope', width: 0.008, drop: 0.13 } },
   'tennis': { slot: 'neck', label: 'Tennis', make: 'chain', spec: { link: 'tennis', width: 0.0062, drop: 0.05, iced: true, metal: 'white' } },
+  'cuban-silver': { slot: 'neck', label: 'Thin silver', make: 'chain', spec: { link: 'cuban', width: 0.0068, drop: 0.055, lift: 0.0055, metal: '#a4a8ae' } },
   'joker-chain': { slot: 'neck', label: 'Joker', make: 'chain', spec: { link: 'cuban', width: 0.0105, drop: 0.11, pendant: { shape: 'crest', width: 0.030, depth: 0.005 } } },
   // make: 'set' wears several made pieces as one: layered chains, or something on each wrist
   'dizzy-chains': { slot: 'neck', label: 'Dizzy', make: 'set', spec: [

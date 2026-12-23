@@ -9,11 +9,11 @@ import { names } from '../character/3/rig.js'
 const CLOTH = { top: 'tee', outer: 'hoodie', legs: 'denim', waist: 'denim' }
 
 export function fitTo(id) {
-  const type = typeof id === 'string' ? typeOf(id) : id, done = new Map()
+  const type = typeof id === 'string' ? typeOf(id) : id, done = new WeakMap()
   return (parts, item) => {
     if (item.body && item.body !== 'A01') throw Error(`A piece cut on ${item.body} cannot be worn by ${type.id}: cut it on A01`)
-    if (!done.has(item)) done.set(item, parts.map(part => ({ name: part.name, material: part.material, geometry: shaped(type, part.geometry, item.cloth || CLOTH[item.slot] || 'body') })))
-    return done.get(item)
+    if (!done.has(parts)) done.set(parts, parts.map(part => ({ name: part.name, material: part.material, geometry: shaped(type, part.geometry, item.cloth || CLOTH[item.slot] || 'body') })))
+    return done.get(parts)
   }
 }
 
