@@ -111,6 +111,7 @@ export class Closet {
   #oneSkin() {
     const find = re => this.base.find(b => b.keys.some(k => re.test(k)))?.mesh
     const neck = find(/Head.*\/.*skin/i), want = neck && tone(neck, (x, y) => y > 1.47 && y < 1.53)
+    if (neck) cloth(neck, { slot: 'throat' })
     if (want) for (const re of [/^Hands.*\/skin$/i, /^Base\/tee$/]) {
       const mesh = find(re), is = mesh && tone(mesh)
       if (!is) continue
@@ -245,8 +246,8 @@ export class Closet {
   #show() {
     // a jacket that is off for now still replaces the base hoodie
     const hidden = new Set([...this.worn.keys()].flatMap(id => [...(ITEMS[id].hides || []), ...(ITEMS[id].slot === 'neck' ? ['Chain'] : [])]))
-    // the base clothes' dark lining follows their cut only: it comes through any other pair of trousers
-    if (this.swap) hidden.add('Base/thread')
+    // the base clothes' dark lining follows their cut only and comes through other trousers; chains are chosen
+    if (this.swap) { hidden.add('Base/thread'); hidden.add('Chain') }
     // someone who changes clothes wears their own only when they are chosen too
     const own = new Set()
     if (this.swap) for (const [id, item] of Object.entries(ITEMS)) if (item.own) for (const k of item.own) { hidden.add(k); if (this.worn.has(id) && !this.off.has(id)) own.add(k) }

@@ -46,6 +46,7 @@ are real. On trial beside the first outfit until Keith picks one.
 
 ## Rules for a piece
 
+- Cut on plain A01. Men's sloped shoulders, chest and collarbones are added when the piece is worn (`bodies/README.md`), so don't cut them in.
 - Skinned to Astra's 68 joints, in the A01 rest pose, strongest influence first.
 - Tight cloth and bare skin next to each other must share weights: `near(P, SKIN, ...)`. The tank first kept the tee's
   weights, and the shoulders came through the straps as soon as an arm moved.

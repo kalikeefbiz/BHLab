@@ -121,6 +121,24 @@ def armhole(P):
     return np.where(y < 1.255, .1, strap + .085 * low ** 2.6 - x)
 
 
+def muscle(P):
+    """Collarbones, the notch between them, the breastbone and the groove beside the shoulder, for bare skin.
+    Returns (height in metres, shade): the bodies carry the big shapes (bodies/shape.js builder), this is their edge."""
+    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
+    front = ramp(.0, .035, z)
+    bell = lambda v, w: np.exp(-(v / w) ** 2)
+    bone = y - (1.452 + .13 * (x - .02) - .012 * np.sin(np.pi * np.minimum(1, x / .18)))
+    on = ramp(.010, .028, x) * ramp(.205, .165, x)
+    ridge, above, below = bell(bone, .0075) * on, bell(bone - .017, .010) * on * ramp(.03, .06, x), bell(bone + .016, .009) * on
+    notch = bell(x, .011) * bell(y - 1.464, .012)
+    breast = bell(x, .008) * ramp(1.27, 1.31, y) * ramp(1.45, 1.42, y)
+    groove = bell(x - (.168 + .10 * np.maximum(1.42 - y, 0)), .010) * ramp(1.32, 1.36, y) * ramp(1.455, 1.43, y)
+    cord = bell(x - (.018 + .42 * np.maximum(y - 1.462, 0)), .006) * ramp(1.462, 1.475, y)      # the neck's two cords
+    h = .0032 * ridge - .0030 * above - .0014 * below - .0030 * notch - .0016 * breast - .0016 * groove + .0014 * cord
+    shade = .10 * ridge - .24 * above - .10 * below - .22 * notch - .12 * breast - .13 * groove + .04 * cord
+    return h * front, shade * front
+
+
 # ---- skin -----------------------------------------------------------------------------------------------------
 def skin_piece(low, tattoo, torso):
     """Bare arms (and shoulders) in neutral grey: wear.js tints them to the character's own hands and neck."""
@@ -150,7 +168,8 @@ def skin_piece(low, tattoo, torso):
         pores = noise(P, .0016, 2)
         tone = 1 + .05 * noise(P, .03) + .035 * pores
         tone *= .97 + .07 * ramp(.1, .5, np.abs(a)) * (np.abs(P[:, 0]) > .17)  # the inside of an arm is lighter
-        c = tint(rgb(186, 186, 186), tone)
+        form, shade = muscle(P) if torso else (0, 0)
+        c = tint(rgb(186, 186, 186), tone * (1 + shade))
         ink = np.zeros(len(P), np.float32)
         if tattoo:
             for side, sheet in ((1, left), (-1, right)):
@@ -160,7 +179,7 @@ def skin_piece(low, tattoo, torso):
                 ink[k] = map_coordinates(sheet, [v * h, (a[k] % 1) * w], order=1, mode='grid-wrap') * ramp(-.05, .02, t[k]) * ramp(tattoo, tattoo - .03, t[k])
             ink *= ramp(.135, .175, np.abs(P[:, 0]))
         c = mix(c, tint(rgb(24, 27, 31), 1 + 0 * tone), np.clip(ink * 1.35, 0, .93))
-        return dict(color=c, height=pores * .00006)
+        return dict(color=c, height=pores * .00006 + form)
     return painted(m, paint, 2048 if tattoo else 1024, name='skin_tone', rough=.62)
 
 

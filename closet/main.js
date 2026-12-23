@@ -10,7 +10,7 @@ import { Motion } from '../character/3/motion.js'
 import { names, V } from '../character/3/rig.js'
 import { Closet } from '../wardrobe/wear.js'
 import { ITEMS } from '../wardrobe/items.js'
-import { fitTo } from '../wardrobe/fit.js'
+import { fitTo, ownShape } from '../wardrobe/fit.js'
 import { PLACES, RACK, START, inPlace, pieces, put, read, tidy } from '../wardrobe/rack.js'
 
 const $ = s => document.querySelector(s), stage = $('#stage'), STEP = 1 / 90
@@ -59,6 +59,7 @@ const model = (await new GLTFLoader().loadAsync(new URL('../hero/MC-scan.glb', i
 scene.add(model); model.add(pose.gun)
 const skins = []
 model.traverse(o => { if (o.isSkinnedMesh) skins.push(o) })
+skins.forEach(ownShape('male-athletic'))      // his shoulders and chest (bodies/README.md)
 const draw = skin => adapt(skin, m.rig, shared, follow)
 const surfaces = skins.map(skin => { const mesh = draw(skin); mesh.name = skin.name; skin.parent.add(mesh); skin.removeFromParent(); return mesh })
 const closet = new Closet(model, draw, { fit: fitTo('male-athletic'), swap: true })

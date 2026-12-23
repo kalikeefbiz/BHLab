@@ -31,7 +31,7 @@ export const ITEMS = {
   'cuban-gold': { slot: 'neck', label: 'Gold Cuban', make: 'chain', spec: { link: 'cuban', width: 0.014, drop: 0.09 } },
   'rope-gold': { slot: 'neck', label: 'Gold rope', make: 'chain', spec: { link: 'rope', width: 0.008, drop: 0.13 } },
   'tennis': { slot: 'neck', label: 'Tennis', make: 'chain', spec: { link: 'tennis', width: 0.0062, drop: 0.05, iced: true, metal: 'white' } },
-  'cuban-silver': { slot: 'neck', label: 'Thin silver', make: 'chain', spec: { link: 'cuban', width: 0.0068, drop: 0.055, lift: 0.0055, metal: 'white' } },
+  'cuban-silver': { slot: 'neck', label: 'Thin silver', make: 'chain', spec: { link: 'cuban', width: 0.0068, drop: 0.055, lift: 0.0055, metal: '#a4a8ae' } },
   'joker-chain': { slot: 'neck', label: 'Joker', make: 'chain', spec: { link: 'cuban', width: 0.0105, drop: 0.11, pendant: { shape: 'crest', width: 0.030, depth: 0.005 } } },
   // make: 'set' wears several made pieces as one: layered chains, or something on each wrist
   'dizzy-chains': { slot: 'neck', label: 'Dizzy', make: 'set', spec: [

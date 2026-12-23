@@ -7,7 +7,8 @@ import {names,V} from '../character/3/rig.js'
 import {Pose} from './pose.js'
 import {Closet} from '../wardrobe/wear.js'
 import {OUTFITS,ITEMS} from '../wardrobe/items.js'
-import {fitTo} from '../wardrobe/fit.js'
+import {fitTo,ownShape} from '../wardrobe/fit.js'
+import {FIGURES} from '../bodies/types.js'
 // Head and hair versions, chosen by the page's hash:
 //   (none)  likeness head with MC 03's curl cards refitted
 //   #scan   likeness head with its own scanned curls
@@ -73,6 +74,9 @@ function secondary(){
 }
 const skins=[]
 model.traverse(node=>{if(node.isSkinnedMesh)skins.push(node)})
+// The body this character is drawn on (bodies/types.js): their own figure, the page's <meta name="body">, or the athletic man.
+const figure=FIGURES[cast]?cast:document.querySelector('meta[name=body]')?.content||'A01'
+if(cast!=='female'&&look!=='mc03')skins.forEach(ownShape(figure))
 const surfaces=skins.map(skin=>{
  const mesh=adapt(skin,m.rig,shared,follow)
  mesh.name=skin.name
@@ -84,7 +88,7 @@ const surfaces=skins.map(skin=>{
 // A character with a second outfit on trial opens in it, with a button back to the first. ?outfit=<name> opens in that one.
 const trial={joker:'joker2'}[cast],asked=new URLSearchParams(location.search).get('outfit')
 const fits=trial?(asked===cast?[cast,trial]:[trial,cast]):[asked&&OUTFITS[asked]?asked:cast]
-const closet=new Closet(model,skin=>adapt(skin,m.rig,shared,follow),{fit:fitTo(document.querySelector('meta[name=body]')?.content||'A01')})
+const closet=new Closet(model,skin=>adapt(skin,m.rig,shared,follow),{fit:fitTo(figure)})
 if(!new URLSearchParams(location.search).has('base'))await closet.outfit(OUTFITS[fits[0]]||OUTFITS[cast]).catch(e=>console.error('outfit',e))
 $('#status').remove()
 $('#focus').onclick=e=>{close=!close;e.target.textContent=close?'Full body':mode===4?'Hand':'Portrait';frame()}
