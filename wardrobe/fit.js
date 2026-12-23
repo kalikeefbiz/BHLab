@@ -3,7 +3,7 @@
 //   new Closet(model, adapt, { fit: fitTo('male-heavy') })
 import * as T from 'three'
 import { typeOf } from '../bodies/types.js'
-import { reshape, reweight } from '../bodies/shape.js'
+import { reshape, reweight, shaper, builder, clothOf } from '../bodies/shape.js'
 import { names } from '../character/3/rig.js'
 
 const CLOTH = { top: 'tee', outer: 'hoodie', legs: 'denim', waist: 'denim' }
@@ -11,14 +11,20 @@ const CLOTH = { top: 'tee', outer: 'hoodie', legs: 'denim', waist: 'denim' }
 export function fitTo(id) {
   const type = typeof id === 'string' ? typeOf(id) : id, done = new Map()
   return (parts, item) => {
-    if ((item.body || 'A01') === type.code || (type.code === 'A01' && !item.body)) return parts
     if (item.body && item.body !== 'A01') throw Error(`A piece cut on ${item.body} cannot be worn by ${type.id}: cut it on A01`)
     if (!done.has(item)) done.set(item, parts.map(part => ({ name: part.name, material: part.material, geometry: shaped(type, part.geometry, item.cloth || CLOTH[item.slot] || 'body') })))
     return done.get(item)
   }
 }
 
-function shaped(type, src, cloth) {
+/** The character's own model on its body: call on each skinned mesh before it is adapted. Model files hold the type's
+    proportions but not the shoulders and chest (bodies/shape.js builder); an A01 model also takes a figure's own changes. */
+export function ownShape(id) {
+  const type = typeof id === 'string' ? typeOf(id) : id, map = type.base === 'A01' ? shaper(type) : builder(type)
+  return skin => { if (map) skin.geometry = shaped({ ...type, base: 'A01' }, skin.geometry, clothOf(skin.parent?.name + skin.name), map) }
+}
+
+function shaped(type, src, cloth, map) {
   const g = new T.BufferGeometry(), P = src.attributes.position, N = src.attributes.normal, J = src.attributes.skinIndex, W = src.attributes.skinWeight, n = P.count
   for (const k in src.attributes) g.setAttribute(k, src.attributes[k]); g.setIndex(src.index)
   const list = Array.from({ length: n }, (_, i) => { const inf = [0, 1, 2, 3].map(k => [names[J.getComponent(i, k)], W.getComponent(i, k)]); return type.base === 'H01' ? reweight(inf, P.getY(i), P.getZ(i)) : inf })
@@ -27,7 +33,7 @@ function shaped(type, src, cloth) {
     list.forEach((inf, i) => inf.forEach(([b, w], k) => { ji[4 * i + k] = names.indexOf(b); wi[4 * i + k] = w }))
     g.setAttribute('skinIndex', new T.BufferAttribute(ji, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(wi, 4))
   }
-  const flat = a => Float32Array.from({ length: 3 * n }, (_, i) => a.getComponent(i / 3 | 0, i % 3)), nrm = flat(N), out = reshape(type, flat(P), nrm, i => list[i], cloth)
+  const flat = a => Float32Array.from({ length: 3 * n }, (_, i) => a.getComponent(i / 3 | 0, i % 3)), nrm = flat(N), out = reshape(type, flat(P), nrm, i => list[i], cloth, map)
   g.setAttribute('position', new T.BufferAttribute(out.position, 3)); g.setAttribute('normal', new T.BufferAttribute(out.normal, 3))
   // corrective shapes push along the surface: same distance, new direction
   if (src.morphAttributes.position) g.morphAttributes.position = src.morphAttributes.position.map(m => {
