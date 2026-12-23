@@ -16,7 +16,9 @@ Settings (environment, Blender metres, +Z up, -Y front):
   HAIR_SAT, FACE_Y, FACE_Z   hair is greyer than this, and behind / above the face
   SKIN_SAT          cloth is greyer than this
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
-  SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face)
+  SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
+                    SPECK_DARK / SPECK_PALE: how much darker / lighter than the skin around counts
+  GAPS              pieces of the picture thinner than about this many pixels are repaired from the head around them (flecks along seams)
   TIPS, LIPS        "r g b": multiply blond hair / pink lips by this, where the scan's colour is off its reference
 """
 import bpy, os, sys, numpy as np
@@ -116,7 +118,11 @@ if E('SPECKS', 0):                       # their place in the picture is a scrap
     look = np.where(~hair & ~cloth & (c[:, 2] < E('SPECK_TOP', 1.68)) & ~((abs(c[:, 0]) < .03) & (c[:, 1] < AXY - .03)))[0]
     j = cKDTree(c[look]).query(c[look], 200, distance_upper_bound=.010)[1]; calm = fc.copy()
     calm[look] = np.nanmedian(np.vstack([fc[look], [np.nan] * 3])[j], 1); low_ = np.stack([sample(UV).min(1) @ [.3, .59, .11], lum], 1).min(1)
-    speck[look] = low_[look] < E('SPECK_DARK', .74) * (calm[look] @ [.3, .59, .11]); grown = np.zeros(len(P), bool); grown[F[speck]] = True
+    speck[look] = low_[look] < E('SPECK_DARK', .74) * (calm[look] @ [.3, .59, .11])
+    if E('SPECK_PALE', 0):               # and pale ones, but not in blond hair
+        was = calm @ [.3, .59, .11]; high = np.stack([sample(UV).max(1) @ [.3, .59, .11], lum], 1).max(1)
+        speck[look] |= (high[look] > E('SPECK_PALE', 0) * was[look]) & (was[look] < .45) & (calm[look, 2] < .75 * calm[look, 0])
+    grown = np.zeros(len(P), bool); grown[F[speck]] = True
     speck = grown[F].any(1) & np.isin(np.arange(len(c)), look)
     print('line speck faces', speck.sum())
 print('hair', hair.sum(), 'cloth', cloth.sum())
@@ -157,17 +163,10 @@ for _ in range(int(E('ROUND', 90))): Q = Q + .5 * round_ * (AVG @ Q - Q)
 P = Q
 
 # ---- paint: the tank's texels take the skin around them
-if cloth.any() or speck.any():
-    vc = np.zeros((len(P), 3)); good = ~cloth & ~hair & (c[:, 2] < E('PAINT_TOP', 1.575)) & (sat > .3)
-    lg = fc @ [.3, .59, .11]; good &= lg > np.median(lg[good]) * .8
-    kd = cKDTree(P[F[good]].mean(1)); d, j = kd.query(P, 60); g = 1 / (d + .004) ** 2; vc = (fc[good][j] * g[..., None]).sum(1) / g.sum(1)[:, None]
-    for _ in range(40): vc = AVG @ vc
-    if speck.any():                      # a fleck takes the usual colour of the skin just around it
-        n_ = np.maximum(1, np.bincount(F[speck].ravel(), minlength=len(P)))[:, None]; at = np.unique(F[speck])
-        vc[at] = (np.stack([np.bincount(F[speck].ravel(), np.repeat(calm[speck][:, q], 3), len(P)) for q in range(3)], 1) / n_)[at]
-    # a triangle at a time: its corners' colours, drawn into its place in the picture, with a margin past the seam
+def draw(faces, vc, flat=None):
+    """Triangles drawn into their place in the picture with their corners' colours (or one flat colour each), a margin past the seam."""
     im = np.zeros((S, S, 3), np.float32); hit = np.zeros((S, S), bool)
-    for t in np.where(cloth | speck)[0]:
+    for t in faces:
         p = np.stack([UV[t][:, 0] * S, (1 - UV[t][:, 1]) * S], 1) - .5
         x0, y0 = np.floor(p.min(0)).astype(int); x1, y1 = np.ceil(p.max(0)).astype(int) + 1
         x0, y0, x1, y1 = max(0, x0), max(0, y0), min(S, x1), min(S, y1)
@@ -177,15 +176,48 @@ if cloth.any() or speck.any():
         if abs(D) < 1e-9: continue
         l0 = ((b[1] - d_[1]) * (X - d_[0]) + (d_[0] - b[0]) * (Y - d_[1])) / D; l1 = ((d_[1] - a[1]) * (X - d_[0]) + (a[0] - d_[0]) * (Y - d_[1])) / D; l2 = 1 - l0 - l1
         m = (l0 > -.05) & (l1 > -.05) & (l2 > -.05)
-        im[y0:y1, x0:x1][m] = (l0[..., None] * vc[F[t, 0]] + l1[..., None] * vc[F[t, 1]] + l2[..., None] * vc[F[t, 2]])[m]; hit[y0:y1, x0:x1] |= m
+        im[y0:y1, x0:x1][m] = flat[t] if flat is not None else (l0[..., None] * vc[F[t, 0]] + l1[..., None] * vc[F[t, 1]] + l2[..., None] * vc[F[t, 2]])[m]; hit[y0:y1, x0:x1] |= m
+    return im, hit
+if cloth.any() or speck.any():
+    vc = np.zeros((len(P), 3)); good = ~cloth & ~hair & (c[:, 2] < E('PAINT_TOP', 1.575)) & (sat > .3)
+    lg = fc @ [.3, .59, .11]; good &= lg > np.median(lg[good]) * .8
+    kd = cKDTree(P[F[good]].mean(1)); d, j = kd.query(P, 60); g = 1 / (d + .004) ** 2; vc = (fc[good][j] * g[..., None]).sum(1) / g.sum(1)[:, None]
+    for _ in range(40): vc = AVG @ vc
+    if speck.any():                      # a fleck takes the usual colour of the skin just around it
+        n_ = np.maximum(1, np.bincount(F[speck].ravel(), minlength=len(P)))[:, None]; at = np.unique(F[speck])
+        vc[at] = (np.stack([np.bincount(F[speck].ravel(), np.repeat(calm[speck][:, q], 3), len(P)) for q in range(3)], 1) / n_)[at]
+    im, hit = draw(np.where(cloth | speck)[0], vc)
     other = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(other)
     for u in UV[~cloth & ~speck]: dr.polygon([(a * S, (1 - b) * S) for a, b in u], fill=1)
     d, (iy, ix) = distance_transform_edt(~hit, return_indices=True); pad = (d < 7) & (hit | (np.array(other) == 0))
     rng = np.random.default_rng(1); grain = gaussian_filter(rng.normal(0, 1, (S, S)), 1.1); grain *= .018 / grain.std()
     COL[pad] = np.clip(im[iy, ix] * (1 + grain[..., None]), 0, 1)[pad]; NRM[pad] = (.5, .5, 1)
+if E('SPECKS', 0):                       # cheeks are few, large faces: flecks also lie between their corners
+    mix = np.random.default_rng(0).dirichlet([1, 1, 1], 90); uv = np.einsum('sk,tkd->tsd', mix, UV[look])
+    was = calm[look] @ [.3, .59, .11]; l_ = sample(uv) @ [.3, .59, .11]; pale = E('SPECK_PALE', 0) or 9
+    stray = lambda l, was: (l < E('SPECK_DARK', .74) * was) | (l > pale * was)
+    share = stray(l_, was[:, None]).mean(1); some = look[(share > 0) & (share < .35) & (was < .6)]
+    im, hit = draw(some, None, calm); l_ = COL @ np.array([.3, .59, .11], np.float32)
+    spot = hit & stray(l_, im @ [.3, .59, .11]); d = distance_transform_edt(~spot); soft = np.where(hit, np.clip((3.5 - d) / 1.5, 0, 1), 0)[..., None]
+    COL = (COL * (1 - soft) + im * soft).astype(np.float32); NRM[(d < 3) & hit] = (.5, .5, 1); print('line faces with flecks', len(some), 'pixels', spot.sum())
 for k, on in (('TIPS', lambda r, g, b: ramp(.72, .8, g / r) * ramp(.22, .4, r) * ramp(.8, .7, b / g)), ('LIPS', lambda r, g, b: ramp(.86, .98, b / g) * ramp(1.35, 1.6, r / g) * ramp(.2, .3, r))):
     if os.environ.get(k):
         m = gaussian_filter(on(*np.maximum(1e-3, COL.transpose(2, 0, 1))), 1)[..., None]; COL = COL * (1 + m * (np.array([float(v) for v in os.environ[k].split()]) - 1)); COL = COL.astype(np.float32)
+if E('GAPS', 0):                         # thin scraps of the picture catch stray colour from beside them: repair from the head around them
+    piece = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(piece)
+    for u in UV: dr.polygon([(a * S - .5, (1 - b) * S - .5) for a, b in u], fill=1)
+    depth = distance_transform_edt(np.array(piece) > 0); g = E('GAPS', 0)
+    at = lambda uv: (np.clip(((1 - uv[..., 1]) * S).astype(int), 0, S - 1), np.clip((uv[..., 0] * S).astype(int), 0, S - 1))
+    mid = UV.mean(1); clean = depth[at(mid)] > g + .5; fm = COL[at(mid)]
+    around = np.median(fm[clean][cKDTree(c[clean]).query(c, 7)[1]], 1)
+    off = np.maximum(abs(fm - around).max(1), abs(sample(UV) - around[:, None]).max((1, 2)))
+    fix = ~clean & (off > E('GAP_OFF', .12)); n_ = np.maximum(1, np.bincount(F.ravel(), minlength=len(P)))[:, None]
+    im, hit = draw(np.where(fix)[0], np.stack([np.bincount(F.ravel(), np.repeat(around[:, q], 3), len(P)) for q in range(3)], 1) / n_)
+    keepers = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(keepers)
+    for u in UV[~fix]: dr.polygon([(a * S - .5, (1 - b) * S - .5) for a, b in u], fill=1)
+    hit &= ~((np.array(keepers) > 0) & (depth > g)); COL[hit] = im[hit]; inside = hit | (depth > g) | ((np.array(keepers) > 0) & (depth > 0))
+    iy, ix = distance_transform_edt(~inside, return_distances=False, return_indices=True); COL, NRM = COL[iy, ix], NRM[iy, ix]
+    print('line thin faces repaired %d of %d' % (fix.sum(), len(F)))
 # the tone the body's hands and arms should have
 sk = ~cloth & ~hair & (c[:, 2] < 1.56) & (sat > .3); tone = np.median(fc[sk], 0)
 print('skin tone', (tone * 255).round().astype(int).tolist())
