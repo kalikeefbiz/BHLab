@@ -288,5 +288,7 @@ export class Closet {
       if (dye) this.dye(neck, dye)
       if (off) { this.off.add(neck); for (const m of this.worn.get(neck)) m.visible = false }
     }
+    // the parts of it a jacket covers would come through where the jacket sits tight
+    if (neck && this.swap) for (const m of this.worn.get(neck)) m.userData.under(outer && !ITEMS[outer].closed ? rows : null, 0, true)
   }
 }

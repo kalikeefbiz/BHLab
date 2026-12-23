@@ -80,3 +80,14 @@ The print on Mega's jacket and cap is our own M lattice. The artwork shows a rea
 
 - The city does not use this yet. `Hood-Hero-Lab` needs `wardrobe/` and `bodies/` beside its copy of the runtime in `src/astra/`, and the story's record of who holds Mega's chain should call `wear` and `remove`.
 - Taking one chain out of a set: a set goes on and off together, as there is one `neck` slot.
+
+## Gangs
+
+`wardrobe/gangs.js` lists the five hoods and their colours, what every gang has in its colour (a hoodie, shoes and a
+bandana), and each member's look. For now all gangs share one wardrobe, dyed; outfits of their own come later.
+
+- **Add a member:** build the scan with `tools/mc-likeness/build-bust.sh` into `gang/people/<id>.glb`, add his build to
+  `FIGURES` in `bodies/types.js`, and one line to `PEOPLE`. `':hood'` in a look becomes his gang's colour.
+- **See them:** `gang/#boogie`, and `gang/?hood=angels#boogie` for the same clothes in another hood's colour.
+- Any new piece that takes dye works in every hood as soon as it is on the rack.
+

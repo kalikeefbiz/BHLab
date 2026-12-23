@@ -15,6 +15,9 @@ Settings (environment, Blender metres, +Z up, -Y front):
   LOW, WIDE         the patch ends this low, and this far out to each side
   HAIR_SAT, FACE_Y, FACE_Z   hair is greyer than this, and behind / above the face
   SKIN_SAT          cloth is greyer than this
+  NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
+  SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face)
+  TIPS, LIPS        "r g b": multiply blond hair / pink lips by this, where the scan's colour is off its reference
 """
 import bpy, os, sys, numpy as np
 from mathutils import Vector
@@ -96,7 +99,8 @@ def sample(uv): return COL[np.clip(((1 - uv[..., 1]) * S).astype(int), 0, S - 1)
 fc = np.median(np.concatenate([sample(UV), sample(UV.mean(1))[:, None]], 1), 1)
 sat = 1 - fc.min(1) / np.maximum(1e-6, fc.max(1)); lum = fc @ [.3, .59, .11]; c = P[F].mean(1)
 hair = ((sat < E('HAIR_SAT', .33)) | (lum < E('HAIR_LUM', .12))) & (c[:, 2] > E('HAIR_LOW', 1.6)) & ((c[:, 1] > E('FACE_Y', -.03)) | (c[:, 2] > E('FACE_Z', 1.765)))
-cloth = (sat < E('SKIN_SAT', .28)) & (c[:, 2] < E('CLOTH_TOP', 1.56))
+NAPE = E('NAPE', 0)
+cloth = (sat < E('SKIN_SAT', .28)) & (c[:, 2] < E('CLOTH_TOP', 1.56) + NAPE * (c[:, 1] > AXY))
 def spread(m, hi, lo, n=4):       # majority of the faces around, through the points
     for _ in range(n):
         v = np.bincount(F.ravel(), np.repeat(m, 3).astype(float), len(P)) / np.maximum(1, np.bincount(F.ravel(), minlength=len(P)))
@@ -104,11 +108,23 @@ def spread(m, hi, lo, n=4):       # majority of the faces around, through the po
     return m
 hair = spread(hair, .5, .5)
 cloth = spread(cloth, .4, .12, 8) & ~hair      # a margin: the band next to the hem carries its shadow
+if E('SPECKS', 0):                       # a few hair-coloured faces alone on skin are flecks, not hair
+    h = np.where(hair)[0]; _, j = cKDTree(c).query(c[h], 260, distance_upper_bound=.011); share = np.append(hair, np.nan)
+    hair[h[np.nanmean(share[j], 1) < .4]] = False
+speck, calm = np.zeros(len(c), bool), None
+if E('SPECKS', 0):                       # their place in the picture is a scrap of its own, so look for them on the head
+    look = np.where(~hair & ~cloth & (c[:, 2] < E('SPECK_TOP', 1.68)) & ~((abs(c[:, 0]) < .03) & (c[:, 1] < AXY - .03)))[0]
+    j = cKDTree(c[look]).query(c[look], 200, distance_upper_bound=.010)[1]; calm = fc.copy()
+    calm[look] = np.nanmedian(np.vstack([fc[look], [np.nan] * 3])[j], 1); low_ = np.stack([sample(UV).min(1) @ [.3, .59, .11], lum], 1).min(1)
+    speck[look] = low_[look] < E('SPECK_DARK', .74) * (calm[look] @ [.3, .59, .11]); grown = np.zeros(len(P), bool); grown[F[speck]] = True
+    speck = grown[F].any(1) & np.isin(np.arange(len(c)), look)
+    print('line speck faces', speck.sum())
 print('hair', hair.sum(), 'cloth', cloth.sum())
 
 # ---- ease the neck onto the body
 tree = BVHTree.FromPolygons([Vector(p) for p in bodyV], [tuple(map(int, t)) for t in bodyT])
 # how much each point belongs to the body: all of it below the ease, and all of the shoulders beside the neck
+top = top + NAPE * ramp(AXY - .03, AXY + .01, P[:, 1]); low = low + .5 * NAPE * ramp(AXY - .03, AXY + .01, P[:, 1])
 r = np.hypot(P[:, 0], P[:, 1] - AXY); side = ramp(E('NECK_R', .066), E('NECK_R', .066) + .03, r) * ramp(top + .02, top - .012, P[:, 2])
 w = np.maximum(ramp(top, low, P[:, 2]), side); idx = np.where(P[:, 2] < top + .02)[0]
 near = P.copy(); src = np.zeros((len(P), len(joints)))
@@ -141,14 +157,17 @@ for _ in range(int(E('ROUND', 90))): Q = Q + .5 * round_ * (AVG @ Q - Q)
 P = Q
 
 # ---- paint: the tank's texels take the skin around them
-if cloth.any():
+if cloth.any() or speck.any():
     vc = np.zeros((len(P), 3)); good = ~cloth & ~hair & (c[:, 2] < E('PAINT_TOP', 1.575)) & (sat > .3)
     lg = fc @ [.3, .59, .11]; good &= lg > np.median(lg[good]) * .8
     kd = cKDTree(P[F[good]].mean(1)); d, j = kd.query(P, 60); g = 1 / (d + .004) ** 2; vc = (fc[good][j] * g[..., None]).sum(1) / g.sum(1)[:, None]
     for _ in range(40): vc = AVG @ vc
+    if speck.any():                      # a fleck takes the usual colour of the skin just around it
+        n_ = np.maximum(1, np.bincount(F[speck].ravel(), minlength=len(P)))[:, None]; at = np.unique(F[speck])
+        vc[at] = (np.stack([np.bincount(F[speck].ravel(), np.repeat(calm[speck][:, q], 3), len(P)) for q in range(3)], 1) / n_)[at]
     # a triangle at a time: its corners' colours, drawn into its place in the picture, with a margin past the seam
     im = np.zeros((S, S, 3), np.float32); hit = np.zeros((S, S), bool)
-    for t in np.where(cloth)[0]:
+    for t in np.where(cloth | speck)[0]:
         p = np.stack([UV[t][:, 0] * S, (1 - UV[t][:, 1]) * S], 1) - .5
         x0, y0 = np.floor(p.min(0)).astype(int); x1, y1 = np.ceil(p.max(0)).astype(int) + 1
         x0, y0, x1, y1 = max(0, x0), max(0, y0), min(S, x1), min(S, y1)
@@ -160,10 +179,13 @@ if cloth.any():
         m = (l0 > -.05) & (l1 > -.05) & (l2 > -.05)
         im[y0:y1, x0:x1][m] = (l0[..., None] * vc[F[t, 0]] + l1[..., None] * vc[F[t, 1]] + l2[..., None] * vc[F[t, 2]])[m]; hit[y0:y1, x0:x1] |= m
     other = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(other)
-    for u in UV[~cloth]: dr.polygon([(a * S, (1 - b) * S) for a, b in u], fill=1)
+    for u in UV[~cloth & ~speck]: dr.polygon([(a * S, (1 - b) * S) for a, b in u], fill=1)
     d, (iy, ix) = distance_transform_edt(~hit, return_indices=True); pad = (d < 7) & (hit | (np.array(other) == 0))
     rng = np.random.default_rng(1); grain = gaussian_filter(rng.normal(0, 1, (S, S)), 1.1); grain *= .018 / grain.std()
     COL[pad] = np.clip(im[iy, ix] * (1 + grain[..., None]), 0, 1)[pad]; NRM[pad] = (.5, .5, 1)
+for k, on in (('TIPS', lambda r, g, b: ramp(.72, .8, g / r) * ramp(.22, .4, r) * ramp(.8, .7, b / g)), ('LIPS', lambda r, g, b: ramp(.86, .98, b / g) * ramp(1.35, 1.6, r / g) * ramp(.2, .3, r))):
+    if os.environ.get(k):
+        m = gaussian_filter(on(*np.maximum(1e-3, COL.transpose(2, 0, 1))), 1)[..., None]; COL = COL * (1 + m * (np.array([float(v) for v in os.environ[k].split()]) - 1)); COL = COL.astype(np.float32)
 # the tone the body's hands and arms should have
 sk = ~cloth & ~hair & (c[:, 2] < 1.56) & (sat > .3); tone = np.median(fc[sk], 0)
 print('skin tone', (tone * 255).round().astype(int).tolist())

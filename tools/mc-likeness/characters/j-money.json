@@ -1,0 +1,33 @@
+{
+  "_about": "J-Money's 2026-12-23 scan (Hood-Hero-Lab #221/#224), joined below the collarbones by bust.py. Bare: he wears his gang's wardrobe (wardrobe/gangs.js).",
+  "name": "J-Money",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/j-money/meshy/head.glb",
+  "S": 0.243,
+  "X": 0,
+  "Y": -0.002,
+  "Z": 1.611,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.019,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      165,
+      108,
+      69
+    ]
+  }
+}

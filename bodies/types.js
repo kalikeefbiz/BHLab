@@ -73,6 +73,17 @@ export const FIGURES = {
   joker: { type: 'male-athletic', head: 1.1, neck: 1.12, girth: limbs(0.93, 0.95, 1, 1, 1) },
   // sixties, solid build; his neck is his own, so the older bodies' thin one is left out
   mrlewis: { type: 'male-average', height: 1.78, neck: 1.1, build: { slope: 1, chest: 0.4, collar: 0.6 } },
+  // The Blocc Boys (gang/). Scanned necks and heads are their own size already, so the types' changes to them are undone
+  'big-riq': { type: 'male-heavy', height: 1.85 },
+  dooda: { type: 'male-lean', height: 1.75, neck: 0.95 },
+  'j-money': { type: 'male-average', height: 1.78, neck: 1 },
+  bam: { type: 'male-athletic', height: 1.8, neck: 1.05 },
+  trell: { type: 'male-average', height: 1.82, neck: 1 },
+  boogie: { type: 'male-lean', height: 1.8, neck: 0.95 },
+  nook: { type: 'male-young', height: 1.76, neck: 0.95, head: 1 },
+  'baby-reek': { type: 'male-young', height: 1.72, neck: 0.95, head: 1 },
+  'tay-savage': { type: 'male-athletic', height: 1.77, neck: 1 },
+  k3: { type: 'male-lean', height: 1.78, neck: 0.95 },
 }
 
 export const typeOf = id => {
