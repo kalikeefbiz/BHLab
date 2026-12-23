@@ -21,8 +21,59 @@ function curve(rows, k, y) {
   return rows.at(-1)[k]
 }
 
+// ---- a man's shoulders and chest ----
+// A01's shoulders are a level shelf: 1.50 m high all the way out to x = 0.23. These numbers turn it into a slope from
+// the neck down to the arm, with collarbones and a chest carrying the width instead. Joints stay where they are.
+const bell = (x, c, r) => Math.exp(-(((x - c) / r) ** 2))
+const LINE = [[0.045, 0], [0.085, 0.02], [0.125, 0.017], [0.165, 0.003], [0.21, -0.016], [0.275, -0.034], [0.33, -0.036]] // how far the top moves, by x
+function top(u) {
+  for (let i = 1; i < LINE.length; i++) if (u < LINE[i][0]) return LINE[i - 1][1] + (LINE[i][1] - LINE[i - 1][1]) * ramp(LINE[i - 1][0], LINE[i][0], u)
+  return LINE.at(-1)[1]
+}
+/** The step after a type's own map, in that type's proportions. Use it alone on a model already shaped as the type. */
+export function builder(type) {
+  const b = type.build
+  if (!b) return null
+  const wide = 1 + type.shoulder / 0.201 // the frame's width against A01's
+  return (p, inf, cloth) => {
+    let [x, y, z] = p
+    if (y < 1.1 || y > 1.62) return p
+    let arm = 0, lower = 0, head = 0
+    for (const [n, w] of inf) { const k = plain(n); if (k === 'upperArm') arm += w; else if (kind[k] === 'arm') lower += w; else if (kind[k] === 'head') head += w }
+    const s = Math.sign(x), body = 1 - lower - head
+    if (body <= 0) return p
+    const u = Math.abs(x) / wide, front = ramp(0.0, 0.05, z)
+    // the cap of the shoulder is rounder and sits closer in
+    const cap = b.slope * 0.24 * ramp(0.19, 0.27, u) * ramp(1.2, 1.4, y) * arm
+    x -= s * cap * (Math.abs(x) - 0.201 * wide)
+    // the line from the neck to the arm
+    y += b.slope * body * top(u) * ramp(1.385 - 0.09 * ramp(0.19, 0.25, u), 1.49, y) * ramp(1.6, 1.53, y)
+    // chest: a plate that is fullest low and outward, ends in a clear edge, and parts at the breastbone
+    const across = ramp(0, 0.05, u) * ramp(0.175, 0.105, u), up = ramp(1.28, 1.322, y) * ramp(1.465, 1.375, y)
+    // every cloth layer moves by the same amount, or the tee comes through the hoodie; only skin gets the fine grooves
+    const skin = cloth === 'body'
+    let out = 0.0115 * across * up
+    if (skin) out -= 0.004 * bell(u, 0, 0.016) * bell(y, 1.36, 0.06) + 0.003 * bell(y, 1.272, 0.014) * bell(u, 0.085, 0.05)
+    out *= b.chest * (1 - arm)
+    // collarbones: from the notch at the throat, out and slightly up to the point of the shoulder
+    const t = ramp(0.012, 0.03, u) * ramp(0.2, 0.165, u), bone = 1.452 + 0.13 * (u - 0.02) - 0.012 * Math.sin(Math.PI * Math.min(1, u / 0.18))
+    const d = y - bone
+    let ridge = 0.0075 * bell(d, 0, skin ? 0.0095 : 0.016) // cloth hangs over the bone in a wider, softer line
+    if (skin) ridge -= 0.0065 * bell(d, 0.021, 0.012) * bell(u, 0.09, 0.05) + 0.003 * bell(d, -0.02, 0.012)
+    out += b.collar * ridge * t
+    if (skin) out -= b.collar * 0.005 * bell(u, 0, 0.013) * bell(y, 1.462, 0.012) // the notch
+    z += body * front * out
+    return [x, y, z]
+  }
+}
+
 /** The point map for a type: (p, [[bone, weight], ...], cloth) => p. Bones move by shift() below. */
 export function shaper(type) {
+  const map = proportions(type), build = builder(type)
+  return build ? (p, inf, cloth = 'body') => build(map(p, inf, cloth), inf, cloth) : map
+}
+/** A type's map without the shoulders-and-chest step. Model files are saved in this shape; the step is added when drawn. */
+export function proportions(type) {
   const female = type.base === 'F01' && { ...SHAPE, ...type.female }
   const own = type.base === 'H01' ? 0 : 1            // H01's own map already moves its joints
   const top = 1 + own * type.shoulder / 0.201
@@ -83,10 +134,15 @@ export function shift(type, joint) {
 export const clothOf = mesh => /Hoodie/.test(mesh) ? 'hoodie' : /Crewneck|Chain/.test(mesh) ? 'tee' : /Denim/.test(mesh) ? 'denim' : 'body'
 
 /** Reshape a whole mesh. Arrays are flat; influences(i) gives [[bone, weight], ...]. Returns new arrays. */
-export function reshape(type, pos, nrm, influences, cloth) {
-  const f = shaper(type), P = new Float32Array(pos.length), N = new Float32Array(pos.length), h = 1e-4
+export function reshape(type, pos, nrm, influences, cloth, map = shaper(type)) {
+  const f = map, P = new Float32Array(pos.length), N = new Float32Array(pos.length), h = 1e-4, quick = type.base === 'A01'
   for (let i = 0; i < pos.length; i += 3) {
     const p = [pos[i], pos[i + 1], pos[i + 2]], inf = influences(i / 3)
+    // a head only changes size, so its normals stay (hair is most of a character's points)
+    if (quick && p[1] > 1.65 && inf.every(([n, w]) => !w || n === 'head' || n === 'jaw')) {
+      P.set(f(p, inf, cloth), i); N.set([nrm[i], nrm[i + 1], nrm[i + 2]], i)
+      continue
+    }
     const q = f(p, inf, cloth)
     // the map's own slope turns the normal (cofactor matrix of the Jacobian)
     const c = [0, 1, 2].map(a => { const r = [...p]; r[a] += h; const v = f(r, inf, cloth); return [v[0] - q[0], v[1] - q[1], v[2] - q[2]] })

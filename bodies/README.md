@@ -30,3 +30,13 @@ types stretch the neck, which can show a skin-tone step on some heads.
 idle, walk and run) and `tools/female/types-shots.cjs` for pictures.
 
 Still to do: Hood-Hero-Lab's `src/astra` needs `BodyRig` before the city can draw these.
+
+## Men's shoulders and chest
+
+Keith's rule: men look built through collarbones and pecs, not through wide, square shoulders.
+
+- Each male type has `build: { slope, chest, collar }` in `types.js`. `builder()` in `shape.js` applies it as the last step, when a body is drawn. Women have none.
+- Joints don't move, so animations are unaffected.
+- **Model files and clothing pieces never contain this step.** Keep cutting clothes on plain A01. `fitTo()` adds the step when a piece is worn, and `ownShape()` adds it to a character's own mesh.
+- Every cloth layer must move by the same amount, or the tee comes through the hoodie. Only bare skin gets the fine grooves.
+- `FIGURES` in `types.js` holds one character's own proportions on top of a type. Joker has a bigger head and neck and slimmer arms.

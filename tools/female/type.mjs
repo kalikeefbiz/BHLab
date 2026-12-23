@@ -7,7 +7,7 @@ import {NodeIO} from '@gltf-transform/core'
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions'
 import {warpDoc} from './warp.mjs'
 import {typeOf} from '../../bodies/types.js'
-import {shaper, shift, reweight} from '../../bodies/shape.js'
+import {proportions, shift, reweight} from '../../bodies/shape.js'
 import landmarks from '../../character/3/rig.json' with {type: 'json'}
 
 const root = p => new URL('../../' + p, import.meta.url).pathname
@@ -38,6 +38,6 @@ if (type.base === 'H01') for (const node of doc.getRoot().listNodes()) {
     }
   }
 }
-await warpDoc(doc, {shape: shaper(type)})
+await warpDoc(doc, {shape: proportions(type)})
 await io.write(output, doc)
 console.log('wrote', output)
