@@ -26,7 +26,7 @@ What a piece has to be: [the clothing standard](CLOTHING_STANDARD.md).
 
 ## Someone who changes clothes
 
-The main character's closet is made with `swap: true`. His own hoodie, tee, jeans and shoes are then pieces like any other, and every piece can be mixed with every other:
+The main character's closet is made with `swap: true`. The clothes baked into his model are never shown, his own are pieces like any other, and every piece can be mixed with every other:
 
 ```js
 const closet = new Closet(model, draw, { fit: fitTo('male-athletic'), swap: true })

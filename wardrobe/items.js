@@ -13,10 +13,10 @@
 export const SLOTS = ['ink', 'legs', 'feet', 'top', 'waist', 'outer', 'face', 'head', 'wrist', 'neck']
 
 export const ITEMS = {
-  // The main character's own clothes, part of his model. What a player can choose from is in rack.js
-  'mc-tee': { slot: 'top', own: ['Crewneck'] },
-  'mc-hoodie': { slot: 'outer', own: ['Hoodie'] },
-  'mc-jeans': { slot: 'legs', own: ['Denim'] },
+  // The main character's own clothes (tools/wardrobe/mc.py). What a player can choose from is in rack.js
+  'mc-tee': { slot: 'top', file: 'mc-tee.glb', body: 'A01', hides: ['Crewneck'] },
+  'mc-hoodie': { slot: 'outer', file: 'mc-hoodie.glb', body: 'A01', hides: ['Hoodie'] },
+  'mc-jeans': { slot: 'legs', file: 'mc-jeans.glb', body: 'A01', hides: ['Denim'] },
   'bare-arms': { slot: 'ink', file: 'bare-arms.glb', body: 'A01', skin: true },
   'bare-chest': { slot: 'ink', file: 'bare-chest.glb', body: 'A01', skin: true },
   'bare-forearms': { slot: 'ink', own: ['Base/tee'] },

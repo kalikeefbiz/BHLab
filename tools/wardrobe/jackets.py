@@ -75,10 +75,11 @@ def even_neck(m, ring, clear=.0045):
     m.a['P'] = m.P + (move[i] * (w / w.sum(1, keepdims=True))[..., None]).sum(1) * ramp(.045, .0, d[:, 0])[:, None]
 
 
-def tee_hang():
-    jeans = standoff(trousers.hang(outfits.DIZZY_JEANS)['X'])
-    room = lambda P: np.where(sleeve(P), .010 + .014 * ramp(.1, .4, arm(P)[0]), .009 + .022 * ramp(1.32, 1.10, P[:, 1]))
-    m = sew(shell('dizzy-tee', room, lambda P: np.where(sleeve(P), (.44 - arm(P)[0]) * .4, np.minimum(P[:, 1] - .936, crew(P)))))
+def tee_hang(name='dizzy-tee', over=outfits.DIZZY_JEANS, body=.022, wear=.10):
+    """over: the trousers it hangs on. body: room at the waist. wear: how unevenly it has stretched, which is what folds."""
+    jeans = standoff(trousers.hang(over)['X'])
+    room = lambda P: np.where(sleeve(P), .010 + .014 * ramp(.1, .4, arm(P)[0]), .009 + body * ramp(1.32, 1.10, P[:, 1]))
+    m = sew(shell(name, room, lambda P: np.where(sleeve(P), (.44 - arm(P)[0]) * .4, np.minimum(P[:, 1] - .936, crew(P)))))
     m.a['P'] = slim_neck(m.P)
     ring = np.nonzero(m.rim() & (m.P[:, 1] > 1.46))[0]
     even_neck(m, ring)
@@ -89,7 +90,7 @@ def tee_hang():
         w = 1 + .05 * ramp(1.30, 1.02, y)
         return np.where(sleeve(R)[:, None], R + along(R, .012 * ramp(0, .4, arm(R)[0])), np.c_[x * w, y - .020 * ramp(1.36, .95, y), z * w])
     pin = lambda R, K: (np.hypot(R[:, 0] / .070, (R[:, 2] + .008) / .076) < 1.35) & (R[:, 1] > 1.465)
-    return hang('dizzy-tee', m, cut, pin, gap=lambda R, K: np.maximum(.006, (jeans(R) + .009) * (R[:, 1] < 1.0)), wear=.10)
+    return hang(name, m, cut, pin, gap=lambda R, K: np.maximum(.006, (jeans(R) + .009) * (R[:, 1] < 1.0)), wear=wear)
 
 
 def skyline(P):

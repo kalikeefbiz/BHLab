@@ -30,7 +30,7 @@ What a piece of clothing has to be before anyone in Hood Hero wears it: the main
 | Extras (bandana) | `waist` | yes |
 
 - **Any mix works.** A player's pick always goes on. If it can't be worn with something, that other piece gives way and the player is told why. The only two clashes today: a thick top doesn't go under a jacket, and a bandana needs a belt.
-- **Plain cloth comes in colours.** One piece in five colours costs a phone the same as one, so paint the cloth in one even colour and let `rack.js` dye it. Belts, soles and prints keep their own.
+- **Plain cloth comes in colours.** One piece in five colours costs a phone the same as one, so paint the cloth in one even colour and let `rack.js` dye it. Make it in a mid tone, such as heather grey or blue denim: dye keeps the cloth's light and dark, and black cloth has none to keep. Belts, soles and prints keep their own.
 
 ## 3. It is light enough for a phone
 
@@ -65,5 +65,5 @@ Not connected yet: Hood-Hero-Lab's player still wears one fixed outfit, and its 
 
 ## Still to come
 
-- The clothes on the rack now are the main character's own and pieces cut for Joker, Dizzy, Baby Canon and Mega, standing in. His own set gets made to this standard once the new male body is settled.
+- The main character's own tee, zip hoodie and jeans are made to this standard (`tools/wardrobe/mc.py`). The rest of the rack is shared with Joker, Dizzy, Baby Canon and Mega.
 - The tank was cut to be tucked into the baggy cargos. Over other trousers its hem shows a grey shadow.

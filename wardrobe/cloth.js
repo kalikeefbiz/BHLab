@@ -4,11 +4,11 @@ import * as T from 'three'
 // Two pieces that were never cut for each other cross by a few millimetres when he moves. Each layer is drawn as
 // if it stood this much nearer the camera (metres; only for deciding what covers what, nothing moves), so the
 // outer one covers the crossing. His throat (the head's skin below the jaw) gives way too, so a collar shows whole. It costs nothing and works in any pose and on any body.
-const LIFT = { ink: -0.011, feet: -0.008, legs: -0.003, top: 0.001, waist: 0.004, outer: 0.006, neck: 0.008, throat: -0.014 }
+const LIFT = { ink: -0.011, feet: -0.019, legs: -0.014, top: 0.001, waist: 0.004, outer: 0.006, neck: 0.008, throat: -0.014 }
 
 // Under an open jacket only the strip in its opening can be seen, so the rest of the top is not drawn: nothing can
 // come through the jacket, however he moves. Along the edge it tucks in behind. The opening is read off the jacket itself, in rest pose.
-const ROWS = 32, LOW = 0.86, HIGH = 1.50, SEAM = 0.028, YOKE = 0.115
+const ROWS = 32, LOW = 0.86, HIGH = 1.50, SEAM = 0.045, YOKE = 0.115
 const TRIM = /^(Cords|Tips|thread|silver|zip)$/
 /** Half-width of a jacket's opening by height, his left then his right: metres, 9 where there is no jacket. */
 export function opening(meshes) {
@@ -24,37 +24,40 @@ export function opening(meshes) {
       for (let j = Math.max(0, a); j <= Math.min(ROWS - 1, b); j++) rows[side * ROWS + j] = Math.min(rows[side * ROWS + j], edge)
     }
   }
-  // trousers start above every jacket's hem, so a top hanging out below it only frays the edge: end it there too
-  for (const side of [0, 1]) for (let j = ROWS - 2; j >= 0; j--) if (rows[side * ROWS + j] === 9) rows[side * ROWS + j] = rows[side * ROWS + j + 1]
+  // a hem hangs unevenly and trousers start above it, so carry the opening straight down from just over the ribbing
+  const from = Math.floor((1.02 - LOW) / (HIGH - LOW) * ROWS)
+  for (const side of [0, 1]) for (let j = from - 1; j >= 0; j--) rows[side * ROWS + j] = rows[side * ROWS + from]
   return rows
 }
 
 const linear = hex => new T.Color(hex)
 
 /**
- * Prepare an adapted mesh. Adds mesh.userData.dye({ colour, on, key } or null, tone), mesh.userData.lift(metres) and
+ * Prepare an adapted mesh. Adds mesh.userData.dye({ colour, on, key } or null, tone), mesh.userData.lift(metres at the waist) and
  * mesh.userData.under(opening of the jacket over it, or null; how far in behind its edge the top still shows).
  */
 export function cloth(mesh, item) {
   if (mesh.userData.dye) return
-  const m = mesh.material, usual = LIFT[item.slot] ?? 0, u = { lift: { value: usual }, throat: { value: +(item.slot === 'throat') }, seam: { value: SEAM }, dye: { value: new T.Color(1, 1, 1) }, dyeOn: { value: 0 }, dyeKey: { value: new T.Color() }, dyeKeyed: { value: 0 }, dyeBase: { value: 1 }, dyeSoft: { value: 1 }, under: { value: 0 }, open: { value: new Float32Array(2 * ROWS) } }
+  const m = mesh.material, usual = LIFT[item.slot] ?? 0, u = { lift: { value: usual }, waist: { value: usual }, throat: { value: +(item.slot === 'throat') }, seam: { value: SEAM }, dye: { value: new T.Color(1, 1, 1) }, dyeOn: { value: 0 }, dyeKey: { value: new T.Color() }, dyeKeyed: { value: 0 }, dyeBase: { value: 1 }, dyeSoft: { value: 1 }, dyeReach: { value: 0.2 }, under: { value: 0 }, open: { value: new Float32Array(2 * ROWS) } }
   const skinned = m.onBeforeCompile
   m.onBeforeCompile = (shader, renderer) => {
     skinned(shader, renderer)
     Object.assign(shader.uniforms, u)
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>
-uniform float lift, throat, under, seam, open[${2 * ROWS}];`)
+uniform float lift, waist, throat, under, seam, open[${2 * ROWS}];`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 if (under > 0. && position.y < ${HIGH.toFixed(2)}) {
-  // go in behind the jacket's edge and hem instead of lying level with them
+  // go in behind the jacket's edge and hem instead of lying level with them: straight in, or a wrinkled top crumples
   int row = clamp(int(floor((position.y - ${LOW.toFixed(2)}) / ${(HIGH - LOW).toFixed(2)} * ${ROWS}.)), 0, ${ROWS - 1});
   float edge = open[row + (position.x > 0. ? 0 : ${ROWS})];
-  if (edge < 8.) transformed -= normal * .022 * smoothstep(1.45, 1.41, position.y) * (position.z < 0. ? 1. : smoothstep(edge + seam - .042, edge + seam - .022, abs(position.x)));
+  bool made = seam > .05;                    // cut for this jacket; anything else goes in sooner and deeper
+  float tuck = made ? seam : .028;
+  if (edge < 8.) transformed -= normalize(vec3(position.x, 0., position.z + .01)) * (made ? .022 : .036) * smoothstep(1.45, 1.41, position.y) * (position.z < 0. ? 1. : smoothstep(edge + tuck - .042, edge + tuck - .022, abs(position.x)));
 }`)
       .replace('#include <project_vertex>', `#include <project_vertex>
-{ vec4 near = projectionMatrix * vec4(mvPosition.xy, mvPosition.z + lift * (throat > 0. ? smoothstep(1.55, 1.51, position.y) : 1.), 1.); gl_Position.z = near.z / near.w * gl_Position.w; }`)
+{ vec4 near = projectionMatrix * vec4(mvPosition.xy, mvPosition.z + mix(lift, waist, smoothstep(1.12, 1.04, position.y)) * (throat > 0. ? smoothstep(1.55, 1.51, position.y) : 1.), 1.); gl_Position.z = near.z / near.w * gl_Position.w; }`)
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
-uniform vec3 dye, dyeKey; uniform float dyeOn, dyeKeyed, dyeBase, dyeSoft, under, seam, open[${2 * ROWS}]; varying vec3 restPoint;`)
+uniform vec3 dye, dyeKey; uniform float dyeOn, dyeKeyed, dyeBase, dyeSoft, dyeReach, under, seam, open[${2 * ROWS}]; varying vec3 restPoint;`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
 if (under > 0. && restPoint.y < ${HIGH.toFixed(2)}) {
   // a little inside the jacket's edge, so its own thickness hides where this stops
@@ -74,23 +77,23 @@ if (dyeOn > 0.) {
   float take = 1.;
   if (dyeKeyed > 0.) {
     vec3 a = was / (was.r + was.g + was.b + .003), b = dyeKey / (dyeKey.r + dyeKey.g + dyeKey.b);
-    take = smoothstep(.20, .09, distance(a, b));
+    take = smoothstep(dyeReach, dyeReach - .11, distance(a, b));
   }
-  diffuseColor.rgb = mix(was, dye * min(pow(light, dyeSoft), 1.7), take);
+  diffuseColor.rgb = mix(was, dye * min(pow(light, dyeSoft), max(1.7, .16 / dot(dye, eye))), take);   // dark dyes keep the whole of a fade
 }`)
   }
   m.customProgramCacheKey = () => 'cloth'
   m.needsUpdate = true
-  mesh.userData.lift = (metres = usual) => { u.lift.value = metres }
+  mesh.userData.lift = (metres = usual) => { u.waist.value = metres }
   mesh.userData.under = (rows, seam = SEAM) => { u.under.value = rows ? 1 : 0; u.seam.value = seam; if (rows) u.open.value.set(rows) }
-  // on: the materials that take the colour (all, if left out). key: only cloth of about this colour takes it
+  // on: the materials that take the colour (all, if left out). key: only cloth of about this colour takes it, reach: how far off it may be (0.2)
   mesh.userData.dye = (dye, tone) => {
     const takes = dye && (!dye.on || dye.on.includes(m.name))
     u.dyeOn.value = takes ? 1 : 0
     if (!takes) return
     if (!u.ready) {
       const key = dye.key && linear(dye.key), base = key || new T.Color(...(tone(mesh) || [0.5, 0.5, 0.5]))
-      if (key) { u.dyeKey.value.copy(key); u.dyeKeyed.value = 1 }
+      if (key) { u.dyeKey.value.copy(key); u.dyeKeyed.value = 1; u.dyeReach.value = dye.reach ?? 0.2 }
       const l = 0.2126 * base.r + 0.7152 * base.g + 0.0722 * base.b
       u.dyeBase.value = Math.max(l, 0.002)
       // dark cloth has steep steps between its few dark tones: ease them, or a pale dye turns to noise
