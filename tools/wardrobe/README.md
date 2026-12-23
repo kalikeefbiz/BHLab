@@ -22,6 +22,28 @@ piece can come off, and a new head never touches an outfit.
 
 Build `joker-cargos` before `joker-bandana`, which hangs on them. Never commit a `DRAFT` build.
 
+## Draped clothes (Joker's second outfit)
+
+`joker_fresh.py` builds `joker2-*`: clothes that are cut bigger than the body and hung on it by a cloth solver, so the folds
+are real. On trial beside the first outfit until Keith picks one.
+
+    pip install numpy scipy pillow xatlas numba embreex
+    cd tools/wardrobe && python3 joker_fresh.py cargos tank bandana shoes      # in this order; about two minutes
+
+| File | What |
+| --- | --- |
+| `cut.py` | The trousers' cut: a woven grid, its real lengths, and its place on the flat pattern |
+| `drape.py` | The cloth solver and the body it falls on |
+| `shade.py` | Soft shadow in the folds, painted into the colour |
+| `shoe.py` | The low-top sneaker |
+
+- Fold size comes from `fold` (bigger number, softer cloth), the spare length, `slack` (uneven wear) and `grav`. Low gravity
+  and high friction keep folds spread out; high gravity drops them all to the hem.
+- The solver runs on 12 mm cloth, then 6 mm. The game gets the 12 mm mesh with the fine one's normals and shadow.
+- The slow steps are kept in `/tmp/joker-fresh`. Delete a `.pkl` there after changing what makes it.
+- Below the fork, a trouser leg takes weights from its own thigh only, or the inside tears when the legs part. The
+  waistband takes the body's own weights, like the tank tucked into it.
+
 ## Rules for a piece
 
 - Skinned to Astra's 68 joints, in the A01 rest pose, strongest influence first.
