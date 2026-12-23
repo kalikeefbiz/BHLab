@@ -24,6 +24,7 @@ export const PLACES = {
 // colour   the colour it is made in: [name, swatch]
 // colours  others it can be dyed: id -> [name, colour]. `dye` says what takes it:
 //          on: these materials (all, if left out); key: only cloth of about this colour, so belts and soles keep theirs
+//          (reach: how far off that colour still counts, 0.2)
 // bare     the skin that shows with it: 'bare-arms' for sleeveless, 'bare-forearms' for any other top
 // covered  the skin that shows instead with a jacket over it
 // thick    a top too bulky to go under a jacket
@@ -35,10 +36,10 @@ export const RACK = {
   'joker-tank': { name: 'Ribbed tank', bare: 'bare-arms', covered: 'bare-chest', tucks: true, colour: ['White', '#dedad4'], dye: {}, colours: { black: DARKS.black, grey: ['Grey', '#8b8781'], navy: DARKS.navy } },
   'dizzy-tee': { name: 'Skyline tee', bare: 'bare-forearms', colour: ['White', '#e2dedc'] },
   'canon-hoodie': { name: 'Heavy pullover', bare: 'bare-forearms', thick: true, colour: ['Black', '#1e1d1e'], dye: { on: ['Pullover', 'Cords'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, sand: ['Sand', '#b39b7c'] } },
-  'mc-hoodie': { name: 'Zip hoodie', colour: ['Black', '#1c1c1f'], dye: { on: ['front', 'back'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, forest: ['Forest', '#24402f'] } },
-  'dizzy-jacket': { name: 'Track jacket', colour: ['Mustard', '#d28a14'], dye: { on: ['Jacket'], key: '#d28a14' }, colours: { red: ['Red', '#9c2327'], royal: ['Royal', '#27479b'], forest: ['Forest', '#24563b'] } },
+  'mc-hoodie': { name: 'Zip hoodie', colour: ['Heather grey', '#807c77'], dye: { on: ['ZipHoodie', 'Cords'] }, colours: { black: ['Black', '#252427'], navy: DARKS.navy, burgundy: DARKS.burgundy, forest: ['Forest', '#24402f'] } },
+  'dizzy-jacket': { name: 'Track jacket', colour: ['Mustard', '#d28a14'], dye: { on: ['Jacket'], key: '#d28a14', reach: 0.36 }, colours: { red: ['Red', '#9c2327'], royal: ['Royal', '#27479b'], forest: ['Forest', '#24563b'] } },
   'mega-jacket': { name: 'Lattice jacket', colour: ['Black and gold', '#241f1d'] },
-  'mc-jeans': { name: 'Straight jeans', colour: ['Washed black', '#3a3a3d'], dye: {}, colours: { blue: ['Blue', '#3f5877'], light: ['Light wash', '#8299b3'] } },
+  'mc-jeans': { name: 'Straight jeans', colour: ['Blue', '#4d6684'], dye: {}, colours: { black: ['Washed black', '#38383b'], light: ['Light wash', '#8a9fb4'] } },
   'dizzy-jeans': { name: 'Ripped jeans', colour: ['Black', '#2a2a2d'], dye: {}, colours: { blue: ['Blue', '#3a4d66'] } },
   'joker-cargos': { name: 'Baggy cargos', loops: true, colour: ['Khaki', '#9e7246'], dye: { key: '#9e7246' }, colours: { black: ['Black', '#242120'], olive: ['Olive', '#5d6040'], grey: ['Grey', '#75716b'], cream: ['Cream', '#c9bb9f'] } },
   'canon-cargos': { name: 'Wide cargos', colour: ['Black', '#1f1e1f'], dye: {}, colours: { olive: ['Olive', '#4c4f33'], sand: ['Sand', '#a48d6c'] } },
@@ -58,10 +59,10 @@ export const RACK = {
   'joker-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
 }
 
-const TUCKED = -0.006      // metres: where it touches the trousers, they win (cloth.js)
+const TUCKED = -0.017      // metres: where it touches the trousers, they win (cloth.js)
 
 /** What he wears in the story, and what an empty or broken save falls back to. */
-export const START = Object.freeze({ top: 'mc-tee', outer: 'mc-hoodie', legs: 'mc-jeans', feet: 'mega-shoes', head: null, neck: 'cuban-silver', wrist: null, waist: null })
+export const START = Object.freeze({ top: 'mc-tee', outer: 'mc-hoodie:black', legs: 'mc-jeans:black', feet: 'mega-shoes', head: null, neck: 'cuban-silver', wrist: null, waist: null })
 
 /** 'mc-tee:navy' -> { id, colour }. */
 export const read = ref => { const [id, colour = null] = (ref || '').split(':'); return { id, colour } }

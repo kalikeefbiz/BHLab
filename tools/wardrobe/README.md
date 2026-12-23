@@ -10,6 +10,7 @@ piece can come off, and a new head never touches an outfit.
 | `wardrobe/<piece>.glb` | The pieces |
 | `tools/wardrobe/outfits.py` | Builds everyone's trousers and sneakers, and Joker's tank and bandana, as draped cloth |
 | `tools/wardrobe/jackets.py` | Builds Dizzy's tee and jacket, Baby Canon's hoodie and Mega's track jacket, draped the same way |
+| `tools/wardrobe/mc.py` | Builds the main character's tee, zip hoodie and jeans, with the same builders |
 | `tools/wardrobe/pieces.py` | Tattooed skin, and what the builders share |
 | `tools/wardrobe/cloth.py` | Mesh tools: cut, weld, skinning transfer, unwrap, bake, write |
 | `tools/wardrobe/art.py` | Original artwork: paisley, tattoo sleeves, skyline print |

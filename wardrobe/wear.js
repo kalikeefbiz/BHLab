@@ -86,8 +86,8 @@ function tone(mesh, pick = () => true) {
 
 export class Closet {
   /**
-   * swap: this wearer changes clothes (the player). Their own clothes become pieces like any other (`own` in
-   * items.js), pieces can be dyed, and layers are kept in order, so any mix the rules allow can be worn.
+   * swap: this wearer changes clothes (the player). The clothes in their model are left out, a piece
+   * can be some of its meshes (`own` in items.js), pieces can be dyed, and layers are kept in order, so any mix the rules allow can be worn.
    */
   constructor(model, adapt, { fit = parts => parts, swap = false } = {}) {
     this.model = model; this.adapt = adapt; this.swap = swap
@@ -257,8 +257,8 @@ export class Closet {
   #show() {
     // a jacket that is off for now still replaces the base hoodie
     const hidden = new Set([...this.worn.keys()].flatMap(id => [...(ITEMS[id].hides || []), ...(ITEMS[id].slot === 'neck' ? ['Chain'] : [])]))
-    // the base clothes' dark lining follows their cut only and comes through other trousers; chains are chosen
-    if (this.swap) { hidden.add('Base/thread'); hidden.add('Chain') }
+    // someone who changes clothes never shows the ones baked into the model, or their lining
+    if (this.swap) for (const k of ['Hoodie', 'Crewneck', 'Denim', 'LowTops', 'Chain', 'Base/thread']) hidden.add(k)
     // someone who changes clothes wears their own only when they are chosen too
     const own = new Set()
     if (this.swap) for (const [id, item] of Object.entries(ITEMS)) if (item.own) for (const k of item.own) { hidden.add(k); if (this.worn.has(id) && !this.off.has(id)) own.add(k) }
