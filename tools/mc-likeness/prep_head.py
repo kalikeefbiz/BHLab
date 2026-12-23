@@ -610,9 +610,34 @@ print('nape hair spikes trimmed',len(spk))
 print('neck faces retextured',len(low))
 col=gaussian_filter1d(col,sigma=NA*(0.08 if nsz>0 else 0.02),axis=0,mode='wrap')
 rng=np.random.default_rng(5); nz=gaussian_filter1d(gaussian_filter1d(rng.normal(0,1,(ph,pw)),1.2,0),1.2,1)
-patch=np.repeat(col[None],ph,0)*(1+0.02*nz/np.std(nz))[...,None]
-P[py0:py0+ph,px0:px0+pw,:3]=np.clip(patch,0,1)
+patch=np.repeat(col[None],ph,0)
 ZT=max([v.co.z for v in rings if v.is_valid]+[l.vert.co.z for f in low if f.is_valid for l in f.loops]); m=4/S
+# NECK_BLEND (metres): a flat neck tone leaves a line where it meets the scan. The patch instead starts, at
+# every angle, from the scan's own colour just above the join and eases into the neck tone over this height
+if E('NECK_BLEND',0)>0:
+  patched={f for f in newf+low if f.is_valid}
+  join=[((theta(e.verts[0].co)+math.remainder(theta(e.verts[1].co)-theta(e.verts[0].co),2*math.pi)/2),(e.verts[0].co.z+e.verts[1].co.z)/2)
+        for e in {e for f in patched for e in f.edges} if len(e.link_faces)==2
+        and sum(g in patched for g in e.link_faces)==1 and any(g not in patched and g.material_index==0 for g in e.link_faces)]
+  jt=np.array([t for t,_ in join]); jz=np.array([z for _,z in join])
+  sv=[(th,z,c) for th,z,c,f in sk if f.is_valid and f not in patched]
+  st_=np.array([x[0] for x in sv]); sz_=np.array([x[1] for x in sv]); sc_=np.array([x[2] for x in sv]); sl_=sc_@np.array([.3,.59,.11])
+  arc=lambda a,t: np.abs(np.remainder(a-t+math.pi,2*math.pi)-math.pi)
+  ez=np.zeros(NA); ec=np.zeros((NA,3)); eok=np.zeros(NA,bool); floor=float(np.median(col@np.array([.3,.59,.11])))*E('NECK_BLEND_MIN_LUM',0.6)
+  for j,t in enumerate(TH):
+    w=np.exp(-(arc(jt,t)/0.06)**2)+1e-9; ez[j]=(jz*w).sum()/w.sum()
+    near=(arc(st_,t)<0.10)&(sz_>ez[j]-0.002)&(sz_<ez[j]+E('NECK_BLEND_BAND',0.007))&(sl_>floor)   # beard and shadow are not skin tone
+    if near.sum()>=3: ec[j]=np.median(sc_[near],0); eok[j]=True
+  g_=np.where(eok)[0]
+  for j in np.where(~eok)[0]:
+    w=1/(arc(TH[g_],TH[j])+1e-3)**2; ec[j]=(ec[g_]*w[:,None]).sum(0)/w.sum()
+  ec=gaussian_filter1d(ec,sigma=NA*0.012,axis=0,mode='nearest')
+  zrow=ZT-np.arange(ph)/(ph-1)*(ZT-ZN)
+  u_=np.clip((ez[None]-zrow[:,None])/E('NECK_BLEND',0),0,1); u_=(u_*u_*(3-2*u_))[...,None]
+  patch=ec[None]*(1-u_)+col[None]*u_
+  print('neck blended from the join: angles sampled',int(eok.sum()),'of',NA,'height %.3f-%.3f'%(ez.min(),ez.max()),'patch',pw,'x',ph)
+patch=patch*(1+0.02*nz/np.std(nz))[...,None]
+P[py0:py0+ph,px0:px0+pw,:3]=np.clip(patch,0,1)
 for nf in [f for f in newf+low if f.is_valid]:
   ts=[theta(l.vert.co) for l in nf.loops]
   if max(ts)-min(ts)>math.pi: ts=[t+2*math.pi if t<0 else t for t in ts]
