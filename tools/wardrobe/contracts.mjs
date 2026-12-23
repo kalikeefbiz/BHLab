@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { BufferGeometry, BufferAttribute, HalfFloatType } from 'three'
 import { ITEMS, OUTFITS, SLOTS } from '../../wardrobe/items.js'
+import { PLACES, RACK, START, inPlace, pieces, put, read, tidy } from '../../wardrobe/rack.js'
 import { makeChain } from '../../wardrobe/chain.js'
 import { gold, ice } from '../../wardrobe/metal.js'
 import { Surface } from '../../wardrobe/drape.js'
@@ -35,7 +36,7 @@ const chainsOf = i => i.make === 'chain' ? [i.spec] : i.make === 'set' ? i.spec.
 test('every piece has a slot and exists, and every outfit is made of known pieces', () => {
   for (const [id, item] of Object.entries(ITEMS)) {
     assert.ok(SLOTS.includes(item.slot), `${id}: slot ${item.slot}`)
-    assert.ok(item.file || item.make, `${id} has neither a file nor a maker`)
+    assert.ok(item.file || item.make || item.own, `${id} has no file, maker or own meshes`)
     if (item.file) assert.ok(existsSync(at('wardrobe/' + item.file)), `${id}: ${item.file} is missing`)
     for (const { pendant } of chainsOf(item)) if (pendant) assert.ok(existsSync(at(`wardrobe/pendants/${pendant.shape}.json`)), `${id}: no pendant outline`)
   }
@@ -84,4 +85,57 @@ test('every chain fits every body: on the chest, not in it, and round the neck',
 
 test('metal reflects its studio on an iPhone, which cannot blend full-float textures', () => {
   for (const m of [gold(), ice()]) assert.equal(m.envMap.type, HalfFloatType)
+})
+
+/** Every choice for a slot: each piece in each colour, and nothing where that is allowed. */
+const choices = place => [...(PLACES[place].must ? [] : [null]), ...inPlace(place).flatMap(id => [id, ...Object.keys(RACK[id].colours || {}).map(c => `${id}:${c}`)])]
+
+test('everything on the rack exists, has a picture, and can be dyed the colours it offers', () => {
+  for (const [id, r] of Object.entries(RACK)) {
+    assert.ok(ITEMS[id], `${id} is on the rack but not in ITEMS`)
+    assert.ok(PLACES[ITEMS[id].slot], `${id}: players have no ${ITEMS[id].slot} slot`)
+    assert.ok(r.name && r.colour, `${id} needs a name and its own colour`)
+    assert.ok(existsSync(at(`closet/thumbs/${id}.webp`)), `${id} has no picture: node tools/wardrobe/thumbs.mjs ${id}`)
+    assert.ok(!r.colours || r.dye, `${id} offers colours but does not say what takes them (dye)`)
+    for (const skin of [r.bare, r.covered]) assert.ok(!skin || ITEMS[skin]?.slot === 'ink', `${id}: ${skin} is not a skin piece`)
+    if (ITEMS[id].slot === 'top') assert.ok(r.bare, `${id}: say which skin shows with it (bare)`)
+  }
+})
+
+test('any choice from any slot gives a look that can be worn, saved and read back', () => {
+  const looks = [START, { ...START, outer: null, top: 'canon-hoodie' }, { ...START, legs: 'joker2-cargos', waist: 'joker2-bandana' }]
+  for (const from of looks) for (const place in PLACES) for (const ref of choices(place)) {
+    const { look, notes } = put(from, place, ref), what = `${ref} in ${place}`
+    assert.equal(look[place], ref, `${what}: what he picked is what he gets`)
+    assert.deepEqual(tidy(JSON.parse(JSON.stringify(look))), look, `${what}: saves and loads`)
+    for (const other in PLACES) if (other !== place && look[other] !== from[other]) assert.ok(notes.length, `${what} changed ${other} without telling the player`)
+    const worn = pieces(look), slots = worn.map(p => ITEMS[p.id].slot)
+    assert.equal(new Set(slots).size, slots.length, `${what}: two pieces in one slot`)
+    for (const must of ['top', 'legs', 'feet', 'ink']) assert.ok(slots.includes(must), `${what}: no ${must}`)
+    assert.ok(!(look.outer && RACK[read(look.top).id].thick), `${what}: a thick top under a jacket`)
+  }
+  assert.throws(() => put(START, 'legs', null)); assert.throws(() => put(START, 'legs', 'mc-tee')); assert.throws(() => put(START, 'top', 'mc-tee:plaid'))
+})
+
+test('a broken save, or clothes he does not own, never leave him undressed', () => {
+  for (const bad of [null, {}, { legs: null }, { top: 'gone', legs: 7, feet: 'mc-lows:plaid', outer: 'constructor' }]) assert.ok(pieces(tidy(bad)).length >= 4)
+  const owned = ['mc-tee', 'mc-jeans', 'mc-lows']
+  assert.deepEqual(tidy({ ...START, top: 'joker2-tank', neck: 'cuban-iced' }, owned), { ...START, top: 'mc-tee', outer: null, neck: null })
+})
+
+test('pieces stay light enough for a phone', () => {
+  const size = b => { // width and height of a PNG or JPEG
+    if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)]
+    for (let i = 2; i < b.length;) { const m = b[i + 1]; if (m >= 0xc0 && m <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2) }
+  }
+  for (const file of new Set(Object.values(ITEMS).map(i => i.file).filter(Boolean))) {
+    const b = readFileSync(at('wardrobe/' + file)), n = b.readUInt32LE(12), json = JSON.parse(b.subarray(20, 20 + n)), bin = b.subarray(28 + n)
+    assert.ok(b.length < 2.2e6, `${file}: ${(b.length / 1e6).toFixed(1)} MB`)
+    const triangles = json.meshes.flatMap(m => m.primitives).reduce((s, p) => s + json.accessors[p.indices].count / 3, 0)
+    assert.ok(triangles <= 24000, `${file}: ${triangles} triangles`)
+    for (const m of json.materials || []) for (const [t, max] of [[m.pbrMetallicRoughness?.baseColorTexture, 2048], [m.normalTexture, 1024]]) if (t) {
+      const v = json.bufferViews[json.images[json.textures[t.index].source].bufferView], o = v.byteOffset || 0, [w, h] = size(bin.subarray(o, o + v.byteLength))
+      assert.ok(Math.max(w, h) <= max, `${file} ${m.name}: a ${w} x ${h} picture, at most ${max}`)
+    }
+  }
 })

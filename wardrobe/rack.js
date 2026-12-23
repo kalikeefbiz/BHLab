@@ -1,0 +1,114 @@
+// The main character's rack: what a player can wear, in which colours, and what goes with what.
+// Plain data and pure functions, no drawing, so a shop, a save file and the page all read the same rules.
+//
+//   let look = START
+//   const next = put(look, 'legs', 'joker2-cargos:olive')     // { look, notes }: notes say what else changed, and why
+//   await closet.change(pieces(next.look))                    // wear.js puts it on
+//   localStorage.fit = JSON.stringify(next.look)              // a look is plain text, one entry per slot
+//   look = tidy(JSON.parse(localStorage.fit), owned)          // anything unknown or not owned falls back
+import { ITEMS } from './items.js'
+
+/** What the player picks, in the order the page shows. `must`: never empty. */
+export const PLACES = {
+  top: { label: 'Tops', must: true },
+  outer: { label: 'Jackets', none: 'No jacket' },
+  legs: { label: 'Pants', must: true },
+  feet: { label: 'Shoes', must: true },
+  head: { label: 'Hats', none: 'No hat' },
+  neck: { label: 'Chains', none: 'No chain' },
+  wrist: { label: 'Wrists', none: 'Bare wrists' },
+  waist: { label: 'Extras', none: 'Nothing' },
+}
+
+// name     what the player reads
+// colour   the colour it is made in: [name, swatch]
+// colours  others it can be dyed: id -> [name, colour]. `dye` says what takes it:
+//          on: these materials (all, if left out); key: only cloth of about this colour, so belts and soles keep theirs
+// bare     the skin that shows with it: 'bare-arms' for sleeveless, 'bare-forearms' for any other top
+// covered  the skin that shows instead with a jacket over it
+// thick    a top too bulky to go under a jacket
+// loops    trousers with a belt, which a bandana can hang from
+// tucks    a top that goes inside trousers with a belt, and hangs over any others
+const DARKS = { black: ['Black', '#1c1a1a'], navy: ['Navy', '#26324d'], olive: ['Olive', '#4c4f33'], burgundy: ['Burgundy', '#5c1f28'] }
+export const RACK = {
+  'mc-tee': { name: 'Plain tee', bare: 'bare-forearms', colour: ['White', '#e9e7e6'], dye: {}, colours: { ...DARKS, grey: ['Grey', '#8b8781'], red: ['Red', '#a3262a'] } },
+  'joker2-tank': { name: 'Ribbed tank', bare: 'bare-arms', covered: 'bare-chest', tucks: true, colour: ['White', '#dedad4'], dye: {}, colours: { black: DARKS.black, grey: ['Grey', '#8b8781'], navy: DARKS.navy } },
+  'dizzy-tee': { name: 'Skyline tee', bare: 'bare-forearms', colour: ['White', '#e2dedc'] },
+  'canon-hoodie': { name: 'Heavy pullover', bare: 'bare-forearms', thick: true, colour: ['Black', '#1e1d1e'], dye: { on: ['Pullover', 'Cords'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, sand: ['Sand', '#b39b7c'] } },
+  'mc-hoodie': { name: 'Zip hoodie', colour: ['Black', '#1c1c1f'], dye: { on: ['front', 'back'] }, colours: { grey: ['Grey', '#807c77'], navy: DARKS.navy, burgundy: DARKS.burgundy, forest: ['Forest', '#24402f'] } },
+  'dizzy-jacket': { name: 'Track jacket', colour: ['Mustard', '#c67e14'], dye: { on: ['Jacket'], key: '#c67e14' }, colours: { red: ['Red', '#9c2327'], royal: ['Royal', '#27479b'], forest: ['Forest', '#24563b'] } },
+  'mega-jacket': { name: 'Lattice jacket', colour: ['Black and gold', '#241f1d'] },
+  'mc-jeans': { name: 'Straight jeans', colour: ['Washed black', '#3a3a3d'], dye: {}, colours: { blue: ['Blue', '#3f5877'], light: ['Light wash', '#8299b3'] } },
+  'dizzy-jeans': { name: 'Ripped jeans', colour: ['Black', '#2a2a2d'], dye: {}, colours: { blue: ['Blue', '#3f5877'] } },
+  'joker2-cargos': { name: 'Baggy cargos', loops: true, colour: ['Khaki', '#9e7246'], dye: { key: '#9e7246' }, colours: { black: ['Black', '#242120'], olive: ['Olive', '#5d6040'], grey: ['Grey', '#75716b'], cream: ['Cream', '#c9bb9f'] } },
+  'canon-cargos': { name: 'Wide cargos', colour: ['Black', '#1f1e1f'], dye: {}, colours: { olive: ['Olive', '#4c4f33'], sand: ['Sand', '#a48d6c'] } },
+  'mega-cargos': { name: 'Belted cargos', colour: ['Black and gold', '#241f1d'] },
+  'mc-lows': { name: 'Low tops', colour: ['White', '#eceae6'], dye: { on: ['front', 'back'] }, colours: { black: ['Black', '#232326'], red: ['Red', '#a3262a'] } },
+  'joker2-shoes': { name: 'Court sneakers', colour: ['Yellow and white', '#e29e14'], dye: { key: '#e29e14' }, colours: { red: ['Red and white', '#b3272b'], royal: ['Royal and white', '#2450ad'], green: ['Green and white', '#24744a'], black: ['Black and white', '#242427'] } },
+  'dizzy-shoes': { name: 'High sneakers', colour: ['Yellow and black', '#de9e16'] },
+  'canon-shoes': { name: 'Blackout sneakers', colour: ['Black', '#1e1e1f'] },
+  'mega-cap': { name: 'Lattice cap', colour: ['Black and gold', '#241f1d'] },
+  'cuban-silver': { name: 'Thin silver', colour: ['Silver', '#d5d8dc'] },
+  'cuban-gold': { name: 'Gold Cuban', colour: ['Gold', '#dfae3e'] },
+  'rope-gold': { name: 'Gold rope', colour: ['Gold', '#dfae3e'] },
+  'cuban-iced': { name: 'Iced Cuban', colour: ['Iced gold', '#efe3c2'] },
+  'tennis': { name: 'Tennis chain', colour: ['Iced white', '#e8eef4'] },
+  'iced-watch': { name: 'Iced watch', colour: ['Iced gold', '#efe3c2'] },
+  'iced-wrists': { name: 'Watch and bracelet', colour: ['Iced gold', '#efe3c2'] },
+  'joker2-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
+}
+
+const TUCKED = -0.006      // metres: where it touches the trousers, they win (cloth.js)
+
+/** What he wears in the story, and what an empty or broken save falls back to. */
+export const START = Object.freeze({ top: 'mc-tee', outer: 'mc-hoodie', legs: 'mc-jeans', feet: 'mc-lows', head: null, neck: 'cuban-silver', wrist: null, waist: null })
+
+/** 'mc-tee:navy' -> { id, colour }. */
+export const read = ref => { const [id, colour = null] = (ref || '').split(':'); return { id, colour } }
+/** The rack for one slot, as ids. */
+export const inPlace = place => Object.keys(RACK).filter(id => ITEMS[id]?.slot === place)
+const fits = (place, ref) => { const { id, colour } = read(ref); return ITEMS[id]?.slot === place && Object.hasOwn(RACK, id) && (!colour || Object.hasOwn(RACK[id].colours || {}, colour)) }
+const about = ref => RACK[read(ref).id] || {}
+
+/**
+ * Put one piece on (or take the slot off with null). Always returns a look that can be worn: if the new piece
+ * does not go with something, the new piece stays and the other gives way, with a note for the player.
+ */
+export function put(look, place, ref) {
+  if (!PLACES[place]) throw Error(`No slot "${place}"`)
+  if (ref ? !fits(place, ref) : PLACES[place].must) throw Error(`"${ref}" cannot go in ${place}`)
+  const next = { ...look, [place]: ref || null }, notes = []
+  if (next.outer && about(next.top).thick) {
+    if (place === 'outer') { notes.push(`${about(next.top).name} is too thick for under a jacket, so it’s off`); next.top = START.top }
+    else { notes.push(`Too thick for under a jacket, so the ${about(next.outer).name.toLowerCase()} is off`); next.outer = null }
+  }
+  if (next.waist && !about(next.legs).loops) {
+    if (place === 'waist') { notes.push('A bandana needs a belt, so the baggy cargos are on'); next.legs = Object.keys(RACK).find(id => RACK[id].loops) }
+    else { notes.push('No belt on these, so the bandana is off'); next.waist = null }
+  }
+  return { look: next, notes }
+}
+
+/** A saved look made safe to wear. owned: ids the player has (leave out for everything). */
+export function tidy(saved, owned) {
+  const has = ref => !owned || owned.includes(read(ref).id)
+  let look = { ...START }
+  for (const place in PLACES) if (saved && place in saved) {
+    const ref = saved[place]
+    look[place] = typeof ref === 'string' && fits(place, ref) && has(ref) ? ref : PLACES[place].must ? START[place] : null
+  }
+  if (look.outer && about(look.top).thick) look.outer = null
+  if (look.waist && !about(look.legs).loops) look.waist = null
+  return look
+}
+
+/** The list Closet.change() takes: every piece, its colour, and the skin that shows. */
+export function pieces(look) {
+  const list = []
+  for (const place in PLACES) if (look[place]) {
+    const { id, colour } = read(look[place]), { colours, tucks, bare, covered, dye } = RACK[id], skin = look.outer && covered || bare
+    list.push({ id, dye: colour ? { ...dye, colour: colours[colour][1] } : null, lift: tucks && about(look.legs).loops ? TUCKED : undefined })
+    if (skin) list.push({ id: skin, dye: null })
+  }
+  return list
+}
