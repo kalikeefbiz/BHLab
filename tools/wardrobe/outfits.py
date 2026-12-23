@@ -168,8 +168,10 @@ def tank():
         bind = ramp(.0135, .0115, a['E'])
         ribs = np.abs(np.sin(th * .16 * np.pi / .0034))
         knit = noise(a['R'], (.0011, .0022, .0011), 2)
-        groove = line(a['E'] - .0128, .0010)
-        thread = line(a['E'] - .0100, .0006) * (np.sin((x + y + z) * TAU / .003) > -.2)
+        sewn = ramp(1.462, 1.435, y)                     # the straps' tops are all binding
+        bind = np.maximum(bind, 1 - sewn)
+        groove = line(a['E'] - .0128, .0010) * sewn
+        thread = line(a['E'] - .0100, .0006) * sewn * (np.sin((x + y + z) * TAU / .003) > -.2)
         k = 1 - .10 * (1 - ribs) * (1 - bind) + .025 * knit - .22 * groove - .10 * thread
         c = tint(rgb(222, 217, 211), k)
         s = (ramp(1.0, .20, lift) ** .8)[:, None]
