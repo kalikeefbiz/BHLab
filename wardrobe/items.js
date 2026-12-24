@@ -5,6 +5,7 @@
 //   file   wardrobe/<file>: skinned meshes on Astra's 68 joints, fitted to `body` (A01 unless it says H01)
 //   make   instead of file: the name of a maker in makers.js, with its `spec`. Made pieces fit any body by themselves
 //   closed an outer piece worn shut: chains lie over it instead of inside it
+//   crop   a short jacket: the height of its hem, so the top shows whole below it
 //   skin   true: bare skin in neutral grey, tinted to the wearer's own hands and neck when it goes on
 //   toggle labels for the page's layer button, [on, off]
 //   own    instead of file: base meshes that are this piece, for a wearer who changes clothes (Closet { swap: true })
@@ -56,6 +57,18 @@ export const ITEMS = {
   'canon-cargos': { slot: 'legs', file: 'canon-cargos.glb', body: 'A01', hides: ['Denim'] },
   'canon-shoes': { slot: 'feet', file: 'canon-shoes.glb', body: 'A01', hides: ['LowTops'] },
   'canon-hoodie': { slot: 'top', file: 'canon-hoodie.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain', 'Base/thread'] },
+  // Drop 01, drawn by Vesper (tools/wardrobe/drop01.py). M and W are the numbers on the drawings
+  'yard-hoodie': { slot: 'top', file: 'yard-hoodie.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain', 'Base/thread'] }, // M01
+  'guard-dog-tee': { slot: 'top', file: 'guard-dog-tee.glb', body: 'A01', hides: ['Crewneck'] }, // M02
+  'circuit-tee': { slot: 'top', file: 'circuit-tee.glb', body: 'A01', hides: ['Crewneck'] }, // M03
+  'dagger-jeans': { slot: 'legs', file: 'dagger-jeans.glb', body: 'A01', hides: ['Denim'] }, // M04
+  'painter-jeans': { slot: 'legs', file: 'painter-jeans.glb', body: 'A01', hides: ['Denim'] }, // M05
+  'varsity-jacket': { slot: 'outer', file: 'varsity-jacket.glb', body: 'A01', hides: ['Hoodie'] }, // M09
+  'thorn-hoodie': { slot: 'outer', file: 'thorn-hoodie.glb', body: 'A01', crop: 1.02, hides: ['Hoodie'] }, // W01
+  'luck-tee': { slot: 'top', file: 'luck-tee.glb', body: 'A01', hides: ['Crewneck'] }, // W02
+  'star-flares': { slot: 'legs', file: 'star-flares.glb', body: 'A01', hides: ['Denim'] }, // W04
+  'rose-trackpants': { slot: 'legs', file: 'rose-trackpants.glb', body: 'A01', hides: ['Denim'] }, // W06
+  'rose-trackjacket': { slot: 'outer', file: 'rose-trackjacket.glb', body: 'A01', crop: 1.035, hides: ['Hoodie'] }, // W09
 }
 
 // page model name (<meta name="model">) -> pieces. A character who is not listed keeps the base clothes.

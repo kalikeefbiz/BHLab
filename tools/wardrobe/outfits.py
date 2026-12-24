@@ -29,18 +29,11 @@ def chance(i, seed):
     return np.abs(np.sin(i * 127.1 + seed * 311.7) * 43758.5453) % 1
 
 
-def washed(a, c, h):
-    """Black denim: rubbed grey on the thighs, knees and seat, and torn across the front of both legs."""
-    s, t, row, col, sd, leg, P = (a[k] for k in ('s', 't', 'row', 'col', 'sd', 'leg', 'P'))
-    face = a['front'] * leg
-    rub = face * (line(col - 10.5, 6) * (line(row - 24, 9) + .8 * line(row - 42, 6)))
-    rub += .55 * a['back'] * leg * line(col - 35, 6) * (line(row - 15, 7) + .5 * line(row - 45, 6))
+def torn(a, c, h, holes):
+    """Tears with the white cross threads still in them. holes: (his left +1 or right -1, row, column, half width, half height)."""
+    s, t, row, col, sd, leg = (a[k] for k in ('s', 't', 'row', 'col', 'sd', 'leg'))
     fleck = noise(np.c_[s, t, sd], (.0016, .0055, 1), 2)
-    c = mix(c, tint(rgb(104, 102, 103), 1 + .22 * fleck), np.clip(rub * (.34 + .22 * fleck + .25 * ramp(.7, .95, a['lift'])), 0, .75))
-    c = c * (1 + .10 * fleck * leg)[:, None]
-    # (his left +1 or right -1, row, column, half width, half height): thigh, over the knee, the knee
-    for side, r0, c0, w, tall in ((-1, 20.5, 12, .034, .009), (-1, 27.5, 9.5, .056, .017), (-1, 38, 11, .066, .024),
-                                  (1, 23.5, 12, .046, .012), (1, 33, 10, .048, .013), (1, 39.5, 10.5, .064, .023)):
+    for side, r0, c0, w, tall in holes:
         on = leg * (sd * side > 0)
         u, v = (col - c0) * .012, (row - r0) * .012
         v = v + .10 * u * side - .10 * np.abs(u) + .005 * noise(np.c_[u, u * 0, u * 0 + r0], .014, 2)
@@ -59,6 +52,20 @@ def washed(a, c, h):
         c = mix(c, tint(rgb(172, 168, 164), 1 + .2 * fleck), lint * .9)
         h = h - .0016 * hole + .0011 * strand + .0007 * lint
     return c, h
+
+
+def washed(a, c, h):
+    """Black denim: rubbed grey on the thighs, knees and seat, and torn across the front of both legs."""
+    s, t, row, col, sd, leg, P = (a[k] for k in ('s', 't', 'row', 'col', 'sd', 'leg', 'P'))
+    face = a['front'] * leg
+    rub = face * (line(col - 10.5, 6) * (line(row - 24, 9) + .8 * line(row - 42, 6)))
+    rub += .55 * a['back'] * leg * line(col - 35, 6) * (line(row - 15, 7) + .5 * line(row - 45, 6))
+    fleck = noise(np.c_[s, t, sd], (.0016, .0055, 1), 2)
+    c = mix(c, tint(rgb(104, 102, 103), 1 + .22 * fleck), np.clip(rub * (.34 + .22 * fleck + .25 * ramp(.7, .95, a['lift'])), 0, .75))
+    c = c * (1 + .10 * fleck * leg)[:, None]
+    # (his left +1 or right -1, row, column, half width, half height): thigh, over the knee, the knee
+    return torn(a, c, h, ((-1, 20.5, 12, .034, .009), (-1, 27.5, 9.5, .056, .017), (-1, 38, 11, .066, .024),
+                          (1, 23.5, 12, .046, .012), (1, 33, 10, .048, .013), (1, 39.5, 10.5, .064, .023)))
 
 
 DIZZY_JEANS = dict(

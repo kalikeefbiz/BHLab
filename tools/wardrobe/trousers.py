@@ -4,6 +4,7 @@
 
 name   the file, wardrobe/<name>.glb            cut    what cut.trousers() takes: widths, length, elastic, pocket
 cloth, worn, thread   colours: the cloth, its rubbed edges, its stitches       shade  what the cloth turns to in its folds
+plain  True for no fly and no back pockets
 kind   'jeans' for scooped and patch pockets    waist  'elastic', or loops for a belt        belt   'leather' or 'plate'
 tucked base mesh whose waist it moves with, if not the skin        clear  how far the hem stands off the shoe
 soft   how easily it folds (1 = canvas)         art    function(places, colour, height) for a wash, tears or piping
@@ -319,12 +320,12 @@ def build(st):
             seam(-a, s, leg & below & (row < 16.5), True, 1.6)
         # fly, on his left
         j = np.where(row < 10, 3.6 * M - t, 3.6 * M - np.hypot(t, (row - 10) * M * 1.0) )
-        seam(j, s + t, leg & below & (sd > 0) & front & (row < 13.6), True, .35)
+        seam(j, s + t, leg & below & (sd > 0) & front & (row < 13.6) & (not st.get('plain')), True, .35)
         groove = groove * (1 - .6 * (leg & front & (col < 1.2) & (row > 3.4)))
         # back welt pockets with a button
         bx, by = (col - (cut.NA - 9.5)) * M, (row - 7.2) * M
         welt = np.maximum(np.abs(bx) - .062, np.abs(by) - .0065)
-        in_ = leg & back & (row < 14) & (not jeans)
+        in_ = leg & back & (row < 14) & (not jeans) & (not st.get('plain'))
         if jeans:
             # yoke, and two patch pockets that end in a point
             seam((row - 5.6 - .055 * (cut.NA - col)) * M, t, leg & back & below & (row < 9))

@@ -84,8 +84,8 @@ export const FIGURES = {
   'baby-reek': { type: 'male-young', height: 1.72, neck: 0.95, head: 1 },
   'tay-savage': { type: 'male-athletic', height: 1.77, neck: 1 },
   k3: { type: 'male-lean', height: 1.78, neck: 0.95 },
-  sy: { type: 'female-average', height: 1.7, shoulder: -0.034, girth: limbs(0.8, 0.86, 0.94, 0.97, 0.95), build: { slope: 0.9, chest: 0, collar: 0.6 }, female: { head: 1, neck: 0.92 } },
-  keisha: { type: 'female-young', height: 1.65, shoulder: -0.036, head: 1, neck: 1, girth: limbs(0.76, 0.84, 0.94, 0.88, 0.88), build: { slope: 0.9, chest: 0, collar: 0.6 }, female: { head: 1, neck: 0.92, breast: 0.046, hips: 0.1 } },
+  sy: { type: 'female-average', height: 1.7, shoulder: -0.058, hip: 0.004, arms: -4, girth: limbs(0.62, 0.78, 0.9, 1.04, 1), torso: [[0.86, 1.05, 1.03], [1.0, 1.03, 1.02], [1.1, 0.95, 0.96], [1.3, 0.88, 0.93]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.07, neck: 0.95 } },
+  keisha: { type: 'female-young', height: 1.65, shoulder: -0.05, arms: -3, head: 1.03, neck: 1, girth: limbs(0.65, 0.8, 0.92, 0.9, 0.9), build: { slope: 0.35, chest: 0, collar: 0.6 }, female: { head: 1, neck: 0.94, breast: 0.046, hips: 0.11 } },
 }
 
 export const typeOf = id => {
