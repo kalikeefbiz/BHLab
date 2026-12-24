@@ -11,6 +11,7 @@
 //   raise  shoes: how far the sole reaches below bare feet; the page stands the wearer that much higher (closet.raised)
 //   own    instead of file: base meshes that are this piece, for a wearer who changes clothes (Closet { swap: true })
 //   swing  cloth that hangs free and lags behind the leg (sway in makers.js)
+//   depth  how far back it gives way to other layers, instead of its slot's LIFT (cloth.js). bare-arms: behind the neck's own skin and tattoos
 //   hides  base meshes this piece replaces: 'Hoodie', or one part of a mesh as 'Base/thread' (mesh/material)
 export const SLOTS = ['ink', 'legs', 'feet', 'top', 'waist', 'outer', 'face', 'head', 'wrist', 'neck']
 
@@ -19,7 +20,7 @@ export const ITEMS = {
   'mc-tee': { slot: 'top', file: 'mc-tee.glb', body: 'A01', hides: ['Crewneck'] },
   'mc-hoodie': { slot: 'outer', file: 'mc-hoodie.glb', body: 'A01', hides: ['Hoodie'] },
   'mc-jeans': { slot: 'legs', file: 'mc-jeans.glb', body: 'A01', hides: ['Denim'] },
-  'bare-arms': { slot: 'ink', file: 'bare-arms.glb', body: 'A01', skin: true },
+  'bare-arms': { slot: 'ink', file: 'bare-arms.glb', body: 'A01', skin: true, depth: -0.018 },
   'bare-chest': { slot: 'ink', file: 'bare-chest.glb', body: 'A01', skin: true },
   'bare-forearms': { slot: 'ink', own: ['Base/tee'] },
   // Mega (Hood-Hero-Lab art/source/hood-hero/mega-*.jpeg)

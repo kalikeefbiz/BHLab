@@ -1,0 +1,40 @@
+{
+  "_about": "Imani's 2026-12-23 scan (Hood-Hero-Lab #229), joined below the collarbones by bust.py. Bare: she wears the gang's wardrobe (wardrobe/gangs.js). The page reshapes her into a woman (FIGURES in bodies/types.js). No SPECKS: she has freckles.",
+  "name": "Imani",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/contact-muds/meshy/head.glb",
+  "S": 0.27,
+  "X": 0,
+  "Y": -0.01,
+  "Z": 1.575,
+  "EASE_TOP": 1.55,
+  "EASE_LOW": 1.505,
+  "STRETCH": 0.008,
+  "LOW": 1.4,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "GAPS": 1,
+  "WARDROBE": {
+    "skin": [
+      146,
+      98,
+      65
+    ]
+  },
+  "HAIR_OWN": 0.9,
+  "INK": 0.1,
+  "INK_LOW": 1.41,
+  "FINE": 0.005,
+  "NAPE": 0.035,
+  "NAPE_OUT": 0.011
+}

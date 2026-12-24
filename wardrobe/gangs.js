@@ -33,6 +33,10 @@ export const PEOPLE = {
   pablo: { name: 'Pablo', gang: 'angels', look: wear('mc-tee:black', 'dizzy-jacket:hood', 'mc-jeans:black', 'ground-lows', { wrist: 'iced-watch' }) },
   loco: { name: 'Loco', gang: 'angels', look: wear('joker-tank', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'cuban-gold' }) },
   marisol: { name: 'Marisol', gang: 'angels', look: wear('luck-tee', 'varsity-jacket:hood', 'star-flares', 'joker-shoes:hood') },
+  // The Blips
+  zaire: { name: 'Zaire', gang: 'blips', look: wear('canon-hoodie:hood', null, 'dagger-jeans', 'carbon-runners:hood') },
+  // Mudgang
+  imani: { name: 'Imani', gang: 'muds', look: wear('joker-tank:black', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood' }) },
   // not in a gang
   sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'rose-runners', { neck: 'tennis' }),
     more: { 'Night out': wear('ring-top', null, 'dice-skirt', 'platform-boots') }, first: 'Rose set' },
