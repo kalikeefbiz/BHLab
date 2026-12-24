@@ -37,6 +37,8 @@ export const PEOPLE = {
   zaire: { name: 'Zaire', gang: 'blips', look: wear('canon-hoodie:hood', null, 'dagger-jeans', 'carbon-runners:hood') },
   // Mudgang
   imani: { name: 'Imani', gang: 'muds', look: wear('joker-tank:black', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood' }) },
+  // Back Street
+  panic: { name: 'Panic', gang: 'backstreet', look: wear('joker-tank:black', 'mc-hoodie:hood', 'canon-cargos', 'joker-shoes:hood', { neck: 'cuban-gold' }) },
   // not in a gang
   sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'rose-runners', { neck: 'tennis' }),
     more: { 'Night out': wear('ring-top', null, 'dice-skirt', 'platform-boots') }, first: 'Rose set' },
