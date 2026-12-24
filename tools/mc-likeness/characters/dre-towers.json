@@ -1,0 +1,35 @@
+{
+  "_about": "Dre's 2026-12-23 scan (Hood-Hero-Lab #212/#215-#218), joined below the collarbones by bust.py. Bare: clothes come from the shared wardrobe (wardrobe/gangs.js).",
+  "name": "Dre",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/dre-towers/meshy/head.glb",
+  "S": 0.222,
+  "X": 0,
+  "Y": 0.004,
+  "Z": 1.634,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.002,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "SPECKS": 1,
+  "SPECK_TOP": 1.555,
+  "WARDROBE": {
+    "skin": [
+      166,
+      114,
+      74
+    ]
+  }
+}
