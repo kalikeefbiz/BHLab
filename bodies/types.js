@@ -70,7 +70,7 @@ export const TYPES = [
 // Named characters whose proportions are their own: a type, with changes. typeOf('joker') works like any type.
 export const FIGURES = {
   // Keith, 2026-12-23: head and neck too small for the body
-  joker: { type: 'male-athletic', head: 1.1, neck: 1.12, girth: limbs(0.93, 0.95, 1, 1, 1) },
+  joker: { type: 'male-athletic', neck: 1.03, girth: limbs(0.93, 0.95, 1, 1, 1) },
   // sixties, solid build; his neck is his own, so the older bodies' thin one is left out
   mrlewis: { type: 'male-average', height: 1.78, neck: 1.1, build: { slope: 1, chest: 0.4, collar: 0.6 } },
   // The Blocc Boys (gang/). Scanned necks and heads are their own size already, so the types' changes to them are undone
