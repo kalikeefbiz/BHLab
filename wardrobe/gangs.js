@@ -43,6 +43,10 @@ export const PEOPLE = {
   sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'rose-runners', { neck: 'tennis' }),
     more: { 'Night out': wear('ring-top', null, 'dice-skirt', 'platform-boots') }, first: 'Rose set' },
   keisha: { name: 'Keisha', gang: null, who: 'Reservoir', look: wear('luck-tee', 'thorn-hoodie', 'star-flares', 'ground-lows') },
+  'tre-court': { name: 'Tre', gang: null, who: 'The Court', look: wear('mc-tee:grey', null, 'cargo-shorts:black', 'ground-lows') },
+  smoke: { name: 'Smoke', gang: null, who: 'Back Street Liquor', look: wear('mc-tee:grey', 'mc-hoodie:black', 'canon-cargos:olive', 'canon-shoes') },
+  nique: { name: 'Nique', gang: null, who: 'The Lot', look: wear('luck-tee', 'varsity-jacket:forest', 'star-flares', 'ground-lows') },
+  'dre-towers': { name: 'Dre', gang: null, who: 'The Towers', look: wear('mc-tee', 'mc-hoodie', 'mc-jeans', 'mega-shoes') },
 }
 
 /** A member's look in their hood's colour, ready for pieces() in rack.js. */

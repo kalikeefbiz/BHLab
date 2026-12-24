@@ -1,0 +1,35 @@
+{
+  "_about": "Nique's 2026-12-23 scan (Hood-Hero-Lab #212/#215-#218), joined below the collarbones by bust.py. Bare: clothes come from the shared wardrobe (wardrobe/gangs.js).",
+  "name": "Nique",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/nique/meshy/head.glb",
+  "S": 0.21,
+  "X": 0,
+  "Y": 0.004,
+  "Z": 1.622,
+  "EASE_TOP": 1.53,
+  "EASE_LOW": 1.48,
+  "STRETCH": 0,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "HAIR_OWN": 0.72,
+  "PART": 0.8,
+  "WARDROBE": {
+    "skin": [
+      166,
+      112,
+      74
+    ]
+  }
+}

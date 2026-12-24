@@ -26,8 +26,10 @@ Settings (environment, Blender metres, +Z up, -Y front):
                     INK_SIDE left: that picture is the left profile. A fourth INK_FIT number is a separate upright
                     scale (scans come out shallower than their side picture) and places the drawing as given;
                     without it the drawing slides to where it best covers the scan's own
+  PART              with HAIR_OWN: a bleached parting takes this share of the skin's colour (.8)
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
   SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
+                    SPECK_BACK: only behind this y, to spare a beard;
                     SPECK_DARK / SPECK_PALE: how much darker / lighter than the skin around counts
   HAIR_OWN          above 0 gives dark hair a picture of its own (half size). Its scraps lie between scraps of skin, and seen
                     from a distance the skin's colour bleeds in as brown flecks. The number (.72 to .95) is how much hair must surround a
@@ -153,7 +155,7 @@ if os.environ.get('INK_AT'):
     for box in os.environ['INK_AT'].split(';'):
         (x0, y0, x1, y1), _ = ink_box(box); inked |= (c[:, 0] > 0 if left else c[:, 1] < AXY) & (px > x0 - 40) & (px < x1 + 40) & (py > y0 - 40) & (py < y1 + 40)
 if E('SPECKS', 0):                       # their place in the picture is a scrap of its own, so look for them on the head
-    look = np.where(~hair & ~cloth & ~inked & (c[:, 2] < E('SPECK_TOP', 1.68)) & ~((abs(c[:, 0]) < .03) & (c[:, 1] < AXY - .03)))[0]
+    look = np.where(~hair & ~cloth & ~inked & (c[:, 2] < E('SPECK_TOP', 1.68)) & (c[:, 1] > E('SPECK_BACK', -9)) & ~((abs(c[:, 0]) < .03) & (c[:, 1] < AXY - .03)))[0]
     j = cKDTree(c[look]).query(c[look], 200, distance_upper_bound=.010)[1]; calm = fc.copy()
     calm[look] = np.nanmedian(np.vstack([fc[look], [np.nan] * 3])[j], 1); low_ = np.stack([sample(UV).min(1) @ [.3, .59, .11], lum], 1).min(1)
     speck[look] = low_[look] < E('SPECK_DARK', .74) * (calm[look] @ [.3, .59, .11])
@@ -314,6 +316,9 @@ if E('HAIR_OWN', 0):
     for u in UV[edge]: dr.polygon([(a * S - .5, (1 - b) * S - .5) for a, b in u], fill=1)
     own &= (distance_transform_edt(own) > 1.5) | (np.array(rim) > 0)   # a scrap's rim is already mixed with its neighbour; the hairline keeps its fade
     iy, ix = distance_transform_edt(~own, return_distances=False, return_indices=True); HAIR = COL[iy, ix]
+    if E('PART', 0):                     # a scan's bleached parting goes back to scalp: this share of the skin's colour
+        scalp = np.median(fc[~cloth & ~hair & (sat > .3)], 0) * E('PART', 0); pale = np.clip((HAIR @ [.3, .59, .11] - .22) / .2, 0, 1)[..., None]
+        HAIR = HAIR * (1 - pale) + scalp * pale
     HAIR = HAIR.reshape(S // 2, 2, S // 2, 2, 3).mean((1, 3)); print('line hair has its own picture, faces', len(deep))
 # the tone the body's hands and arms should have
 sk = ~cloth & ~hair & (c[:, 2] < 1.56) & (sat > .3); tone = np.median(fc[sk], 0)
