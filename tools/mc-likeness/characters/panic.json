@@ -1,0 +1,40 @@
+{
+  "_about": "Panic's 2026-12-23 scan (Hood-Hero-Lab #220), joined below the collarbones by bust.py. The tattoos are redrawn from Vesper's front picture. Bare: he wears the gang's wardrobe (wardrobe/gangs.js).",
+  "name": "Panic",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/panic/meshy/head.glb",
+  "S": 0.24,
+  "X": 0,
+  "Y": -0.004,
+  "Z": 1.622,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.026,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 58000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      122,
+      78,
+      50
+    ]
+  },
+  "INK": 0.085,
+  "INK_LOW": 1.5,
+  "INK_FROM": "$HOOD_HERO_LAB/art/incoming/panic/meshy/panic-head-front.png",
+  "INK_FIT": "840 630 743",
+  "INK_AT": "700 290 848 372;418 465 480 600;430 872 850 1110",
+  "SPECKS": 1,
+  "SPECK_PALE": 1.35
+}
