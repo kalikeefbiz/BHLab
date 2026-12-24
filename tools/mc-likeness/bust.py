@@ -15,7 +15,11 @@ Settings (environment, Blender metres, +Z up, -Y front):
   LOW, WIDE         the patch ends this low, and this far out to each side
   HAIR_SAT, FACE_Y, FACE_Z   hair is greyer than this, and behind / above the face
   SKIN_SAT          cloth is greyer than this
-  INK               a neck tattoo is as grey as cloth: nothing this close to the neck's middle is taken for the tank top
+  INK               a neck tattoo is as grey as cloth: nothing this close to the neck's middle is taken for the tank top,
+                    down to INK_LOW
+  NAPE_OUT          metres the nape stands off the body, for a slim neck that would sink into it
+  FINE              metres: splits the scan's longer edges below the jaw. For heads whose triangles all went into curls:
+                    a coarse neck shrinks when it is smoothed onto the body
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
   SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
                     SPECK_DARK / SPECK_PALE: how much darker / lighter than the skin around counts
@@ -96,7 +100,20 @@ def graph(F, n):
 from scipy.sparse.csgraph import connected_components
 A = graph(F, len(P)); _, comp = connected_components(A); main = np.bincount(comp[F[:, 0]]).argmax()
 F, UV = F[comp[F[:, 0]] == main], UV[comp[F[:, 0]] == main]
-used, back = np.unique(F, return_inverse=True); P, F = P[used], back.reshape(-1, 3); A = graph(F, len(P))
+used, back = np.unique(F, return_inverse=True); P, F = P[used], back.reshape(-1, 3)
+for _ in range(6 if E('FINE', 0) else 0):      # split long edges below the jaw; both faces on an edge split it, so nothing opens
+    e = np.sort(F[:, [[0, 1], [1, 2], [2, 0]]], 2); long = (np.linalg.norm(P[e[..., 0]] - P[e[..., 1]], axis=2) > E('FINE', 0)) & (P[e].max(2)[..., 2] < 1.6)
+    if not long.any(): break
+    pairs, at = np.unique(e[long], axis=0, return_inverse=True); mid = np.full(long.shape, -1); mid[long] = at.ravel() + len(P)
+    P = np.vstack([P, P[pairs].mean(1)]); f_, u_ = [F[~long.any(1)]], [UV[~long.any(1)]]
+    for t in np.where(long.any(1))[0]:
+        k = long[t]; turn = int(np.argmax(k & ~np.roll(k, 1))) if k.sum() == 1 else int(np.argmax(~k)) if k.sum() == 2 else 0
+        o = [(turn + q) % 3 for q in range(3)]; v = [F[t, q] for q in o] + [mid[t, q] for q in o]; x = [UV[t, q] for q in o] + [(UV[t, q] + UV[t, (q + 1) % 3]) / 2 for q in o]
+        # corners 0 1 2, middles 3 (0-1), 4 (1-2), 5 (2-0)
+        cut = {1: [(0, 3, 2), (3, 1, 2)], 2: [(5, 4, 2), (0, 1, 4), (0, 4, 5)], 3: [(0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5)]}[int(k.sum())]
+        f_.append([[v[q] for q in tri] for tri in cut]); u_.append([[x[q] for q in tri] for tri in cut])
+    F, UV = np.concatenate(f_), np.concatenate(u_)
+A = graph(F, len(P))
 AVG = diags(1 / np.maximum(1, np.asarray(A.sum(1)).ravel())) @ A
 print('kept faces', len(F), 'points', len(P), 'neck axis y %.4f' % AXY)
 
@@ -107,7 +124,7 @@ sat = 1 - fc.min(1) / np.maximum(1e-6, fc.max(1)); lum = fc @ [.3, .59, .11]; c 
 hair = ((sat < E('HAIR_SAT', .33)) | (lum < E('HAIR_LUM', .12))) & (c[:, 2] > E('HAIR_LOW', 1.6)) & ((c[:, 1] > E('FACE_Y', -.03)) | (c[:, 2] > E('FACE_Z', 1.765)))
 NAPE = E('NAPE', 0)
 cloth = (sat < E('SKIN_SAT', .28)) & (c[:, 2] < E('CLOTH_TOP', 1.56) + NAPE * (c[:, 1] > AXY))
-ink = (np.hypot(c[:, 0], c[:, 1] - AXY) < E('INK', 0)) & (c[:, 2] > 1.47)
+ink = (np.hypot(c[:, 0], c[:, 1] - AXY) < E('INK', 0)) & (c[:, 2] > E('INK_LOW', 1.47))
 def spread(m, hi, lo, n=4):       # majority of the faces around, through the points
     for _ in range(n):
         v = np.bincount(F.ravel(), np.repeat(m, 3).astype(float), len(P)) / np.maximum(1, np.bincount(F.ravel(), minlength=len(P)))
@@ -157,6 +174,7 @@ for _ in range(int(E('RELAX', 160))): Q = Q + .5 * flat * (AVG @ Q - Q)
 lay = np.maximum(ramp(low + .03, low + .005, Q[:, 2]), ramp(.6, .95, w))
 # bare at the throat, so just over the body there; a touch under it on the shoulders, so thin cloth clears
 lift = .0008 - .0048 * ramp(.045, .065, abs(Q[:, 0])) - .002 * ramp(AXY, AXY + .03, Q[:, 1]) * ramp(.065, .045, abs(Q[:, 0]))
+lift = lift + E('NAPE_OUT', 0) * ramp(AXY + .02, AXY + .05, Q[:, 1]) * ramp(.07, .03, abs(Q[:, 0]))
 down = np.zeros_like(Q)
 for i in np.where(lay > 0)[0]:
     q, n, f, d = tree.find_nearest(Vector(Q[i])); q, n = np.array(q), np.array(n)

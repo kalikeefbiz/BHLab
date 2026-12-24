@@ -40,7 +40,7 @@ const linear = hex => new T.Color(hex)
  */
 export function cloth(mesh, item) {
   if (mesh.userData.dye) return
-  const m = mesh.material, usual = LIFT[item.slot] ?? 0, u = { lift: { value: usual }, waist: { value: usual }, throat: { value: +(item.slot === 'throat') }, seam: { value: SEAM }, dye: { value: new T.Color(1, 1, 1) }, dyeOn: { value: 0 }, dyeKey: { value: new T.Color() }, dyeKeyed: { value: 0 }, dyeBase: { value: 1 }, dyeSoft: { value: 1 }, dyeReach: { value: 0.2 }, under: { value: 0 }, crop: { value: 0 }, open: { value: new Float32Array(2 * ROWS) } }
+  const m = mesh.material, usual = item.depth ?? LIFT[item.slot] ?? 0, u = { lift: { value: usual }, waist: { value: usual }, throat: { value: +(item.slot === 'throat') }, seam: { value: SEAM }, dye: { value: new T.Color(1, 1, 1) }, dyeOn: { value: 0 }, dyeKey: { value: new T.Color() }, dyeKeyed: { value: 0 }, dyeBase: { value: 1 }, dyeSoft: { value: 1 }, dyeReach: { value: 0.2 }, under: { value: 0 }, crop: { value: 0 }, open: { value: new Float32Array(2 * ROWS) } }
   const skinned = m.onBeforeCompile
   m.onBeforeCompile = (shader, renderer) => {
     skinned(shader, renderer)
