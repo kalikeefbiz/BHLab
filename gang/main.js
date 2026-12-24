@@ -66,6 +66,7 @@ async function member(id) {
       rig.follow(m.rig); pose.apply(rig, dt, time, !mode); pose.saved = null   // the rig is copied fresh every frame
       model.position.copy(m.pos).negate()
       palette.image.data = rig.skin(); palette.needsUpdate = true
+      root.position.y = closet.raised * type.scale
       closet.tick(dt, rig)
       for (const mesh of [...surfaces, ...closet.meshes]) mesh.userData.weights.value.set(rig.morph)
     },
@@ -77,23 +78,28 @@ async function member(id) {
   }
 }
 let hood = new URLSearchParams(location.search).get('hood'); if (!HOODS[hood]) hood = null
-let turn = 0
+let turn = 0, fit = null    // fit: another of their outfits, by name (PEOPLE more)
 async function show() {
   const now = ++turn, id = PEOPLE[location.hash.slice(1)] ? location.hash.slice(1) : Object.keys(PEOPLE)[0]
   delete document.body.dataset.ready
   const own = PEOPLE[id].gang, gang = own && (hood || own)
   $('#name').textContent = `${own ? HOODS[gang].name : PEOPLE[id].who} / ${PEOPLE[id].name}`.toUpperCase()
   document.body.style.setProperty('--hood', own ? HOODS[gang].cloth : '#8a5a44')
-  $('#hoods').style.visibility = own ? '' : 'hidden'
-  press('#people', id); press('#hoods', gang)
+  const others = PEOPLE[id].more
+  if (!others?.[fit]) fit = null
+  $('#hoods').hidden = !own; $('#fits').hidden = own || !others
+  $('#fits').replaceChildren(...(others ? [PEOPLE[id].first, ...Object.keys(others)] : []).map((name, i) => {
+    const b = document.createElement('button'); b.dataset.id = name; b.textContent = name; b.onclick = () => { fit = i ? name : null; show() }; return b
+  }))
+  press('#people', id); press('#hoods', gang); press('#fits', fit || PEOPLE[id].first)
   try {
     let next = him
     if (him?.id !== id) { $('#status').textContent = `Loading ${PEOPLE[id].name}…`; $('#status').hidden = false; next = await member(id) }
     if (now !== turn) { if (next !== him) next.dispose(); return }
-    if (!await next.closet.change(pieces(lookOf(id, gang)))) return
+    if (!await next.closet.change(pieces(lookOf(id, gang, fit)))) return
     if (now !== turn) { if (next !== him) next.dispose(); return }
     if (next !== him) { const old = him; him = next; if (old) { scene.remove(old.root); old.dispose() } scene.add(him.root); look() }
-    $('#status').hidden = true; document.body.dataset.ready = `${id}:${gang || ''}`
+    $('#status').hidden = true; document.body.dataset.ready = `${id}:${gang || fit || ''}`
   } catch (e) {
     console.error('gang', e)
     if (now === turn) { $('#status').hidden = false; $('#status').textContent = 'That didn’t load. Check your connection and try again.' }

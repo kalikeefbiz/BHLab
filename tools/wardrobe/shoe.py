@@ -59,16 +59,32 @@ def _outward(m, centre):
     return m
 
 
-def build(nf=88):
-    """Parts of the left shoe, joined; Q = (f, t, part): 0 upper, 1 sole, 2 tongue, 3 lace, 4 sock, 5 lining."""
+def tube(c, thick, sides=6):
+    """A round cord along the points c."""
+    along = unit(np.gradient(c, axis=0))
+    a = unit(np.cross(along, [.31, .2, .93]))
+    b = np.cross(along, a)
+    g = np.arange(sides) / sides * TAU
+    p = np.concatenate([q + thick * (np.cos(g)[:, None] * u + np.sin(g)[:, None] * v) for q, u, v in zip(c, a, b)])
+    m = _sheet(p, len(c), sides, True, 6, f=np.tile(g / TAU, len(c)), t=np.repeat(np.linspace(0, 1, len(c)), sides))
+    if ((m.P - np.repeat(c, sides, 0)) * m.N).sum() < 0:
+        m.T, m.a['N'] = m.T[:, ::-1], -m.N
+    return m
+
+
+def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15):
+    """Parts of the left shoe, joined; Q = (f, t, part): 0 upper, 1 sole, 2 tongue, 3 lace, 4 sock, 5 lining, 6 cord.
+
+    over: the raised panels (like overlay below), standing `proud` metres off the upper. sole: (f, outline, outward) ->
+    rows of points from the top edge down, instead of the cupsole. cords: round cords, each (points, thickness)."""
     mid = np.array([0, .045, .05])
     F = np.arange(nf) / nf
-    T = np.r_[np.linspace(0, .9, 15), .95, 1]
+    T = np.r_[np.linspace(0, .9, rows), .95, 1]
     f, t = (a.ravel() for a in np.meshgrid(F, T))
     up = _outward(_sheet(upper(f, t), len(T), nf, True, 0, f=f, t=t), mid)
     # the overlays really stand off the panels under them
     P, N = up.P, up.N
-    up.a['P'] = P + N * (.0016 * overlay(f, t, P)[0] + .0016 * ramp(.86, .95, t) * (1 - ramp(.24, .30, f) * ramp(.76, .70, f)))[:, None]
+    up.a['P'] = P + N * (proud * (over or overlay)(f, t, P)[0] + .0016 * ramp(.86, .95, t) * (1 - ramp(.24, .30, f) * ramp(.76, .70, f)))[:, None]
     top = up.P[-nf:]
     lin = np.concatenate([top, top - [0, .006, 0] + (np.array([0, 0, 0]) - top) * [.10, 0, .02], top - [0, .024, 0] + (np.array([0, 0, 0]) - top) * [.08, 0, .02]])
     lf, lt = np.tile(F, 3), np.repeat([0, .5, 1], nf)
@@ -85,8 +101,12 @@ def build(nf=88):
         q = o + nrm * a
         rows.append(np.c_[q[:, 0], y + spring(o[:, 1]) * (1 if y > .002 else 1), q[:, 1]])
     rows.append(np.c_[o[:, 0] * .15, spring(o[:, 1]), .05 + (o[:, 1] - .05) * .55])
-    sf, st = np.tile(F, len(rows)), np.repeat(np.r_[prof[:, 1], -.01], nf)
-    sole = _outward(_sheet(np.concatenate(rows), len(rows), nf, True, 1, f=sf, t=st), np.array([0, .018, .05]))
+    heights = np.repeat(np.r_[prof[:, 1], -.01], nf)
+    if sole:
+        rows = sole(F, o, nrm)
+        heights = np.concatenate(rows)[:, 1] - np.tile(spring(o[:, 1]), len(rows))
+    sf, st = np.tile(F, len(rows)), heights
+    base = _outward(_sheet(np.concatenate(rows), len(rows), nf, True, 1, f=sf, t=st), np.array([0, .018, .05]))
     # tongue: padded, runs up under the laces and stands proud of the collar
     tz, tw = np.linspace(0, 1, 16), np.linspace(-1, 1, 9)
     mid_y = PchipInterpolator([0, .3, .65, .85, 1], [.060, .077, .095, .112, .127])(tz)
@@ -124,7 +144,7 @@ def build(nf=88):
     g = np.arange(24) / 24 * TAU
     p = np.concatenate([np.c_[np.cos(g) * r, 0 * g + y, z + np.sin(g) * r * 1.2] for y, r, z in zip(sy, np.linspace(.0335, .037, 6), np.linspace(-.004, -.006, 6))])
     sock = _outward(_sheet(p, 6, 24, True, 4, f=np.tile(g / TAU, 6), t=np.repeat(np.linspace(0, 1, 6), 24)), np.array([0, .1, -.005]))
-    keep = [up, lining, sole, tongue, *laces, sock]
+    keep = [up, lining, base, tongue, *laces, sock, *(tube(*c) for c in cords)]
     m = join(*keep)
     m.a['P'] = m.P + [CX, 0, 0]
     return m
@@ -143,9 +163,11 @@ def overlay(f, t, P, which=False):
     return (ramp(-.004, .012, d), d, parts.argmax(0)) if which else (ramp(-.004, .012, d), d)
 
 
-def paint(tones, blocks=None, warm=(.58, .40, .24)):
+def paint(tones, blocks=None, warm=(.58, .40, .24), over=None, wall_art=None, art=None, cord=None):
     """tones: overlays, panels, sole, lace, lining. blocks: a colour each for toe guard, eyestay, strap, heel and the toe
-    box between them, where the overlays are not all one colour. warm: what the overlays turn to in shadow."""
+    box between them, where the overlays are not all one colour. warm: what the overlays turn to in shadow.
+    over: the raised panels, as in build. wall_art, art: (P, f, t, colour, height) -> (colour, height) for the sole and the
+    upper. cord: the cords' colour."""
     body, panel, sole, lace, lining = tones
 
     def f_(P, N, a):
@@ -155,21 +177,21 @@ def paint(tones, blocks=None, warm=(.58, .40, .24)):
         x, y, z = P.T
         one = np.ones(len(P))
         lift = a['A']
-        cov, d, which = overlay(f, t, P, True)
+        cov, d, which = (over or overlay)(f, t, P, True)
         ab = np.abs(f - .5)
         grain = noise(P, (.0016, .0016, .0016), 2)
         crease = np.clip(1 - 4 * np.abs(noise(P, (.030, .02, .006), 2)), 0, 1) * line(ab - .10, .05) * line(t - .62, .2)
-        over, under = tint(body, 1 + .04 * grain), tint(panel, 1 + .03 * grain)
+        raised, under = tint(body, 1 + .04 * grain), tint(panel, 1 + .03 * grain)
         if blocks is not None:
-            over = np.asarray(blocks)[which] * (1 + .04 * grain)[:, None]
+            raised = np.asarray(blocks)[which] * (1 + .04 * grain)[:, None]
             under = mix(under, tint(blocks[4], 1 + .03 * grain), ramp(.215, .205, ab))
-        c = mix(under, over, cov)
+        c = mix(under, raised, cov)
         gap = line(d + .004, .010)                            # the shadow a panel's cut edge throws
         st = line(d - .034, .0065) + line(d - .062, .0065)
         dash = ramp(-.3, .1, np.sin((x * .6 + z + y * .6) * TAU / .0036))
         stitch = np.clip(st, 0, 1) * dash * cov
         c = c * (1 - .42 * gap[:, None])
-        c = mix(c, np.clip(over * 1.35 + .08, 0, 1), stitch * .8)
+        c = mix(c, np.clip(raised * 1.35 + .08, 0, 1), stitch * .8)
         # breathing holes on the toe panel
         gx, gz = (x - CX) % .0085 - .00425, z % .0085 - .00425
         hole = ramp(.0019, .0013, np.hypot(gx, gz)) * (cov < .1) * (ab < .075) * (t > .50) * (t < .70)
@@ -179,6 +201,8 @@ def paint(tones, blocks=None, warm=(.58, .40, .24)):
         hole2 = ramp(.0032, .0026, ey) * (ab > .07) * (ab < .235) * (t > .8)
         c = mix(c, tint(np.array([.10, .08, .06]), one), hole2)
         h = .0010 * cov - .0007 * hole - .0012 * hole2 + .00006 * grain - .0005 * crease * (cov < .5) + .0004 * stitch - .0004 * np.clip(st, 0, 1) * cov
+        if art:
+            c, h = art(P, f, t, c, h)
         up = K == 0
         # the sole: stitched rim, a line round it, texture at the toe and heel, coloured tread
         wall = K == 1
@@ -187,12 +211,14 @@ def paint(tones, blocks=None, warm=(.58, .40, .24)):
         cs = mix(cs, tint(np.clip(sole * .80, 0, 1), one), line(t - .0315, .0007) * (np.sin(f * TAU * 190) > -.2))
         cs = mix(cs, tint(body, one), ramp(.0112, .0102, t))
         hs = .0006 * rib - .0008 * line(t - .0118, .0010) + .0003 * line(t - .0315, .0008)
+        if wall_art:
+            cs, hs = wall_art(P, f, t, tint(sole, one), 0 * f)
         ton = tint(lining, 1 + .02 * noise(P, .0015, 2) - .25 * line(np.abs(f - .5) - .42, .012))
         label = (np.abs(f - .5) < .30) & (t > .84) & (t < .965)
         ton = np.where(label[:, None], tint(body, one), ton)
         lc = tint(lace, .93 + .07 * np.sin((x + z * .5) * TAU / .0016) * np.sin(f * TAU * 6))
         so = tint(lining, .95 - .10 * (np.sin(f * TAU * 48) * .5 + .5))
-        col = np.select([up[:, None], wall[:, None], (K == 2)[:, None], (K == 3)[:, None], (K == 4)[:, None]], [c, cs, ton, lc, so], tint(lining, .85 * one))
+        col = np.select([up[:, None], wall[:, None], (K == 2)[:, None], (K == 3)[:, None], (K == 4)[:, None], (K == 6)[:, None]], [c, cs, ton, lc, so, tint(body if cord is None else cord, .9 + .1 * np.sin((f + t * 24) * TAU * 2))], tint(lining, .85 * one))
         hh = np.select([up, wall, K == 2, K == 4], [h, hs, .0008 * label, .0005 * np.sin(f * TAU * 48)], 0)
         s = (ramp(1.0, .15, lift) ** .8)[:, None]
         deep = np.where((up & (cov > .5))[:, None], warm, [.48, .43, .42])

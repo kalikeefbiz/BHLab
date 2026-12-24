@@ -10,11 +10,11 @@ button{height:44px;padding:0 13px;border:0;border-radius:30px;background:#ffffff
 button[aria-pressed=true]{background:var(--hood,#ff673b);color:#fff}
 #tools{display:flex;gap:6px}
 footer{background:#18181b;color:#fff;border-radius:22px 22px 0 0;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
-nav{display:flex;gap:6px;padding:4px 12px;overflow-x:auto;scrollbar-width:none}footer button{background:#2a2a2f}
+nav[hidden]{display:none!important}nav{display:flex;gap:6px;padding:4px 12px;overflow-x:auto;scrollbar-width:none}footer button{background:#2a2a2f}
 #hoods button{display:flex;align-items:center;gap:7px}#hoods i{width:14px;height:14px;border-radius:50%;border:1px solid #fff6}
 @media(max-height:480px){body{flex-direction:row}footer{width:44%;border-radius:0;overflow-y:auto}nav{flex-wrap:wrap}}
 </style>
 <header><div><h1>HOOD HERO</h1><small id="name">GANGS</small></div><div id="tools"><button id="near" aria-pressed="false">Close-up</button><button id="turn" aria-pressed="false">Rotate</button></div></header>
 <div id="stage"><p id="status" role="status">Loading…</p></div>
-<footer><nav id="people" aria-label="Member"></nav><nav id="hoods" aria-label="Hood colours"></nav><nav id="moves" aria-label="Movement"><button aria-pressed="true">Stand</button><button aria-pressed="false">Walk</button><button aria-pressed="false">Run</button></nav></footer>
+<footer><nav id="people" aria-label="Member"></nav><nav id="hoods" aria-label="Hood colours"></nav><nav id="fits" aria-label="Outfit" hidden></nav><nav id="moves" aria-label="Movement"><button aria-pressed="true">Stand</button><button aria-pressed="false">Walk</button><button aria-pressed="false">Run</button></nav></footer>
 <script type="module" src="./main.js"></script></html>

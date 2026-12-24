@@ -389,4 +389,4 @@ def build(st):
     b = bake(m, paint, 2048 // draft)
     for q in ('S', 'K', 'A'):
         m.a.pop(q)
-    finish(st['name'], [('Trousers', m, dict(color=b['color'], normal=b['normal'].resize((1024, 1024), 1), rough=st.get('rough', .88))), *more])
+    finish(st['name'], [('Trousers', m, dict(color=b['color'], normal=b['normal'].resize((1024, 1024), 1), rough=st.get('rough', .88))), *more, *(st['with']() if 'with' in st else [])])

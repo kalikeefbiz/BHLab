@@ -276,8 +276,8 @@ def on_foot(m):
     m.a.update(blend(dict(J=m.J, W=m.W), near(m.P * [1, .8, 1] + [0, .03, 0], SKIN, 6), sock))
 
 
-def sneakers(name, tones, **k):
-    m = shoe.build()
+def sneakers(name, tones, make=None, **k):
+    m = shoe.build(over=k.get('over'), **(make or {}))
     ground = (np.array([[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1.]]), np.array([[0, 1, 2], [0, 2, 3]]))
     m.a['A'] = openness(m.P, m.N, [(m.P, m.T), ground], reach=.05)
     on_foot(m)

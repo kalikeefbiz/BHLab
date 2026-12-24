@@ -8,6 +8,7 @@
 //   crop   a short jacket: the height of its hem, so the top shows whole below it
 //   skin   true: bare skin in neutral grey, tinted to the wearer's own hands and neck when it goes on
 //   toggle labels for the page's layer button, [on, off]
+//   raise  shoes: how far the sole reaches below bare feet; the page stands the wearer that much higher (closet.raised)
 //   own    instead of file: base meshes that are this piece, for a wearer who changes clothes (Closet { swap: true })
 //   swing  cloth that hangs free and lags behind the leg (sway in makers.js)
 //   hides  base meshes this piece replaces: 'Hoodie', or one part of a mesh as 'Base/thread' (mesh/material)
@@ -68,6 +69,14 @@ export const ITEMS = {
   'luck-tee': { slot: 'top', file: 'luck-tee.glb', body: 'A01', hides: ['Crewneck'] }, // W02
   'star-flares': { slot: 'legs', file: 'star-flares.glb', body: 'A01', hides: ['Denim'] }, // W04
   'rose-trackpants': { slot: 'legs', file: 'rose-trackpants.glb', body: 'A01', hides: ['Denim'] }, // W06
+  'cargo-shorts': { slot: 'legs', file: 'cargo-shorts.glb', body: 'A01', hides: ['Denim'] }, // M06, with bare legs
+  'ground-lows': { slot: 'feet', file: 'ground-lows.glb', body: 'A01', hides: ['LowTops'] }, // M07
+  'carbon-runners': { slot: 'feet', file: 'carbon-runners.glb', body: 'A01', hides: ['LowTops'] }, // M08
+  'ring-top': { slot: 'top', file: 'ring-top.glb', body: 'A01', hides: ['Crewneck'] }, // W03
+  'bare-shoulder': { slot: 'ink', file: 'bare-shoulder.glb', body: 'A01', skin: true },
+  'dice-skirt': { slot: 'legs', file: 'dice-skirt.glb', body: 'A01', hides: ['Denim'] }, // W05, with bare legs and shorts under it
+  'rose-runners': { slot: 'feet', file: 'rose-runners.glb', body: 'A01', hides: ['LowTops'] }, // W07
+  'platform-boots': { slot: 'feet', file: 'platform-boots.glb', body: 'A01', raise: 0.045, hides: ['LowTops'] }, // W08
   'rose-trackjacket': { slot: 'outer', file: 'rose-trackjacket.glb', body: 'A01', crop: 1.035, hides: ['Hoodie'] }, // W09
 }
 

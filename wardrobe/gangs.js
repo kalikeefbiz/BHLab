@@ -6,6 +6,7 @@
 //   KIT     what every gang has in its own colour
 //   PEOPLE  one member: their gang, and a look for rack.js pieces(). Body: FIGURES in bodies/types.js, same id.
 //           gang: null is somebody from the neighbourhood who isn't in one; `who` says who she is.
+//           more: other outfits by name, with `first` naming the usual one; the page offers them as buttons.
 //           ':hood' becomes their gang's colour, so a look can be moved to another gang by changing one word
 export const HOODS = {
   blocks: { name: 'Blocc Boys', cloth: '#274b8f', second: '#e9e7e6' },
@@ -14,14 +15,14 @@ export const HOODS = {
   muds: { name: 'Mudgang', cloth: '#b8601f', second: '#5c3b28' },
   backstreet: { name: 'Back Street', cloth: '#a8242b', second: '#1c1a1a' },
 }
-export const KIT = { hoodies: ['mc-hoodie', 'canon-hoodie', 'yard-hoodie'], shoes: ['joker-shoes'], bandana: ['joker-bandana'] }
+export const KIT = { hoodies: ['mc-hoodie', 'canon-hoodie', 'yard-hoodie'], shoes: ['joker-shoes', 'carbon-runners'], bandana: ['joker-bandana'] }
 
 const wear = (top, outer, legs, feet, more = {}) => ({ top, outer, legs, feet, ...more })
 export const PEOPLE = {
   'big-riq': { name: 'Big Riq', gang: 'blocks', look: wear('mc-tee', 'mc-hoodie:hood', 'joker-cargos:black', 'mega-shoes', { neck: 'cuban-gold' }) },
   dooda: { name: 'Dooda', gang: 'blocks', look: wear('yard-hoodie:hood', null, 'mc-jeans:black', 'joker-shoes:hood') },
-  'j-money': { name: 'J-Money', gang: 'blocks', look: wear('guard-dog-tee', null, 'dagger-jeans', 'joker-shoes:hood', { neck: 'tennis', wrist: 'iced-watch' }) },
-  bam: { name: 'Bam', gang: 'blocks', look: wear('joker-tank', null, 'joker-cargos:grey', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'cuban-silver' }) },
+  'j-money': { name: 'J-Money', gang: 'blocks', look: wear('guard-dog-tee', null, 'dagger-jeans', 'carbon-runners:hood', { neck: 'tennis', wrist: 'iced-watch' }) },
+  bam: { name: 'Bam', gang: 'blocks', look: wear('mc-tee:hood', null, 'cargo-shorts', 'ground-lows', { neck: 'cuban-silver' }) },
   trell: { name: 'Trell', gang: 'blocks', look: wear('mc-tee:black', 'mc-hoodie:hood', 'mc-jeans', 'canon-shoes') },
   boogie: { name: 'Boogie', gang: 'blocks', look: wear('mc-tee', 'varsity-jacket:hood', 'painter-jeans', 'joker-shoes:hood', { neck: 'tennis', wrist: 'iced-wrists' }) },
   nook: { name: 'Nook', gang: 'blocks', look: wear('mc-tee:grey', 'mc-hoodie:black', 'joker-cargos:black', 'joker-shoes:hood', { waist: 'joker-bandana:hood' }) },
@@ -29,11 +30,12 @@ export const PEOPLE = {
   'tay-savage': { name: 'Tay Savage', gang: 'blocks', look: wear('joker-tank:black', 'mc-hoodie:hood', 'dizzy-jeans:blue', 'mega-shoes', { neck: 'cuban-silver' }) },
   k3: { name: 'K3', gang: 'blocks', look: wear('yard-hoodie:black', null, 'painter-jeans', 'joker-shoes:hood') },
   // not in a gang
-  sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'mega-shoes', { neck: 'tennis' }) },
-  keisha: { name: 'Keisha', gang: null, who: 'Reservoir', look: wear('luck-tee', 'thorn-hoodie', 'star-flares', 'mega-shoes') },
+  sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'rose-runners', { neck: 'tennis' }),
+    more: { 'Night out': wear('ring-top', null, 'dice-skirt', 'platform-boots') }, first: 'Rose set' },
+  keisha: { name: 'Keisha', gang: null, who: 'Reservoir', look: wear('luck-tee', 'thorn-hoodie', 'star-flares', 'ground-lows') },
 }
 
 /** A member's look in their hood's colour, ready for pieces() in rack.js. */
-export function lookOf(id, gang = PEOPLE[id].gang) {
-  return Object.fromEntries(Object.entries(PEOPLE[id].look).map(([slot, ref]) => [slot, ref && ref.replace(':hood', ':' + gang)]))
+export function lookOf(id, gang = PEOPLE[id].gang, outfit = null) {
+  return Object.fromEntries(Object.entries(PEOPLE[id].more?.[outfit] || PEOPLE[id].look).map(([slot, ref]) => [slot, ref && ref.replace(':hood', ':' + gang)]))
 }
