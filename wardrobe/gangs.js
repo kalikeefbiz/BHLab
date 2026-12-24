@@ -29,6 +29,10 @@ export const PEOPLE = {
   'baby-reek': { name: 'Baby Reek', gang: 'blocks', look: wear('mc-tee:black', null, 'joker-cargos:cream', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'rope-gold' }) },
   'tay-savage': { name: 'Tay Savage', gang: 'blocks', look: wear('joker-tank:black', 'mc-hoodie:hood', 'dizzy-jeans:blue', 'mega-shoes', { neck: 'cuban-silver' }) },
   k3: { name: 'K3', gang: 'blocks', look: wear('yard-hoodie:black', null, 'painter-jeans', 'joker-shoes:hood') },
+  // Gabriel's Angels
+  pablo: { name: 'Pablo', gang: 'angels', look: wear('mc-tee:black', 'dizzy-jacket:hood', 'mc-jeans:black', 'ground-lows', { wrist: 'iced-watch' }) },
+  loco: { name: 'Loco', gang: 'angels', look: wear('joker-tank', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'cuban-gold' }) },
+  marisol: { name: 'Marisol', gang: 'angels', look: wear('luck-tee', 'varsity-jacket:hood', 'star-flares', 'joker-shoes:hood') },
   // not in a gang
   sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'rose-runners', { neck: 'tennis' }),
     more: { 'Night out': wear('ring-top', null, 'dice-skirt', 'platform-boots') }, first: 'Rose set' },

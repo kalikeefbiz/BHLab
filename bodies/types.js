@@ -84,6 +84,12 @@ export const FIGURES = {
   'baby-reek': { type: 'male-young', height: 1.72, neck: 0.95, head: 1 },
   'tay-savage': { type: 'male-athletic', height: 1.77, neck: 1 },
   k3: { type: 'male-lean', height: 1.78, neck: 0.95 },
+// Gabriel's Angels
+  pablo: { type: 'male-average', height: 1.8, neck: 1 },
+  loco: { type: 'male-athletic', height: 1.8, shoulder: 0.008, neck: 1.08, belly: 0.03, torso: [[0.86, 1.06, 1.05], [1.0, 1.12, 1.08], [1.1, 1.12, 1.08], [1.3, 1.06, 1.05]], girth: limbs(1.14, 1.1, 1.04, 1.08, 1.05) },
+  // shaped from Keith's side and back reference for women
+  marisol: { type: 'female-average', height: 1.68, shoulder: -0.05, hip: 0.002, arms: -2, girth: limbs(1.1, 1, 0.97, 1.06, 1.18), torso: [[0.86, 1.03, 1.02], [1.0, 1.0, 1.0], [1.1, 0.91, 0.96], [1.3, 0.89, 0.93]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.04, neck: 0.95 } },
+  // Not in a gang
   sy: { type: 'female-average', height: 1.7, shoulder: -0.054, hip: 0.004, arms: -2, girth: limbs(0.96, 0.96, 0.95, 1.04, 1), torso: [[0.86, 1.05, 1.03], [1.0, 1.03, 1.02], [1.1, 0.95, 0.96], [1.3, 0.88, 0.93]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.07, neck: 0.95 } },
   keisha: { type: 'female-young', height: 1.65, shoulder: -0.05, arms: -3, head: 1.03, neck: 1, girth: limbs(0.82, 0.88, 0.93, 0.9, 0.9), build: { slope: 0.35, chest: 0, collar: 0.6 }, female: { head: 1, neck: 0.94, breast: 0.046, hips: 0.11 } },
 }

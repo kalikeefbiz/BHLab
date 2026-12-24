@@ -15,9 +15,13 @@ Settings (environment, Blender metres, +Z up, -Y front):
   LOW, WIDE         the patch ends this low, and this far out to each side
   HAIR_SAT, FACE_Y, FACE_Z   hair is greyer than this, and behind / above the face
   SKIN_SAT          cloth is greyer than this
+  INK               a neck tattoo is as grey as cloth: nothing this close to the neck's middle is taken for the tank top
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
   SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
                     SPECK_DARK / SPECK_PALE: how much darker / lighter than the skin around counts
+  HAIR_OWN          above 0 gives dark hair a picture of its own (half size). Its scraps lie between scraps of skin, and seen
+                    from a distance the skin's colour bleeds in as brown flecks. The number (.72 to .95) is how much hair must surround a
+                    face for it to be cleaned: higher stays further from the ears and hairline
   GAPS              pieces of the picture thinner than about this many pixels are repaired from the head around them (flecks along seams)
   TIPS, LIPS        "r g b": multiply blond hair / pink lips by this, where the scan's colour is off its reference
 """
@@ -103,13 +107,14 @@ sat = 1 - fc.min(1) / np.maximum(1e-6, fc.max(1)); lum = fc @ [.3, .59, .11]; c 
 hair = ((sat < E('HAIR_SAT', .33)) | (lum < E('HAIR_LUM', .12))) & (c[:, 2] > E('HAIR_LOW', 1.6)) & ((c[:, 1] > E('FACE_Y', -.03)) | (c[:, 2] > E('FACE_Z', 1.765)))
 NAPE = E('NAPE', 0)
 cloth = (sat < E('SKIN_SAT', .28)) & (c[:, 2] < E('CLOTH_TOP', 1.56) + NAPE * (c[:, 1] > AXY))
+ink = (np.hypot(c[:, 0], c[:, 1] - AXY) < E('INK', 0)) & (c[:, 2] > 1.47)
 def spread(m, hi, lo, n=4):       # majority of the faces around, through the points
     for _ in range(n):
         v = np.bincount(F.ravel(), np.repeat(m, 3).astype(float), len(P)) / np.maximum(1, np.bincount(F.ravel(), minlength=len(P)))
         m = v[F].mean(1) > (lo if _ else hi)
     return m
 hair = spread(hair, .5, .5)
-cloth = spread(cloth, .4, .12, 8) & ~hair      # a margin: the band next to the hem carries its shadow
+cloth = spread(cloth & ~ink, .4, .12, 8) & ~hair & ~ink      # a margin: the band next to the hem carries its shadow
 if E('SPECKS', 0):                       # a few hair-coloured faces alone on skin are flecks, not hair
     h = np.where(hair)[0]; _, j = cKDTree(c).query(c[h], 260, distance_upper_bound=.011); share = np.append(hair, np.nan)
     hair[h[np.nanmean(share[j], 1) < .4]] = False
@@ -218,6 +223,20 @@ if E('GAPS', 0):                         # thin scraps of the picture catch stra
     hit &= ~((np.array(keepers) > 0) & (depth > g)); COL[hit] = im[hit]; inside = hit | (depth > g) | ((np.array(keepers) > 0) & (depth > 0))
     iy, ix = distance_transform_edt(~inside, return_distances=False, return_indices=True); COL, NRM = COL[iy, ix], NRM[iy, ix]
     print('line thin faces repaired %d of %d' % (fix.sum(), len(F)))
+HAIR = None
+if E('HAIR_OWN', 0):
+    at = np.where(c[:, 2] > 1.6)[0]; j = cKDTree(c[at]).query(c[at], 240, distance_upper_bound=.012)[1]
+    deep = at[np.nanmean(np.append(hair[at].astype(float), np.nan)[j], 1) > E('HAIR_OWN', 0)]; dark = deep[hair[deep]]; hair[deep] = True; edge = hair.copy(); edge[deep] = False
+    usual = fc.copy(); usual[deep] = np.median(fc[dark][cKDTree(c[dark]).query(c[deep], 60)[1]], 1)
+    im, hit = draw(deep, None, usual); warm = (COL[..., 0] - COL[..., 2]) / np.maximum(.02, COL[..., 0])
+    own = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(own)
+    for u in UV[hair]: dr.polygon([(a * S - .5, (1 - b) * S - .5) for a, b in u], fill=1)
+    own = (np.array(own) > 0) & ~(hit & (warm > .28) & (COL @ [.3, .59, .11] > im @ [.3, .59, .11] + .035))
+    rim = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(rim)
+    for u in UV[edge]: dr.polygon([(a * S - .5, (1 - b) * S - .5) for a, b in u], fill=1)
+    own &= (distance_transform_edt(own) > 1.5) | (np.array(rim) > 0)   # a scrap's rim is already mixed with its neighbour; the hairline keeps its fade
+    iy, ix = distance_transform_edt(~own, return_distances=False, return_indices=True); HAIR = COL[iy, ix]
+    HAIR = HAIR.reshape(S // 2, 2, S // 2, 2, 3).mean((1, 3)); print('line hair has its own picture, faces', len(deep))
 # the tone the body's hands and arms should have
 sk = ~cloth & ~hair & (c[:, 2] < 1.56) & (sat > .3); tone = np.median(fc[sk], 0)
 print('skin tone', (tone * 255).round().astype(int).tolist())
@@ -238,16 +257,17 @@ order = np.argsort(-W, 1)[:, :4]; Wn = np.take_along_axis(W, order, 1); Wn /= Wn
 
 # ---- write it for transplant.mjs
 def image(name, a, space):
-    im = bpy.data.images.new(name, S, S, alpha=False); im.colorspace_settings.name = space
-    im.pixels.foreach_set(np.concatenate([a[::-1], np.ones((S, S, 1), np.float32)], 2).astype(np.float32).ravel()); im.update(); im.pack(); return im
+    n = len(a); im = bpy.data.images.new(name, n, n, alpha=False); im.colorspace_settings.name = space
+    im.pixels.foreach_set(np.concatenate([a[::-1], np.ones((n, n, 1), np.float32)], 2).astype(np.float32).ravel()); im.update(); im.pack(); return im
 ib, inn = image('Head_BaseColor', COL, 'sRGB'), image('Head_Normal', NRM, 'Non-Color')
-def material(name, rough):
+ih = ib if HAIR is None else image('Hair_BaseColor', HAIR, 'sRGB')
+def material(name, rough, ib=ib):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value = rough
     a = nt.nodes.new('ShaderNodeTexImage'); a.image = ib; nt.links.new(a.outputs[0], bs.inputs['Base Color'])
     b = nt.nodes.new('ShaderNodeTexImage'); b.image = inn; nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = E('NORMAL', 1)
     nt.links.new(b.outputs[0], nm.inputs['Color']); nt.links.new(nm.outputs[0], bs.inputs['Normal']); return m
 me = bpy.data.meshes.new('Bust_Head'); me.from_pydata(P.tolist(), [], F.tolist())
-me.materials.append(material('Likeness_Skin', E('ROUGH', .74))); me.materials.append(material('Likeness_Hair', .9))
+me.materials.append(material('Likeness_Skin', E('ROUGH', .74))); me.materials.append(material('Likeness_Hair', .9, ih))
 me.uv_layers.new(name='UVMap').data.foreach_set('uv', UV.astype(np.float32).ravel())
 me.polygons.foreach_set('material_index', hair.astype(np.int32)); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.update()
 nh = bpy.data.objects.new('NewHead', me); bpy.context.scene.collection.objects.link(nh)

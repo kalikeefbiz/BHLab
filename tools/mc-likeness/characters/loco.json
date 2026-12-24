@@ -1,0 +1,35 @@
+{
+  "_about": "Loco's 2026-12-23 scan (Hood-Hero-Lab #229), joined below the collarbones by bust.py. Bare: he wears the gang's wardrobe (wardrobe/gangs.js).",
+  "name": "Loco",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/loco/meshy/head.glb",
+  "S": 0.252,
+  "X": 0,
+  "Y": 0.002,
+  "Z": 1.604,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.03,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "NAPE": 0.02,
+  "WARDROBE": {
+    "skin": [
+      136,
+      92,
+      65
+    ]
+  },
+  "INK": 0.082
+}
