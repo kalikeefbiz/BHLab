@@ -271,7 +271,7 @@ export class Closet {
   }
   #settle(slot, fresh = false) {
     this.#show()
-    const outer = this.inSlot('outer'), rows = outer && !this.off.has(outer) ? opening(this.#drawn(outer)) : null
+    const outer = this.inSlot('outer'), rows = outer && !this.off.has(outer) ? opening(this.#drawn(outer), ITEMS[outer].crop) : null
     // the tee under a jacket: a piece, or for somebody in fixed clothes the one that came with the model
     if (!this.swap) {
       const tee = this.base.filter(b => b.keys.includes('Crewneck')).map(b => b.mesh)

@@ -30,7 +30,8 @@ export const PLACES = {
 // covered  the skin that shows instead with a jacket over it
 // thick    a top too bulky to go under a jacket
 // loops    trousers with a belt, which a bandana can hang from
-// tucks    a top that goes inside trousers with a belt, and hangs over any others
+// for      'women': cut for them, so it is not on the main character's rack
+// tucks    a top that goes inside trousers with a belt, and hangs over any others ('always': inside all of them)
 const DARKS = { black: ['Black', '#1c1a1a'], navy: ['Navy', '#26324d'], olive: ['Olive', '#4c4f33'], burgundy: ['Burgundy', '#5c1f28'] }
 export const RACK = {
   'mc-tee': { name: 'Plain tee', bare: 'bare-forearms', colour: ['White', '#e9e7e6'], dye: {}, colours: { ...DARKS, grey: ['Grey', '#8b8781'], red: ['Red', '#a3262a'] } },
@@ -57,18 +58,31 @@ export const RACK = {
   'tennis': { name: 'Tennis chain', colour: ['Iced white', '#e8eef4'] },
   'iced-watch': { name: 'Iced watch', colour: ['Iced gold', '#efe3c2'] },
   'iced-wrists': { name: 'Watch and bracelet', colour: ['Iced gold', '#efe3c2'] },
+  // Drop 01
+  'yard-hoodie': { name: 'Yard hoodie', bare: 'bare-forearms', thick: true, colour: ['Heather grey', '#807c77'], dye: { on: ['Pullover', 'Cords'] }, colours: { black: ['Blackout', '#252427'], navy: DARKS.navy, burgundy: DARKS.burgundy, olive: DARKS.olive } },
+  'guard-dog-tee': { name: 'Guard dog tee', bare: 'bare-forearms', colour: ['Washed black', '#363536'] },
+  'circuit-tee': { name: 'Circuit 72 tee', bare: 'bare-forearms', colour: ['Cream', '#dfd5c6'] },
+  'dagger-jeans': { name: 'Dagger jeans', colour: ['Washed black', '#2e2e30'] },
+  'painter-jeans': { name: 'Painter jeans', colour: ['Blue', '#3e4b5c'] },
+  'varsity-jacket': { name: 'Varsity jacket', colour: ['Oxblood', '#4c1821'], dye: { key: '#4c1821', reach: 0.3 }, colours: { navy: DARKS.navy, forest: ['Forest', '#24402f'], black: DARKS.black } },
+  'thorn-hoodie': { name: 'Crystal thorn hoodie', for: 'women', colour: ['Black', '#201f21'] },
+  'luck-tee': { name: 'Lucky dice baby tee', for: 'women', tucks: 'always', bare: 'bare-forearms', colour: ['White', '#ece9e9'] },
+  'star-flares': { name: 'Starlight flares', for: 'women', colour: ['Blue', '#405674'] },
+  'rose-trackpants': { name: 'Rose track pants', for: 'women', colour: ['Rose', '#c47684'] },
+  'rose-trackjacket': { name: 'Rose track jacket', for: 'women', colour: ['Rose', '#c47684'] },
   'joker-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
 }
 
 const TUCKED = -0.017      // metres: where it touches the trousers, they win (cloth.js)
+const DEEP = -0.045        // and here they win even where a woman's hips push the top out
 
 /** What he wears in the story, and what an empty or broken save falls back to. */
 export const START = Object.freeze({ top: 'mc-tee', outer: 'mc-hoodie:black', legs: 'mc-jeans:black', feet: 'mega-shoes', head: null, neck: 'cuban-silver', wrist: null, waist: null })
 
 /** 'mc-tee:navy' -> { id, colour }. */
 export const read = ref => { const [id, colour = null] = (ref || '').split(':'); return { id, colour } }
-/** The rack for one slot, as ids. */
-export const inPlace = place => Object.keys(RACK).filter(id => ITEMS[id]?.slot === place)
+/** The main character's rack for one slot, as ids. */
+export const inPlace = place => Object.keys(RACK).filter(id => ITEMS[id]?.slot === place && !RACK[id].for)
 const fits = (place, ref) => { const { id, colour } = read(ref); return ITEMS[id]?.slot === place && Object.hasOwn(RACK, id) && (!colour || Object.hasOwn(RACK[id].colours || {}, colour)) }
 const about = ref => RACK[read(ref).id] || {}
 
@@ -109,7 +123,7 @@ export function pieces(look) {
   const list = []
   for (const place in PLACES) if (look[place]) {
     const { id, colour } = read(look[place]), { colours, tucks, bare, covered, dye } = RACK[id], skin = look.outer && covered || bare
-    list.push({ id, dye: colour ? { ...dye, colour: colours?.[colour]?.[1] || HOODS[colour].cloth } : null, lift: tucks && about(look.legs).loops ? TUCKED : undefined })
+    list.push({ id, dye: colour ? { ...dye, colour: colours?.[colour]?.[1] || HOODS[colour].cloth } : null, lift: tucks === 'always' ? DEEP : tucks && about(look.legs).loops ? TUCKED : undefined })
     if (skin) list.push({ id: skin, dye: null })
   }
   return list

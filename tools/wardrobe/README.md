@@ -11,6 +11,8 @@ piece can come off, and a new head never touches an outfit.
 | `tools/wardrobe/outfits.py` | Builds everyone's trousers and sneakers, and Joker's tank and bandana, as draped cloth |
 | `tools/wardrobe/jackets.py` | Builds Dizzy's tee and jacket, Baby Canon's hoodie and Mega's track jacket, draped the same way |
 | `tools/wardrobe/mc.py` | Builds the main character's tee, zip hoodie and jeans, with the same builders |
+| `tools/wardrobe/drop01.py` | Builds Vesper's Drop 01: graphic tees, jeans, hoodies, varsity, velour set |
+| `tools/wardrobe/prints.py` | Lifts prints, patches and stones off a clothing sheet (`prints/*.png`), and lays them on cloth |
 | `tools/wardrobe/pieces.py` | Tattooed skin, and what the builders share |
 | `tools/wardrobe/cloth.py` | Mesh tools: cut, weld, skinning transfer, unwrap, bake, write |
 | `tools/wardrobe/art.py` | Original artwork: paisley, tattoo sleeves, skyline print |
@@ -64,6 +66,8 @@ MEGA = Cut('mega-jacket', end=.80, cuff=.085,              # the sleeve stops at
   and turns inside out when the arm comes down.
 - Under a jacket, only the strip of the tee in its opening is drawn (`under` in `wardrobe/cloth.js`).
 - Paint gets places in the cut, not where the cloth ended up, so seams and prints follow the folds.
+- A cropped jacket: `up` in its `Cut`, and `crop` (the height of its hem) in `items.js`, so the top shows whole below it.
+- A tee worn inside the trousers: `tuck=True` in `tee_hang`, and `tucks: 'always'` in `rack.js`.
 - After changing a top, run `node tools/wardrobe/mix.mjs --all`, then `node tools/wardrobe/thumbs.mjs <piece>`.
 
 | File | What |

@@ -75,11 +75,13 @@ def even_neck(m, ring, clear=.0045):
     m.a['P'] = m.P + (move[i] * (w / w.sum(1, keepdims=True))[..., None]).sum(1) * ramp(.045, .0, d[:, 0])[:, None]
 
 
-def tee_hang(name='dizzy-tee', over=outfits.DIZZY_JEANS, body=.022, wear=.10):
-    """over: the trousers it hangs on. body: room at the waist. wear: how unevenly it has stretched, which is what folds."""
-    jeans = standoff(trousers.hang(over)['X'])
-    room = lambda P: np.where(sleeve(P), .010 + .014 * ramp(.1, .4, arm(P)[0]), .009 + body * ramp(1.32, 1.10, P[:, 1]))
-    m = sew(shell(name, room, lambda P: np.where(sleeve(P), (.44 - arm(P)[0]) * .4, np.minimum(P[:, 1] - .936, crew(P)))))
+def tee_hang(name='dizzy-tee', over=outfits.DIZZY_JEANS, body=.022, wear=.10, end=.44, hem=.936, arms=.014, close=.009, drop=.020, tuck=False):
+    """over: the trousers it hangs on. body: room at the waist. wear: how unevenly it has stretched, which is what folds.
+    end: where the sleeve stops, 0 shoulder to 1 wrist. hem: its height. arms, close: room in the sleeve and on the chest.
+    drop: spare length, which folds at the waist. tuck: worn inside the trousers."""
+    jeans = standoff(trousers.hang(over)['X']) if not tuck else lambda P: np.zeros(len(P))
+    room = lambda P: np.where(sleeve(P), close + .001 + arms * ramp(.1, .4, arm(P)[0]), close + body * ramp(1.32, 1.10, P[:, 1]))
+    m = sew(shell(name, room, lambda P: np.where(sleeve(P), (end - arm(P)[0]) * .4, np.minimum(P[:, 1] - hem, crew(P)))))
     m.a['P'] = slim_neck(m.P)
     ring = np.nonzero(m.rim() & (m.P[:, 1] > 1.46))[0]
     even_neck(m, ring)
@@ -88,9 +90,9 @@ def tee_hang(name='dizzy-tee', over=outfits.DIZZY_JEANS, body=.022, wear=.10):
     def cut(R, K):
         x, y, z = R.T
         w = 1 + .05 * ramp(1.30, 1.02, y)
-        return np.where(sleeve(R)[:, None], R + along(R, .012 * ramp(0, .4, arm(R)[0])), np.c_[x * w, y - .020 * ramp(1.36, .95, y), z * w])
-    pin = lambda R, K: (np.hypot(R[:, 0] / .070, (R[:, 2] + .008) / .076) < 1.35) & (R[:, 1] > 1.465)
-    return hang(name, m, cut, pin, gap=lambda R, K: np.maximum(.006, (jeans(R) + .009) * (R[:, 1] < 1.0)), wear=wear)
+        return np.where(sleeve(R)[:, None], R + along(R, .012 * ramp(0, .4, arm(R)[0])), np.c_[x * w, y - drop * ramp(1.36, .95, y), z * w])
+    pin = lambda R, K: (np.hypot(R[:, 0] / .070, (R[:, 2] + .008) / .076) < 1.35) & (R[:, 1] > 1.465) | (tuck & (R[:, 1] < .965))
+    return hang(name, m, cut, pin, gap=lambda R, K: np.maximum(.0045 if tuck else .006, (jeans(R) + .009) * (R[:, 1] < 1.0) * (not tuck)), wear=wear)
 
 
 def skyline(P):
@@ -126,10 +128,11 @@ def tee():
 class Cut:
     """What makes one jacket different from the next. Lengths in metres; end: where the sleeve stops, 0 shoulder to 1 wrist."""
 
-    def __init__(self, name, end=.99, cuff=.048, front=None, hood=True, body=.030, arms=.014, blouse=.080, push=.105, under=None, clear=.012, cell=.0136):
+    def __init__(self, name, end=.99, cuff=.048, front=None, hood=True, body=.030, arms=.014, blouse=.080, push=.105, under=None, clear=.012, cell=.0136, up=0., tall=.062):
         self.name, self.end, self.cuff, self.front, self.hood = name, end, cuff, front, hood
         self.body, self.arms, self.blouse, self.push, self.under, self.cell = body, arms, blouse, push, under, cell
         self.clear = clear          # over the layer beneath
+        self.up, self.tall = up, tall   # how much higher than the hips it ends; height of a stand collar
 
     def zip(self, P):
         """Distance outside the zip's edge."""
@@ -146,17 +149,17 @@ class Cut:
 
     def keep(self, P):
         x, y, z = P.T
-        top = np.minimum(y - .935, 1.532 - y - (.25 if self.front else .45) * np.maximum(z, 0))
+        top = np.minimum(y - .935 - self.up, 1.532 - y - (.25 if self.front else .45) * np.maximum(z, 0))
         if not self.hood:                                                 # up to the foot of a collar
-            top = np.minimum(np.minimum(y - .935, 1.560 - y), self.ring(P))
+            top = np.minimum(np.minimum(y - .935 - self.up, 1.560 - y), self.ring(P))
         if self.front:
             top = np.minimum(top, np.where(z > 0, self.zip(P), 1))
         return np.where(sleeve(P), (self.end - arm(P)[0]) * .4, top)
 
     def lengths(self, R, K):
         t, (x, y, z), C = arm(R)[0], R.T, R.copy()
-        w = 1 + .14 * ramp(1.32, 1.08, y) * ramp(.975, 1.0, y)
-        drop = self.blouse * np.interp(y, [.985, 1.10, 1.36], [1, .4, 0])
+        w = 1 + .14 * ramp(1.32, 1.08 + self.up, y) * ramp(.975, 1.0, y - self.up)
+        drop = self.blouse * np.interp(y, [.985 + self.up, 1.10 + self.up, 1.36], [1, .4, 0])
         if self.front:                                                    # the zip does not stretch
             drop = drop * (1 - .85 * ramp(.10, .075, np.abs(x)) * (z > 0))
         trunk, on = (K == 0) & ~sleeve(R), (K == 0) & sleeve(R)
@@ -167,7 +170,7 @@ class Cut:
 
     def held(self, R, K):
         edge = (R[:, 2] > 0) & (self.zip(R) < .004) & (R[:, 1] < 1.54)
-        trunk = (R[:, 1] < .980) | edge | ((R[:, 1] > 1.475) & (np.abs(R[:, 0]) < .15))
+        trunk = (R[:, 1] < .980 + self.up) | edge | ((R[:, 1] > 1.475) & (np.abs(R[:, 0]) < .15))
         return (K == 1) | np.where(sleeve(R), arm(R)[0] > self.end - self.cuff + .003, trunk)
 
     def hang(self):
@@ -179,7 +182,7 @@ class Cut:
             m = sew(m)
 
         def snug(R, K):
-            hem = np.maximum(.019, under(R) + .004) * (R[:, 1] < .98)
+            hem = np.maximum(.019, under(R) + .004) * (R[:, 1] < .98 + self.up)
             return np.where(K == 1, 0, np.where(sleeve(R), .007 * (arm(R)[0] > self.end - self.cuff + .003), hem))
         gap = lambda R, K: np.maximum(np.where(sleeve(R) & (arm(R)[0] > .5), .008, .012), under(R) + self.clear * (.5 + .5 * ramp(1.35, 1.15, R[:, 1])))
         m, fine, X = hang(self.name, m, self.lengths, self.held, gap=gap, snug=snug)
@@ -200,10 +203,10 @@ def lying_hood(fine, X):
     return X + N * (d * on)[:, None] - on[:, None] * [0, 0, .010]     # off his back, so its lower edge is a clean one
 
 
-def stand_collar(m, fine, X, cut, tall=.062, rows=6, cols=60):
+def stand_collar(m, fine, X, cut, rows=6, cols=60):
     """A collar standing on the neckline as it hangs, leaning out and falling open at the front. Its place in the cut is
     (along, up, 5)."""
-    n = len(m.P)
+    n, tall = len(m.P), cut.tall
     i = np.nonzero(m.rim() & (m.R[:, 1] > 1.44) & (cut.ring(m.R) < .012))[0]
     a = np.arctan2(X[i, 0], -(X[i, 2] + .008))
     i, a = i[np.argsort(a)], np.sort(a)
@@ -251,7 +254,7 @@ def ribbing(R, a, cut):
     """How much this is ribbing, and its ribs."""
     t, turn, _ = arm(R)
     A = sleeve(R) & (a['K'] < .5)
-    on = np.where(A, ramp(cut.end - cut.cuff - .002, cut.end - cut.cuff + .002, t), np.where(a['K'] < .5, ramp(.986, .983, R[:, 1]), 0))
+    on = np.where(A, ramp(cut.end - cut.cuff - .002, cut.end - cut.cuff + .002, t), np.where(a['K'] < .5, ramp(.986, .983, R[:, 1] - cut.up), 0))
     return on, rib(np.where(A, turn * .22, np.arctan2(R[:, 0], R[:, 2]) * .18), .0044)
 
 
@@ -261,10 +264,10 @@ def seams(c, h, R, a, cut, thread, side=True):
     t, turn, _ = arm(R)
     A, T = sleeve(R) & (a['K'] < .5), ~sleeve(R) & (a['K'] < .5)
     c, h = stitched(c, h, np.abs(x) - (.196 + .02 * np.clip((1.44 - y) / .2, -.3, 1)), y + z, (A | T) & (y > 1.27), thread=thread)
-    c, h = stitched(c, h, np.where(A, (cut.end - cut.cuff - t) * ARM, y - .987), np.where(A, turn * .3, x + z), A | T, (.003,), thread)
+    c, h = stitched(c, h, np.where(A, (cut.end - cut.cuff - t) * ARM, y - .987 - cut.up), np.where(A, turn * .3, x + z), A | T, (.003,), thread)
     c, h = stitched(c, h, np.abs(np.abs(turn) - .5) * TAU * .06, t * ARM, A & (t > .1), ())
     if side:
-        c, h = stitched(c, h, z + .01, y, T & (np.abs(x) > .12) & (y < 1.30) & (y > .987), ())
+        c, h = stitched(c, h, z + .01, y, T & (np.abs(x) > .12) & (y < 1.30) & (y > .987 + cut.up), ())
     return c, h
 
 
