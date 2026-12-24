@@ -70,6 +70,13 @@ export const RACK = {
   'star-flares': { name: 'Starlight flares', for: 'women', colour: ['Blue', '#405674'] },
   'rose-trackpants': { name: 'Rose track pants', for: 'women', colour: ['Rose', '#c47684'] },
   'rose-trackjacket': { name: 'Rose track jacket', for: 'women', colour: ['Rose', '#c47684'] },
+  'cargo-shorts': { name: 'Cargo shorts', colour: ['Olive', '#4a4a34'], dye: { on: ['Trousers'] }, colours: { black: DARKS.black, sand: ['Sand', '#a48d6c'], grey: ['Grey', '#75716b'] } },
+  'ground-lows': { name: 'Ground Crew lows', colour: ['White', '#efeeec'] },
+  'carbon-runners': { name: 'Carbon cage runners', colour: ['Carbon and red', '#ac2222'], dye: { key: '#ac2222', reach: 0.3 }, colours: { royal: ['Carbon and royal', '#2450ad'], white: ['Carbon and white', '#dcdad6'] } },
+  'ring-top': { name: 'Espresso ring top', for: 'women', tucks: 'always', bare: 'bare-shoulder', colour: ['Espresso', '#3a2620'] },
+  'dice-skirt': { name: 'Dice chain skirt', for: 'women', colour: ['Washed black', '#2e2e30'] },
+  'rose-runners': { name: 'Rose mesh runners', for: 'women', colour: ['Rose and cream', '#dd8098'] },
+  'platform-boots': { name: 'Midnight platform boots', for: 'women', colour: ['Black', '#1b1a1b'] },
   'joker-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
 }
 

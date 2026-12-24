@@ -32,6 +32,7 @@ test("@gl wardrobe: he changes clothes, the rules are explained, and the fit is 
 
 test("@gl wardrobe: clothes that don't load leave him as he was, and trying everything on doesn't fill the phone", async ({ page }, info) => {
   test.skip(info.project.name !== "iphone-chromium", "the same code on both: checked once, as a phone");
+  test.setTimeout(300_000);      // it puts on every piece on the rack twice, so it takes longer as the rack grows
   await page.goto("./closet/");
   await ready(page);
   await page.route(/canon-hoodie.*\.glb/, (r) => r.abort());

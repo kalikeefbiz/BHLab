@@ -51,6 +51,13 @@ DIZZY_JEANS = dict(
 
 **New sneakers** are one line in `SHOES`: five colours, and `blocks` when the overlays differ. The shape is our own.
 
+A sneaker with its own panels, sole or cords is a few functions in `drop01_shoes.py`: `web` and `panels` draw raised strands
+from a side view, `chunky` makes a sculpted sole, `lashing` runs a cord over the upper. Keep the heel under 53 mm and the
+pull loop close, or they come through the back of long trousers. Under 24,000 triangles.
+
+**Bare legs** (`drop01_bare.py`): shorts and skirts carry the legs under them as a mesh called `Skin`, which `wear.js` tints to
+the wearer. A platform sole reaches below the ground; `raise` in `items.js` stands the wearer that much higher.
+
 **A new jacket or hoodie** is one `Cut` in `jackets.py` and a function that paints it:
 
 ```python

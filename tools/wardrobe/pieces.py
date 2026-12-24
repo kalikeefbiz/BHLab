@@ -112,14 +112,15 @@ def muscle(P):
 
 
 # ---- skin -----------------------------------------------------------------------------------------------------
-def skin_piece(low, tattoo, torso):
-    """Bare arms (and shoulders) in neutral grey: wear.js tints them to the character's own hands and neck."""
+def skin_piece(low, tattoo, torso, under=None):
+    """Bare arms (and shoulders) in neutral grey: wear.js tints them to the character's own hands and neck.
+    under: how deep a point is beneath the top worn over it (metres), if that is not the tank."""
     m = SKIN.copy()
     x, y, z = m.P.T
     if torso:
         m = clip(m, np.maximum(y - 1.16, np.abs(x) - .27))
         m = clip(m, lambda P: 1.507 - P[:, 1])
-        m = clip(m, lambda P: np.maximum(.022 - np.minimum(neckline(P), armhole(P)), np.abs(P[:, 0]) - .235))  # nothing under the tank to come through it
+        m = clip(m, lambda P: np.maximum(.022 - (under(P) if under else np.minimum(neckline(P), armhole(P))), np.abs(P[:, 0]) - .235))  # nothing under the tank to come through it
     t, _, _ = arm(m.P)
     m = clip(m, 1.0 - t)
     if not torso:

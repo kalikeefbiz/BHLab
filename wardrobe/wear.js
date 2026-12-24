@@ -48,7 +48,7 @@ async function load(file) {
   if (!cache.has(file)) cache.set(file, new GLTFLoader().loadAsync(files['./' + file]).then(({ scene }) => {
     const parts = []
     scene.traverse(o => { if (o.isSkinnedMesh) parts.push(o) })
-    for (const p of parts) if (p.material.name === 'jewel-gold') p.material = gold()
+    for (const p of parts) if (p.material.name === 'jewel-gold') p.material = gold(); else if (p.material.name === 'jewel-steel') p.material = gold('#b4b7bd')
     for (const { name, skeleton, geometry } of parts) {
       const map = skeleton.bones.map(b => joint[b.name.replace('.', '')])
       if (map.some(i => i === undefined)) throw Error(`${file} ${name}: joints are not Astra's`)
@@ -120,6 +120,8 @@ export class Closet {
       by.forEach((b, k) => { mesh.material.color[['r', 'g', 'b'][k]] *= Math.min(1.5, Math.max(0.5, Math.sqrt(b * all))) })
     }
   }
+  /** How far a platform sole lifts them off the ground, in metres on A01. */
+  get raised() { return ITEMS[this.inSlot('feet')]?.raise || 0 }
   get meshes() { return [...this.worn.values()].flat() }
   /** Once a frame, after the pose: lets pendants swing. rig: whatever draws this wearer (Motion's rig or a BodyRig). */
   tick(dt, rig) { for (const p of this.live.values()) p.tick?.(dt, rig) }
@@ -210,7 +212,7 @@ export class Closet {
         geometry.setAttribute('correct' + k, geometry.attributes['_correct' + k]); geometry.deleteAttribute('_correct' + k)
       }
       if (this.swap || item.slot === 'top' || item.slot === 'outer') cloth(mesh, item)
-      if (item.skin) this.#complexion(mesh)
+      if (item.skin || part.name === 'Skin') this.#complexion(mesh)
       mesh.name = part.name; mesh.userData.piece = id
       part.finish?.(mesh)
       mesh.renderOrder = part.material.transparent ? 1 : 0
@@ -227,7 +229,7 @@ export class Closet {
     const n = (head && tone(head, (x, y) => y > 1.47 && y < 1.53)) || h
     const P = mesh.geometry.attributes.position, C = new Float32Array(3 * P.count)
     for (let i = 0; i < P.count; i++) {
-      const u = Math.min(1, Math.max(0, (Math.abs(P.getX(i)) - 0.07) / 0.13)), w = u * u * (3 - 2 * u)
+      const u = P.getY(i) < 1 ? 1 : Math.min(1, Math.max(0, (Math.abs(P.getX(i)) - 0.07) / 0.13)), w = u * u * (3 - 2 * u)
       for (let k = 0; k < 3; k++) C[3 * i + k] = (n[k] * (1 - w) + h[k] * w) / GREY
     }
     mesh.geometry.setAttribute('color', new T.BufferAttribute(C, 3))

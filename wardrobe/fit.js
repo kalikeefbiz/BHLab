@@ -12,7 +12,7 @@ export function fitTo(id) {
   const type = typeof id === 'string' ? typeOf(id) : id, done = new WeakMap()
   return (parts, item) => {
     if (item.body && item.body !== 'A01') throw Error(`A piece cut on ${item.body} cannot be worn by ${type.id}: cut it on A01`)
-    if (!done.has(parts)) done.set(parts, parts.map(part => ({ name: part.name, material: part.material, geometry: shaped(type, part.geometry, item.cloth || CLOTH[item.slot] || 'body') })))
+    if (!done.has(parts)) done.set(parts, parts.map(part => ({ name: part.name, material: part.material, geometry: shaped(type, part.geometry, part.name === 'Skin' ? 'body' : item.cloth || CLOTH[item.slot] || 'body') })))
     return done.get(parts)
   }
 }
