@@ -16,12 +16,16 @@ Settings (environment, Blender metres, +Z up, -Y front):
   HAIR_SAT, FACE_Y, FACE_Z   hair is greyer than this, and behind / above the face
   SKIN_SAT          cloth is greyer than this
   INK               a neck tattoo is as grey as cloth: nothing this close to the neck's middle is taken for the tank top,
-                    down to INK_LOW
+                    down to INK_LOW, and no further back than INK_BACK behind the neck's middle
   NAPE_OUT          metres the nape stands off the body, for a slim neck that would sink into it
   FINE              metres: splits the scan's longer edges below the jaw. For heads whose triangles all went into curls:
                     a coarse neck shrinks when it is smoothed onto the body
   INK_FROM, INK_FIT, INK_AT    redraw tattoos the scan smudged: the front picture; "pixels per scan unit, x of the middle,
-                    y of the scan's zero" in it; and the tattoos' boxes in it, "x0 y0 x1 y1; ..."
+                    y of the scan's zero" in it; and the tattoos' boxes in it, "x0 y0 x1 y1; ...",
+                    or an outline of three or more points "x y x y x y ..." where something sits close by (an earring)
+                    INK_SIDE left: that picture is the left profile. A fourth INK_FIT number is a separate upright
+                    scale (scans come out shallower than their side picture) and places the drawing as given;
+                    without it the drawing slides to where it best covers the scan's own
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
   SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
                     SPECK_DARK / SPECK_PALE: how much darker / lighter than the skin around counts
@@ -126,7 +130,7 @@ sat = 1 - fc.min(1) / np.maximum(1e-6, fc.max(1)); lum = fc @ [.3, .59, .11]; c 
 hair = ((sat < E('HAIR_SAT', .33)) | (lum < E('HAIR_LUM', .12))) & (c[:, 2] > E('HAIR_LOW', 1.6)) & ((c[:, 1] > E('FACE_Y', -.03)) | (c[:, 2] > E('FACE_Z', 1.765)))
 NAPE = E('NAPE', 0)
 cloth = (sat < E('SKIN_SAT', .28)) & (c[:, 2] < E('CLOTH_TOP', 1.56) + NAPE * (c[:, 1] > AXY))
-ink = (np.hypot(c[:, 0], c[:, 1] - AXY) < E('INK', 0)) & (c[:, 2] > E('INK_LOW', 1.47))
+ink = (np.hypot(c[:, 0], c[:, 1] - AXY) < E('INK', 0)) & (c[:, 2] > E('INK_LOW', 1.47)) & (c[:, 1] < AXY + E('INK_BACK', 9))
 def spread(m, hi, lo, n=4):       # majority of the faces around, through the points
     for _ in range(n):
         v = np.bincount(F.ravel(), np.repeat(m, 3).astype(float), len(P)) / np.maximum(1, np.bincount(F.ravel(), minlength=len(P)))
@@ -138,11 +142,16 @@ if E('SPECKS', 0):                       # a few hair-coloured faces alone on sk
     h = np.where(hair)[0]; _, j = cKDTree(c).query(c[h], 260, distance_upper_bound=.011); share = np.append(hair, np.nan)
     hair[h[np.nanmean(share[j], 1) < .4]] = False
 speck, calm = np.zeros(len(c), bool), None
+def ink_box(text):                       # a box, or an outline: its box and itself
+    v = [float(a) for a in text.split()]; pts = np.array(v).reshape(-1, 2)
+    return (*pts.min(0), *pts.max(0)), pts if len(v) > 4 else None
+def ink_fit():                           # which way the tattoos' picture looks, and its scale and middle
+    f = [float(v) for v in os.environ['INK_FIT'].split()]; return os.environ.get('INK_SIDE') == 'left', f[0], f[1], f[2], f[3] if len(f) > 3 else f[0], len(f) > 3
 inked = np.zeros(len(c), bool)           # tattoos about to be redrawn aren't flecks
 if os.environ.get('INK_AT'):
-    k_, cx_, cy_ = map(float, os.environ['INK_FIT'].split()); px, py = cx_ + (c[:, 0] - E('X', 0)) / E('S', .245) * k_, cy_ - (c[:, 2] - E('Z', 1.62)) / E('S', .245) * k_
+    left, kx, cx, cy, ky, _ = ink_fit(); px, py = cx + (c[:, 1] - E('Y', 0) if left else c[:, 0] - E('X', 0)) / E('S', .245) * kx, cy - (c[:, 2] - E('Z', 1.62)) / E('S', .245) * ky
     for box in os.environ['INK_AT'].split(';'):
-        x0, y0, x1, y1 = map(float, box.split()); inked |= (c[:, 1] < AXY) & (px > x0 - 40) & (px < x1 + 40) & (py > y0 - 40) & (py < y1 + 40)
+        (x0, y0, x1, y1), _ = ink_box(box); inked |= (c[:, 0] > 0 if left else c[:, 1] < AXY) & (px > x0 - 40) & (px < x1 + 40) & (py > y0 - 40) & (py < y1 + 40)
 if E('SPECKS', 0):                       # their place in the picture is a scrap of its own, so look for them on the head
     look = np.where(~hair & ~cloth & ~inked & (c[:, 2] < E('SPECK_TOP', 1.68)) & ~((abs(c[:, 0]) < .03) & (c[:, 1] < AXY - .03)))[0]
     j = cKDTree(c[look]).query(c[look], 200, distance_upper_bound=.010)[1]; calm = fc.copy()
@@ -193,29 +202,31 @@ for _ in range(int(E('ROUND', 90))): Q = Q + .5 * round_ * (AVG @ Q - Q)
 P = Q
 
 if os.environ.get('INK_FROM'):           # tattoos the scan smudged, taken again from the front picture it was made from
-    pic = np.asarray(Image.open(os.path.expandvars(os.environ['INK_FROM'])).convert('RGB'), np.float32) / 255; k, cx, cy = map(float, os.environ['INK_FIT'].split())
+    pic = np.asarray(Image.open(os.path.expandvars(os.environ['INK_FROM'])).convert('RGB'), np.float32) / 255; left, kx, cx, cy, ky, placed = ink_fit()
     at = (P - [E('X', 0), E('Y', 0), E('Z', 1.62)]) / E('S', .245)      # where the skin ended up, so the lines run straight on the finished neck
     nrm = np.cross(at[F[:, 1]] - at[F[:, 0]], at[F[:, 2]] - at[F[:, 0]]); nrm /= np.maximum(1e-12, np.linalg.norm(nrm, axis=1))[:, None]
     grey = lambda a: a @ np.array([.3, .59, .11], np.float32); detail = lambda a, r=9.: a - gaussian_filter(a, r)
     for box in os.environ['INK_AT'].split(';'):
-        x0, y0, x1, y1 = map(float, box.split()); m_ = 40
-        q = np.stack([cx + at[:, 0] * k, cy - at[:, 2] * k], 1); mid = q[F].mean(1)
-        on = np.where((nrm[:, 1] < -.25) & (mid[:, 0] > x0 - m_) & (mid[:, 0] < x1 + m_) & (mid[:, 1] > y0 - m_) & (mid[:, 1] < y1 + m_) & (at[F].mean(1)[:, 1] < .1))[0]
-        texel, spot = [], []
+        (x0, y0, x1, y1), outline = ink_box(box); m_ = 40
+        q = np.stack([cx + at[:, 1 if left else 0] * kx, cy - at[:, 2] * ky], 1); mid = q[F].mean(1)
+        on = np.where((nrm[:, 0] > .1 if left else nrm[:, 1] < -.25) & (mid[:, 0] > x0 - m_) & (mid[:, 0] < x1 + m_) & (mid[:, 1] > y0 - m_) & (mid[:, 1] < y1 + m_) & (at[F].mean(1)[:, 0] > 0 if left else at[F].mean(1)[:, 1] < .1))[0]
+        texel, spot, deep = [], [], []
         for t in on:
             p = np.stack([UV[t][:, 0] * S, (1 - UV[t][:, 1]) * S], 1) - .5; a0, b0 = np.floor(p.min(0) - 1).astype(int); a1, b1 = np.ceil(p.max(0) + 1).astype(int) + 1
             X, Y = np.meshgrid(np.arange(max(0, a0), min(S, a1)), np.arange(max(0, b0), min(S, b1))); a, b, d_ = p
             D = (b[1] - d_[1]) * (a[0] - d_[0]) + (d_[0] - b[0]) * (a[1] - d_[1])
             if abs(D) < 1e-9: continue
             l0 = ((b[1] - d_[1]) * (X - d_[0]) + (d_[0] - b[0]) * (Y - d_[1])) / D; l1 = ((d_[1] - a[1]) * (X - d_[0]) + (a[0] - d_[0]) * (Y - d_[1])) / D; l2 = 1 - l0 - l1
-            m = (l0 > -.15) & (l1 > -.15) & (l2 > -.15); texel.append(np.stack([Y[m], X[m]], 1)); spot.append(np.stack([l0[m], l1[m], l2[m]], 1) @ q[F[t]])
-        texel, spot = np.concatenate(texel), np.concatenate(spot)
+            m = (l0 > -.15) & (l1 > -.15) & (l2 > -.15); texel.append(np.stack([Y[m], X[m]], 1)); spot.append(np.stack([l0[m], l1[m], l2[m]], 1) @ q[F[t]]); deep.append(np.minimum(np.minimum(l0, l1), l2)[m])
+        last = np.argsort(np.concatenate(deep), kind='stable')      # margins overlap: a triangle's own pixels are written over its neighbours' margins
+        texel, spot = np.concatenate(texel)[last], np.concatenate(spot)[last]
+        print('line tattoo pixels', len(np.unique(texel, axis=0)), 'of a picture', S)
         # where the scan's own smudge lies over the picture's drawing: try sizes and shifts, keep the best match
         h, w = pic.shape[:2]; g = np.zeros((h, w)); n = np.zeros((h, w)); iy, ix = np.clip(spot[:, 1].astype(int), 0, h - 1), np.clip(spot[:, 0].astype(int), 0, w - 1)
         np.add.at(g, (iy, ix), grey(COL[texel[:, 0], texel[:, 1]])); np.add.at(n, (iy, ix), 1); have = n > 0
         fill = distance_transform_edt(~have, return_distances=False, return_indices=True); old = detail((g / np.maximum(1, n))[fill[0], fill[1]]); want = detail(grey(pic))
-        c_ = np.array([(x0 + x1) / 2, (y0 + y1) / 2]); gy, gx = np.mgrid[y0:y1:2, x0:x1:2]; b_ = want[gy.astype(int), gx.astype(int)]; b_ = b_ - b_.mean(); best = (-9,)
-        for z in np.arange(.88, 1.13, .02):
+        c_ = np.array([(x0 + x1) / 2, (y0 + y1) / 2]); gy, gx = np.mgrid[y0:y1:2, x0:x1:2]; b_ = want[gy.astype(int), gx.astype(int)]; b_ = b_ - b_.mean(); best = (0, 1, 0, 0) if placed else (-9,)
+        for z in [] if placed else np.arange(.88, 1.13, .02):
             for sx in range(-36, 37, 3):
                 for sy in range(-36, 37, 3):
                     a_ = old[np.clip((c_[1] + (gy - c_[1]) * z + sy).astype(int), 0, h - 1), np.clip((c_[0] + (gx - c_[0]) * z + sx).astype(int), 0, w - 1)]; a_ = a_ - a_.mean()
@@ -224,6 +235,9 @@ if os.environ.get('INK_FROM'):           # tattoos the scan smudged, taken again
         r, z, sx, sy = best; print('line tattoo', box, 'match %.2f size %.2f shift %d %d' % best)
         u = c_ + (spot - c_ - [sx, sy]) / z; edge = np.minimum.reduce([u[:, 0] - x0, x1 - u[:, 0], u[:, 1] - y0, y1 - u[:, 1]]); soft = np.clip(edge / 14, 0, 1)[:, None]
         from scipy.ndimage import map_coordinates
+        if outline is not None:
+            mask = Image.new('L', (pic.shape[1], pic.shape[0]), 0); ImageDraw.Draw(mask).polygon([tuple(a) for a in outline], fill=255)
+            soft = map_coordinates(gaussian_filter(np.asarray(mask, np.float32) / 255, 5), [u[:, 1], u[:, 0]], order=1, mode='nearest')[:, None]
         new = np.stack([map_coordinates(pic[..., q_], [u[:, 1], u[:, 0]], order=1, mode='nearest') for q_ in range(3)], 1); was = COL[texel[:, 0], texel[:, 1]]
         # keep the scan's own light and skin tone: only what is finer than about 30 pixels comes from the picture
         wide = np.zeros((h, w, 3)); np.add.at(wide, (iy, ix), was); wide = (wide / np.maximum(1, n)[..., None])[fill[0], fill[1]]; blur = lambda a: np.stack([gaussian_filter(a[..., q_], 30) for q_ in range(3)], 2)
