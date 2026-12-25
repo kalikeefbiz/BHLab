@@ -94,6 +94,11 @@ export const FIGURES = {
   'ga-beto': { type: 'male-heavy', height: 1.79 },
   'ga-tomas': { type: 'male-average', height: 1.76, neck: 1.03 },
   // The Blips, Mudgang
+  'mix-1': { type: 'male-heavy', height: 1.83 },
+  'mix-2': { type: 'male-lean', height: 1.86, neck: 0.95 },
+  'mix-3': { type: 'male-older', height: 1.74, neck: 1 },
+  'mix-4': { type: 'male-athletic', height: 1.79, neck: 1.05 },
+  'mix-5': { type: 'male-young', height: 1.7, neck: 0.95, head: 1 },
   zaire: { type: 'male-lean', height: 1.83, neck: 1 },
   'blips-keel': { type: 'male-athletic', height: 1.8, neck: 1.05 },
   'blips-dice': { type: 'male-lean', height: 1.82, neck: 0.97 },

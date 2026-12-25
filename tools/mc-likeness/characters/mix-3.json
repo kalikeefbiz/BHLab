@@ -1,0 +1,76 @@
+{
+  "_about": "One of five people out of Keel's scan (remix.py): a sample",
+  "name": "Otis",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/blips-keel/meshy/head.glb",
+  "S": 0.222,
+  "X": 0,
+  "Y": 0.004,
+  "Z": 1.652,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.03,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      99,
+      62,
+      39
+    ]
+  },
+  "HEM": 0.05,
+  "NAPE": 0.03,
+  "SPECKS": 1,
+  "SKIN_BLUE": 1.08,
+  "REMIX": {
+    "face": {
+      "eye": 1.704,
+      "nose": 1.67,
+      "mouth": 1.633,
+      "chin": 1.583,
+      "eyeX": 0.0355,
+      "front": -0.131
+    },
+    "tone": [
+      0.84,
+      0.8,
+      0.78
+    ],
+    "seed": 3,
+    "shape": {
+      "jaw": 1.04,
+      "cheeks": 0.93,
+      "nose": 1.14,
+      "noseDown": 0.003,
+      "noseOut": 0.002,
+      "eyes": 0.9,
+      "long": 0.004,
+      "sag": 0.006,
+      "ears": 1.14,
+      "browOut": 0.002,
+      "browUp": -0.001,
+      "browTilt": -0.003
+    },
+    "hair": {
+      "grey": 0.75
+    },
+    "beard": {
+      "cut": "goatee",
+      "length": 0.004,
+      "grey": 0.7
+    }
+  },
+  "SPECK_DARK": 0.85
+}

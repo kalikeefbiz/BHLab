@@ -324,6 +324,9 @@ if E('GAPS', 0):                         # thin scraps of the picture catch stra
     hit &= ~((np.array(keepers) > 0) & (depth > g)); COL[hit] = im[hit]; inside = hit | (depth > g) | ((np.array(keepers) > 0) & (depth > 0))
     iy, ix = distance_transform_edt(~inside, return_distances=False, return_indices=True); COL, NRM = COL[iy, ix], NRM[iy, ix]
     print('line thin faces repaired %d of %d' % (fix.sum(), len(F)))
+if os.environ.get('REMIX'):              # somebody else out of the same scan: remix.py
+    import json; sys.path.insert(0, os.environ['HERE']); from remix import remix
+    P, COL, NRM = remix(P, F, UV, COL, NRM, hair, cloth, draw, AVG, json.loads(os.environ['REMIX'])); print('line remixed')
 HAIR = None
 if E('HAIR_OWN', 0):
     at = np.where(c[:, 2] > 1.6)[0]; j = cKDTree(c[at]).query(c[at], 240, distance_upper_bound=.012)[1]

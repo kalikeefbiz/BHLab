@@ -19,6 +19,11 @@ export const KIT = { hoodies: ['mc-hoodie', 'canon-hoodie', 'yard-hoodie'], shoe
 
 const wear = (top, outer, legs, feet, more = {}) => ({ top, outer, legs, feet, ...more })
 export const PEOPLE = {
+  'mix-1': { name: 'Tone', gang: null, who: 'Sample', look: wear('mc-tee:grey', null, 'mc-jeans:black', 'mega-shoes') },
+  'mix-2': { name: 'Lex', gang: null, who: 'Sample', look: wear('mc-tee:black', null, 'dizzy-jeans:blue', 'canon-shoes', { neck: 'cuban-silver' }) },
+  'mix-3': { name: 'Otis', gang: null, who: 'Sample', look: wear('mc-tee', 'mc-hoodie:black', 'canon-cargos:olive', 'canon-shoes') },
+  'mix-4': { name: 'Rico', gang: null, who: 'Sample', look: wear('mc-tee:black', 'varsity-jacket', 'mc-jeans', 'ground-lows') },
+  'mix-5': { name: 'Junie', gang: null, who: 'Sample', look: wear('circuit-tee', null, 'cargo-shorts', 'ground-lows') },
   'big-riq': { name: 'Big Riq', gang: 'blocks', look: wear('mc-tee', 'mc-hoodie:hood', 'joker-cargos:black', 'mega-shoes', { neck: 'cuban-gold' }) },
   dooda: { name: 'Dooda', gang: 'blocks', look: wear('yard-hoodie:hood', null, 'mc-jeans:black', 'joker-shoes:hood') },
   'j-money': { name: 'J-Money', gang: 'blocks', look: wear('guard-dog-tee', null, 'dagger-jeans', 'carbon-runners:hood', { neck: 'tennis', wrist: 'iced-watch' }) },
