@@ -89,11 +89,23 @@ export const FIGURES = {
   loco: { type: 'male-athletic', height: 1.8, shoulder: 0.008, neck: 1.08, belly: 0.03, torso: [[0.86, 1.06, 1.05], [1.0, 1.12, 1.08], [1.1, 1.12, 1.08], [1.3, 1.06, 1.05]], girth: limbs(1.14, 1.1, 1.04, 1.08, 1.05) },
   // shaped from Keith's side and back reference for women
   marisol: { type: 'female-average', height: 1.68, shoulder: -0.05, hip: 0.002, arms: -2, girth: limbs(1.1, 1, 0.97, 1.06, 1.18), torso: [[0.86, 1.03, 1.02], [1.0, 1.0, 1.0], [1.1, 0.91, 0.96], [1.3, 0.89, 0.93]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.04, neck: 0.95 } },
+  'ga-nico': { type: 'male-lean', height: 1.79, neck: 0.97 },
+  'ga-rafa': { type: 'male-athletic', height: 1.78, neck: 1 },
+  'ga-beto': { type: 'male-heavy', height: 1.79 },
+  'ga-tomas': { type: 'male-average', height: 1.76, neck: 1.03 },
   // The Blips, Mudgang
   zaire: { type: 'male-lean', height: 1.83, neck: 1 },
   imani: { type: 'female-average', height: 1.67, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.03, neck: 0.97 } },
   // Back Street
   panic: { type: 'male-athletic', height: 1.83, neck: 1.03 },
+  'lil-vell': { type: 'male-young', height: 1.77, neck: 1, head: 1 },
+  peso: { type: 'male-lean', height: 1.81, neck: 0.97 },
+  'deuce-nine': { type: 'male-lean', height: 1.85, neck: 0.97 },
+  marty: { type: 'male-athletic', height: 1.8, neck: 1.05 },
+  junebug: { type: 'male-heavy', height: 1.78 },
+  scoot: { type: 'male-athletic', height: 1.86, neck: 1 },
+  'big-ro': { type: 'male-heavy', height: 1.88 },
+  catfish: { type: 'male-older', height: 1.79, neck: 1 },
   // Not in a gang
   sy: { type: 'female-average', height: 1.7, shoulder: -0.054, hip: 0.004, arms: -2, girth: limbs(0.96, 0.96, 0.95, 1.04, 1), torso: [[0.86, 1.05, 1.03], [1.0, 1.03, 1.02], [1.1, 0.95, 0.96], [1.3, 0.88, 0.93]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.07, neck: 0.95 } },
   nique: { type: 'female-average', height: 1.69, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.03, neck: 1.06 } },

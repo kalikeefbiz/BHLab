@@ -1,0 +1,38 @@
+{
+  "_about": "Lil Vell's 2026-12-25 scan (Hood-Hero-Lab #236), joined below the collarbones by bust.py. Bare: he wears the gang's wardrobe (wardrobe/gangs.js).",
+  "name": "Lil Vell",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/lil-vell/meshy/head.glb",
+  "S": 0.243,
+  "X": 0,
+  "Y": 0.022,
+  "Z": 1.619,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.025,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      104,
+      66,
+      44
+    ]
+  },
+  "INK": 0.085,
+  "INK_LOW": 1.5,
+  "INK_FROM": "$HOOD_HERO_LAB/art/incoming/lil-vell/meshy/lil-vell-head-front.png",
+  "INK_FIT": "798 642 775",
+  "INK_AT": "405 870 850 1185"
+}
