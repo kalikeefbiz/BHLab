@@ -33,5 +33,8 @@
   "INK": 0.11,
   "INK_LOW": 1.5,
   "NAPE": 0.055,
-  "NECK_R": 0.06
+  "NECK_R": 0.06,
+  "PAINT_TOP": 1.66,
+  "PAINT_DARK": 0.45,
+  "NAPE_PAINT": 1.605
 }
