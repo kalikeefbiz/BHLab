@@ -29,6 +29,7 @@ Settings (environment, Blender metres, +Z up, -Y front):
   PART              with HAIR_OWN: a bleached parting takes this share of the skin's colour (.8)
   PAINT_TOP, PAINT_DARK  the painted-out cloth takes its colour from skin below PAINT_TOP, and lighter than PAINT_DARK of the usual:
                     raise one and lower the other when a shaded nape gets the throat's lighter tone
+  HEM               metres the skin's lower edge slides down the chest at the end, when a small scan stops above a tee's collar
   NAPE_PAINT        height below which the back of the neck is repainted from the skin above, when the scan lit it lighter
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
   SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
@@ -204,6 +205,15 @@ for i in np.where(lay > 0)[0]:
 Q = Q + down
 round_ = ramp(0, .4, lay)[:, None]           # the body's own layers end in a step there: round it off
 for _ in range(int(E('ROUND', 90))): Q = Q + .5 * round_ * (AVG @ Q - Q)
+if E('HEM', 0):                          # the smoothing draws a small scan's lower edge up out of the collar: slide it back down the chest
+    front = ramp(AXY + .01, AXY - .02, Q[:, 1]) * ramp(.1, .07, abs(Q[:, 0])); hem = Q[(front > .9) & (abs(Q[:, 0]) < .03)][:, 2].min()
+    slide = front * ramp(hem + .07, hem + .005, Q[:, 2]); was = Q[:, 2].copy()
+    for i in np.where(slide > 0)[0]:
+        q, n, f, d = tree.find_nearest(Vector(Q[i] - [0, 0, E('HEM', 0) * slide[i]])); q, n = np.array(q), np.array(n)
+        n = n if n @ (q - [0, AXY, 1.42]) > 0 else -n
+        goal = q + n * lift[i]; Q[i] = goal if lay[i] >= 1 else Q[i] + max(lay[i], slide[i]) * (goal - Q[i])
+    ease = (ramp(hem + .1, hem + .06, was) * ramp(hem + .004, hem + .012, was) * ramp(.12, .09, abs(Q[:, 0])))[:, None]
+    for _ in range(60): Q = Q + .5 * ease * (AVG @ Q - Q)      # no crease where the slide begins; the edge itself stays down
 P = Q
 
 if os.environ.get('INK_FROM'):           # tattoos the scan smudged, taken again from the front picture it was made from

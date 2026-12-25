@@ -9,7 +9,7 @@
   "Z": 1.656,
   "EASE_TOP": 1.54,
   "EASE_LOW": 1.49,
-  "STRETCH": 0.025,
+  "STRETCH": 0.05,
   "LOW": 1.415,
   "WIDE": 0.155,
   "DROP": [
@@ -31,5 +31,6 @@
     ]
   },
   "NAPE": 0.045,
-  "HAIR_OWN": 0.95
+  "HAIR_OWN": 0.95,
+  "HEM": 0.045
 }
