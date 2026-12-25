@@ -33,12 +33,24 @@ export const PEOPLE = {
   pablo: { name: 'Pablo', gang: 'angels', look: wear('mc-tee:black', 'dizzy-jacket:hood', 'mc-jeans:black', 'ground-lows', { wrist: 'iced-watch' }) },
   loco: { name: 'Loco', gang: 'angels', look: wear('joker-tank', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'cuban-gold' }) },
   marisol: { name: 'Marisol', gang: 'angels', look: wear('luck-tee', 'varsity-jacket:hood', 'star-flares', 'joker-shoes:hood') },
+  'ga-nico': { name: 'Nico', gang: 'angels', look: wear('mc-tee:hood', null, 'dizzy-jeans:blue', 'joker-shoes:hood', { neck: 'rope-gold' }) },
+  'ga-rafa': { name: 'Rafa', gang: 'angels', look: wear('mc-tee', 'mc-hoodie:hood', 'mc-jeans:black', 'joker-shoes:hood', { waist: 'joker-bandana:hood' }) },
+  'ga-beto': { name: 'Beto', gang: 'angels', look: wear('mc-tee:black', 'varsity-jacket:hood', 'joker-cargos:black', 'mega-shoes') },
+  'ga-tomas': { name: 'Tomas', gang: 'angels', look: wear('mc-tee:grey', 'dizzy-jacket:hood', 'mc-jeans', 'canon-shoes') },
   // The Blips
   zaire: { name: 'Zaire', gang: 'blips', look: wear('canon-hoodie:hood', null, 'dagger-jeans', 'carbon-runners:hood') },
   // Mudgang
   imani: { name: 'Imani', gang: 'muds', look: wear('joker-tank:black', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood' }) },
   // Back Street
   panic: { name: 'Panic', gang: 'backstreet', look: wear('joker-tank:black', 'mc-hoodie:hood', 'canon-cargos', 'joker-shoes:hood', { neck: 'cuban-gold' }) },
+  'lil-vell': { name: 'Lil Vell', gang: 'backstreet', look: wear('yard-hoodie:hood', null, 'mc-jeans:black', 'joker-shoes:hood') },
+  peso: { name: 'Peso', gang: 'backstreet', look: wear('mc-tee', 'varsity-jacket:hood', 'dagger-jeans', 'carbon-runners:hood', { neck: 'tennis' }) },
+  'deuce-nine': { name: 'Deuce Nine', gang: 'backstreet', look: wear('mc-tee', null, 'mc-jeans:black', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'cuban-silver' }) },
+  marty: { name: 'Marty', gang: 'backstreet', look: wear('mc-tee:hood', null, 'joker-cargos:black', 'ground-lows', { neck: 'cuban-gold', wrist: 'iced-watch' }) },
+  junebug: { name: 'Junebug', gang: 'backstreet', look: wear('mc-tee:black', 'mc-hoodie:hood', 'mc-jeans', 'mega-shoes') },
+  scoot: { name: 'Scoot', gang: 'backstreet', look: wear('mc-tee:black', 'dizzy-jacket:hood', 'canon-cargos', 'canon-shoes', { neck: 'rope-gold' }) },
+  'big-ro': { name: 'Big Ro', gang: 'backstreet', look: wear('mc-tee:black', 'varsity-jacket:hood', 'mc-jeans:black', 'mega-shoes', { wrist: 'iced-watch' }) },
+  catfish: { name: 'Catfish', gang: 'backstreet', look: wear('mc-tee:grey', 'mc-hoodie:hood', 'canon-cargos:olive', 'canon-shoes') },
   // not in a gang
   sy: { name: 'Sy', gang: null, who: 'Mega’s girlfriend', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'rose-runners', { neck: 'tennis' }),
     more: { 'Night out': wear('ring-top', null, 'dice-skirt', 'platform-boots') }, first: 'Rose set' },

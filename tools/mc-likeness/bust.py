@@ -205,6 +205,9 @@ P = Q
 
 if os.environ.get('INK_FROM'):           # tattoos the scan smudged, taken again from the front picture it was made from
     pic = np.asarray(Image.open(os.path.expandvars(os.environ['INK_FROM'])).convert('RGB'), np.float32) / 255; left, kx, cx, cy, ky, placed = ink_fit()
+    if left:                             # the grey wall behind a profile would shade the back of the neck: carry the skin on over it
+        wall = (1 - pic.min(2) / np.maximum(1e-6, pic.max(2)) < .1) & (pic.mean(2) > .5); wall = gaussian_filter(wall.astype(np.float32), 5) > .15
+        pic = pic[tuple(distance_transform_edt(wall, return_distances=False, return_indices=True))]
     at = (P - [E('X', 0), E('Y', 0), E('Z', 1.62)]) / E('S', .245)      # where the skin ended up, so the lines run straight on the finished neck
     nrm = np.cross(at[F[:, 1]] - at[F[:, 0]], at[F[:, 2]] - at[F[:, 0]]); nrm /= np.maximum(1e-12, np.linalg.norm(nrm, axis=1))[:, None]
     grey = lambda a: a @ np.array([.3, .59, .11], np.float32); detail = lambda a, r=9.: a - gaussian_filter(a, r)

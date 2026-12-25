@@ -1,0 +1,41 @@
+{
+  "_about": "Junebug's 2026-12-25 scan (Hood-Hero-Lab #236), joined below the collarbones by bust.py. Bare: he wears the gang's wardrobe (wardrobe/gangs.js).",
+  "name": "Junebug",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/junebug/meshy/head.glb",
+  "S": 0.235,
+  "X": 0,
+  "Y": 0,
+  "Z": 1.6183,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.037,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      134,
+      88,
+      58
+    ]
+  },
+  "INK": 0.085,
+  "INK_LOW": 1.5,
+  "NAPE": 0.03,
+  "NECK_R": 0.058,
+  "INK_SIDE": "left",
+  "INK_FROM": "$HOOD_HERO_LAB/art/incoming/junebug/meshy/junebug-head-side.png",
+  "INK_FIT": "920 690 760 830",
+  "INK_AT": "515 765 700 905"
+}
