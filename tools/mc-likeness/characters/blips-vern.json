@@ -1,0 +1,41 @@
+{
+  "_about": "Vern's 2026-12-25 scan (Hood-Hero-Lab #256), joined below the collarbones by bust.py. Bare: he wears the gang's wardrobe (wardrobe/gangs.js).",
+  "name": "Vern",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/blips-vern/meshy/head.glb",
+  "S": 0.22,
+  "X": 0,
+  "Y": 0.006,
+  "Z": 1.648,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.02,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      168,
+      118,
+      80
+    ]
+  },
+  "HAIR_OWN": 0.985,
+  "HEM": 0.045,
+  "SPECKS": 1,
+  "SPECK_TOP": 1.6,
+  "SKIN_BLUE": 1.08,
+  "SPECK_BACK": -0.07,
+  "GAPS": 2,
+  "OVERLAP": 1
+}

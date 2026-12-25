@@ -95,6 +95,14 @@ export const FIGURES = {
   'ga-tomas': { type: 'male-average', height: 1.76, neck: 1.03 },
   // The Blips, Mudgang
   zaire: { type: 'male-lean', height: 1.83, neck: 1 },
+  'blips-keel': { type: 'male-athletic', height: 1.8, neck: 1.05 },
+  'blips-dice': { type: 'male-lean', height: 1.82, neck: 0.97 },
+  'blips-wood': { type: 'male-heavy', height: 1.85 },
+  'blips-vern': { type: 'male-average', height: 1.8, neck: 1 },
+  'muds-rell': { type: 'male-lean', height: 1.78, neck: 0.97 },
+  'muds-flick': { type: 'male-athletic', height: 1.79, neck: 1 },
+  'muds-banks': { type: 'male-heavy', height: 1.84 },
+  'muds-sway': { type: 'male-athletic', height: 1.86, neck: 1 },
   imani: { type: 'female-average', height: 1.67, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.03, neck: 0.97 } },
   // Back Street
   panic: { type: 'male-athletic', height: 1.83, neck: 1.03 },

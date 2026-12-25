@@ -1,0 +1,39 @@
+{
+  "_about": "Dice's 2026-12-25 scan (Hood-Hero-Lab #256), joined below the collarbones by bust.py. Bare: he wears the gang's wardrobe (wardrobe/gangs.js).",
+  "name": "Dice",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/blips-dice/meshy/head.glb",
+  "S": 0.22,
+  "X": 0,
+  "Y": 0,
+  "Z": 1.613,
+  "EASE_TOP": 1.53,
+  "EASE_LOW": 1.485,
+  "STRETCH": 0.01,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      166,
+      114,
+      76
+    ]
+  },
+  "HAIR_OWN": 0.95,
+  "SPECKS": 1,
+  "HAIR_LOW": 1.52,
+  "CLOTH_TOP": 1.535,
+  "SPECK_DARK": 0.85,
+  "SKIN_BLUE": 1.08
+}

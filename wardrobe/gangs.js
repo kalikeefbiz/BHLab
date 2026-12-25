@@ -39,8 +39,16 @@ export const PEOPLE = {
   'ga-tomas': { name: 'Tomas', gang: 'angels', look: wear('mc-tee:grey', 'dizzy-jacket:hood', 'mc-jeans', 'canon-shoes') },
   // The Blips
   zaire: { name: 'Zaire', gang: 'blips', look: wear('canon-hoodie:hood', null, 'dagger-jeans', 'carbon-runners:hood') },
+  'blips-keel': { name: 'Keel', gang: 'blips', look: wear('mc-tee:grey', 'mc-hoodie:hood', 'mc-jeans:black', 'joker-shoes:hood') },
+  'blips-dice': { name: 'Dice', gang: 'blips', look: wear('mc-tee:black', null, 'dagger-jeans', 'carbon-runners:hood', { waist: 'joker-bandana:hood', neck: 'cuban-silver' }) },
+  'blips-wood': { name: 'Wood', gang: 'blips', look: wear('mc-tee:hood', null, 'joker-cargos:black', 'mega-shoes', { wrist: 'iced-watch' }) },
+  'blips-vern': { name: 'Vern', gang: 'blips', look: wear('mc-tee', 'dizzy-jacket:hood', 'mc-jeans', 'canon-shoes') },
   // Mudgang
   imani: { name: 'Imani', gang: 'muds', look: wear('joker-tank:black', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood' }) },
+  'muds-rell': { name: 'Rell', gang: 'muds', look: wear('yard-hoodie:hood', null, 'dizzy-jeans:blue', 'joker-shoes:hood') },
+  'muds-flick': { name: 'Flick', gang: 'muds', look: wear('mc-tee', null, 'canon-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'rope-gold' }) },
+  'muds-banks': { name: 'Banks', gang: 'muds', look: wear('mc-tee:black', 'mc-hoodie:hood', 'mc-jeans:black', 'mega-shoes', { wrist: 'iced-watch' }) },
+  'muds-sway': { name: 'Sway', gang: 'muds', look: wear('mc-tee:black', 'varsity-jacket:hood', 'painter-jeans', 'ground-lows') },
   // Back Street
   panic: { name: 'Panic', gang: 'backstreet', look: wear('joker-tank:black', 'mc-hoodie:hood', 'canon-cargos', 'joker-shoes:hood', { neck: 'cuban-gold' }) },
   'lil-vell': { name: 'Lil Vell', gang: 'backstreet', look: wear('yard-hoodie:hood', null, 'mc-jeans:black', 'joker-shoes:hood') },

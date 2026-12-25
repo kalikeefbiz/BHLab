@@ -15,6 +15,7 @@ Settings (environment, Blender metres, +Z up, -Y front):
   LOW, WIDE         the patch ends this low, and this far out to each side
   HAIR_SAT, FACE_Y, FACE_Z   hair is greyer than this, and behind / above the face
   SKIN_SAT          cloth is greyer than this
+  SKIN_BLUE         and so is anything with more than this much blue for its green (1.08 for a purple tank top; skin has less)
   INK               a neck tattoo is as grey as cloth: nothing this close to the neck's middle is taken for the tank top,
                     down to INK_LOW, and no further back than INK_BACK behind the neck's middle
   NAPE_OUT          metres the nape stands off the body, for a slim neck that would sink into it
@@ -30,6 +31,7 @@ Settings (environment, Blender metres, +Z up, -Y front):
   PAINT_TOP, PAINT_DARK  the painted-out cloth takes its colour from skin below PAINT_TOP, and lighter than PAINT_DARK of the usual:
                     raise one and lower the other when a shaded nape gets the throat's lighter tone
   HEM               metres the skin's lower edge slides down the chest at the end, when a small scan stops above a tee's collar
+  OVERLAP           1: where scraps of the scan's picture overlap, hair and face win over painted-out cloth (skin-coloured chips in a beard)
   NAPE_PAINT        height below which the back of the neck is repainted from the skin above, when the scan lit it lighter
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
   SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
@@ -135,7 +137,7 @@ fc = np.median(np.concatenate([sample(UV), sample(UV.mean(1))[:, None]], 1), 1)
 sat = 1 - fc.min(1) / np.maximum(1e-6, fc.max(1)); lum = fc @ [.3, .59, .11]; c = P[F].mean(1)
 hair = ((sat < E('HAIR_SAT', .33)) | (lum < E('HAIR_LUM', .12))) & (c[:, 2] > E('HAIR_LOW', 1.6)) & ((c[:, 1] > E('FACE_Y', -.03)) | (c[:, 2] > E('FACE_Z', 1.765)))
 NAPE = E('NAPE', 0)
-cloth = (sat < E('SKIN_SAT', .28)) & (c[:, 2] < E('CLOTH_TOP', 1.56) + NAPE * (c[:, 1] > AXY))
+cloth = ((sat < E('SKIN_SAT', .28)) | (fc[:, 2] > fc[:, 1] * E('SKIN_BLUE', 9))) & (c[:, 2] < E('CLOTH_TOP', 1.56) + NAPE * (c[:, 1] > AXY))
 ink = (np.hypot(c[:, 0], c[:, 1] - AXY) < E('INK', 0)) & (c[:, 2] > E('INK_LOW', 1.47)) & (c[:, 1] < AXY + E('INK_BACK', 9))
 def spread(m, hi, lo, n=4):       # majority of the faces around, through the points
     for _ in range(n):
@@ -292,6 +294,8 @@ if cloth.any() or speck.any():
     other = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(other)
     for u in UV[~cloth & ~speck]: dr.polygon([(a * S, (1 - b) * S) for a, b in u], fill=1)
     d, (iy, ix) = distance_transform_edt(~hit, return_indices=True); pad = (d < 7) & (hit | (np.array(other) == 0))
+    if E('OVERLAP', 0):                  # two scraps of this scan's picture share a place: what still shows keeps it, not the cloth
+        shared = pad & (distance_transform_edt(np.array(other) > 0) > 2.5); pad &= ~shared; print('line shared pixels kept', shared.sum())
     rng = np.random.default_rng(1); grain = gaussian_filter(rng.normal(0, 1, (S, S)), 1.1); grain *= .018 / grain.std()
     COL[pad] = np.clip(im[iy, ix] * (1 + grain[..., None]), 0, 1)[pad]; NRM[pad] = (.5, .5, 1)
 if E('SPECKS', 0):                       # cheeks are few, large faces: flecks also lie between their corners
