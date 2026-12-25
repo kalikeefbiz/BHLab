@@ -27,6 +27,9 @@ Settings (environment, Blender metres, +Z up, -Y front):
                     scale (scans come out shallower than their side picture) and places the drawing as given;
                     without it the drawing slides to where it best covers the scan's own
   PART              with HAIR_OWN: a bleached parting takes this share of the skin's colour (.8)
+  PAINT_TOP, PAINT_DARK  the painted-out cloth takes its colour from skin below PAINT_TOP, and lighter than PAINT_DARK of the usual:
+                    raise one and lower the other when a shaded nape gets the throat's lighter tone
+  NAPE_PAINT        height below which the back of the neck is repainted from the skin above, when the scan lit it lighter
   NAPE              for a bull neck: behind the neck's middle, the ease and the cloth start this much higher
   SPECKS            1 paints out stray dark flecks on the cheeks, jaw and neck (never the middle of the face);
                     SPECK_BACK: only behind this y, to spare a beard;
@@ -266,9 +269,10 @@ def draw(faces, vc, flat=None):
         m = (l0 > -.05) & (l1 > -.05) & (l2 > -.05)
         im[y0:y1, x0:x1][m] = flat[t] if flat is not None else (l0[..., None] * vc[F[t, 0]] + l1[..., None] * vc[F[t, 1]] + l2[..., None] * vc[F[t, 2]])[m]; hit[y0:y1, x0:x1] |= m
     return im, hit
+cloth |= (c[:, 2] < E('NAPE_PAINT', 0)) & (c[:, 1] > AXY + .03 * abs(c[:, 0]) / .06) & ~hair & ~ink   # skin the scan lit differently is painted over like cloth
 if cloth.any() or speck.any():
     vc = np.zeros((len(P), 3)); good = ~cloth & ~hair & (c[:, 2] < E('PAINT_TOP', 1.575)) & (sat > .3)
-    lg = fc @ [.3, .59, .11]; good &= lg > np.median(lg[good]) * .8
+    lg = fc @ [.3, .59, .11]; good &= lg > np.median(lg[good]) * E('PAINT_DARK', .8)
     kd = cKDTree(P[F[good]].mean(1)); d, j = kd.query(P, 60); g = 1 / (d + .004) ** 2; vc = (fc[good][j] * g[..., None]).sum(1) / g.sum(1)[:, None]
     for _ in range(40): vc = AVG @ vc
     if speck.any():                      # a fleck takes the usual colour of the skin just around it
