@@ -153,16 +153,10 @@
       "id": "mc",
       "name": "The MC",
       "body": "male-athletic",
-      "status": "approved",
+      "status": "in-review",
       "file": "hero/MC-scan.glb",
       "page": "hero/#scan",
-      "inCity": true,
-      "approval": {
-        "by": "Keith",
-        "date": "2026-12-18",
-        "note": "Head approved December 16. On December 18 Keith had this version replace the old MC in the city.",
-        "hash": "sha256:da70fad8470b60d42930d0f8ea56eca08322f8247f3892b3fdfcc86f8921609e"
-      }
+      "inCity": true
     },
     {
       "id": "quanny",

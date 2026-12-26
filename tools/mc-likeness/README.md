@@ -104,3 +104,15 @@ For scans that come with their own neck and shoulders (all the Meshy heads made 
 - `lighten.mjs` thins the head to FACES triangles and drops base clothes he never wears (DROP).
 - Shoulders come straight down onto the body. Pulling them to the nearest skin bunches them on the back of the neck.
 - Check both rear three-quarter views, the throat, and arms beside neck, standing and running.
+
+## The MC's nape and hands (2026-12-26)
+
+Run on `hero/MC-scan.glb` after a rebuild, in this order (each reads the file once, so start from the graft's output):
+
+1. `python3 tools/wardrobe/bare.py`: bare shoulders whose collar meets his neck (`NECK`).
+2. `python3 tools/mc-likeness/nape.py in.glb out.glb`: slopes the grown neck into the shoulders and repaints its strip of the
+   head's picture from the skin right above it, without grain (the strip is 280 pixels round, so grain turns to blotches).
+3. `python3 tools/mc-likeness/hand.py in.glb out.glb`: hands sculpted round Astra's finger joints, with nails and their own
+   1024 picture (4,600 triangles each). The joints do not move, and the gripping side stays at the distances
+   `character/3/grip.js` counts on, so grips and aims are unchanged. Every character in the repo still has the old hand
+   (same mesh in all of them) and could take this one the same way.

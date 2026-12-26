@@ -68,11 +68,11 @@ def painted(m, paint, size=1024, bump=1.0, **mat):
     return m, dict(color=b['color'], normal=n, **mat)
 
 
-def slim_neck(P):
-    """Heads bring their own neck, slimmer than Astra's: draw the collar in to meet it."""
+def slim_neck(P, to=([0, 45, 90, 135, 180], [.0545, .052, .069, .069, .073])):
+    """Heads bring their own neck, slimmer than Astra's: draw the collar in to meet it (to: angles, and how far out)."""
     x, y, z = P.T
     r, a = np.hypot(x, z + .010), np.degrees(np.arctan2(np.abs(x), z + .010))
-    goal = np.interp(a, [0, 45, 90, 135, 180], [.0545, .052, .069, .069, .073])
+    goal = np.interp(a, *to)
     k = 1 + ramp(1.435, 1.507, y) * ramp(.16, .10, r) * np.minimum(goal / np.maximum(r, 1e-6) - 1, 0)
     return np.c_[x * k, y, -.010 + (z + .010) * k]
 
@@ -112,9 +112,10 @@ def muscle(P):
 
 
 # ---- skin -----------------------------------------------------------------------------------------------------
-def skin_piece(low, tattoo, torso, under=None):
+def skin_piece(low, tattoo, torso, under=None, neck=None):
     """Bare arms (and shoulders) in neutral grey: wear.js tints them to the character's own hands and neck.
-    under: how deep a point is beneath the top worn over it (metres), if that is not the tank."""
+    under: how deep a point is beneath the top worn over it (metres), if that is not the tank.
+    neck: slim_neck's collar, for a neck of another shape."""
     m = SKIN.copy()
     x, y, z = m.P.T
     if torso:
@@ -129,7 +130,7 @@ def skin_piece(low, tattoo, torso, under=None):
     t, _, _ = arm(m.P)
     m.a['P'] -= m.N * (.0018 * ramp(.95, .99, t))[:, None]
     if torso:
-        m.a['P'] = slim_neck(m.P)
+        m.a['P'] = slim_neck(m.P, *([neck] if neck else []))
         x, y, z = m.P.T
         r = np.hypot(x, z + .010)
         m.relax(6, .5, hold=1 - ramp(1.42, 1.46, y) * ramp(.17, .12, r) * ~m.rim())

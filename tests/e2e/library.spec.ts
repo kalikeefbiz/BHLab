@@ -1,15 +1,20 @@
 import { test, expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { collectErrors, isPhone, noHorizontalOverflow } from "./helpers";
 
 const showing = (page: Page) => page.evaluate(() => (window as any).__library.showing);
 const loaded = (page: Page, who: string, playing: string) =>
   page.waitForFunction(([w, m]) => { const s = (window as any).__library?.showing; return s?.loaded === w && s.playing === m; }, [who, playing] as const, { timeout: 90_000 });
 
+// The MC is put back in review whenever his file changes, so ask the registry what the card should say.
+const registry = JSON.parse(readFileSync(new URL("../../public/library/library.json", import.meta.url), "utf8"));
+const verdict = { approved: "Approved", "in-review": "In review", "needs-changes": "Needs changes" }[registry.characters.find((c: { id: string }) => c.id === "mc").status as string]!;
+
 test("@gl library: one animation moves from character to character, with each one's verdict", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("library/");
   await loaded(page, "mc", "idle");
-  await expect(page.locator(".lib-card")).toContainText("Approved");
+  await expect(page.locator(".lib-card")).toContainText(verdict);
   if (isPhone(page)) for (const b of await page.locator(".lib-tabs button, .lib-list button").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await noHorizontalOverflow(page);
 
