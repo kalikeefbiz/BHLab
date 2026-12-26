@@ -9,7 +9,7 @@ def val(k,v):
   if k in PATHS:
     v=os.path.expandvars(str(v))
     if not os.path.isabs(v): v=os.path.join(ROOT,v)
-  return str(v)
+  return json.dumps(v) if isinstance(v,dict) else str(v)
 out={}
 for k,v in d.items():
   if k.startswith('_') or k in ('name','WARDROBE'): continue

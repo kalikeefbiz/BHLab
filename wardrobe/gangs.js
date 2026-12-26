@@ -19,6 +19,19 @@ export const KIT = { hoodies: ['mc-hoodie', 'canon-hoodie', 'yard-hoodie'], shoe
 
 const wear = (top, outer, legs, feet, more = {}) => ({ top, outer, legs, feet, ...more })
 export const PEOPLE = {
+  tone: { name: 'Tone', gang: null, who: 'Neighbor', look: wear('mc-tee:grey', null, 'mc-jeans:black', 'mega-shoes') },
+  lex: { name: 'Lex', gang: null, who: 'Neighbor', look: wear('mc-tee:black', null, 'dizzy-jeans:blue', 'canon-shoes', { neck: 'cuban-silver' }) },
+  otis: { name: 'Otis', gang: null, who: 'Neighbor', look: wear('mc-tee', 'mc-hoodie:black', 'canon-cargos:olive', 'canon-shoes') },
+  rico: { name: 'Rico', gang: null, who: 'Neighbor', look: wear('mc-tee:black', 'varsity-jacket', 'mc-jeans', 'ground-lows') },
+  junie: { name: 'Junie', gang: null, who: 'Neighbor', look: wear('circuit-tee', null, 'cargo-shorts', 'ground-lows') },
+  walt: { name: 'Walt', gang: null, who: 'Neighbor', look: wear('mc-tee', 'varsity-jacket:forest', 'mc-jeans:black', 'canon-shoes') },
+  cliff: { name: 'Cliff', gang: null, who: 'Neighbor', look: wear('mc-tee:grey', null, 'painter-jeans', 'mega-shoes') },
+  corey: { name: 'Corey', gang: null, who: 'Neighbor', look: wear('guard-dog-tee', null, 'cargo-shorts:black', 'carbon-runners') },
+  vince: { name: 'Vince', gang: null, who: 'Neighbor', look: wear('mc-tee', 'mc-hoodie:forest', 'mc-jeans', 'ground-lows') },
+  lamont: { name: 'Lamont', gang: null, who: 'Neighbor', look: wear('yard-hoodie', null, 'joker-cargos:cream', 'mega-shoes') },
+  nadine: { name: 'Nadine', gang: null, who: 'Neighbor', look: wear('mc-tee', null, 'mc-jeans', 'ground-lows') },
+  bianca: { name: 'Bianca', gang: null, who: 'Neighbor', look: wear('mc-tee:black', null, 'star-flares', 'rose-runners') },
+  tasha: { name: 'Tasha', gang: null, who: 'Neighbor', look: wear('luck-tee', 'rose-trackjacket', 'rose-trackpants', 'rose-runners') },
   'big-riq': { name: 'Big Riq', gang: 'blocks', look: wear('mc-tee', 'mc-hoodie:hood', 'joker-cargos:black', 'mega-shoes', { neck: 'cuban-gold' }) },
   dooda: { name: 'Dooda', gang: 'blocks', look: wear('yard-hoodie:hood', null, 'mc-jeans:black', 'joker-shoes:hood') },
   'j-money': { name: 'J-Money', gang: 'blocks', look: wear('guard-dog-tee', null, 'dagger-jeans', 'carbon-runners:hood', { neck: 'tennis', wrist: 'iced-watch' }) },

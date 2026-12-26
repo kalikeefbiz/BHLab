@@ -1,0 +1,74 @@
+{
+  "_about": "A neighbour out of Keel's scan (remix.py)",
+  "name": "Junie",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/blips-keel/meshy/head.glb",
+  "S": 0.222,
+  "X": 0,
+  "Y": 0.004,
+  "Z": 1.652,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.03,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      130,
+      87,
+      57
+    ]
+  },
+  "HEM": 0.05,
+  "NAPE": 0.03,
+  "SPECKS": 1,
+  "SKIN_BLUE": 1.08,
+  "REMIX": {
+    "face": {
+      "eye": 1.704,
+      "nose": 1.67,
+      "mouth": 1.633,
+      "chin": 1.583,
+      "eyeX": 0.0355,
+      "front": -0.131
+    },
+    "tone": [
+      1.1,
+      1.12,
+      1.14
+    ],
+    "seed": 5,
+    "shape": {
+      "jaw": 0.94,
+      "cheeks": 1.05,
+      "nose": 0.93,
+      "bridge": 0.95,
+      "lips": 1.06,
+      "eyes": 1.13,
+      "long": -0.007,
+      "chinOut": -0.003,
+      "ears": 1.1,
+      "browUp": 0.004,
+      "browTilt": -0.001
+    },
+    "hair": {
+      "colour": [
+        0.62,
+        0.4,
+        0.17
+      ]
+    }
+  },
+  "SPECK_DARK": 0.85
+}

@@ -2,7 +2,7 @@
 # build-bust.sh <character.json> <out.glb>
 # A scanned bust (head, neck and shoulders) onto the dressed body, joined below the collar line (bust.py).
 set -eo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd)
+export HERE; HERE=$(cd "$(dirname "$0")" && pwd)
 eval "$(python3 -I "$HERE/settings.py" "$1" all)"
 export WORK=${WORK:-/tmp/work/bust}; mkdir -p "$WORK"
 python3 -I "$HERE/bust.py" 2>&1 | grep -E "^(kept|hair|skin|saved)|rror|Trace|line" 
