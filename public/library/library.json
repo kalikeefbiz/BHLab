@@ -153,10 +153,16 @@
       "id": "mc",
       "name": "The MC",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "hero/MC-scan.glb",
       "page": "hero/#scan",
-      "inCity": true
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "\"yes and yes\": his new neck and hands, and the same hands for everyone else.",
+        "hash": "sha256:17b1198a1e88527eef57b97829cbd171aff346e6df1cd2069cf81d098ab9122d"
+      }
     },
     {
       "id": "quanny",
@@ -168,9 +174,9 @@
       "inCity": true,
       "approval": {
         "by": "Keith",
-        "date": "2026-12-18",
-        "note": "Good enough for a playtest. The yellow hands Keith flagged on December 21 have been fixed since.",
-        "hash": "sha256:c918b1c54aabefb419a1aa0107351d8df62ab1fff8d39528a553a4db60db7680"
+        "date": "2026-12-26",
+        "note": "Look approved December 18 (good enough for a playtest). December 26: approved the main character's new hands and said yes to giving everyone the same ones. Only the hands and wrists changed.",
+        "hash": "sha256:a141cc3ee24d2f2b8c62276ff6b21dae902b1240e632c7585a4853c2aa0ba6ff"
       }
     },
     {

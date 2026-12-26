@@ -114,5 +114,7 @@ Run on `hero/MC-scan.glb` after a rebuild, in this order (each reads the file on
    head's picture from the skin right above it, without grain (the strip is 280 pixels round, so grain turns to blotches).
 3. `python3 tools/mc-likeness/hand.py in.glb out.glb`: hands sculpted round Astra's finger joints, with nails and their own
    1024 picture (4,600 triangles each). The joints do not move, and the gripping side stays at the distances
-   `character/3/grip.js` counts on, so grips and aims are unchanged. Every character in the repo still has the old hand
-   (same mesh in all of them) and could take this one the same way.
+   `character/3/grip.js` counts on, so grips and aims are unchanged. Everyone has had this
+   hand since 2026-12-26: `hand.py --all file.glb ...` changes files in place, keeps each person's own skin tone and brings the
+   plain tee's forearm to the hand's outline. A new character built from an old source file needs it run once at the end.
+   `hero/MC-03-original.glb` keeps Astra's hand, because the script measures everyone against it.

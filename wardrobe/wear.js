@@ -224,7 +224,8 @@ export class Closet {
     const find = re => this.base.find(b => b.keys.some(k => re.test(k)))?.mesh
     // someone who changes clothes shows these arms one minute and their own the next: match those
     const hands = (this.swap && find(/^Base\/tee$/)) || find(/^Hands.*\/skin$/i), head = find(/Head.*\/.*skin/i)
-    const h = (hands && tone(hands)) || [0.2, 0.1, 0.06]
+    // the hand is judged at the wrist, where the two meet: palms and knuckles are other colours
+    const h = (hands && ((!this.swap && tone(hands, (x, y) => y > 0.925)) || tone(hands))) || [0.2, 0.1, 0.06]
     const n = (head && tone(head, (x, y) => y > 1.47 && y < 1.53)) || h
     const P = mesh.geometry.attributes.position, C = new Float32Array(3 * P.count)
     for (let i = 0; i < P.count; i++) {
