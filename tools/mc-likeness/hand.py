@@ -174,7 +174,7 @@ def skin(arm):
             for j, wide in ((1, .17), (2, .13)):
                 w = s - j + .02 * np.sin(u * 900)
                 folds = sum(bell(w - o, .016) * a for o, a in ((-.095, .6), (-.045, 1), (.005, .8), (.055, 1), (.10, .5)))
-                h -= .00022 * folds * on * top; dark += (.13 * bell(w, wide) + .05 * folds) * on * top
+                h -= .00022 * folds * on * top; dark += (.12 * bell(w, wide) + .03 * folds) * on * top
                 c = bell(w, .022) + .5 * bell(w + .06, .016); h -= .0003 * c * on * low; dark += .10 * c * on * low
             c = bell(s - .36, .02) * on * low; h -= .0003 * c; dark += .10 * c
             red += .5 * ramp(2.1, 2.6, s) * on * low
@@ -182,7 +182,7 @@ def skin(arm):
             t = np.clip(x / k[0], 0, 1); h += .00020 * bell(z - k[2] * (.35 + .65 * t), .0021) * ramp(.012, .04, x) * ramp(k[0] + .002, k[0] - .012, x) * back
         s, u, v, r = along(P, 'thumb'); on = (r < .0165) * ramp(1.3, 1.6, s); q = v / np.maximum(r, 1e-6); top, low = ramp(.1, .7, q), ramp(.1, .7, -q)
         folds = sum(bell(s - 2 + o, .018) * a for o, a in ((-.11, .6), (-.05, 1), (.01, .8), (.07, 1), (.12, .5)))
-        h -= .00024 * folds * on * top; dark += (.12 * bell(s - 2, .16) + .05 * folds) * on * top
+        h -= .00024 * folds * on * top; dark += (.12 * bell(s - 2, .16) + .03 * folds) * on * top
         c = bell(s - 2, .024) * on * low; h -= .0003 * c; dark += .1 * c; red += .5 * ramp(2.1, 2.5, s) * on * low
         for f in JOINT:                                         # the fold of skin round each nail
             J = JOINT[f]; d = unit((J[3] - J[2])[None])[0]; up = UP[f] - (UP[f] @ d) * d; up /= np.linalg.norm(up); q = P - J[2]
@@ -198,7 +198,8 @@ def skin(arm):
         pale = (1 - back) * ramp(-.002, .02, x)
         c = TONE[None] * (1 - np.clip(dark, 0, .38))[:, None] * (1 + .035 * grain + .02 * pores)[:, None]
         c = c * (1 + pale[:, None] * np.array([.20, .20, .19])) + red[:, None] * np.array([.030, .002, .000])
-        return dict(color=c, height=h + pores * .00004, normal=gradient(P, arm))
+        c = c * (1 + np.clip(h / .00030, -1, 1) * .05)[:, None]                               # raised catches light, sunk is shaded
+        return dict(color=c)
     return paint
 
 
@@ -251,8 +252,9 @@ if __name__ == '__main__':
     for prim, (at, T) in ((skin_, both(g, m, names, W)), (nails, both(g, q, names, NW, False))):
         prim['attributes'] = {k: g.add(v) for k, v in at.items()}; prim['indices'] = g.add(T, True)
     def jpeg(im, q): f = io.BytesIO(); im.save(f, 'JPEG', quality=q); return f.getvalue()
+    # no relief picture: with one more, a phone trying on the whole closet goes over its limit (tests/e2e/closet.spec.ts). Folds are painted as shade instead.
     # a material of its own: "skin" may be shared
-    mat = dict(name='skin', doubleSided=True, pbrMetallicRoughness=dict(baseColorTexture=dict(index=g.texture(jpeg(pic['color'], 88))), roughnessFactor=.62, metallicFactor=0), normalTexture=dict(index=g.texture(jpeg(pic['normal'], 86))))
+    mat = dict(name='skin', doubleSided=True, pbrMetallicRoughness=dict(baseColorTexture=dict(index=g.texture(jpeg(pic['color'], 88))), roughnessFactor=.62, metallicFactor=0))
     g.j['materials'].append(mat); skin_['material'] = len(g.j['materials']) - 1
     n = dict(g.j['materials'][nails['material']]); n['pbrMetallicRoughness'] = dict(baseColorFactor=[.50, .27, .19, 1], roughnessFactor=.38, metallicFactor=0); g.j['materials'].append(n); nails['material'] = len(g.j['materials']) - 1
     g.prune(); g.save(sys.argv[2], {})
