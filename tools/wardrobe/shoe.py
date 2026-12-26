@@ -13,11 +13,16 @@ KEYS = np.array([
     (0, -.082, 0, -.064, .092), (.034, -.056, .030, -.042, .080), (.0385, -.012, .0345, -.004, .073), (.0425, .038, .0255, .034, .090),
     (.0505, .098, .0185, .082, .083), (.044, .154, .0135, .122, .070), (-.006, .193, -.002, .136, .065), (-.046, .158, -.0175, .121, .070),
     (-.0465, .106, -.0225, .082, .084), (-.035, .043, -.0265, .034, .092), (-.034, -.008, -.0335, -.004, .075), (-.032, -.053, -.029, -.042, .081)])
+# a high-top: the same foot, with the collar over the ankle and the eyelets running up to it
+HIGH = np.c_[KEYS[:, :2], [
+    (0, -.064, .150), (.034, -.044, .148), (.0395, -.010, .144), (.036, .028, .142), (.020, .068, .098), (.0135, .120, .071),
+    (-.002, .136, .066), (-.0175, .119, .071), (-.0225, .068, .099), (-.035, .028, .143), (-.0385, -.010, .145), (-.033, -.044, .148)]]
+cut_ = [KEYS]                                 # the one being built
 RIM = .031                                    # where the upper leaves the cupsole
 
 
 def outline(f, cols):
-    k = np.r_[KEYS, KEYS[:1]][:, cols]
+    k = np.r_[cut_[0], cut_[0][:1]][:, cols]
     return CubicSpline(np.linspace(0, 1, len(k)), k, bc_type='periodic')(np.asarray(f) % 1)
 
 
@@ -72,11 +77,13 @@ def tube(c, thick, sides=6):
     return m
 
 
-def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15):
+def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15, high=False):
     """Parts of the left shoe, joined; Q = (f, t, part): 0 upper, 1 sole, 2 tongue, 3 lace, 4 sock, 5 lining, 6 cord.
 
     over: the raised panels (like overlay below), standing `proud` metres off the upper. sole: (f, outline, outward) ->
-    rows of points from the top edge down, instead of the cupsole. cords: round cords, each (points, thickness)."""
+    rows of points from the top edge down, instead of the cupsole. cords: round cords, each (points, thickness).
+    high: a high-top."""
+    cut_[0] = HIGH if high else KEYS
     mid = np.array([0, .045, .05])
     F = np.arange(nf) / nf
     T = np.r_[np.linspace(0, .9, rows), .95, 1]
@@ -86,7 +93,7 @@ def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15):
     P, N = up.P, up.N
     up.a['P'] = P + N * (proud * (over or overlay)(f, t, P)[0] + .0016 * ramp(.86, .95, t) * (1 - ramp(.24, .30, f) * ramp(.76, .70, f)))[:, None]
     top = up.P[-nf:]
-    lin = np.concatenate([top, top - [0, .006, 0] + (np.array([0, 0, 0]) - top) * [.10, 0, .02], top - [0, .024, 0] + (np.array([0, 0, 0]) - top) * [.08, 0, .02]])
+    lin = np.concatenate([top, top - [0, .006, 0] + (np.array([0, 0, 0]) - top) * [.10, 0, .02], top - [0, .034 if high else .024, 0] + (np.array([0, 0, 0]) - top) * [.16 if high else .08, 0, .02]])
     lf, lt = np.tile(F, 3), np.repeat([0, .5, 1], nf)
     lining = _outward(_sheet(lin, 3, nf, True, 5, f=lf, t=lt), mid)
     lining.T, lining.a['N'] = lining.T[:, ::-1], -lining.N
@@ -109,8 +116,8 @@ def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15):
     base = _outward(_sheet(np.concatenate(rows), len(rows), nf, True, 1, f=sf, t=st), np.array([0, .018, .05]))
     # tongue: padded, runs up under the laces and stands proud of the collar
     tz, tw = np.linspace(0, 1, 16), np.linspace(-1, 1, 9)
-    mid_y = PchipInterpolator([0, .3, .65, .85, 1], [.060, .077, .095, .112, .127])(tz)
-    mid_z = PchipInterpolator([0, .3, .65, .85, 1], [.136, .100, .050, .030, .020])(tz)
+    mid_y = PchipInterpolator([0, .3, .65, .85, 1], [.060, .078, .104, .142, .176] if high else [.060, .077, .095, .112, .127])(tz)
+    mid_z = PchipInterpolator([0, .3, .65, .85, 1], [.136, .100, .064, .047, .040] if high else [.136, .100, .050, .030, .020])(tz)
     v, u = (a.ravel() for a in np.meshgrid(tz, tw, indexing='ij'))
     wide = np.interp(tz, [0, .3, .8, .95, 1], [.012, .024, .031, .031, .026])[(v * 15 + .5).astype(int)]
     q = np.c_[u * wide, mid_y[(v * 15 + .5).astype(int)] - .009 * u ** 2 - .002, mid_z[(v * 15 + .5).astype(int)] - .006 * u ** 2]
@@ -118,9 +125,10 @@ def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15):
     tongue = edge_band(tongue, .005, -tongue.N)
     # flat laces, straight across between facing eyelets, each dipping into the slit's edge
     laces = []
-    side = lambda a: np.interp(a, [0, 1], [.262, .425])
-    for k in range(6):
-        a = (k + .4) / 6
+    side = lambda a: np.interp(a, [0, 1], [.250 if high else .262, .425])
+    ties = 8 if high else 6
+    for k in range(ties):
+        a = (k + .4) / ties
         fo, fi = side(a), 1 - side(a)
         A, B = upper(np.array([fo]), np.array([.90]))[0], upper(np.array([fi]), np.array([.90]))[0]
         s = np.linspace(0, 1, 13)
@@ -140,12 +148,23 @@ def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15):
         if ((m.P - cc) * m.N).sum() < 0:
             m.T, m.a['N'] = m.T[:, ::-1], -m.N
     # sock
-    sy = np.linspace(.055, .150, 6)
+    sy = np.linspace(.055, .178 if high else .150, 6)
     g = np.arange(24) / 24 * TAU
-    p = np.concatenate([np.c_[np.cos(g) * r, 0 * g + y, z + np.sin(g) * r * 1.2] for y, r, z in zip(sy, np.linspace(.0335, .037, 6), np.linspace(-.004, -.006, 6))])
+    p = np.concatenate([np.c_[np.cos(g) * r, 0 * g + y, z + np.sin(g) * r * 1.2] for y, r, z in zip(sy, np.interp(sy, [.055, .11, .14, .178], [.024, .025, .034, .040]) if high else np.linspace(.0335, .037, 6), np.linspace(-.004, -.006, 6))])
     sock = _outward(_sheet(p, 6, 24, True, 4, f=np.tile(g / TAU, 6), t=np.repeat(np.linspace(0, 1, 6), 24)), np.array([0, .1, -.005]))
     keep = [up, lining, base, tongue, *laces, sock, *(tube(*c) for c in cords)]
     m = join(*keep)
+    # where a ring closes, f runs on to 1 instead of back to 0, or the whole shoe is painted into that last strip
+    f = m.Q[:, 0][m.T]
+    over_ = (np.ptp(f, axis=1) > .5) & np.isin(m.Q[m.T[:, 0], 2], (0, 1, 4, 5))
+    low = over_[:, None] & (f < .5)
+    first, back = np.unique(m.T[low], return_inverse=True)
+    n = len(m.P)
+    m.T = m.T.copy()
+    m.T[low] = n + back.ravel()
+    for k in m.a:
+        m.a[k] = np.concatenate([m.a[k], m.a[k][first]])
+    m.a['Q'][n:, 0] += 1
     m.a['P'] = m.P + [CX, 0, 0]
     return m
 
@@ -163,11 +182,12 @@ def overlay(f, t, P, which=False):
     return (ramp(-.004, .012, d), d, parts.argmax(0)) if which else (ramp(-.004, .012, d), d)
 
 
-def paint(tones, blocks=None, warm=(.58, .40, .24), over=None, wall_art=None, art=None, cord=None):
+def paint(tones, blocks=None, warm=(.58, .40, .24), over=None, wall_art=None, art=None, cord=None, holes=(.163, 6), sewn=(.034, .062, .0065), edge=.42):
     """tones: overlays, panels, sole, lace, lining. blocks: a colour each for toe guard, eyestay, strap, heel and the toe
     box between them, where the overlays are not all one colour. warm: what the overlays turn to in shadow.
     over: the raised panels, as in build. wall_art, art: (P, f, t, colour, height) -> (colour, height) for the sole and the
-    upper. cord: the cords' colour."""
+    upper. cord: the cords' colour. holes: how far round the eyelets run, and how many. sewn: two rows of stitches, how far in
+    from a panel's edge, and how thick. edge: how dark the shadow a panel throws is."""
     body, panel, sole, lace, lining = tones
 
     def f_(P, N, a):
@@ -187,18 +207,18 @@ def paint(tones, blocks=None, warm=(.58, .40, .24), over=None, wall_art=None, ar
             under = mix(under, tint(blocks[4], 1 + .03 * grain), ramp(.215, .205, ab))
         c = mix(under, raised, cov)
         gap = line(d + .004, .010)                            # the shadow a panel's cut edge throws
-        st = line(d - .034, .0065) + line(d - .062, .0065)
+        st = line(d - sewn[0], sewn[2]) + line(d - sewn[1], sewn[2])
         dash = ramp(-.3, .1, np.sin((x * .6 + z + y * .6) * TAU / .0036))
         stitch = np.clip(st, 0, 1) * dash * cov
-        c = c * (1 - .42 * gap[:, None])
+        c = c * (1 - edge * gap[:, None])
         c = mix(c, np.clip(raised * 1.35 + .08, 0, 1), stitch * .8)
         # breathing holes on the toe panel
         gx, gz = (x - CX) % .0085 - .00425, z % .0085 - .00425
         hole = ramp(.0019, .0013, np.hypot(gx, gz)) * (cov < .1) * (ab < .075) * (t > .50) * (t < .70)
         c = c * (1 - .55 * hole[:, None])
-        eyelet_a = (ab - .075) / .163 * 6 - .4
+        eyelet_a = (ab - .075) / holes[0] * holes[1] - .4
         ey = np.hypot((eyelet_a - np.round(eyelet_a)) * .017, (t - .885) * .055)
-        hole2 = ramp(.0032, .0026, ey) * (ab > .07) * (ab < .235) * (t > .8)
+        hole2 = ramp(.0032, .0026, ey) * (ab > .07) * (ab < .072 + holes[0]) * (t > .8)
         c = mix(c, tint(np.array([.10, .08, .06]), one), hole2)
         h = .0010 * cov - .0007 * hole - .0012 * hole2 + .00006 * grain - .0005 * crease * (cov < .5) + .0004 * stitch - .0004 * np.clip(st, 0, 1) * cov
         if art:

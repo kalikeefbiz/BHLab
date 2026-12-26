@@ -128,9 +128,10 @@ def tee():
 class Cut:
     """What makes one jacket different from the next. Lengths in metres; end: where the sleeve stops, 0 shoulder to 1 wrist."""
 
-    def __init__(self, name, end=.99, cuff=.048, front=None, hood=True, body=.030, arms=.014, blouse=.080, push=.105, under=None, clear=.012, cell=.0136, up=0., tall=.062):
+    def __init__(self, name, end=.99, cuff=.048, front=None, hood=True, body=.030, arms=.014, blouse=.080, push=.105, under=None, clear=.012, cell=.0136, up=0., tall=.062, wide=.14):
         self.name, self.end, self.cuff, self.front, self.hood = name, end, cuff, front, hood
         self.body, self.arms, self.blouse, self.push, self.under, self.cell = body, arms, blouse, push, under, cell
+        self.wide = wide            # how much more cloth there is round the waist than the ribbing takes
         self.clear = clear          # over the layer beneath
         self.up, self.tall = up, tall   # how much higher than the hips it ends; height of a stand collar
 
@@ -158,7 +159,7 @@ class Cut:
 
     def lengths(self, R, K):
         t, (x, y, z), C = arm(R)[0], R.T, R.copy()
-        w = 1 + .14 * ramp(1.32, 1.08 + self.up, y) * ramp(.975, 1.0, y - self.up)
+        w = 1 + self.wide * ramp(1.32, 1.08 + self.up, y) * ramp(.975, 1.0, y - self.up)
         drop = self.blouse * np.interp(y, [.985 + self.up, 1.10 + self.up, 1.36], [1, .4, 0])
         if self.front:                                                    # the zip does not stretch
             drop = drop * (1 - .85 * ramp(.10, .075, np.abs(x)) * (z > 0))

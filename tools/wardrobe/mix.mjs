@@ -1,9 +1,9 @@
 // Does anything come through? Draws the main character in mixes from the rack, standing, walking and running, and
 // measures how much of a layer underneath shows through the one over it.
 //
-//   npx vite --port 5173 &   node tools/wardrobe/mix.mjs [--all] [--only outer|top|legs] [--sheet out.jpg]
+//   npx vite --port 5173 &   node tools/wardrobe/mix.mjs [--all] [--only outer|top|legs] [--with piece,piece] [--sheet out.jpg]
 //
-// Each pair of pieces that touch is worn together (--all: in every movement and from eight sides; --only: those covered by a jacket, a top or trousers). A pixel counts as "through"
+// Each pair of pieces that touch is worn together (--all: in every movement and from eight sides; --only: those covered by a jacket, a top or trousers; --with: those with one of these in). A pixel counts as "through"
 // when the under layer is seen there while the front of the over layer is less than 3 cm behind it, and
 // carries on for 3 cm all round. LOOK means look at that mix, not that it is broken: a belt under a short tee or a
 // shoe in front of its cuff also counts. (3.1% is the highest that was looked at and is right, 2026-12-23.)
@@ -12,6 +12,7 @@ import { chromium } from '@playwright/test'
 
 const all = process.argv.includes('--all'), at = process.argv.indexOf('--sheet'), sheet = at > 0 ? process.argv[at + 1] : null
 const want = process.argv.indexOf('--only'), only = want > 0 ? process.argv[want + 1] : null
+const some = process.argv.indexOf('--with'), having = some > 0 ? process.argv[some + 1].split(',') : null
 const LIMIT = 0.015        // part of the over layer's own area
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || (process.env.CI ? undefined : '/opt/pw-browsers/chromium'), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
@@ -19,7 +20,7 @@ page.on('pageerror', e => { console.error(String(e)); process.exitCode = 1 })
 await page.goto(process.env.URL || 'http://localhost:5173/closet/')
 await page.waitForFunction(() => window.wardrobe, null, { timeout: 60000 })
 
-const result = await page.evaluate(async ({ all, only, pictures }) => {
+const result = await page.evaluate(async ({ all, only, having, pictures }) => {
   const w = window.wardrobe, { T, ITEMS, RACK, closet, surfaces, renderer, camera, orbit, scene } = w
   const of = slot => Object.keys(RACK).filter(id => ITEMS[id].slot === slot)
   const plain = { top: 'mc-tee', outer: null, legs: 'mc-jeans', feet: 'mega-shoes', head: null, neck: null, wrist: null, waist: null }
@@ -51,7 +52,7 @@ const result = await page.evaluate(async ({ all, only, pictures }) => {
   const out = [], cells = []
   const poses = all ? [[0, 0.5], [1, 1.1], [1, 1.45], [2, 1.1], [2, 1.3]] : [[0, 0.5], [2, 1.2]], sides = all ? [0, 45, 90, 135, 180, 225, 270, 315] : [0, 135, 250]
   const mine = { outer: m => m.over === 'outer', legs: m => m.under === 'feet', top: m => m.over !== 'outer' && m.under !== 'feet' }[only] || (() => true)
-  for (const { look, under, over } of mixes.filter(mine)) {
+  for (const { look, under, over } of mixes.filter(m => mine(m) && (!having || having.includes(m.look[m.under]) || having.includes(m.look[m.over])))) {
     await w.wear(look)
     let worst = { part: 0 }
     for (const [mode, sec] of poses) {
@@ -80,7 +81,7 @@ const result = await page.evaluate(async ({ all, only, pictures }) => {
     picture = c.toDataURL('image/jpeg', 0.88)
   }
   return { out, picture }
-}, { all, only, pictures: !!sheet })
+}, { all, only, having, pictures: !!sheet })
 await browser.close()
 const bad = result.out.filter(r => r.part > LIMIT)
 for (const r of result.out.sort((a, b) => b.part - a.part)) if (all || r.part > LIMIT / 3) console.log(`${r.part > LIMIT ? 'LOOK' : 'ok  '} ${(100 * r.part).toFixed(2)}%  ${r.mix}  (${r.mode}, ${r.side}°)`)

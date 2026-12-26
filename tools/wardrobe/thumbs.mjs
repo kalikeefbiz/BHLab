@@ -24,7 +24,7 @@ const made = await page.evaluate(async only => {
     const box = new T.Box3()
     for (const m of mine) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox) }
     const c = box.getCenter(new T.Vector3()), z = box.getSize(new T.Vector3())
-    const a = { feet: 0.6, head: 0.45, waist: -0.2 }[slot] ?? 0.12, up = { feet: 0.35, head: 0.15, neck: 0.1 }[slot] ?? 0.04
+    const a = id === 'uprising-hoodie' ? Math.PI - 0.12 : { feet: 0.6, head: 0.45, waist: -0.2 }[slot] ?? 0.12, up = { feet: 0.35, head: 0.15, neck: 0.1 }[slot] ?? 0.04
     // a watch and a bracelet hang half a metre apart: show the watch
     const span = slot === 'wrist' ? 0.32 : Math.max(z.y, z.x, slot === 'feet' ? z.z * 0.95 : 0) * 1.25
     if (slot === 'wrist') { const g = mine[0].geometry.attributes.position, p = new T.Vector3(); let n = 0; c.set(0, 0, 0); for (let i = 0; i < g.count; i++) if (g.getX(i) > 0) { c.add(p.fromBufferAttribute(g, i)); n++ } c.divideScalar(n || 1) }

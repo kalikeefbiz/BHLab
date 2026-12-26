@@ -77,6 +77,22 @@ export const RACK = {
   'dice-skirt': { name: 'Dice chain skirt', for: 'women', colour: ['Washed black', '#2e2e30'] },
   'rose-runners': { name: 'Rose mesh runners', for: 'women', colour: ['Rose and cream', '#dd8098'] },
   'platform-boots': { name: 'Midnight platform boots', for: 'women', colour: ['Black', '#1b1a1b'] },
+  // Drop 02
+  'yard-angel-tee': { name: 'Yard angel tee', bare: 'bare-forearms', colour: ['Washed black', '#323132'] },
+  'gloss-puffer': { name: 'Gloss puffer', colour: ['Black', '#1d1e25'], dye: { on: ['Puffer'], key: '#1d1e25', reach: 0.13 }, colours: { red: ['Red', '#9c2327'], royal: ['Royal', '#27479b'], forest: ['Forest', '#24563b'], silver: ['Silver', '#a9abb0'] } },
+  'dusk-hoodie': { name: 'Dusk sun hoodie', bare: 'bare-forearms', thick: true, colour: ['Sand', '#ccb89a'] },
+  'letterman-jacket': { name: 'Letterman jacket', colour: ['Black and cream', '#212022'] },
+  'uprising-hoodie': { name: 'Uprising hoodie', bare: 'bare-forearms', thick: true, colour: ['Black', '#212022'] },
+  'piped-cargos': { name: 'Piped cargos', colour: ['Black and white', '#242325'] },
+  'stacked-jeans': { name: 'Stacked jeans', colour: ['Black', '#222123'], dye: {}, colours: { grey: ['Grey', '#75757a'], blue: ['Blue', '#3a4d66'] } },
+  'ash-jeans': { name: 'Ash ripped jeans', colour: ['Ash brown', '#4a3f37'] },
+  'ladder-jeans': { name: 'Ladder ripped jeans', colour: ['Light blue', '#6886a4'] },
+  'stone-cargos': { name: 'Stone cargos', colour: ['Stone', '#b09e86'], dye: { on: ['Trousers'] }, colours: { black: DARKS.black, olive: DARKS.olive, grey: ['Grey', '#75716b'] } },
+  'mono-highs': { name: 'Monochrome high tops', colour: ['Black and cream', '#212021'] },
+  'white-lows': { name: 'White leather lows', colour: ['White', '#efeeec'] },
+  'sand-highs': { name: 'Sand high tops', colour: ['Sand and black', '#ba9c7a'] },
+  'white-courts': { name: 'Chunky courts', colour: ['White', '#efeeec'] },
+  'skate-lows': { name: 'Skate lows', colour: ['Black and cream', '#242324'] },
   'joker-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
 }
 
