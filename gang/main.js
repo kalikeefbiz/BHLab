@@ -134,10 +134,10 @@ renderer.setAnimationLoop(now => {
 // for review pictures: stop the clock, run it to a moment, look from an angle (degrees) at a height, read the frame
 window.gang = {
   hold: false,
-  shot({ move = 0, at = 1.2, angle = 0, close = false, y = null, zoom = 1 }) {
+  shot({ move = 0, at = 1.2, angle = 0, close = false, y = null, x = 0, zoom = 1 }) {
     mode = move; m = new Motion(); time = 0; near = close; look()
     for (let t = 0; t < at; t += STEP) { step(); if (Math.round(t / STEP) % 3 === 0) him.follow(3 * STEP) }
-    if (y !== null) { camera.position.y += y - orbit.target.y; orbit.target.y = y }
+    if (y !== null) { camera.position.y += y - orbit.target.y; orbit.target.y = y; camera.position.x += x; orbit.target.x = x }
     const d = camera.position.clone().sub(orbit.target).multiplyScalar(1 / zoom).applyAxisAngle(camera.up, angle * Math.PI / 180); camera.position.copy(orbit.target).add(d)
     paint(0); return renderer.domElement.toDataURL('image/jpeg', 0.9)
   },

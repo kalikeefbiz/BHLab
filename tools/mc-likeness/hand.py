@@ -1,4 +1,5 @@
-"""The hands, sculpted round Astra's own finger joints: python3 hand.py in.glb out.glb   (replaces the mesh "Hands")
+"""The hands, sculpted round Astra's own finger joints: python3 hand.py in.glb out.glb, or hand.py --all file.glb ...
+(replaces the mesh "Hands"; needs the old hand to be there, so it runs once per file)
 
 The hand is one smooth volume in the wrist's frame: x along the hand, y out of its back, z towards the thumb, metres.
 Joints stay where they are and the skin that touches things keeps the distances character/3/grip.js counts on
@@ -231,6 +232,19 @@ def both(g, m, names, W, uv=True):
     return {k: np.concatenate(v).astype(kinds.get(k, '<f4')) for k, v in out.items() if v}, np.concatenate(T).ravel().astype('<u2')
 
 
+def ease_in(P, names, W):
+    """The rim turns and thickens with the forearm, as the bare arm it meets does (wardrobe/bare-arms.glb), or slim and heavy arms leave a step."""
+    from scipy.spatial import cKDTree
+    g = Glb(HERE + '/../../wardrobe/bare-arms.glb'); a = g.j['meshes'][0]['primitives'][0]['attributes']; Q = g.array(a['POSITION']).astype(float)
+    joints = [g.j['nodes'][i]['name'].replace('.', '') for i in g.j['skins'][0]['joints']]; J, V = g.array(a['JOINTS_0']), g.array(a['WEIGHTS_0']).astype(float); V /= V.sum(1, keepdims=True)
+    near = (Q[:, 0] > .4) & (Q[:, 1] < 1); more = ['twist', 'forearm']; names = [*names, *more]
+    A = np.zeros((near.sum(), len(names)))
+    for n in ('hand', *more): A[:, names.index(n)] = (V[near] * (J[near] == joints.index(n + 'L'))).sum(1)
+    A /= A.sum(1, keepdims=True); at = P @ FRAME + WRIST; d, i = cKDTree(Q[near]).query(at, 6); w = 1 / (d + .002) ** 2; w /= w.sum(1, keepdims=True)
+    t = ramp(.928, .950, at[:, 1])[:, None]
+    return names, np.pad(W, ((0, 0), (0, len(more)))) * (1 - t) + (A[i] * w[..., None]).sum(1) * t
+
+
 def build(size=1024):
     arm = outline(Glb(HERE + '/../../wardrobe/bare-arms.glb'))
     P, T = surface(arm); P = settle(P, arm, 2); P, T = lighter(P, T, TRIS); P = settle(P, arm)
@@ -240,21 +254,94 @@ def build(size=1024):
     nails, k = [], 0
     for f in ['thumb', *FINGERS]: p, t = nail(f, arm); nails.append((p, t + k)); k += len(p)
     q = Mesh(np.concatenate([t for _, t in nails]), P=np.concatenate([p for p, _ in nails]), N=np.zeros((k, 3))); q.smooth_normals()
-    names, W = weights(m.P); NW = np.zeros((k, len(names)))
+    names, W = ease_in(m.P, *weights(m.P)); NW = np.zeros((k, len(names)))
     for i, f in enumerate(['thumb', *FINGERS]): NW[i * k // 5:(i + 1) * k // 5, names.index(f + '3')] = 1
     print('hand', len(m.P), 'points', len(m.T), 'triangles; nails', len(q.T))
     return m, q, names, W, NW, pic
 
 
-if __name__ == '__main__':
-    g = Glb(sys.argv[1]); m, q, names, W, NW, pic = build()
-    skin_, nails = (next(p for M in g.j['meshes'] if M['name'] == 'Hands' for p in M['primitives'] if g.j['materials'][p['material']]['name'] == n) for n in ('skin', 'Nails'))
-    for prim, (at, T) in ((skin_, both(g, m, names, W)), (nails, both(g, q, names, NW, False))):
-        prim['attributes'] = {k: g.add(v) for k, v in at.items()}; prim['indices'] = g.add(T, True)
-    def jpeg(im, q): f = io.BytesIO(); im.save(f, 'JPEG', quality=q); return f.getvalue()
+OLD = HERE + '/../../hero/MC-03-original.glb'                    # keeps Astra's hand: everyone's was a copy of it, moved to their body
+light = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+screen = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
+
+
+def tone(im, U):
+    """The skin's colour as wardrobe/wear.js reads it: the middle half by brightness, as linear light."""
+    a = np.asarray(im.convert('RGB').resize((512, round(512 * im.height / im.width)), 2)) / 255
+    c = a[(U[:, 1] * a.shape[0]).astype(int).clip(0, a.shape[0] - 1), (U[:, 0] * 512).astype(int).clip(0, 511)]
+    c = c[np.argsort(c.sum(1))]; return light(c[len(c) // 4:len(c) - len(c) // 4]).mean(0)
+
+
+def carry(P, old, new):
+    """Move points the way the old hand was moved to fit another body."""
+    from scipy.spatial import cKDTree
+    d, i = cKDTree(old).query(P, 16); w = 1 / (d + .004) ** 2; w /= w.sum(1, keepdims=True)
+    return P + ((new - old)[i] * w[..., None]).sum(1)
+
+
+tee = lambda g, M, p: 'basetee' in (M['name'] + g.j['materials'][p['material']]['name']).replace(' ', '').lower()
+
+
+def tuck(g, ref, was):
+    """The plain tee has a forearm of its own that runs on into the hand. Bring its wrist to the outline the hand was made for
+    (wardrobe/bare-arms.glb) and drop what is inside the hand, or it leaves a ledge or shows through."""
+    b = Glb(HERE + '/../../wardrobe/bare-arms.glb'); Q = b.array(b.j['meshes'][0]['primitives'][0]['attributes']['POSITION']).astype(float)
+    Q = Q[(Q[:, 0] > .4) & (Q[:, 1] < 1.16)]
+    if np.abs(was - ref).max() > 1e-4: Q = carry(Q, ref, was)
+    for M in g.j['meshes']:
+        for p in M['primitives']:
+            if not tee(g, M, p): continue
+            P = g.array(p['attributes']['POSITION']).astype(float); I = g.array(p['indices']).reshape(-1, 3).astype(int)
+            arm = (abs(P[:, 0]) > .4) & (P[:, 1] < 1.13)
+            if not arm.any(): continue
+            for i in np.flatnonzero(arm):
+                s, y = np.sign(P[i, 0]), P[i, 1]; h = max(y, .964); R = Q[abs(Q[:, 1] - h) < .02]
+                # everything slid along the arm's own line to this height (below .964 the piece is cut on a slant, so carry on from there)
+                R = R + (R[:, 1:2] - y) * [.64, 0, 0]; near = np.exp(-((R[:, 1] - h) / .008) ** 2); tight = R[near > .4]; c = (tight.max(0) + tight.min(0))[[0, 2]] / 2
+                v = P[i, [0, 2]] * [s, 1] - c; t = np.arctan2(v[1], v[0]); a = np.arctan2(R[:, 2] - c[1], R[:, 0] - c[0]); d = np.abs(np.angle(np.exp(1j * (a - t))))
+                w = near * np.exp(-(d / .3) ** 2) + 1e-9; r = (w * np.hypot(R[:, 0] - c[0], R[:, 2] - c[1])).sum() / w.sum()
+                r *= 1 - 2.2 * (h - y) - .08 * np.clip((.9575 - y) / .012, 0, 1)
+                k = np.clip((1.125 - y) / .145, 0, 1); k = k * k * (3 - 2 * k); P[i, [0, 2]] += ((c + r * v / np.hypot(*v)) * [s, 1] - P[i, [0, 2]]) * k
+            p['attributes']['POSITION'] = g.add(P.astype('<f4')); p['indices'] = g.add(I[~(P[I][:, :, 1] < .943).all(1) | ~arm[I].all(1)].ravel().astype('<u4'), True)
+
+
+def fit(path, out, hand):
+    m, q, names, W, NW, pic = hand
+    g = Glb(path); part = lambda n: next(p for M in g.j['meshes'] if M['name'] == 'Hands' for p in M['primitives'] if g.j['materials'][p['material']]['name'] == n)
+    skin_, nails = part('skin'), part('Nails'); A, N = both(g, m, names, W), both(g, q, names, NW, False)
+    was = g.array(skin_['attributes']['POSITION']).astype(float); same = Glb(OLD); ref = same.array(same.part('skin')['attributes']['POSITION']).astype(float)
+    if len(was) != len(ref): raise SystemExit(path + ' does not have the old hand')
+    tuck(g, ref, was)
+    if np.abs(was - ref).max() > 1e-4:
+        for at, T in (A, N):
+            P = carry(at['POSITION'].astype(float), ref, was); I = T.reshape(-1, 3).astype(int); at['POSITION'] = P.astype('<f4')
+            n = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); S = np.zeros_like(P); _, w = np.unique(P.round(6), axis=0, return_inverse=True); w = w.ravel()
+            for c in range(3): np.add.at(S, w[I[:, c]], n)
+            at['NORMAL'] = unit(S[w]).astype('<f4')
+    # painted for the MC's neck; anyone else keeps the tone their hands had, so their arms still match
+    mat = g.j['materials'][skin_['material']]; k = np.ones(3); im = pic['color']; mine = os.path.basename(path).startswith('MC')
+    want = tone(g.picture(skin_)[1], g.array(skin_['attributes']['TEXCOORD_0'])) * np.array(mat['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1, 1])[:3])
+    if os.path.basename(path) in ('base.glb', 'F01.glb'):           # bare forearms, and nothing tints them to the hand
+        arms = next(p for M in g.j['meshes'] for p in M['primitives'] if tee(g, M, p)); P = g.array(arms['attributes']['POSITION'])
+        k_ = (abs(P[:, 0]) > .4) & (P[:, 1] > .95) & (P[:, 1] < 1.02); want = tone(g.picture(arms)[1], g.array(arms['attributes']['TEXCOORD_0'])[k_]) * np.array(g.j['materials'][arms['material']]['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1, 1])[:3])
+    wrist = (m.P @ FRAME + WRIST)[:, 1] > .925
+    if not mine: k = want / tone(im, m.U[wrist])
+    else: want = light(TONE)
+    from PIL import Image
+    im = Image.fromarray((screen(np.clip(light(np.asarray(im) / 255) * k, 0, 1)) * 255 + .5).astype(np.uint8))
+    for prim, (at, T) in ((skin_, A), (nails, N)): prim['attributes'] = {k_: g.add(v) for k_, v in at.items()}; prim['indices'] = g.add(T, True); prim.pop('targets', None)
+    f = io.BytesIO(); im.save(f, 'JPEG', quality=88)
     # no relief picture: with one more, a phone trying on the whole closet goes over its limit (tests/e2e/closet.spec.ts). Folds are painted as shade instead.
-    # a material of its own: "skin" may be shared
-    mat = dict(name='skin', doubleSided=True, pbrMetallicRoughness=dict(baseColorTexture=dict(index=g.texture(jpeg(pic['color'], 88))), roughnessFactor=.62, metallicFactor=0))
-    g.j['materials'].append(mat); skin_['material'] = len(g.j['materials']) - 1
-    n = dict(g.j['materials'][nails['material']]); n['pbrMetallicRoughness'] = dict(baseColorFactor=[.50, .27, .19, 1], roughnessFactor=.38, metallicFactor=0); g.j['materials'].append(n); nails['material'] = len(g.j['materials']) - 1
-    g.prune(); g.save(sys.argv[2], {})
+    # materials of their own: "skin" may be shared
+    g.j['materials'] += [dict(name='skin', doubleSided=True, pbrMetallicRoughness=dict(baseColorTexture=dict(index=g.texture(f.getvalue())), roughnessFactor=.62, metallicFactor=0)),
+                         dict(name='Nails', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[*np.minimum(want * 1.35 + [.09, .07, .065], [.85, .62, .52]).tolist(), 1], roughnessFactor=.38, metallicFactor=0))]
+    skin_['material'], nails['material'] = len(g.j['materials']) - 2, len(g.j['materials']) - 1
+    g.prune(); g.save(out, {})
+
+
+if __name__ == '__main__':
+    # in.glb out.glb, or --all file.glb ...  to give several people the hand in place
+    hand = build()
+    if sys.argv[1] == '--all':
+        for p in sys.argv[2:]: fit(p, p, hand); print(p)
+    else: fit(sys.argv[1], sys.argv[2], hand)
