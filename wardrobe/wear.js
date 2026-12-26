@@ -63,8 +63,10 @@ async function load(file) {
 // Skin pieces are painted around this grey (tools/wardrobe/pieces.py), as linear light.
 const GREY = ((186 / 255 + 0.055) / 1.055) ** 2.4
 
-/** Average colour (linear) a mesh shows on the vertices that pass `pick`, read from its own texture. */
-function tone(mesh, pick = () => true) {
+const NECK = (x, y) => y > 1.47 && y < 1.53
+
+/** Average colour (linear) a mesh shows on the vertices that pass `pick`, read from its own texture. skin: leave out what can't be skin. */
+function tone(mesh, pick = () => true, skin = false) {
   const { map, color } = mesh.material, { position: P, uv } = mesh.geometry.attributes, sum = [0, 0, 0]
   if (!map?.image || !uv) return color.toArray()
   const c = document.createElement('canvas'), w = c.width = 512, h = c.height = Math.round(512 * map.image.height / map.image.width)
@@ -74,6 +76,7 @@ function tone(mesh, pick = () => true) {
   for (let i = 0; i < P.count; i++) {
     if (!pick(P.getX(i), P.getY(i), P.getZ(i))) continue
     const x = Math.min(w - 1, Math.max(0, uv.getX(i) * w | 0)), y = Math.min(h - 1, Math.max(0, uv.getY(i) * h | 0)), k = 4 * (y * w + x)
+    if (skin && px[k + 2] > px[k + 1]) continue // bluer than green is cloth that stained the scan, never skin
     seen.push([px[k], px[k + 1], px[k + 2]])
   }
   if (!seen.length) return null
@@ -110,7 +113,7 @@ export class Closet {
   /** Hands, arms and neck come from three sources. With bare arms they are seen together, so match them to the neck. */
   #oneSkin() {
     const find = re => this.base.find(b => b.keys.some(k => re.test(k)))?.mesh
-    const neck = find(/Head.*\/.*skin/i), want = neck && tone(neck, (x, y) => y > 1.47 && y < 1.53)
+    const neck = find(/Head.*\/.*skin/i), want = neck && tone(neck, NECK, true)
     if (neck) cloth(neck, { slot: 'throat' })
     if (want) for (const re of [/^Hands.*\/skin$/i, /^Base\/tee$/]) {
       // hands are judged by the wrist: palms are paler, knuckles darker
@@ -226,7 +229,7 @@ export class Closet {
     const hands = (this.swap && find(/^Base\/tee$/)) || find(/^Hands.*\/skin$/i), head = find(/Head.*\/.*skin/i)
     // the hand is judged at the wrist, where the two meet: palms and knuckles are other colours
     const h = (hands && ((!this.swap && tone(hands, (x, y) => y > 0.925)) || tone(hands))) || [0.2, 0.1, 0.06]
-    const n = (head && tone(head, (x, y) => y > 1.47 && y < 1.53)) || h
+    const n = (head && tone(head, NECK, true)) || h
     const P = mesh.geometry.attributes.position, C = new Float32Array(3 * P.count)
     for (let i = 0; i < P.count; i++) {
       const u = P.getY(i) < 1 ? 1 : Math.min(1, Math.max(0, (Math.abs(P.getX(i)) - 0.07) / 0.13)), w = u * u * (3 - 2 * u)
