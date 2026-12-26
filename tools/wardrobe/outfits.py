@@ -29,8 +29,9 @@ def chance(i, seed):
     return np.abs(np.sin(i * 127.1 + seed * 311.7) * 43758.5453) % 1
 
 
-def torn(a, c, h, holes):
-    """Tears with the white cross threads still in them. holes: (his left +1 or right -1, row, column, half width, half height)."""
+def torn(a, c, h, holes, thread=rgb(158, 154, 149), gone=.38, thick=1.):
+    """Tears with the white cross threads still in them. holes: (his left +1 or right -1, row, column, half width, half height).
+    gone: how many of the threads are missing, 0 none to 1 all. thick: how heavy those left are."""
     s, t, row, col, sd, leg = (a[k] for k in ('s', 't', 'row', 'col', 'sd', 'leg'))
     fleck = noise(np.c_[s, t, sd], (.0016, .0055, 1), 2)
     for side, r0, c0, w, tall in holes:
@@ -42,14 +43,14 @@ def torn(a, c, h, holes):
         # the white cross threads that are left, sagging in the middle, and the frayed ends round the hole
         sag = (v - .12 * tall * np.cos(np.clip(u / w, -1, 1) * 1.5) + .0005 * np.sin(u * 110 + r0)) / .0036
         k = np.floor(sag)
-        strand = hole * (chance(k, r0) > .38) * line(sag - k - .5, .30) * (np.abs(u / w - (chance(k, r0 + 7) - .5) * 1.2) > .10 * chance(k, r0 + 3))
+        strand = hole * (chance(k, r0) > gone) * line(sag - k - .5, .30 * thick) * (np.abs(u / w - (chance(k, r0 + 7) - .5) * 1.2) > .10 * chance(k, r0 + 3))
         q = u / .0021 + .5 * np.sin(v * 700)
         i = np.floor(q)
         lint = fray * (1 - hole) * line(q - i - .5, .42) * ramp(1.10 + .62 * chance(i, r0 + 1), 1.05, d)
         n = chance(k, r0 + 5)
         c = mix(c, tint(rgb(17, 16, 17), 1 + 0 * s), hole)
-        c = mix(c, tint(rgb(158, 154, 149), .92 + .2 * n), strand * .95)
-        c = mix(c, tint(rgb(172, 168, 164), 1 + .2 * fleck), lint * .9)
+        c = mix(c, tint(thread, .92 + .2 * n), strand * .95)
+        c = mix(c, tint(thread * 1.09, 1 + .2 * fleck), np.clip(lint * .9 * thick, 0, .95))
         h = h - .0016 * hole + .0011 * strand + .0007 * lint
     return c, h
 
@@ -271,7 +272,10 @@ def bandana():
 # ---- sneakers -------------------------------------------------------------------------------------------------
 def on_foot(m):
     """A shoe goes with the foot, but the top of the sock with the shin, or it comes through the trousers when a heel lifts."""
-    sock = (np.round(m.Q[:, 2]) == 4) * ramp(.07, .11, m.P[:, 1])
+    part, y = np.round(m.Q[:, 2]), m.P[:, 1]
+    sock = (part == 4) * ramp(.07, .11, y)
+    if y[part == 0].max() > .12:                           # a high-top's collar bends with the ankle
+        sock = np.maximum(sock, ramp(.080, .135, y))
     m.a.update(near(m.P, base('LowTops'), 6))
     m.a.update(blend(dict(J=m.J, W=m.W), near(m.P * [1, .8, 1] + [0, .03, 0], SKIN, 6), sock))
 

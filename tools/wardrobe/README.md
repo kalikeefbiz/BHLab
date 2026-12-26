@@ -12,6 +12,7 @@ piece can come off, and a new head never touches an outfit.
 | `tools/wardrobe/jackets.py` | Builds Dizzy's tee and jacket, Baby Canon's hoodie and Mega's track jacket, draped the same way |
 | `tools/wardrobe/mc.py` | Builds the main character's tee, zip hoodie and jeans, with the same builders |
 | `tools/wardrobe/drop01.py` | Builds Vesper's Drop 01: graphic tees, jeans, hoodies, varsity, velour set |
+| `tools/wardrobe/drop02.py` | Builds Vesper's Drop 02: angel tee, puffer, pullovers, letterman jacket, five trousers, five sneakers |
 | `tools/wardrobe/prints.py` | Lifts prints, patches and stones off a clothing sheet (`prints/*.png`), and lays them on cloth |
 | `tools/wardrobe/pieces.py` | Tattooed skin, and what the builders share |
 | `tools/wardrobe/cloth.py` | Mesh tools: cut, weld, skinning transfer, unwrap, bake, write |
@@ -54,6 +55,12 @@ DIZZY_JEANS = dict(
 A sneaker with its own panels, sole or cords is a few functions in `drop01_shoes.py`: `web` and `panels` draw raised strands
 from a side view, `chunky` makes a sculpted sole, `lashing` runs a cord over the upper. Keep the heel under 53 mm and the
 pull loop close, or they come through the back of long trousers. Under 24,000 triangles.
+
+A high-top is `make=dict(high=True, rows=24)` with `holes=(.175, 8)` (see `mono-highs` in `drop02.py`). Its collar reaches 150 mm, so
+trousers worn with it need `clear` of .014 to .020, or the eyelets come through the hem.
+
+**Puffers** (`gloss-puffer`): `quilt` says where the tubes are and `stuffed` fills them after the cloth has hung. Little spare cloth
+(`blouse`, `push`, `wide`), or the tubes buckle.
 
 **Bare legs** (`drop01_bare.py`): shorts and skirts carry the legs under them as a mesh called `Skin`, which `wear.js` tints to
 the wearer. A platform sole reaches below the ground; `raise` in `items.js` stands the wearer that much higher.

@@ -1,6 +1,7 @@
 """Prints, patches and stones lifted off Vesper's clothing sheets as pictures with a see-through ground.
 
     python3 prints.py <Hood-Hero-Lab>/art/wardrobe/drop-01      -> prints/*.png  (only needed again when a sheet changes)
+    python3 prints.py <Hood-Hero-Lab>/art/wardrobe/drop-02      the same for Drop 02, whose pieces are single pictures
 
 lay(name, u, v) reads one back: u, v are 0..1 across and down the print. Returns (colour, how much it covers).
 """
@@ -8,7 +9,7 @@ import os
 import sys
 from functools import lru_cache
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import binary_closing, binary_dilation, binary_fill_holes, gaussian_filter, label, map_coordinates
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prints')
@@ -24,13 +25,25 @@ CUTS = {
     'varsity-y': ('men', (2, 2), (219, 98, 286, 187), 'fill', .16),
     'dice': ('women', (2, 2), (216, 116, 276, 158), 'light', (.76, .90)),
 }
+# Drop 02: picture, box in it, how, how strongly. 'ink' is a black print on pale cloth: only how dark it is counts
+SINGLES = {
+    'yard': ('M10', (120, 78, 278, 316), 'light', (.20, .40)),
+    'sun': ('M12', (86, 138, 218, 230), 'ink', (.60, .26)),
+    'flame': ('M12', (253, 130, 293, 290), 'ink', (.46, .30)),
+    'varsity-b': ('M13', (178, 99, 236, 176), 'solid', .42),
+    'uprising': ('M14', (84, 98, 242, 300), 'light', (.20, .42)),
+}
 ramp = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
 
 def cut(folder):
     os.makedirs(HERE, exist_ok=True)
-    for name, (sheet, (cx, cy), box, how, k) in CUTS.items():
-        im = Image.open(f'{folder}/{sheet}.png').convert('RGB').crop([box[i] + 418 * (cx, cy)[i % 2] for i in range(4)])
+    grid = {n: (sheet, [box[i] + 418 * cell[i % 2] for i in range(4)], how, k) for n, (sheet, cell, box, how, k) in CUTS.items()}
+    if not os.path.exists(f'{folder}/women.png'):
+        lettering()
+        grid = SINGLES
+    for name, (sheet, box, how, k) in grid.items():
+        im = Image.open(f'{folder}/{sheet}.png').convert('RGB').crop(box)
         big = im.resize((im.width * 4, im.height * 4), Image.LANCZOS).filter(ImageFilter.UnsharpMask(4, 90, 2))
         c = np.asarray(big, np.float32) / 255
         lum = c.mean(2)
@@ -43,6 +56,12 @@ def cut(folder):
             a = ramp(0, 40, edge) * np.maximum(ramp(60, 260, edge), ramp(.06, .22, gaussian_filter(far, 2)))
         elif how in ('far', 'light', 'pink'):
             a = ramp(*k, dict(far=far, light=lum, pink=c[..., 0] - c[..., 1])[how])
+        elif how == 'ink':
+            a = ramp(*k, lum)
+            h, w = lum.shape
+            y, x = np.mgrid[:h, :w]
+            a = a * ~((name == 'sun') & (x < .24 * w) & (y > .70 * h))      # a scribble beside the sun
+            c = np.full_like(c, .11)
         elif how == 'stones':
             a = np.clip(ramp(*k, lum - gaussian_filter(lum, 14)) * 1.2, 0, 1)
         else:                                                        # one sewn-on patch, holes and all
@@ -56,6 +75,32 @@ def cut(folder):
         if how != 'all':
             a = a * ~binary_dilation(page, iterations=14)
         Image.fromarray((np.dstack([c, a]) * 255).round().astype(np.uint8), 'RGBA').save(f'{HERE}/{name}.png')
+
+
+def lettering(word='DUSK', big=8):
+    """The arched college letters of M12, drawn again: on the picture the hood's cords hang across them."""
+    # strokes on a 60 x 100 letter, 0 at the top; every letter is black with a thin pale line inside its edge
+    L = {
+        'D': [[(0, 0), (42, 0), (60, 18), (60, 82), (42, 100), (0, 100), (0, 84), (7, 84), (7, 16), (0, 16)], [(26, 17), (35, 17), (41, 24), (41, 76), (35, 83), (26, 83)]],
+        'U': [[(-3, 0), (27, 0), (27, 16), (22, 16), (22, 74), (28, 82), (36, 82), (42, 74), (42, 16), (37, 16), (37, 0), (67, 0), (67, 16), (61, 16), (61, 82), (45, 100), (19, 100), (3, 82), (3, 16), (-3, 16)]],
+        'S': [[(17, 0), (38, 0), (44, 6), (44, 0), (59, 0), (59, 32), (43, 32), (41, 23), (35, 17), (25, 17), (20, 22), (20, 31), (25, 37), (46, 43), (61, 57), (61, 83), (45, 100), (22, 100), (16, 94), (16, 100), (1, 100), (1, 67), (17, 67), (19, 76), (26, 83), (36, 83), (42, 78), (42, 68), (37, 62), (15, 56), (1, 43), (1, 17)]],
+        'K': [[(0, 0), (31, 0), (31, 16), (26, 16), (26, 42), (42, 16), (37, 16), (37, 0), (66, 0), (66, 16), (61, 16), (43, 45), (62, 84), (68, 84), (68, 100), (39, 100), (39, 84), (42, 84), (32, 62), (26, 71), (26, 84), (31, 84), (31, 100), (0, 100), (0, 84), (7, 84), (7, 16), (0, 16)]],
+    }
+    W, H = 72 * len(word) * big // 2, 150 * big // 2
+    im = Image.new('L', (W, H), 0)
+    d = ImageDraw.Draw(im)
+    for i, ch in enumerate(word):
+        for k, ring in enumerate(L[ch]):
+            # an arch: each point drops with its distance from the middle, the feet more than the tops
+            pts = [(72 * i + 5 + x, y) for x, y in ring]
+            fine = [(a[0] + (b[0] - a[0]) * t / 8, a[1] + (b[1] - a[1]) * t / 8) for a, b in zip(pts, pts[1:] + pts[:1]) for t in range(8)]
+            mid = 36 * len(word)
+            d.polygon([(x * big / 2, (y + 42 * ((x - mid) / mid) ** 2 + 3) * big / 2) for x, y in fine], fill=0 if k else 255)
+    a = np.asarray(im) > 127
+    from scipy.ndimage import distance_transform_edt
+    deep = distance_transform_edt(a) / (big / 2)
+    shade = .11 + .20 * np.exp(-((deep - 3.2) / .8) ** 2)
+    Image.fromarray((np.dstack([shade] * 3 + [gaussian_filter(a * 1., 1.2)]) * 255).round().astype(np.uint8), 'RGBA').save(f'{HERE}/{word.lower()}.png')
 
 
 @lru_cache(None)

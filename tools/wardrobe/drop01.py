@@ -195,26 +195,32 @@ YARD = Cut('yard-hoodie', end=.99, cuff=.060, body=.036, arms=.022, blouse=.075,
 HEATHER, SEAM = rgb(126, 123, 120), rgb(150, 147, 143)
 
 
-def yard_paint(R, N, a):
-    x, y, z = R.T
-    A, H = sleeve(R) & (a['K'] < .5), a['K'] > .5
-    T = ~A & ~H
-    rb, ribs = ribbing(R, a, YARD)
-    fuzz, fleck = noise(R, .0012, 2), noise(R, (.0010, .0035, .0010), 2)
-    c = mix(tint(HEATHER, 1 + .05 * fuzz + .05 * fleck + .04 * noise(R, (.07, .10, .07), 2)), tint(HEATHER, .74 + .32 * ribs), rb)
-    h = .00012 * fuzz * (1 - rb) + .0011 * ribs * rb
-    ax = np.abs(x)
-    d = np.minimum(np.minimum(np.where(y > 1.09, .105 + (1.175 - y) * .45, .143) - ax, 1.175 - y), y - .998)
-    F = T * (z > .02)
-    h = h + .0035 * F * ramp(-.001, .004, d)
-    c, h = stitched(c, h, d, x + y, F, (.0028, .0085), SEAM)
-    c, h = seams(c, h, R, a, YARD, SEAM)
-    return dict(color=c, height=h)
+def fleece(cut, tone, seam, art=None, nap=1.):
+    """A pullover in this colour. art(R, a, colour, height, trunk, arm) prints on it.
+    nap: how much its yarns show; pale cloth needs little, and less makes a smaller file."""
+    def paint(R, N, a):
+        x, y, z = R.T
+        A, H = sleeve(R) & (a['K'] < .5), a['K'] > .5
+        T = ~A & ~H
+        rb, ribs = ribbing(R, a, cut)
+        fuzz, fleck = noise(R, .0012, 2), noise(R, (.0010, .0035, .0010), 2)
+        c = mix(tint(tone, 1 + nap * (.05 * fuzz + .05 * fleck) + .04 * noise(R, (.07, .10, .07), 2)), tint(tone, .74 + .32 * ribs), rb)
+        h = .00012 * fuzz * (1 - rb) + .0011 * ribs * rb
+        ax = np.abs(x)
+        d = np.minimum(np.minimum(np.where(y > 1.09, .105 + (1.175 - y) * .45, .143) - ax, 1.175 - y), y - .998)
+        F = T * (z > .02)
+        h = h + .0035 * F * ramp(-.001, .004, d)
+        c, h = stitched(c, h, d, x + y, F, (.0028, .0085), seam)
+        c, h = seams(c, h, R, a, cut, seam)
+        if art:
+            c, h = art(R, a, c, h, T, A)
+        return dict(color=c, height=h)
+    return paint
 
 
 def yard_hoodie():
     h = YARD.hang()
-    p, mat = dressed('yard-hoodie', h, yard_paint, rough=.95, shade=(.50, .49, .49))
+    p, mat = dressed('yard-hoodie', h, fleece(YARD, HEATHER, SEAM), rough=.95, shade=(.50, .49, .49))
     finish('yard-hoodie', [('Pullover', p, mat), *cords('yard', h[2], h[1].K, .036, rgb(150, 147, 143), rgb(150, 148, 145))])
 
 
@@ -266,43 +272,45 @@ def striped(c, d, on, thick=.0032, rows=(-.0085, .0085)):
     return mix(c, tint(CREAM, .96 + 0 * d), np.clip(k, 0, 1))
 
 
-def varsity_paint(R, N, a):
-    x, y, z = R.T
-    t, turn, _ = arm(R)
-    collar = a['K'] > .5
-    A = sleeve(R) & ~collar
-    T = ~A & ~collar
-    rb, ribs = ribbing(R, a, VARSITY)
-    wool, hide = noise(R, (.0016, .0016, .0016), 2), noise(R, (.0045, .0045, .0045), 3)
-    hole = np.abs(x) - (.196 + .02 * np.clip((1.44 - y) / .2, -.3, 1))
-    arms = np.where(y > 1.27, ramp(-.0003, .0003, hole), np.maximum(A, np.abs(x) > .222)) * ~collar
-    c = mix(tint(WINE, 1 + .13 * wool), tint(CREAM, 1 + .035 * hide - .05 * ramp(.3, 1.2, np.abs(hide))), arms)
-    c = mix(c, tint(WINE * .92, .72 + .40 * ribs), rb)
-    h = (.00016 * wool * (1 - arms) + .00022 * hide * arms) * (1 - rb) + .0011 * ribs * rb
-    c = striped(c, np.where(A, (t - VARSITY.end + VARSITY.cuff / 2) * ARM, y - .960), rb, rows=(-.0075, .0075))
-    c, h = seams(c, h, R, a, VARSITY, None)
-    F, d = T * (z > 0) * (y < 1.54), VARSITY.zip(R)
-    c, h = stitched(c, h, d - .026, y, F * (y > .987), (), None)              # the snap band
-    snap = np.hypot(d - .013, (y - .957) % .088 - .044)
-    snap = np.where((d < .03) & (y < 1.47), snap, 1)
-    on = F * ramp(.0078, .0070, snap)
-    c = mix(c, tint(STEEL * .92, 1.05 - .35 * line(snap - .0052, .0008)), on)
-    h = h + .0022 * on
-    c, h = welt(c, h, R, T * (z > 0), tint(CREAM, 1 + .03 * hide), at=.140, y0=1.080, wide=.0065)
-    col, k = across(R, 'varsity-y', .084, .164, 1.400, 1.294, T)
-    c, h = mix(c, col, k), h + .0018 * k
-    if collar.any():
-        c = mix(c, tint(WINE * .92, .72 + .40 * rib(x, .0044)), collar * 1.)
-        c = striped(c, y - .020, collar, rows=(-.0065, .0065))
-    # pale leather stays pale in its folds, where wool goes dark
-    s = (ramp(1.0, .20, a['open']) ** .8)[:, None]
-    c = np.where((arms * (1 - rb) > .5)[:, None], c * (1 - s + s * .92) / (1 - s + s * np.array(WOOL_SHADE)), c)
-    return dict(color=c, height=h)
+def varsity_paint(wool_=WINE, patch_=('varsity-y', .084, .164, 1.400, 1.294)):
+    def paint(R, N, a):
+        x, y, z = R.T
+        t, turn, _ = arm(R)
+        collar = a['K'] > .5
+        A = sleeve(R) & ~collar
+        T = ~A & ~collar
+        rb, ribs = ribbing(R, a, VARSITY)
+        wool, hide = noise(R, (.0016, .0016, .0016), 2), noise(R, (.0045, .0045, .0045), 3)
+        hole = np.abs(x) - (.196 + .02 * np.clip((1.44 - y) / .2, -.3, 1))
+        arms = np.where(y > 1.27, ramp(-.0003, .0003, hole), np.maximum(A, np.abs(x) > .222)) * ~collar
+        c = mix(tint(wool_, 1 + .13 * wool), tint(CREAM, 1 + .035 * hide - .05 * ramp(.3, 1.2, np.abs(hide))), arms)
+        c = mix(c, tint(wool_ * .92, .72 + .40 * ribs), rb)
+        h = (.00016 * wool * (1 - arms) + .00022 * hide * arms) * (1 - rb) + .0011 * ribs * rb
+        c = striped(c, np.where(A, (t - VARSITY.end + VARSITY.cuff / 2) * ARM, y - .960), rb, rows=(-.0075, .0075))
+        c, h = seams(c, h, R, a, VARSITY, None)
+        F, d = T * (z > 0) * (y < 1.54), VARSITY.zip(R)
+        c, h = stitched(c, h, d - .026, y, F * (y > .987), (), None)              # the snap band
+        snap = np.hypot(d - .013, (y - .957) % .088 - .044)
+        snap = np.where((d < .03) & (y < 1.47), snap, 1)
+        on = F * ramp(.0078, .0070, snap)
+        c = mix(c, tint(STEEL * .92, 1.05 - .35 * line(snap - .0052, .0008)), on)
+        h = h + .0022 * on
+        c, h = welt(c, h, R, T * (z > 0), tint(CREAM, 1 + .03 * hide), at=.140, y0=1.080, wide=.0065)
+        col, k = across(R, *patch_, T)
+        c, h = mix(c, col, k), h + .0018 * k
+        if collar.any():
+            c = mix(c, tint(wool_ * .92, .72 + .40 * rib(x, .0044)), collar * 1.)
+            c = striped(c, y - .020, collar, rows=(-.0065, .0065))
+        # pale leather stays pale in its folds, where wool goes dark
+        s = (ramp(1.0, .20, a['open']) ** .8)[:, None]
+        c = np.where((arms * (1 - rb) > .5)[:, None], c * (1 - s + s * .92) / (1 - s + s * np.array(WOOL_SHADE)), c)
+        return dict(color=c, height=h)
+    return paint
 
 
 def varsity():
     t = car_hang()
-    p, mat = dressed('varsity-jacket', VARSITY.hang(), varsity_paint, [(t[2], t[1].T)], rough=.78, shade=WOOL_SHADE)
+    p, mat = dressed('varsity-jacket', VARSITY.hang(), varsity_paint(), [(t[2], t[1].T)], rough=.78, shade=WOOL_SHADE)
     finish('varsity-jacket', [('Varsity', p, mat)])
 
 

@@ -44,8 +44,9 @@ def lobes(z, y, step, lean, seed=0.):
     return 1 - np.abs(2 * (q - np.floor(q)) - 1), np.floor(q)
 
 
-def chunky(top, flare, step=.040, deep=.005):
-    """A sole that climbs the upper and swells out. top, flare: metres at u = 0, .2, .4, .6, .8, 1."""
+def chunky(top, flare, step=.040, deep=.005, arch_=.010, tread=.0045):
+    """A sole that climbs the upper and swells out. top, flare: metres at u = 0, .2, .4, .6, .8, 1.
+    arch_, tread: how far the middle lifts off the ground, and how deep the lugs are."""
     at = np.linspace(0, 1, 6)
 
     def make(F, o, nrm):
@@ -63,11 +64,11 @@ def chunky(top, flare, step=.040, deep=.005):
             cut = deep * ramp(.30, .0, pod) * ramp(.9, .6, k)
             base = edge * np.clip((k - .55) / .45, 0, 1)[None] if np.ndim(k) else edge * max((k - .4) / .6, 0) + o * (1 - max((k - .4) / .6, 0))
             q = base + out * (.0022 + swell - cut)[:, None]
-            lug = .0045 * (np.sin(o[:, 1] / .0125 * np.pi) > .25) * (k == 0)         # tread
-            arch = .010 * line(u - .43, .075) * ramp(.30, 0, k)
-            rows.append(np.c_[q[:, 0], y + up + arch + (.0045 * (k == 0) - lug), q[:, 1]])
-        rows.append(np.c_[o[:, 0] * .8, up + .006 + .010 * line(u - .43, .075), .05 + (o[:, 1] - .05) * .9])
-        rows.append(np.c_[o[:, 0] * .1, up + .006, .05 + (o[:, 1] - .05) * .5])
+            lug = tread * (np.sin(o[:, 1] / .0125 * np.pi) > .25) * (k == 0)         # tread
+            arch = arch_ * line(u - .43, .075) * ramp(.30, 0, k)
+            rows.append(np.c_[q[:, 0], y + up + arch + (tread * (k == 0) - lug), q[:, 1]])
+        rows.append(np.c_[o[:, 0] * .8, up + .006 * (tread > 0) + arch_ * line(u - .43, .075), .05 + (o[:, 1] - .05) * .9])
+        rows.append(np.c_[o[:, 0] * .1, up + .006 * (tread > 0), .05 + (o[:, 1] - .05) * .5])
         return rows
     return make
 

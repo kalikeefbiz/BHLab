@@ -79,6 +79,22 @@ export const ITEMS = {
   'rose-runners': { slot: 'feet', file: 'rose-runners.glb', body: 'A01', hides: ['LowTops'] }, // W07
   'platform-boots': { slot: 'feet', file: 'platform-boots.glb', body: 'A01', raise: 0.045, hides: ['LowTops'] }, // W08
   'rose-trackjacket': { slot: 'outer', file: 'rose-trackjacket.glb', body: 'A01', crop: 1.035, hides: ['Hoodie'] }, // W09
+  // Drop 02, drawn by Vesper (tools/wardrobe/drop02.py)
+  'yard-angel-tee': { slot: 'top', file: 'yard-angel-tee.glb', body: 'A01', hides: ['Crewneck'] }, // M10
+  'gloss-puffer': { slot: 'outer', file: 'gloss-puffer.glb', body: 'A01', closed: true, hides: ['Hoodie'] }, // M11
+  'dusk-hoodie': { slot: 'top', file: 'dusk-hoodie.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain', 'Base/thread'] }, // M12
+  'letterman-jacket': { slot: 'outer', file: 'letterman-jacket.glb', body: 'A01', hides: ['Hoodie'] }, // M13
+  'uprising-hoodie': { slot: 'top', file: 'uprising-hoodie.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain', 'Base/thread'] }, // M14
+  'piped-cargos': { slot: 'legs', file: 'piped-cargos.glb', body: 'A01', hides: ['Denim'] }, // M15
+  'stacked-jeans': { slot: 'legs', file: 'stacked-jeans.glb', body: 'A01', hides: ['Denim'] }, // M16
+  'ash-jeans': { slot: 'legs', file: 'ash-jeans.glb', body: 'A01', hides: ['Denim'] }, // M17
+  'ladder-jeans': { slot: 'legs', file: 'ladder-jeans.glb', body: 'A01', hides: ['Denim'] }, // M18
+  'stone-cargos': { slot: 'legs', file: 'stone-cargos.glb', body: 'A01', hides: ['Denim'] }, // M19
+  'mono-highs': { slot: 'feet', file: 'mono-highs.glb', body: 'A01', hides: ['LowTops'] }, // M20
+  'white-lows': { slot: 'feet', file: 'white-lows.glb', body: 'A01', hides: ['LowTops'] }, // M21
+  'sand-highs': { slot: 'feet', file: 'sand-highs.glb', body: 'A01', hides: ['LowTops'] }, // M22
+  'white-courts': { slot: 'feet', file: 'white-courts.glb', body: 'A01', hides: ['LowTops'] }, // M23
+  'skate-lows': { slot: 'feet', file: 'skate-lows.glb', body: 'A01', hides: ['LowTops'] }, // M24
 }
 
 // page model name (<meta name="model">) -> pieces. A character who is not listed keeps the base clothes.
