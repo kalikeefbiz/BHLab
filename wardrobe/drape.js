@@ -123,6 +123,15 @@ function hang(surface, length, thick, load) {
     // rubbing on cloth: what touches loses most of its slide
     if (step > 150) for (let i = 0; i < N; i++) if (surface.test(P[i]).gap < thick + 0.0008) for (let k = 0; k < 3; k++) O[i][k] += (P[i][k] - O[i][k]) * 0.12
   }
+  // drawn in behind the neck, spare rope bunches up at the nape: pull it straight there
+  for (let turn = 0; turn < 60; turn++) {
+    const was = P.map(p => [...p])
+    for (let i = 0; i < N; i++) {
+      const w = 0.5 * Math.min(1, Math.max(0, (AXIS - 0.015 - was[i][2]) / 0.02)), a = was[(i + N - 1) % N], b = was[(i + 1) % N]
+      if (w) for (let k = 0; k < 3; k++) P[i][k] += w * ((a[k] + b[k]) / 2 - was[i][k])
+    }
+    if (turn % 4 === 3) for (const p of P) if (p[2] < AXIS - 0.015) { const { gap, n } = surface.test(p); if (gap < thick) for (let k = 0; k < 3; k++) p[k] += n[k] * (thick - gap) }
+  }
   // left and right hang the same
   return P.map((p, i) => { const q = P[(N - i) % N]; return [(p[0] - q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2] })
 }

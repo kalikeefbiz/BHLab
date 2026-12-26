@@ -113,11 +113,10 @@ export class Closet {
     const neck = find(/Head.*\/.*skin/i), want = neck && tone(neck, (x, y) => y > 1.47 && y < 1.53)
     if (neck) cloth(neck, { slot: 'throat' })
     if (want) for (const re of [/^Hands.*\/skin$/i, /^Base\/tee$/]) {
-      const mesh = find(re), is = mesh && tone(mesh)
+      // hands are judged by the wrist: palms are paler, knuckles darker
+      const mesh = find(re), is = mesh && tone(mesh, re.source.includes('Hands') ? (x, y) => y > 0.925 : undefined)
       if (!is) continue
-      // as dark as the neck, but only halfway to its hue: palms and knuckles are pinker than a neck
-      const by = want.map((w, k) => w / is[k]), all = (by[0] + by[1] + by[2]) / 3
-      by.forEach((b, k) => { mesh.material.color[['r', 'g', 'b'][k]] *= Math.min(1.5, Math.max(0.5, Math.sqrt(b * all))) })
+      want.forEach((w, k) => { mesh.material.color[['r', 'g', 'b'][k]] *= Math.min(1.5, Math.max(0.5, w / is[k])) })
     }
   }
   /** How far a platform sole lifts them off the ground, in metres on A01. */

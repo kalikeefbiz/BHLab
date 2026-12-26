@@ -190,7 +190,7 @@ $('#status').remove()
 
 // For tools/wardrobe (thumbnails, layer check) and tests: the page held still, posed on demand.
 window.wardrobe = {
-  T, ITEMS, RACK, PLACES, closet, surfaces, scene, camera, renderer, orbit, model,
+  T, ITEMS, RACK, PLACES, closet, surfaces, scene, camera, renderer, orbit, model, pose, get rig() { return m.rig },
   get look() { return fits[at] }, wear: refs => closet.change(pieces(refs)), hold(on) { still = on },
   /** Run `seconds` of standing (0), walking (1) or running (2), then draw once. */
   at(i, seconds) { motion(i); for (let t = 0; t < seconds; t += STEP) step(STEP); goal = null; paint(STEP) },
