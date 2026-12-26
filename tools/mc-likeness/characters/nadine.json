@@ -1,0 +1,66 @@
+{
+  "_about": "A neighbour out of Nique's scan (remix.py)",
+  "name": "Nadine",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/nique/meshy/head.glb",
+  "S": 0.21,
+  "X": 0,
+  "Y": 0.004,
+  "Z": 1.622,
+  "EASE_TOP": 1.53,
+  "EASE_LOW": 1.48,
+  "STRETCH": 0,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "HAIR_OWN": 0.72,
+  "WARDROBE": {
+    "skin": [
+      103,
+      64,
+      41
+    ]
+  },
+  "REMIX": {
+    "face": {
+      "eye": 1.676,
+      "nose": 1.642,
+      "mouth": 1.602,
+      "chin": 1.567,
+      "eyeX": 0.031,
+      "front": -0.124
+    },
+    "tone": [
+      0.62,
+      0.57,
+      0.55
+    ],
+    "shape": {
+      "jaw": 1.06,
+      "cheeks": 1.09,
+      "nose": 1.15,
+      "lips": 1.15,
+      "eyes": 1.03
+    },
+    "wrap": {
+      "kind": "durag",
+      "colour": [
+        0.4,
+        0.12,
+        0.13
+      ]
+    },
+    "age": 0.45,
+    "seed": 16
+  }
+}

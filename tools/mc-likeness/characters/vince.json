@@ -1,0 +1,63 @@
+{
+  "_about": "A neighbour out of Dre's scan (remix.py)",
+  "name": "Vince",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/dre-towers/meshy/head.glb",
+  "S": 0.222,
+  "X": 0,
+  "Y": 0.004,
+  "Z": 1.634,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.002,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "SPECKS": 1,
+  "SPECK_TOP": 1.555,
+  "WARDROBE": {
+    "skin": [
+      96,
+      62,
+      38
+    ]
+  },
+  "REMIX": {
+    "face": {
+      "eye": 1.704,
+      "nose": 1.669,
+      "mouth": 1.629,
+      "chin": 1.58,
+      "eyeX": 0.034,
+      "front": -0.129
+    },
+    "tone": [
+      0.58,
+      0.54,
+      0.52
+    ],
+    "shape": {
+      "jaw": 1.07,
+      "cheeks": 1.05,
+      "nose": 1.2,
+      "lips": 1.18,
+      "eyesApart": 0.001,
+      "browOut": 0.002
+    },
+    "beard": {
+      "cut": "full",
+      "length": 0.004
+    },
+    "seed": 14
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "_about": "A neighbour out of Tre's scan (remix.py)",
+  "name": "Corey",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/tre-court/meshy/head.glb",
+  "S": 0.22,
+  "X": 0,
+  "Y": -0.002,
+  "Z": 1.633,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.004,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "SPECKS": 1,
+  "SPECK_PALE": 1.35,
+  "SPECK_TOP": 1.62,
+  "WARDROBE": {
+    "skin": [
+      155,
+      105,
+      70
+    ]
+  },
+  "REMIX": {
+    "face": {
+      "eye": 1.699,
+      "nose": 1.667,
+      "mouth": 1.626,
+      "chin": 1.587,
+      "eyeX": 0.034,
+      "front": -0.125
+    },
+    "tone": [
+      1.38,
+      1.42,
+      1.45
+    ],
+    "shape": {
+      "jaw": 1.08,
+      "nose": 0.9,
+      "noseOut": 0.001,
+      "eyes": 0.94,
+      "long": 0.004,
+      "browUp": -0.002,
+      "chinOut": 0.002
+    },
+    "beard": {
+      "cut": "goatee",
+      "length": 0.0025
+    },
+    "marks": 45,
+    "seed": 13
+  }
+}

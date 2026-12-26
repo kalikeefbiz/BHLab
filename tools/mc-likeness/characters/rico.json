@@ -1,6 +1,6 @@
 {
-  "_about": "One of five people out of Keel's scan (remix.py): a sample",
-  "name": "Tone",
+  "_about": "A neighbour out of Keel's scan (remix.py)",
+  "name": "Rico",
   "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
   "SRC": "$HOOD_HERO_LAB/art/incoming/blips-keel/meshy/head.glb",
   "S": 0.222,
@@ -25,9 +25,9 @@
   "BASECUT": 1.43,
   "WARDROBE": {
     "skin": [
-      78,
-      48,
-      30
+      135,
+      83,
+      49
     ]
   },
   "HEM": 0.05,
@@ -44,31 +44,35 @@
       "front": -0.131
     },
     "tone": [
-      0.66,
-      0.62,
-      0.6
+      1.14,
+      1.06,
+      0.98
     ],
-    "seed": 1,
+    "seed": 4,
     "shape": {
-      "jaw": 1.13,
-      "cheeks": 1.09,
-      "nose": 1.22,
-      "bridge": 1.12,
-      "lips": 1.12,
-      "eyes": 0.93,
-      "browOut": 0.003,
-      "chinOut": 0.002,
-      "sag": 0.004,
-      "browUp": -0.002,
-      "browTilt": 0.0
+      "jaw": 1.03,
+      "cheeks": 0.95,
+      "nose": 0.9,
+      "bridge": 0.92,
+      "eyesApart": 0.0015,
+      "chinOut": 0.004,
+      "browOut": 0.004,
+      "long": 0.003,
+      "browUp": -0.003,
+      "browTilt": 0.002
     },
-    "hair": {
-      "cut": "bald"
+    "wrap": {
+      "kind": "beanie",
+      "colour": [
+        0.1,
+        0.13,
+        0.09
+      ]
     },
     "beard": {
-      "cut": "full",
-      "length": 0.008
+      "cut": "stubble"
     }
   },
-  "SPECK_DARK": 0.85
+  "SPECK_DARK": 0.85,
+  "HAIR_OWN": 0.72
 }

@@ -11,6 +11,8 @@
   hair    cut: bald, or colour [r, g, b] and grey 0 to 1 for the cut the scan came with
   wrap    kind: durag | beanie; colour. Covers the hair, which is what a head is recognised by first
   marks   freckles and moles: how many
+  erase   [side of the face -1 | 1, y, z, radius]: a tattoo or scar the new person doesn't share
+  age     0 to 1: forehead lines, the folds beside the mouth, crow's feet
 All of it is geometry and picture work on the one scan. The hairline, eyelids and ears stay the scan's own.
 """
 import numpy as np
@@ -61,8 +63,11 @@ def remix(P, F, UV, COL, NRM, hair, cloth, draw, AVG, cfg):
     lum = COL @ np.array([.3, .59, .11], np.float32); sat = 1 - COL.min(2) / np.maximum(1e-3, COL.max(2)); out = np.zeros(len(P)); Q = P.copy()
     corner = np.maximum(ramp(eye + .026, eye + .032, z) * ramp(.036, .044, ax), ramp(eye + .002, eye + .010, z) * ramp(.058, .064, ax)) * ramp(.005, -.012, y) * on   # the hairline's corners, which bust.py counts as face
     hm = np.maximum(hm, corner * ramp(.26, .15, gaussian_filter(lum, 2)))
+    hm = np.maximum(hm, ramp(eye + .048, eye + .056, z) * ramp(.23, .12, gaussian_filter(lum, 3)) * on)      # and dark hair pulled back off the forehead
     mix = lambda a, b, w: a * (1 - w[..., None]) + b * w[..., None]
     skin = np.clip((sat - .12) / .16, 0, 1) * ramp(.05, .2, lum)
+    lids = np.exp(-(((ax - ex) / .017) ** 2 + ((z - eye) / .009) ** 2)) * ramp(front + .06, front + .045, y)
+    skin = np.maximum(skin, ramp(.45, .8, gaussian_filter(skin, 8)) * ramp(.05, .2, lum) * (1 - ramp(.3, .5, lids)))      # pale shine on skin is skin too, the whites of the eyes are not
     usual = np.median(COL[on & (hm < .05) & (z > nose) & (z < eye + .05) & (lum > .15) & (ax < .06)], 0)
 
     h = cfg.get('hair', {}); crown = ramp(.25, .6, hm)
@@ -86,7 +91,7 @@ def remix(P, F, UV, COL, NRM, hair, cloth, draw, AVG, cfg):
     b = cfg.get('beard')
     if b:
         q = dict(full=0, goatee=1, stubble=2)[b['cut']]
-        k = 3 if q == 2 else 1
+        k = (1.8, 1, 3)[q]
         def zone(x, y, z):                    # cheeks: a line from the ear's front down to the corner of the mouth
             ax = abs(x); back = np.clip((y - front) / .10, 0, 1); line = mouth + .002 + .055 * back ** 1.6; low = chin - .012 + .012 * back
             m = ramp(line + .006 * k, line - .006 * k, z) * ramp(low - .008 * k, low + .004 * k, z)
@@ -95,11 +100,26 @@ def remix(P, F, UV, COL, NRM, hair, cloth, draw, AVG, cfg):
             if q == 1: m = m * ramp(1.06, .90, np.hypot(ax / .035, (z - mouth + .018) / .038)) * ramp(front + .055, front + .04, y)
             lips = ramp(1.25, .95, np.hypot(ax / .029, (z - mouth) / .0118)) * ramp(front + .05, front + .035, y)
             return m * (1 - lips), tash * (1 - lips)
-        m, tash = zone(x, y, z); m = np.maximum(m, .9 * tash) * on; edge = np.clip(4 * m * (1 - m), 0, 1); dens = np.clip(m + (.22 + .25 * edge) * fine * ramp(.03, .2, m), 0, 1) * (.34 if q == 2 else .93)
-        c0 = np.array(b.get('colour', [.045, .038, .034])) * np.clip(1 + .35 * fine, .3, 2)[..., None]
+        m, tash = zone(x, y, z); m = np.maximum(m, .9 * tash) * on; edge = np.clip(4 * m * (1 - m), 0, 1); dens = np.clip(m + (.22 + .25 * edge) * fine * ramp(.03, .2, m), 0, 1) * (.34 if q == 2 else np.clip(.84 + .10 * fine + .05 * lumps, .5, .96))
+        c0 = np.array(b.get('colour', [.045, .038, .034])) * np.clip(1.12 + .55 * fine + .18 * lumps, .3, 2.6)[..., None]
         if b.get('grey'): c0 = mix(c0, np.array([.55, .54, .52]) * np.clip(1 + .2 * fine, .5, 1.4)[..., None], np.clip(b['grey'] + .16 * fine, 0, 1))
         COL = mix(COL, c0, dens); gy, gx = np.gradient(fine); rough = np.stack([.5 + .16 * gx, .5 + .16 * gy, np.full_like(gx, .95)], 2); NRM = mix(NRM, rough, dens * .8)
         mv = zone(*P.T); mv = np.maximum(mv[0], .3 * mv[1]); clump = np.sin(P[:, 0] * 900) * np.sin(P[:, 2] * 760 + P[:, 1] * 500); out += b.get('length', 0) * ramp(.25, .9, mv) * (1 + .16 * clump)
+
+    for sx, ey, ez, er in cfg.get('erase', []):       # a mark that belongs to the scan's own person: skin from just around it
+        r_ = np.where(x * sx > .02, np.hypot(y - ey, z - ez), 9) / er; ring = on & (r_ > 1.15) & (r_ < 1.9); w = ramp(1.12, .95, r_) * on
+        COL = mix(COL, np.median(COL[ring & (lum > np.median(lum[ring]) * .8)], 0) * (1 + .02 * fine + .015 * lumps)[..., None], w); NRM = mix(NRM, np.array([.5, .5, 1.]), w)
+        soft = (ramp(1.5, 1, np.where(P[:, 0] * sx > .02, np.hypot(P[:, 1] - ey, P[:, 2] - ez), 9) / er))[:, None]
+        for _ in range(60): Q = Q + soft * (AVG @ Q - Q) * .9
+
+    if cfg.get('age'):                       # forehead lines, the fold from nose to mouth, crow's feet: a crease and its shadow
+        def lines(x, y, z, w):
+            ax = abs(x); fr = ramp(front + .075, front + .05, y); m = 0
+            for n, h_ in enumerate((.036, .0435, .051)): m = np.maximum(m, (.9 - .12 * n) * bump(z, eye + h_ + .0016 * np.sin(x * 95 + n * 2) - 1.6 * x * x, w) * ramp(.044, .026, ax) * fr)
+            t = np.clip((nose + .002 - z) / (nose - mouth + .008), 0, 1); m = np.maximum(m, bump(ax, .0185 + .0135 * t ** .8, w * 1.3) * ramp(nose + .008, nose, z) * ramp(mouth - .012, mouth - .004, z) * fr)
+            for q_ in (-.5, 0, .5): m = np.maximum(m, .6 * bump(z, eye + .001 + q_ * (ax - ex - .014) , w * .8) * ramp(ex + .017, ex + .021, ax) * ramp(ex + .034, ex + .026, ax))
+            return m
+        crease = lines(x, y, z, .0011) * on; COL = COL * (1 - .34 * cfg['age'] * crease[..., None] * np.array([.8, 1, 1.05])); out -= .0009 * cfg['age'] * lines(*P.T, .0016)
 
     if cfg.get('marks'):
         spots = np.zeros((S, S)); yy, xx = np.where(on & (hm < .02) & (z > mouth) & (z < eye + .004) & (ax > .006) & (ax < .06) & (y < front + .06) & ~((abs(z - eye) < .012) & (abs(ax - ex) < .022)))
@@ -119,6 +139,7 @@ def remix(P, F, UV, COL, NRM, hair, cloth, draw, AVG, cfg):
         else:
             rib = np.sin(ang * 62); cuff = ramp(.0385, .0375, u); cloth_ = col * (.84 + .17 * rib * (.6 + .4 * cuff) + .05 * fine - .35 * bump(u, .039, .0016))[..., None]; nx = .5 + .2 * np.cos(ang * 62)
         COL = mix(COL, np.clip(cloth_, 0, 1), inside); NRM = mix(NRM, np.stack([nx, np.full_like(nx, .5), np.full_like(nx, .95)], 2), inside)
+        hair[over(*P[F].mean(1).T) > .003] = True      # cloth over the forehead is as matt as the rest of it
         uv_ = over(*P.T); on_ = ramp(-.001, .0025, uv_)
         out = np.where(uv_ > -.001, on_ * (.0035 if kind == 'durag' else .0095 + .0035 * ramp(.040, .037, uv_) + .003 * ramp(eye + .075, eye + .125, P[:, 2])), out)
         if kind == 'beanie': Q[:, 2] += .004 * ramp(eye + .08, eye + .13, P[:, 2]) * on_

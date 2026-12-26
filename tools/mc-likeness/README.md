@@ -97,6 +97,7 @@ For scans that come with their own neck and shoulders (all the Meshy heads made 
 - Settings are described at the top of `bust.py`. Start from `mr-lewis.json`; usually only S, Y, Z, STRETCH and the hair and
   skin limits need changing. `WARDROBE.skin` tints the arms and hands: set it by comparing arms and neck in the page's light
   (the printed skin tone came out too light for Mr. Lewis).
+- Another person out of the same scan: a `REMIX` block (see `remix.py`) reshapes the face and repaints skin, beard, hair, a durag or a beanie. Copy `characters/walt.json` or `nadine.json`. The eight originals' landmarks are in the neighbours' files. Headwear and recoloured hair want `HAIR_OWN` .72; plain hair keeps its original setting. `erase` takes away a tattoo that belongs to the first person. Eyes and brows stay recognisable close up, so don't stand two people from one scan together.
 - Touch-ups per character: `NAPE` (bull necks), `SPECKS` (stray dark flecks), `HAIR_OWN` (brown flecks in black hair), `PART` (a bleached parting), `INK` (neck tattoos), `INK_FROM` / `INK_FIT` / `INK_AT` (redraw smudged tattoos from the front or side picture), `FINE` and `NAPE_OUT` (coarse or slim necks), `TIPS` / `LIPS` (colour off its reference). See the top of `bust.py`.
 - `GAPS` repairs stray lines in braids and long hair. Women are built the same way on the A01 body; their shape comes from `FIGURES` (softer shoulders: `build.slope`, narrower: `shoulder`).
 - Leave colours you don't use out of `WARDROBE`: an empty one (`null`) blackens the hands.

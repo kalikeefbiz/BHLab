@@ -335,6 +335,7 @@ if E('HAIR_OWN', 0):
     im, hit = draw(deep, None, usual); warm = (COL[..., 0] - COL[..., 2]) / np.maximum(.02, COL[..., 0])
     own = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(own)
     for u in UV[hair]: dr.polygon([(a * S - .5, (1 - b) * S - .5) for a, b in u], fill=1)
+    if os.environ.get('REMIX'): warm[:] = 0    # repainted hair and headwear may be any colour, and has no skin left in it
     own = (np.array(own) > 0) & ~(hit & (warm > .28) & (COL @ [.3, .59, .11] > im @ [.3, .59, .11] + .035))
     rim = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(rim)
     for u in UV[edge]: dr.polygon([(a * S - .5, (1 - b) * S - .5) for a, b in u], fill=1)

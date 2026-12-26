@@ -1,0 +1,71 @@
+{
+  "_about": "A neighbour out of Smoke's scan (remix.py)",
+  "name": "Lamont",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/smoke/meshy/head.glb",
+  "S": 0.23,
+  "X": 0,
+  "Y": 0.002,
+  "Z": 1.596,
+  "EASE_TOP": 1.545,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.016,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "SPECKS": 1,
+  "SPECK_TOP": 1.64,
+  "SPECK_BACK": 0,
+  "WARDROBE": {
+    "skin": [
+      143,
+      95,
+      63
+    ]
+  },
+  "REMIX": {
+    "face": {
+      "eye": 1.697,
+      "nose": 1.669,
+      "mouth": 1.626,
+      "chin": 1.576,
+      "eyeX": 0.035,
+      "front": -0.133
+    },
+    "tone": [
+      1.32,
+      1.36,
+      1.38
+    ],
+    "shape": {
+      "jaw": 1.05,
+      "cheeks": 1.05,
+      "nose": 0.95,
+      "eyes": 1.05,
+      "sag": 0.004,
+      "ears": 1.08,
+      "browUp": 0.002
+    },
+    "age": 0.5,
+    "seed": 15,
+    "wrap": {
+      "kind": "durag",
+      "colour": [
+        0.07,
+        0.1,
+        0.2
+      ]
+    }
+  },
+  "HAIR_OWN": 0.72
+}

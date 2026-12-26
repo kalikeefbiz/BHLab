@@ -1,0 +1,70 @@
+{
+  "_about": "A neighbour out of Keisha's scan (remix.py)",
+  "name": "Tasha",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/keisha-reservoir/meshy/head.glb",
+  "S": 0.282,
+  "X": 0,
+  "Y": -0.008,
+  "Z": 1.581,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.0,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "SPECKS": 1,
+  "SPECK_DARK": 0.7,
+  "SPECK_PALE": 1.25,
+  "SPECK_TOP": 1.633,
+  "GAPS": 1,
+  "WARDROBE": {
+    "skin": [
+      104,
+      63,
+      36
+    ]
+  },
+  "REMIX": {
+    "face": {
+      "eye": 1.667,
+      "nose": 1.635,
+      "mouth": 1.598,
+      "chin": 1.555,
+      "eyeX": 0.034,
+      "front": -0.131
+    },
+    "tone": [
+      0.66,
+      0.61,
+      0.58
+    ],
+    "shape": {
+      "jaw": 0.94,
+      "cheeks": 0.95,
+      "nose": 0.9,
+      "long": 0.004,
+      "eyes": 1.04,
+      "browTilt": 0.0015
+    },
+    "hair": {
+      "colour": [
+        0.5,
+        0.3,
+        0.14
+      ]
+    },
+    "seed": 18
+  },
+  "HAIR_OWN": 0.72
+}

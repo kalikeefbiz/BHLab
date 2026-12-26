@@ -1,5 +1,5 @@
 {
-  "_about": "One of five people out of Keel's scan (remix.py): a sample",
+  "_about": "A neighbour out of Keel's scan (remix.py)",
   "name": "Otis",
   "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
   "SRC": "$HOOD_HERO_LAB/art/incoming/blips-keel/meshy/head.glb",
@@ -70,7 +70,8 @@
       "cut": "goatee",
       "length": 0.004,
       "grey": 0.7
-    }
+    },
+    "age": 0.8
   },
   "SPECK_DARK": 0.85
 }

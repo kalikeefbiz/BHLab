@@ -1,0 +1,63 @@
+{
+  "_about": "A neighbour out of Catfish's scan (remix.py)",
+  "name": "Walt",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/catfish/meshy/head.glb",
+  "S": 0.228,
+  "X": 0,
+  "Y": 0,
+  "Z": 1.6016,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.025,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      98,
+      62,
+      40
+    ]
+  },
+  "NAPE": 0.03,
+  "REMIX": {
+    "face": {
+      "eye": 1.709,
+      "nose": 1.674,
+      "mouth": 1.636,
+      "chin": 1.588,
+      "eyeX": 0.034,
+      "front": -0.13
+    },
+    "tone": [
+      0.62,
+      0.57,
+      0.55
+    ],
+    "shape": {
+      "jaw": 1.1,
+      "cheeks": 1.05,
+      "nose": 1.14,
+      "noseOut": -0.002,
+      "ears": 0.92,
+      "lips": 1.12
+    },
+    "beard": {
+      "cut": "full",
+      "length": 0.005,
+      "grey": 0.62
+    },
+    "seed": 11
+  }
+}

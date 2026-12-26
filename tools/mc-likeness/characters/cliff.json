@@ -1,0 +1,72 @@
+{
+  "_about": "A neighbour out of Tomas's scan (remix.py)",
+  "name": "Cliff",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/ga-tomas/meshy/head.glb",
+  "S": 0.205,
+  "X": 0,
+  "Y": -0.007,
+  "Z": 1.6526,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.012,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      136,
+      90,
+      59
+    ]
+  },
+  "HEM": 0.055,
+  "HAIR_OWN": 0.72,
+  "REMIX": {
+    "face": {
+      "eye": 1.702,
+      "nose": 1.669,
+      "mouth": 1.63,
+      "chin": 1.58,
+      "eyeX": 0.0325,
+      "front": -0.134
+    },
+    "tone": [
+      0.8,
+      0.74,
+      0.7
+    ],
+    "shape": {
+      "jaw": 1.08,
+      "cheeks": 1.06,
+      "nose": 1.12,
+      "noseOut": -0.003,
+      "skull": 1.02,
+      "eyes": 1.06
+    },
+    "beard": {
+      "cut": "full",
+      "length": 0.004,
+      "grey": 0.6
+    },
+    "wrap": {
+      "kind": "beanie",
+      "colour": [
+        0.085,
+        0.105,
+        0.16
+      ]
+    },
+    "seed": 12
+  }
+}
