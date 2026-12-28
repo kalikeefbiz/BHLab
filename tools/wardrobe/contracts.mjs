@@ -146,7 +146,7 @@ test('every gang member can wear his look in every hood', () => {
     assert.ok(FIGURES[id], `${id} has no figure in bodies/types.js`)
     if (PEOPLE[id].gang === null) { // not in a gang: no hood colours, and the page says who it is
       assert.ok(PEOPLE[id].who && !Object.values(PEOPLE[id].look).some(r => r?.endsWith(':hood')), `${id} is in no gang`)
-      assert.ok(pieces(lookOf(id)).length && existsSync(at(`gang/people/${id}.glb`)), `${id} has no clothes or no model`)
+      assert.ok(pieces(lookOf(id)).length && existsSync(at(`gang/people/${PEOPLE[id].model || id}.glb`)), `${id} has no clothes or no model`)
       continue
     }
     assert.ok(HOODS[PEOPLE[id].gang], `${id}: no such hood`)

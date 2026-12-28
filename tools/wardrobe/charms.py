@@ -25,12 +25,15 @@ def rings(shape):
     return out
 
 
-def save(folder, name, plate, face):
-    x0, y0, x1, y1 = plate.bounds
+def save(folder, name, plate, face, case=None):
+    """case: a black holder behind the plate, for a badge."""
+    x0, y0, x1, y1 = (case or plate).bounds
     from shapely.affinity import scale, translate
     k = 1 / (x1 - x0)
     fit = lambda s: scale(translate(s, -(x0 + x1) / 2, -(y0 + y1) / 2), k, k, origin=(0, 0))
-    data = {'text': name, 'height': round((y1 - y0) * k, 4), 'plate': rings(fit(plate)), 'face': rings(fit(face))}
+    data = {'text': name, 'height': round((y1 - y0) * k, 4), 'plate': rings(fit(plate)), 'face': rings(fit(face)) if face else []}
+    if case:
+        data['case'] = rings(fit(case))
     with open(f'{folder}/{name}.json', 'w') as f:
         json.dump(data, f, separators=(',', ':'))
     print(name, data['height'])
@@ -46,3 +49,10 @@ save(folder, 'crest', crest, crest.buffer(-.085).intersection(mirrored([(0, 2), 
 # Dizzy: a round medal
 disc = Point(0, 0).buffer(.5, 24)
 save(folder, 'medal', disc, unary_union([disc.buffer(-.07).difference(disc.buffer(-.18)), Polygon([(0, .22), (.17, 0), (0, -.22), (-.17, 0)])]))
+
+# Stixx City Police: the crossed shield, on a leather holder
+crest = Polygon([(-.88, 1), (0, .93), (.88, 1), (1, .90), (.97, -.24), (.84, -.44), (0, -1.0), (-.84, -.44), (-.97, -.24), (-1, .90)])
+ray = lambda x, y: Polygon([(-y * .07, x * .07), (x * 1.6 - y * .17, y * 1.6 + x * .17), (x * 1.6 + y * .17, y * 1.6 - x * .17), (y * .07, -x * .07)])
+bars = unary_union([ray(-.72, .69), ray(.72, .69), ray(-.72, -.55), ray(.72, -.55), Polygon([(-.11, -.30), (.11, -.30), (.11, -1), (-.11, -1)])])
+save(folder, 'badge', unary_union([crest.difference(crest.buffer(-.17)), bars.intersection(crest)]), None,
+     Polygon([(-1.05, 1.42), (1.05, 1.42), (1.30, 1.17), (1.30, -.60), (.52, -1.36), (-.52, -1.36), (-1.30, -.60), (-1.30, 1.17)]))

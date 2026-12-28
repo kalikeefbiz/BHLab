@@ -5,6 +5,7 @@
 //   file   wardrobe/<file>: skinned meshes on Astra's 68 joints, fitted to `body` (A01 unless it says H01)
 //   make   instead of file: the name of a maker in makers.js, with its `spec`. Made pieces fit any body by themselves
 //   closed an outer piece worn shut: chains lie over it instead of inside it
+//   vest   an outer piece without sleeves: the top is drawn whole under it
 //   crop   a short jacket: the height of its hem, so the top shows whole below it
 //   skin   true: bare skin in neutral grey, tinted to the wearer's own hands and neck when it goes on
 //   toggle labels for the page's layer button, [on, off]
@@ -23,6 +24,7 @@ export const ITEMS = {
   'bare-arms': { slot: 'ink', file: 'bare-arms.glb', body: 'A01', skin: true, depth: -0.018 },
   'bare-chest': { slot: 'ink', file: 'bare-chest.glb', body: 'A01', skin: true },
   'bare-forearms': { slot: 'ink', own: ['Base/tee'] },
+  'long-sleeves': { slot: 'ink', own: [] }, // no skin at all: the sleeves reach the hands and lie close enough for the arms to show through
   // Mega (Hood-Hero-Lab art/source/hood-hero/mega-*.jpeg)
   'mega-cargos': { slot: 'legs', file: 'mega-cargos.glb', hides: ['Denim'] },
   'mega-shoes': { slot: 'feet', file: 'mega-shoes.glb', body: 'A01', hides: ['LowTops'] },
@@ -95,6 +97,26 @@ export const ITEMS = {
   'sand-highs': { slot: 'feet', file: 'sand-highs.glb', body: 'A01', hides: ['LowTops'] }, // M22
   'white-courts': { slot: 'feet', file: 'white-courts.glb', body: 'A01', hides: ['LowTops'] }, // M23
   'skate-lows': { slot: 'feet', file: 'skate-lows.glb', body: 'A01', hides: ['LowTops'] }, // M24
+  // Stixx City Police (tools/wardrobe/police.py). boots: patrol wears shoes, tactical and narcotics share the boots
+  'patrol-cap': { slot: 'head', make: 'peaked', spec: { print: 'patrol-cap' } },
+  'patrol-shirt': { slot: 'top', file: 'patrol-shirt.glb', body: 'A01', hides: ['Crewneck'] }, // with its tie and cross strap
+  'patrol-trousers': { slot: 'legs', file: 'patrol-trousers.glb', body: 'A01', hides: ['Denim'] },
+  'patrol-belt': { slot: 'waist', file: 'patrol-belt.glb', body: 'A01' },
+  'patrol-shoes': { slot: 'feet', file: 'patrol-shoes.glb', body: 'A01', hides: ['LowTops'] },
+  'tactical-shirt': { slot: 'top', file: 'tactical-shirt.glb', body: 'A01', hides: ['Crewneck'] },
+  'tactical-vest': { slot: 'outer', file: 'tactical-vest.glb', body: 'A01', vest: true, closed: true, hides: ['Hoodie'] },
+  'tactical-cargos': { slot: 'legs', file: 'tactical-cargos.glb', body: 'A01', hides: ['Denim'] },
+  'tactical-belt': { slot: 'waist', file: 'tactical-belt.glb', body: 'A01' },
+  'police-boots': { slot: 'feet', file: 'police-boots.glb', body: 'A01', hides: ['LowTops'] },
+  'narcotics-jacket': { slot: 'outer', file: 'narcotics-jacket.glb', body: 'A01', hides: ['Hoodie'] },
+  'narcotics-jeans': { slot: 'legs', file: 'narcotics-jeans.glb', body: 'A01', hides: ['Denim'] },
+  'narcotics-holster': { slot: 'waist', file: 'narcotics-holster.glb', body: 'A01' },
+  'detective-shirt': { slot: 'top', file: 'detective-shirt.glb', body: 'A01', hides: ['Crewneck'] },
+  'detective-coat': { slot: 'outer', file: 'detective-coat.glb', body: 'A01', hides: ['Hoodie'] },
+  'detective-slacks': { slot: 'legs', file: 'detective-slacks.glb', body: 'A01', hides: ['Denim'] },
+  'detective-shoes': { slot: 'feet', file: 'detective-shoes.glb', body: 'A01', hides: ['LowTops'] },
+  'badge-chain': { slot: 'neck', label: 'Badge', make: 'chain', spec: { link: 'rope', width: 0.0034, drop: 0.215, pendant: { shape: 'badge', width: 0.056, depth: 0.008 } } },
+  'badge-chain-short': { slot: 'neck', label: 'Badge', make: 'chain', spec: { link: 'rope', width: 0.0034, drop: 0.125, pendant: { shape: 'badge', width: 0.056, depth: 0.008 } } }, // above the bust
 }
 
 // page model name (<meta name="model">) -> pieces. A character who is not listed keeps the base clothes.

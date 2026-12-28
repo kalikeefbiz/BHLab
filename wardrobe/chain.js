@@ -9,7 +9,7 @@ import * as T from 'three'
 import { Surface, drape, stations, dot, sub, cross, unit } from './drape.js'
 
 export class Build {
-  constructor() { this.parts = { gold: part(), ice: part() } }
+  constructor() { this.parts = { gold: part(), ice: part(), dark: part() } }
   /** Add one stiff piece. pts, nrm, uv are flat arrays in the piece's own frame; f places it. */
   add(kind, { pos, nrm, uv, idx }, f, w, hang = 0) {
     const o = this.parts[kind], base = o.pos.length / 3
@@ -92,9 +92,10 @@ const LINKS = {
   },
   // small round links set close, turned a little each time by makeChain
   rope(w) {
-    const r = w * 0.2, pitch = w * 0.5
-    const section = [...Array(4)].map((_, k) => [Math.cos(k / 2 * Math.PI) * r, Math.sin(k / 2 * Math.PI) * r, 0])
-    return { pitch, thick: w * 0.5, twist: 0.9, ...ring(t => [w * 0.42 * Math.cos(t) + w * 0.2 * Math.sin(t), (w / 2 - r) * Math.sin(t), w * 0.2 * Math.sin(2 * t)], section, 9) }
+    const fine = w < 0.005 // as in cuban
+    const r = w * 0.2, pitch = w * (fine ? 0.7 : 0.5), sides = fine ? 3 : 4
+    const section = [...Array(sides)].map((_, k) => [Math.cos(k / sides * 2 * Math.PI) * r, Math.sin(k / sides * 2 * Math.PI) * r, 0])
+    return { pitch, thick: w * 0.5, twist: 0.9, ...ring(t => [w * 0.42 * Math.cos(t) + w * 0.2 * Math.sin(t), (w / 2 - r) * Math.sin(t), w * 0.2 * Math.sin(2 * t)], section, fine ? 7 : 9) }
   },
   // a line of single stones in cups
   tennis(w) {
@@ -171,7 +172,7 @@ export function makeChain(spec, meshes) {
 function hangPendant(out, surface, spec, link, path) {
   const { shape, width, depth } = spec.pendant, low = path[path.length / 2], tall = shape.height * width
   // the bail's lower end goes into the plate, wherever the plate's edge is under it
-  const ring = spec.width * 1.75, wide = spec.width * 0.92, bite = ring * 0.08, drop = ring * 0.76 - bite + topAt(shape.plate, wide * 0.3 / width) * width
+  const ring = spec.width * 1.75, wide = spec.width * 0.92, bite = ring * 0.08, drop = ring * 0.76 - bite + topAt(shape.case || shape.plate, wide * 0.3 / width) * width
   // lie against the chest: tilt with it, then stand off until no part of the plate goes into the cloth
   const spots = []
   for (let i = -4; i <= 4; i++) for (let j = -2; j <= 2; j++) spots.push([i / 8 * width, j / 4 * tall])
@@ -183,7 +184,11 @@ function hangPendant(out, surface, spec, link, path) {
   for (const [x, y] of spots) off = Math.max(off, depthAt(x, y0 + b[1] * y) - b[2] * y)
   const p = [0, y0, off + 0.0025], w = surface.weights([0, y0 + tall * 0.35, off], 0.03), f = { p, t, b, n }
   const { body, top: stones } = plate(shape, width, depth)
-  out.add('gold', body, f, w, 1); out.add('ice', stones, f, w, 1)
+  if (shape.case) {                   // a badge: its gold stands on a black leather holder
+    out.add('dark', plate({ plate: shape.case, face: [] }, width, depth).body, f, w, 1)
+    body.pos.forEach((v, i) => { if (i % 3 === 2) body.pos[i] = v * 0.4 + depth })
+  }
+  out.add('gold', body, f, w, 1); if (shape.face.length) out.add('ice', stones, f, w, 1)
   const loop = bail(spec.width, wide, ring, link.thick * 2 + 0.012), up = [low[0], low[1] - ring * 0.26, low[2] + 0.001]
   const g = { p: up, t, b, n }
   for (const kind of ['gold', 'ice']) out.add(kind, loop[kind], g, w, 0.35)

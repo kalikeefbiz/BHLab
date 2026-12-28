@@ -119,3 +119,14 @@ MEGA = Cut('mega-jacket', end=.80, cuff=.085,              # the sleeve stops at
 ## Check before merging
 
 Put the page beside the reference (front, side, back) and look at it in Idle, Walk, Run, Guard and Aim, front and back.
+
+## Stixx City Police
+
+`python3 police.py <piece>` makes the four uniforms Keith approved on 2026-12-28 (patrol, tactical, narcotics, detective). The
+city's own made-up police shield and lettering are the one exception to "no brand marks or lettering"; `python3 police_art.py`
+draws them into `prints/`. `kit.py` holds the hard things on a belt or vest: pouches, holster, radio, torch, camera, buckles.
+In `wardrobe/rack.js` the pieces are `for: 'police'`, so the main character's closet doesn't offer them.
+
+Until the officers have heads, `gang/people/mannequin.glb` (`python3 mannequin.py`) wears the uniforms on the `gang/` page.
+When a head arrives, build it as `gang/people/police-patrol.glb` (or the other id) and remove `model: 'mannequin'` from that
+person in `wardrobe/gangs.js`.
