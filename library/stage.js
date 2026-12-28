@@ -8,6 +8,8 @@ import { StreetMotion as Motion, streetPace } from '../character/3/motion.js'
 import { names, V } from '../character/3/rig.js'
 import { BodyRig } from '../bodies/fit.js'
 import { Body, loadBase } from '../bodies/crew.js'
+import { Closet } from '../wardrobe/wear.js'
+import { fitTo, fromA01, ownShape } from '../wardrobe/fit.js'
 import { Clip, ClipLayer } from './clip.js'
 
 const STEP = 1 / 90
@@ -19,6 +21,8 @@ export class Stage {
   layer = new ClipLayer()
   surfaces = []
   model = null
+  /** What a character has on, or null for a bare body. */
+  closet = null
   /** The body being shown, fitted from the motion every frame. */
   rig = null
   debt = 0
@@ -73,7 +77,7 @@ export class Stage {
   /** A bare body type, reshaped from the one file they all share. */
   async loadBody(id, type) {
     const base = await (this.base ??= loadBase(new URL('../bodies/base.glb', import.meta.url).href).catch((e) => { this.base = null; throw e }))
-    this.clear()
+    await this.clear()
     this.body = new Body(type, base)
     this.body.jacket(false)
     this.wear(id, type, this.body.rig, this.body.model)
@@ -85,37 +89,53 @@ export class Stage {
     this.world.add(model)
     this.id = id
   }
-  /** A finished character, on the body type it stands on. */
-  async load(id, url, type) {
+  /**
+   * A finished character on their own build, in their own clothes (people.js clothesOf).
+   * One at a time: wait for this before loading somebody else.
+   */
+  async load(id, url, type, clothes) {
     const model = (await new GLTFLoader().loadAsync(url)).scene
-    this.clear()
     const rig = new BodyRig(type)
     const skins = []
     model.traverse((n) => { if (n.isSkinnedMesh) skins.push(n) })
-    this.palette = new T.DataTexture(rig.palette, 2 * names.length, 1, T.RGBAFormat, T.FloatType)
+    skins.forEach(clothes.model === 'A01' ? fromA01(type) : ownShape(type))
+    const palette = new T.DataTexture(rig.palette, 2 * names.length, 1, T.RGBAFormat, T.FloatType)
     const still = new T.Vector2()
-    this.surfaces = skins.map((skin) => {
-      const mesh = adapt(skin, rig, this.palette, still)
+    const draw = (skin) => adapt(skin, rig, palette, still)
+    const surfaces = skins.map((skin) => {
+      const mesh = draw(skin)
+      mesh.name = skin.name
       skin.parent.add(mesh)
       skin.removeFromParent()
       return mesh
     })
+    // Dressed before they are shown, so nobody is seen half dressed.
+    const closet = new Closet(model, draw, { fit: fitTo(type), swap: Boolean(clothes.change) })
+    try { await (clothes.change ? closet.change(clothes.change) : closet.outfit(clothes.outfit)) }
+    catch (e) { await closet.change([]); this.free(model, palette); throw e }
+    await this.clear()
+    Object.assign(this, { palette, surfaces, closet })
     this.wear(id, type, rig, model)
   }
-  /** Phones have little graphics memory: let the last character go before showing the next. */
-  clear() {
-    if (this.body) this.body.dispose() // its textures belong to the shared base, which stays
-    else this.model?.traverse((n) => {
+  /** Phones have little graphics memory: let the last character go once the next is ready. */
+  async clear() {
+    const { body, model, palette, closet } = this
+    model?.removeFromParent()
+    this.body = this.palette = this.rig = this.model = this.closet = null
+    this.id = null
+    this.surfaces = []
+    await closet?.change([]) // hands the clothes back to the wardrobe, which keeps a few and frees the rest
+    if (body) body.dispose() // its textures belong to the shared base, which stays
+    else if (model) this.free(model, palette)
+  }
+  free(model, palette) {
+    model.traverse((n) => {
       if (!n.isMesh) return
       n.geometry.dispose()
       for (const m of [n.material].flat()) { for (const v of Object.values(m)) if (v?.isTexture) { v.dispose(); v.source.data?.close?.() } m.dispose() }
       n.customDepthMaterial?.dispose()
     })
-    this.model?.removeFromParent()
-    if (!this.body) this.palette?.dispose()
-    this.body = this.palette = this.rig = this.model = null
-    this.id = null
-    this.surfaces = []
+    palette.dispose()
   }
 
   /** `data` is a clip file, or nothing for a movement the body makes itself. */
@@ -159,8 +179,10 @@ export class Stage {
     else if (this.model) {
       this.palette.image.data = this.rig.follow(m.rig).skin()
       this.palette.needsUpdate = true
-      for (const mesh of this.surfaces) mesh.userData.weights.value.set(this.rig.morph)
+      this.closet.tick(dt, this.rig)
+      for (const mesh of [...this.surfaces, ...this.closet.meshes]) mesh.userData.weights.value.set(this.rig.morph)
       this.model.position.copy(at).negate()
+      this.model.position.y += this.closet.raised // platform soles
     }
     // Keep a travelling body in view by moving the ground, never the camera a person is holding.
     this.world.position.z = this.travels ? -hips.z * this.world.scale.x : 0

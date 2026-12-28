@@ -218,34 +218,911 @@
       "status": "in-review",
       "file": "dizzy/Dizzy.glb",
       "page": "dizzy/",
-      "note": "Known: loose flaps at the bottom edge of the neck."
+      "note": "The loose flaps and the color line at the neck are fixed. Waiting for Keith to look.",
+      "inCity": true
     },
     {
       "id": "mega",
       "name": "Mega",
       "body": "male-heavy",
-      "status": "needs-changes",
+      "status": "in-review",
       "file": "mega/Mega.glb",
       "page": "mega/",
-      "note": "Keith, December 21: head about 25% too big, seam at the back of the neck, black shard at the collar."
+      "note": "Keith, December 22: \"this version of mega can go in game\". His head and neck were fixed again later that day, so this version still needs a yes.",
+      "inCity": true
     },
     {
       "id": "joker",
       "name": "Joker",
       "body": "male-athletic",
-      "status": "needs-changes",
+      "status": "approved",
       "file": "joker/Joker.glb",
       "page": "joker/",
-      "note": "Keith, December 21: does not look like the reference, and the head and body are different skin tones."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "\"Yes he looks fine for now.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:e4d8ad4b69badf7d2772c79eaeffec8b9b430e95364fc8b62b541cb3087f06e1"
+      },
+      "inCity": true
     },
     {
       "id": "baby-canon",
       "name": "Baby Canon",
       "body": "male-athletic",
-      "status": "needs-changes",
+      "status": "in-review",
       "file": "baby-canon/BabyCanon.glb",
       "page": "baby-canon/",
-      "note": "Keith, December 21: the bandana is deformed and painted down the neck."
+      "note": "The bandana Keith turned down on December 21 is fixed. Waiting for Keith to look.",
+      "inCity": true
+    },
+    {
+      "id": "mr-lewis",
+      "name": "Mr. Lewis",
+      "body": "male-average",
+      "status": "in-review",
+      "file": "mr-lewis/MrLewis.glb",
+      "page": "mr-lewis/",
+      "note": "Borrowed clothes until his own are made. The city still has his older model."
+    },
+    {
+      "id": "tone",
+      "name": "Tone",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/tone.glb",
+      "page": "gang/#tone",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:aeecbcbb0fb208b9df0494bf1a5963499fc57697cb4fc2239053e89e563fbe46"
+      }
+    },
+    {
+      "id": "lex",
+      "name": "Lex",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/lex.glb",
+      "page": "gang/#lex",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:8aea70882defe8ed16b3f8d70d00086255627d70cce7c1137382756f1c2b68ab"
+      }
+    },
+    {
+      "id": "otis",
+      "name": "Otis",
+      "body": "male-older",
+      "status": "approved",
+      "file": "gang/people/otis.glb",
+      "page": "gang/#otis",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:229a0db72f96a3a4e90a142bd2cb1fbf4b4452a4e359416a7cb9f9ea95a3af02"
+      }
+    },
+    {
+      "id": "rico",
+      "name": "Rico",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/rico.glb",
+      "page": "gang/#rico",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:2f80af2c8702c0e7f803274c867f63b03ba02a41c69b3549a3ac179d22034079"
+      }
+    },
+    {
+      "id": "junie",
+      "name": "Junie",
+      "body": "male-young",
+      "status": "approved",
+      "file": "gang/people/junie.glb",
+      "page": "gang/#junie",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:a77a6ffd084e30e77f2a24f2c57d5b4936fe19f5b82ac5d7bc8343ae1685b6d1"
+      }
+    },
+    {
+      "id": "walt",
+      "name": "Walt",
+      "body": "male-older",
+      "status": "approved",
+      "file": "gang/people/walt.glb",
+      "page": "gang/#walt",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:3b559765b92dcca0a1151556fdc6e0a8ade9c6e7c8ca917a45b26ece8cb862c3"
+      }
+    },
+    {
+      "id": "cliff",
+      "name": "Cliff",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/cliff.glb",
+      "page": "gang/#cliff",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:22ba407fc17fa8d85fe177b462c2d057dd09f806025ccf3272003d9229564994"
+      }
+    },
+    {
+      "id": "corey",
+      "name": "Corey",
+      "body": "male-young",
+      "status": "approved",
+      "file": "gang/people/corey.glb",
+      "page": "gang/#corey",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:d76d66c0c026ea3ff8c113926259e94eb8c58ddb4ae3b98c36abfcb2f1650cbf"
+      }
+    },
+    {
+      "id": "vince",
+      "name": "Vince",
+      "body": "male-average",
+      "status": "approved",
+      "file": "gang/people/vince.glb",
+      "page": "gang/#vince",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:8d6e1972d2b214b72aee4f948ab23efefd159ec3b15ed20b0e36e09a834f3ee8"
+      }
+    },
+    {
+      "id": "lamont",
+      "name": "Lamont",
+      "body": "male-average",
+      "status": "approved",
+      "file": "gang/people/lamont.glb",
+      "page": "gang/#lamont",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:4b28ad7aa3b6e7bdc32cfa9be31300880697dff9bac35058bef87282610da9b2"
+      }
+    },
+    {
+      "id": "nadine",
+      "name": "Nadine",
+      "body": "female-average",
+      "status": "approved",
+      "file": "gang/people/nadine.glb",
+      "page": "gang/#nadine",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:5cdd4b9c32595802f2e890441b5529a1471a6d99929de6917c5da49b6f2271b4"
+      }
+    },
+    {
+      "id": "bianca",
+      "name": "Bianca",
+      "body": "female-average",
+      "status": "approved",
+      "file": "gang/people/bianca.glb",
+      "page": "gang/#bianca",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:5bfc9e0c7f2bfac95a8d7bce221eab1dcfa67a7270437da6540a4f3737fa43b3"
+      }
+    },
+    {
+      "id": "tasha",
+      "name": "Tasha",
+      "body": "female-young",
+      "status": "approved",
+      "file": "gang/people/tasha.glb",
+      "page": "gang/#tasha",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:8fc34dfe92ebe7cb7553151cd3df4cb2eaefdb3e9b6b4da4365faaef8bfc4d18"
+      }
+    },
+    {
+      "id": "big-riq",
+      "name": "Big Riq",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/big-riq.glb",
+      "page": "gang/#big-riq",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:2101ea04b1ac439058ab0bd21710f36eab013a69e437dbecf8bb398123b87c6a"
+      }
+    },
+    {
+      "id": "dooda",
+      "name": "Dooda",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/dooda.glb",
+      "page": "gang/#dooda",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:07834d5022ad82c3daa9af1a39055a8baace521b85cf758c2b9609b9bc5ac1d7"
+      }
+    },
+    {
+      "id": "j-money",
+      "name": "J-Money",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/j-money.glb",
+      "page": "gang/#j-money",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:ee9500486b8f3f2e628ce78e27138aae55257b444a388f92a427cc5d5da1028c"
+      }
+    },
+    {
+      "id": "bam",
+      "name": "Bam",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/bam.glb",
+      "page": "gang/#bam",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:60861a1f096d3c49816f848d26f7be1d3bceecf8e5613e7909073431181dda61"
+      }
+    },
+    {
+      "id": "trell",
+      "name": "Trell",
+      "body": "male-average",
+      "status": "approved",
+      "file": "gang/people/trell.glb",
+      "page": "gang/#trell",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:d8908549400a300cc03c9248e730e98d6def9c954344fb0b3a3965efc5b76c09"
+      }
+    },
+    {
+      "id": "boogie",
+      "name": "Boogie",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/boogie.glb",
+      "page": "gang/#boogie",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:1430604c18fa5f8e9590f579704b11f7216f39e8f59054612d58a000f13e17e4"
+      }
+    },
+    {
+      "id": "nook",
+      "name": "Nook",
+      "body": "male-young",
+      "status": "approved",
+      "file": "gang/people/nook.glb",
+      "page": "gang/#nook",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:4e9bc84307b394197e838f6f5dfb6cc996acc810eecf474498dc08832d3bc7c8"
+      }
+    },
+    {
+      "id": "baby-reek",
+      "name": "Baby Reek",
+      "body": "male-young",
+      "status": "approved",
+      "file": "gang/people/baby-reek.glb",
+      "page": "gang/#baby-reek",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:85350bb69d8c1452e6155d9394dca346a9dc2c8ca7928456d7437d0ca9a9a32f"
+      }
+    },
+    {
+      "id": "tay-savage",
+      "name": "Tay Savage",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/tay-savage.glb",
+      "page": "gang/#tay-savage",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:0bfad40bab7efb4ad0ac7e9d244325f1bc75770cbed815bc9d63de4cc930011c"
+      }
+    },
+    {
+      "id": "k3",
+      "name": "K3",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/k3.glb",
+      "page": "gang/#k3",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"Yup, blocc boys look good.\" December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:4f992cb4fca0a5102723b2ff1dc758f586e542c6be156c3a3c4529502065552a"
+      }
+    },
+    {
+      "id": "pablo",
+      "name": "Pablo",
+      "body": "male-average",
+      "status": "approved",
+      "file": "gang/people/pablo.glb",
+      "page": "gang/#pablo",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "Of these seven: \"Look fine too me\". The free arm in the one-handed aim is to be fixed later. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:3114f4f44f79c3f014826cc014372ecc19efb8aa87d23778c424f37adfa51660"
+      }
+    },
+    {
+      "id": "loco",
+      "name": "Loco",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/loco.glb",
+      "page": "gang/#loco",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "Of these seven: \"Look fine too me\". The free arm in the one-handed aim is to be fixed later. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:b5519a8e6d59e5af1d99d71ceae9f6dbcf7a1d25ab97596bbc4018a97241d725"
+      }
+    },
+    {
+      "id": "marisol",
+      "name": "Marisol",
+      "body": "female-average",
+      "status": "approved",
+      "file": "gang/people/marisol.glb",
+      "page": "gang/#marisol",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "Of these seven: \"Look fine too me\". The free arm in the one-handed aim is to be fixed later. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:e94f5aa640fda25fd1337b1a78d25b9a31779aa9444e16b84593416a28332255"
+      }
+    },
+    {
+      "id": "ga-nico",
+      "name": "Nico",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/ga-nico.glb",
+      "page": "gang/#ga-nico",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:dac2ed0671e7cc047ac32c88fba399dc10926ccf977846e0fae54c9572d8d700"
+      }
+    },
+    {
+      "id": "ga-rafa",
+      "name": "Rafa",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/ga-rafa.glb",
+      "page": "gang/#ga-rafa",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:89edd6e32e0ff03c3ced9011d51b8c2c9fd847b4266062be1858bb79370f6938"
+      }
+    },
+    {
+      "id": "ga-beto",
+      "name": "Beto",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/ga-beto.glb",
+      "page": "gang/#ga-beto",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:f0cdb4bdf22b2f68701b95e24810fa3b8e7b229310d278d3049b98e45ad5a5fc"
+      }
+    },
+    {
+      "id": "ga-tomas",
+      "name": "Tomas",
+      "body": "male-average",
+      "status": "approved",
+      "file": "gang/people/ga-tomas.glb",
+      "page": "gang/#ga-tomas",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:eea0fda4d47e08f65e46e5ca18a5d5f9d65d68eb089e50030b44c9859ae595f5"
+      }
+    },
+    {
+      "id": "zaire",
+      "name": "Zaire",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/zaire.glb",
+      "page": "gang/#zaire",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "Of these seven: \"Look fine too me\". The free arm in the one-handed aim is to be fixed later. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:051d5877dba94a034e461fe2eae1e7d09cb54092f71e88972f3f3366d72e6706"
+      }
+    },
+    {
+      "id": "blips-keel",
+      "name": "Keel",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/blips-keel.glb",
+      "page": "gang/#blips-keel",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:8b1d4d19826476dcb462ed1bf3f0860d0e1b2a7faff00562ea7ee7da90acfc14"
+      }
+    },
+    {
+      "id": "blips-dice",
+      "name": "Dice",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/blips-dice.glb",
+      "page": "gang/#blips-dice",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:58ce8b594fb3a58ca30971e9c2a8c83773d9a7d2a4ec78e63e2b3572499e3377"
+      }
+    },
+    {
+      "id": "blips-wood",
+      "name": "Wood",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/blips-wood.glb",
+      "page": "gang/#blips-wood",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:5943a676deb78df50ecec22f4c2d8d8a598efb80db700761f38fb6325647a620"
+      }
+    },
+    {
+      "id": "blips-vern",
+      "name": "Vern",
+      "body": "male-average",
+      "status": "approved",
+      "file": "gang/people/blips-vern.glb",
+      "page": "gang/#blips-vern",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:273353ccb24f0799167d5b08c4ec817f4d67215a82b1cf7dee90d04bcc40ee0a"
+      }
+    },
+    {
+      "id": "imani",
+      "name": "Imani",
+      "body": "female-average",
+      "status": "approved",
+      "file": "gang/people/imani.glb",
+      "page": "gang/#imani",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "Of these seven: \"Look fine too me\". The free arm in the one-handed aim is to be fixed later. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:a71d8edf620775a37c49332fd32c50d189d046b2d8327ce7baaa8cae695db323"
+      }
+    },
+    {
+      "id": "muds-rell",
+      "name": "Rell",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/muds-rell.glb",
+      "page": "gang/#muds-rell",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:82af4b52dc6f7bc93b5f021966463c549f72dcec906787c3f3da6c95199fee26"
+      }
+    },
+    {
+      "id": "muds-flick",
+      "name": "Flick",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/muds-flick.glb",
+      "page": "gang/#muds-flick",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:a6a67941fdb14fbd18b040d641fdc81d2c0acc6a0ecb122198aff550b11a9344"
+      }
+    },
+    {
+      "id": "muds-banks",
+      "name": "Banks",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/muds-banks.glb",
+      "page": "gang/#muds-banks",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:1223f01338576b47d6f82359bf6a8249c324c55ccc669189ba1723f6e8a37346"
+      }
+    },
+    {
+      "id": "muds-sway",
+      "name": "Sway",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/muds-sway.glb",
+      "page": "gang/#muds-sway",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-26",
+        "note": "Asked which could go in the city: \"yes they can all go in\".",
+        "hash": "sha256:cc778958edc0cd7c709e8cf30227243e5bc4ecae5fd6909d5ed7dda613c5bc25"
+      }
+    },
+    {
+      "id": "panic",
+      "name": "Panic",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/panic.glb",
+      "page": "gang/#panic",
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "Of these seven: \"Look fine too me\". The free arm in the one-handed aim is to be fixed later. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:b56b5f0d59ce66eee69981a64a6a99f2a6714f74d8af593221f9df1b39f03a59"
+      }
+    },
+    {
+      "id": "lil-vell",
+      "name": "Lil Vell",
+      "body": "male-young",
+      "status": "approved",
+      "file": "gang/people/lil-vell.glb",
+      "page": "gang/#lil-vell",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:14ef0426e918cfd88cf0be618144dc89d79a68f0331e6a83e6f0490f606d0d8a"
+      }
+    },
+    {
+      "id": "peso",
+      "name": "Peso",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/peso.glb",
+      "page": "gang/#peso",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:b8f614d632d244ac31fa8fa0ec72f09cf744a4d9e55926c85707accb91d15783"
+      }
+    },
+    {
+      "id": "deuce-nine",
+      "name": "Deuce Nine",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/deuce-nine.glb",
+      "page": "gang/#deuce-nine",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:1ba8e0ac1247f8f4916814aeb06459159f2c9733a30258abab9e2f6e4e2d4b55"
+      }
+    },
+    {
+      "id": "marty",
+      "name": "Marty",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/marty.glb",
+      "page": "gang/#marty",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:bf5ed60de7d42c424650b3bdaa0b572df5de790960c76ea9cb79b0b72c37d65a"
+      }
+    },
+    {
+      "id": "junebug",
+      "name": "Junebug",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/junebug.glb",
+      "page": "gang/#junebug",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:5cc2983d96a96ea1e14fc7eeb4a74bb4025e182c67958be052934ba6742e8ae5"
+      }
+    },
+    {
+      "id": "scoot",
+      "name": "Scoot",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/scoot.glb",
+      "page": "gang/#scoot",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:3358f6e93d7a851c021ee8857efaff37264af9da008ae2482a874763a2484f5a"
+      }
+    },
+    {
+      "id": "big-ro",
+      "name": "Big Ro",
+      "body": "male-heavy",
+      "status": "approved",
+      "file": "gang/people/big-ro.glb",
+      "page": "gang/#big-ro",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:f9d6106cf8899be46a634669ede0637e445675a0a5fcd8b6d64b60ce2b810c74"
+      }
+    },
+    {
+      "id": "catfish",
+      "name": "Catfish",
+      "body": "male-older",
+      "status": "approved",
+      "file": "gang/people/catfish.glb",
+      "page": "gang/#catfish",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-25",
+        "note": "\"overall this batch is the strongest batch\". The gap he saw at Beto’s neck is fixed. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:dac5a2f7bffb655aa266215fe82113d3605ea2467d9445cd52c77e1a41324df0"
+      }
+    },
+    {
+      "id": "sy",
+      "name": "Sy",
+      "body": "female-average",
+      "status": "approved",
+      "file": "gang/people/sy.glb",
+      "page": "gang/#sy",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-23",
+        "note": "\"sy looks clean now\". December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:3ba82670bcde9bbc479662b8f899c2c3a36a317fc39772f7ea2df80b8db5eee7"
+      }
+    },
+    {
+      "id": "keisha",
+      "name": "Keisha",
+      "body": "female-young",
+      "status": "approved",
+      "file": "gang/people/keisha.glb",
+      "page": "gang/#keisha",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "Of these seven: \"Look fine too me\". The free arm in the one-handed aim is to be fixed later. December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:b4ee48f2e38c5c522d1812d88f2c0160bd0ad2830e5d21356bfbce825e1b07b1"
+      }
+    },
+    {
+      "id": "tre-court",
+      "name": "Tre",
+      "body": "male-lean",
+      "status": "approved",
+      "file": "gang/people/tre-court.glb",
+      "page": "gang/#tre-court",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "\"Tre and company are approved too good work on those\". December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:4817f6963ce77e23cc938a044bcf89e66fbeb30bf20c45733d697b1e46c8625f"
+      }
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "body": "male-short",
+      "status": "approved",
+      "file": "gang/people/smoke.glb",
+      "page": "gang/#smoke",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "\"Tre and company are approved too good work on those\". December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:9c11d5d5d27955bec6594edf5a3cdc1dcba5979b4ac549a8a327a91795699b85"
+      }
+    },
+    {
+      "id": "nique",
+      "name": "Nique",
+      "body": "female-average",
+      "status": "approved",
+      "file": "gang/people/nique.glb",
+      "page": "gang/#nique",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "\"Tre and company are approved too good work on those\". December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:dbb5847c686b779cc2b834e68b0228d369fee27c1e2e01fde1510a11e0c5651d"
+      }
+    },
+    {
+      "id": "dre-towers",
+      "name": "Dre",
+      "body": "male-athletic",
+      "status": "approved",
+      "file": "gang/people/dre-towers.glb",
+      "page": "gang/#dre-towers",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-24",
+        "note": "\"Tre and company are approved too good work on those\". December 26: yes to the new hands for everyone, the only change to the file since.",
+        "hash": "sha256:3b3cbd986b7a24710c816851f5423c6cb89c9c54241be0df44b6f7c36c3ffded"
+      }
+    },
+    {
+      "id": "police-patrol",
+      "name": "Patrol",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "gang/people/mannequin.glb",
+      "page": "gang/#police-patrol",
+      "note": "Uniform on a mannequin, until this officer has a head."
+    },
+    {
+      "id": "police-tactical",
+      "name": "Tactical",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "gang/people/mannequin.glb",
+      "page": "gang/#police-tactical",
+      "note": "Uniform on a mannequin, until this officer has a head."
+    },
+    {
+      "id": "police-narcotics",
+      "name": "Narcotics",
+      "body": "male-average",
+      "status": "in-review",
+      "file": "gang/people/mannequin.glb",
+      "page": "gang/#police-narcotics",
+      "note": "Uniform on a mannequin, until this officer has a head."
+    },
+    {
+      "id": "police-detective",
+      "name": "Detective",
+      "body": "female-average",
+      "status": "in-review",
+      "file": "gang/people/mannequin.glb",
+      "page": "gang/#police-detective",
+      "note": "Uniform on a mannequin, until this officer has a head."
     }
   ],
   "moves": [
