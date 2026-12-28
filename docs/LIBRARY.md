@@ -10,6 +10,7 @@ BH Lab's one list of approved assets: bodies, characters, animations and places.
 | `public/library/moves/` | The animations, one file each |
 | `library/clip.js` | Plays an animation over the live motion. The part a game copies |
 | `library/index.html`, `main.js`, `stage.js` | The page |
+| `library/people.js` | Each character's own build, clothes and heading, read from `bodies/types.js` and `wardrobe/` |
 | `tools/library/` | The commands below, the importer and the checks |
 
 ## Statuses
@@ -60,7 +61,7 @@ A take that comes out different goes back in review.
 
 ## Adding a character or a body
 
-Add a row to `library.json` in the same pull request, with status `in-review`. A character names its model file and the body it stands on, and its head must pass [the head check](handoff/gemini-head-qa.md) first. A body is defined in `bodies/types.js` ([guide](../bodies/README.md)); its row here only holds the status, and `npm test` fails if the two lists differ.
+Add a row to `library.json` in the same pull request, with status `in-review`. A character names its model file and the body it stands on, and its head must pass [the head check](handoff/gemini-head-qa.md) first. `npm test` fails if anyone in `wardrobe/gangs.js` has no row. Approval covers the model file, not the clothes worn over it, so changing an outfit doesn't put anyone back in review. A body is defined in `bodies/types.js` ([guide](../bodies/README.md)); its row here only holds the status, and `npm test` fails if the two lists differ.
 
 ## Using an animation in a game
 

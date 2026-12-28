@@ -22,6 +22,12 @@ test('an approved file that changes, or an approval nobody gave, is caught', () 
   assert.match(problems(lib).join(), /quanny: approved needs who, when and what was said/)
 })
 
+test('someone new in wardrobe/gangs.js who is not in the library is caught', () => {
+  const lib = load()
+  lib.characters = lib.characters.filter((c) => c.id !== 'boogie')
+  assert.deepEqual(problems(lib), ['boogie: is in wardrobe/gangs.js but not in the library'])
+})
+
 test('every animation file plays, and every approved one keeps within the limits', () => {
   for (const m of load().moves.filter((m) => m.file)) {
     const data = JSON.parse(readFileSync(new URL(m.file, ROOT), 'utf8'))

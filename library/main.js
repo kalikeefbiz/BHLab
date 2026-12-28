@@ -5,13 +5,14 @@ import { BASE, el, studioBar } from '../src/platform/shell'
 import { declareMode } from '../src/platform/mode'
 import { Stage } from './stage.js'
 import { typeOf } from '../bodies/types.js'
+import { GROUPS, buildOf, clothesOf, groupOf, whoIs } from './people.js'
 import './library.css'
 
 const TABS = [['characters', 'Characters'], ['bodies', 'Bodies'], ['moves', 'Animations'], ['places', 'Places']]
 const STATUS = { approved: 'Approved', 'in-review': 'In review', 'needs-changes': 'Needs changes' }
 const ORDER = Object.keys(STATUS)
 // Character files sit beside their own pages; the build gives each one its published address.
-const built = import.meta.glob(['../*/*.glb'], { query: '?url', import: 'default', eager: true })
+const built = import.meta.glob(['../*/*.glb', '../gang/people/*.glb'], { query: '?url', import: 'default', eager: true })
 const address = (file) => (file.startsWith('public/') ? BASE + file.slice(7) : built['../' + file])
 
 declareMode('studio')
@@ -44,7 +45,7 @@ function describe() {
   if (lib.bodies.includes(a)) lines.push(`${typeOf(a.id).height.toFixed(2)} m tall.`)
   if (a.approval) lines.push(`${a.approval.by}, ${new Date(a.approval.date + 'T12:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}: ${a.approval.note}`)
   if (a.note) lines.push(a.note)
-  if (lib.characters.includes(a)) lines.push(`Body: ${bodyOf(a).name}.${a.inCity ? ' In the city.' : ''}`)
+  if (lib.characters.includes(a)) lines.push(`${whoIs(a.id) ? whoIs(a.id) + '. ' : ''}Body: ${bodyOf(a).name}, ${buildOf(a).height.toFixed(2)} m.${a.inCity ? ' In the city.' : ''}`)
   if (lib.moves.includes(a)) lines.push(a.live ? 'Generated live by the body itself, on everyone.' : `Works on every body here. ${a.inCity === 'player' ? 'In the city for the player only.' : 'Not in the city yet.'}`)
   if (a.credit) lines.push(a.credit)
   if (a.page) links.push(link(BASE + a.page, 'Open its page'))
@@ -60,11 +61,14 @@ function draw() {
     b.onclick = () => { tab = id; history.replaceState(null, '', remember()); draw() }
     return b
   }))
-  const rows = [...lib[tab]].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
-  list.replaceChildren(...rows.map((a) => {
+  // Characters go under their gang; everything else is one list. Approved first in each.
+  const group = (a) => (tab === 'characters' ? GROUPS.indexOf(groupOf(a.id)) : 0)
+  const rows = [...lib[tab]].sort((a, b) => group(a) - group(b) || ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
+  list.replaceChildren(...rows.flatMap((a, i) => {
     const b = el('button', { type: 'button', 'data-id': a.id, 'aria-pressed': String(a === who || a === move) }, el('span', {}, a.name), badge(a))
     b.onclick = () => choose(a)
-    return el('li', {}, b)
+    const first = tab === 'characters' && (!i || group(rows[i - 1]) !== group(a))
+    return [...(first ? [el('li', { class: 'lib-group' }, GROUPS[group(a)])] : []), el('li', {}, b)]
   }))
   describe()
 }
@@ -76,15 +80,19 @@ async function choose(a) {
   draw()
   await show()
 }
-let turn = 0
-async function show() {
-  const mine = ++turn, body = who, act = move
+let turn = 0, busy = Promise.resolve()
+/** One load at a time, and only the newest pick: a phone can't hold several people at once. */
+function show() {
+  const mine = ++turn
+  return (busy = busy.then(() => mine === turn && bring(mine)))
+}
+async function bring(mine) {
+  const body = who, act = move
   try {
     if (stage.id !== body.id) {
       state.textContent = `Loading ${body.name}…`
-      const type = typeOf(bodyOf(body).id)
-      if (lib.bodies.includes(body)) await stage.loadBody(body.id, type)
-      else await stage.load(body.id, address(body.file), type)
+      if (lib.bodies.includes(body)) await stage.loadBody(body.id, typeOf(body.id))
+      else await stage.load(body.id, address(body.file), buildOf(body), clothesOf(body.id))
     }
     const clip = act.file && (await fetch(address(act.file)).then((r) => r.json()))
     if (mine !== turn) return // something else was picked while this loaded

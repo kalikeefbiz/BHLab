@@ -1,7 +1,8 @@
 // Reads and writes the library's registry, public/library/library.json. Every tool and test goes through here.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { TYPES } from '../../bodies/types.js'
+import { TYPES, FIGURES } from '../../bodies/types.js'
+import { PEOPLE } from '../../wardrobe/gangs.js'
 
 export const ROOT = new URL('../../', import.meta.url)
 const FILE = new URL('public/library/library.json', ROOT)
@@ -43,5 +44,12 @@ export function problems(lib) {
   // bodies/types.js defines the bodies; the library only says what Keith thinks of each.
   for (const t of TYPES) if (!lib.bodies.some((b) => b.id === t.id)) out.push(`${t.id}: is in bodies/types.js but not in the library`)
   for (const b of lib.bodies) if (!TYPES.some((t) => t.id === b.id)) out.push(`${b.id}: is not in bodies/types.js`)
+  // The same goes for the people in wardrobe/gangs.js.
+  for (const [id, p] of Object.entries(PEOPLE)) {
+    const c = lib.characters.find((a) => a.id === id)
+    if (!c) { out.push(`${id}: is in wardrobe/gangs.js but not in the library`); continue }
+    if (c.file !== `gang/people/${p.model || id}.glb`) out.push(`${id}: the library names ${c.file}, but the gang page draws ${p.model || id}.glb`)
+    if (FIGURES[id] && c.body !== FIGURES[id].type) out.push(`${id}: stands on ${FIGURES[id].type} in bodies/types.js, not ${c.body}`)
+  }
   return out
 }

@@ -19,6 +19,7 @@
 .lib-list { list-style: none; margin: 0; padding: 0; }
 .lib-list button { width: 100%; min-height: 52px; padding: 0 var(--bh-4); display: flex; align-items: center; justify-content: space-between; gap: var(--bh-3); border: 0; border-bottom: 1px solid var(--bh-line); background: none; color: var(--bh-text); font: 500 15px var(--bh-font); text-align: left; cursor: pointer; }
 .lib-list button[aria-pressed="true"] { background: var(--bh-surface-3); }
+.lib-group { padding: var(--bh-5) var(--bh-4) var(--bh-2); font-size: var(--bh-fs-sm); font-weight: 600; color: var(--bh-text-3); border-bottom: 1px solid var(--bh-line); }
 @media (hover: hover) { .lib-list button:hover { background: var(--bh-surface-2); } }
 .lib button:focus-visible, .lib a:focus-visible { outline: 2px solid var(--bh-brass-strong); outline-offset: -2px; }
 .lib-badge { flex: none; padding: 3px 9px; border-radius: 99px; font-size: var(--bh-fs-sm); font-weight: 500; white-space: nowrap; }
