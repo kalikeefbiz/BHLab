@@ -263,24 +263,16 @@
     {
       "id": "walk",
       "name": "Walk",
-      "status": "approved",
+      "status": "in-review",
       "live": true,
-      "approval": {
-        "by": "Keith",
-        "date": "2026-12-22",
-        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
-      }
+      "note": "Remade by Astra on December 28 after Keith said the walk looked labored. Waiting for him to look at the new version."
     },
     {
       "id": "run",
       "name": "Run",
-      "status": "approved",
+      "status": "in-review",
       "live": true,
-      "approval": {
-        "by": "Keith",
-        "date": "2026-12-22",
-        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)"
-      }
+      "note": "Remade by Astra on December 28 after Keith said the walk looked labored. Waiting for him to look at the new version."
     },
     {
       "id": "guard",

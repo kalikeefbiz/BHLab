@@ -1,6 +1,6 @@
 // Brings the player's moves into the library from Hood-Hero-Lab, where they are written as short pose tables
 // (src/strip/player/moves.ts) and solved onto the same 68 joints (moveLayer.ts). Run it again after they change:
-//   node --experimental-strip-types tools/library/bake-city.mjs ../Hood-Hero-Lab
+//   node --experimental-transform-types tools/library/bake-city.mjs ../Hood-Hero-Lab
 // The tables stay the source of truth for the game, where a vault adapts to each fence. These are takes of them
 // at one typical size, so every body can be checked doing them.
 import { execFileSync } from 'node:child_process'
