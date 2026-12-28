@@ -2,7 +2,7 @@
 //   #men, #women   line-ups      #<body id>   one body      ?chain=<item id>   everyone in a chain (wardrobe/items.js)
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { Motion } from '../character/3/motion.js'
+import { ReviewMotion as Motion, route, startMode } from '../hero/player.js'
 import { V } from '../character/3/rig.js'
 import { TYPES } from './types.js'
 import { loadBase, Body } from './crew.js'
@@ -24,7 +24,7 @@ const shade = new T.MeshBasicMaterial({ map: new T.CanvasTexture(blob), transpar
 const plane = new T.PlaneGeometry(1.2, 0.7).rotateX(-Math.PI / 2)
 
 const made = new Map(), labels = $('#labels')
-let base, shown = [], view = '', m = new Motion(), mode = 0, time = 0, debt = 0, last = performance.now(), jackets = false, paused = false
+let base, shown = [], view = '', m = new Motion(), mode = 0, last = performance.now(), jackets = false, paused = false
 let chain = new URLSearchParams(location.search).get('chain') || ''; if (ITEMS[chain]?.slot !== 'neck') chain = ''
 
 function spots(list) {
@@ -114,7 +114,9 @@ if (chain) $('#jewel').click()
 let gun = 'off'
 const pick = (nav, i) => { nav.querySelector('.active')?.classList.remove('active'); nav.children[i].classList.add('active') }
 ;[...$('#moves').children].forEach((b, i) => { b.onclick = () => {
-  pick($('#moves'), i); mode = i; m = new Motion(0); time = 0
+  pick($('#moves'), i)
+  if(i>2||mode>2)m=new Motion()
+  mode=i
   if (i === 3) m.do('guard')
 } })
 ;[...$('#arms').children].forEach((b, i) => { b.onclick = () => {
@@ -129,14 +131,8 @@ $('#pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '
 
 const at = V()
 function step(dt) {
-  if (dt) debt += dt
-  while (debt >= 1 / 90) {
-    debt -= 1 / 90; time += 1 / 90
-    const move = mode === 1 || mode === 2
-    if (move) m.world.radius = m.bound = 1e6
-    m.tick(1 / 90, { move: V(0, 0, +move), speed: mode === 2 ? 4.25 : 1.36, look: mode === 0 ? 0.105 * Math.sin(time * 0.9) : 0 })
-  }
-  for (const b of shown) b.follow(m.rig, m.pos, dt, time, mode === 0 || mode === 3)
+  const {rig,at,time}=m.present(mode,dt)
+  for (const b of shown) b.follow(rig,at,dt,time,(mode===0&&m.speed<.18)||mode===3)
 }
 function draw() {
   for (const b of shown) b.root.rotation.y = shown.length > 1 ? yaw : 0
@@ -152,10 +148,14 @@ try {
   base = await loadBase(new URL('./base.glb', import.meta.url).href)
   addEventListener('hashchange', show)
   await show()
+  if (startMode>0) $('#moves').children[startMode].click()
+  const arm=['off','low','one','two'].indexOf(route.get('gun'))
+  if (arm>0) $('#arms').children[arm].click()
+  if (route.get('view')==='side') window.bodies.turn(shown.length>1?Math.PI/2:-Math.PI/2)
   renderer.setAnimationLoop(now => {
     const dt = Math.max(0, Math.min(0.08, (now - last) / 1000)); last = now
     if (window.bodies.hold) return
-    step(paused ? 0 : dt); if (shown.length > 1 && orbit.autoRotate) yaw += dt * 0.6; else orbit.update(dt)
+    step(paused ? 0 : dt*(route.has('slow')?.25:1)); if (shown.length > 1 && orbit.autoRotate) yaw += dt * 0.6; else orbit.update(dt)
     draw()
   })
 } catch (e) {

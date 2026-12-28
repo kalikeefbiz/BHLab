@@ -28,6 +28,7 @@ function evaluate(label, m, n, input, ids = feet, vs = g) {
     maxKickGap = 0,
     maxSingle = 0,
     slips = [],
+    pivotSlips = [],
     prev = [null, null]
   let worstSample = null
   let lastHip = m.rig.b.pelvis.p.y,
@@ -73,8 +74,18 @@ function evaluate(label, m, n, input, ids = feet, vs = g) {
         const j = +(f.s > 0)
         const ball = along(toe.p, V(0, -0.027, 0), toe.q)
         if (f.lock) maxSingle = Math.max(maxSingle, soles[j])
-        if (prev[j] && f.lock) slips.push(prev[j].distanceTo(ball))
-        prev[j] = f.lock ? ball : null
+        // Retain the original raw ball travel including the time
+        // it is airborne. Also measure the currently loaded pivot.
+        const heel = f.rock < -0.00001
+        const ankle = m.rig.b['foot' + suffix(f.s)]
+        const pivot = heel ? along(ankle.p, V(0, -0.081, -0.074), ankle.q) : ball
+        if (prev[j] && f.lock) {
+          slips.push(prev[j].ball.distanceTo(ball))
+          if (prev[j].heel === heel) {
+            pivotSlips.push(Math.hypot(prev[j].pivot.x - pivot.x, prev[j].pivot.z - pivot.z))
+          }
+        }
+        prev[j] = f.lock ? { ball, heel, pivot } : null
       }
       if (m.gait.feet.some((f) => f.lock)) maxFloat = Math.max(maxFloat, low)
     }
@@ -97,6 +108,7 @@ function evaluate(label, m, n, input, ids = feet, vs = g) {
     slips.sort((a, b) => a - b)
     row.maxGapMm = mm(maxFloat)
     row.maxLockedFootGapMm = mm(maxSingle)
+    row.maxHorizontalPivotDriftMm = mm(Math.max(0, ...pivotSlips))
     row.maxBallDriftMm = mm(slips.at(-1))
     row.p95BallDriftMm = mm(slips[Math.floor(0.95 * slips.length)])
   }

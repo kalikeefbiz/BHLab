@@ -41,5 +41,5 @@ export function world(id) {
     }
     return y
   }
-  return { id, blocks, height, spawn, radius: id === 0 ? 16 : radius }
+  return { id, blocks, height, spawn, footwear: 'field', radius: id === 0 ? 16 : radius }
 }

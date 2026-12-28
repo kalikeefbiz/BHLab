@@ -4,35 +4,59 @@ import { readFileSync } from 'node:fs'
 import { V, Q, names } from '../../character/3/rig.js'
 
 export function geometry(name = 'field') {
-  const bytes = readFileSync('public/astra/' + name + '.glb')
+  return readMesh('public/astra/' + name + '.glb')()
+}
+
+// Studio characters also use interleaved buffer views, several materials
+// and sparse deltas. Read the real footwear and garments, not a proxy shape.
+export function readMesh(path) {
+  const bytes = readFileSync(path)
   const len = bytes.readUInt32LE(12)
   const doc = JSON.parse(bytes.toString('utf8', 20, 20 + len))
   const buf = bytes.buffer,
     start = bytes.byteOffset + 28 + len
+  const read = (ref, format, count, n) => {
+    const T = { 5126: Float32Array, 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array }[format]
+    if (ref.bufferView == null) return new T(count * n)
+    const b = doc.bufferViews[ref.bufferView]
+    const base = start + (b.byteOffset || 0) + (ref.byteOffset || 0)
+    const step = b.byteStride ? b.byteStride / T.BYTES_PER_ELEMENT : n
+    if (step === n) return new T(buf, base, n * count)
+    const src = new T(buf, base, step * (count - 1) + n)
+    const out = new T(count * n)
+    for (let i = 0; i < count; i++) for (let k = 0; k < n; k++) out[i * n + k] = src[i * step + k]
+    return out
+  }
   const access = (k) => {
     const acc = doc.accessors[k],
-      n = { SCALAR: 1, VEC3: 3, VEC4: 4 }[acc.type]
-    const ctor = { 5126: Float32Array, 5121: Uint8Array, 5123: Uint16Array }[acc.componentType]
-    const view = (i, T, count) => new T(buf, start + doc.bufferViews[i].byteOffset, count)
-    if (!acc.sparse) return view(acc.bufferView, ctor, acc.count * n)
-    const { indices, values, count } = acc.sparse,
-      arr = new ctor(acc.count * n)
-    const ix = view(indices.bufferView, Uint16Array, count),
-      val = view(values.bufferView, ctor, count * n)
-    for (let j = 0; j < count; j++) for (let c = 0; c < n; c++) arr[ix[j] * n + c] = val[j * n + c]
-    return arr
+      n = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[acc.type]
+    const out = read(acc, acc.componentType, acc.count, n)
+    if (acc.sparse) {
+      const { indices, values, count } = acc.sparse
+      const index = read(indices, indices.componentType, count, 1),
+        data = read(values, acc.componentType, count, n)
+      for (let j = 0; j < count; j++) for (let c = 0; c < n; c++) out[index[j] * n + c] = data[j * n + c]
+    }
+    if (acc.normalized) return Float32Array.from(out, (k) => k / (acc.componentType === 5121 ? 255 : 65535))
+    return out
   }
-  const mesh = doc.meshes[0],
-    prim = mesh.primitives[0],
-    a = prim.attributes
-  const v = access(a.POSITION),
-    w = access(a.WEIGHTS_0),
-    ix = access(a.JOINTS_0)
-  const indices = access(prim.indices)
-  const morphs = prim.targets.map((t) => access(t.POSITION))
-  return surface(v, w, ix, indices, morphs)
+  const parts = (name, index = 0) => {
+    const mesh = typeof name === 'string' ? doc.meshes.find((m) => m.name === name) : doc.meshes[name ?? 0]
+    const prim = mesh.primitives[index],
+      a = prim.attributes
+    const v = access(a.POSITION).slice(),
+      w = access(a.WEIGHTS_0).slice(),
+      ix = access(a.JOINTS_0).slice()
+    const indices = access(prim.indices)
+    const morphs = (prim.targets || []).map((t) => access(t.POSITION))
+    const normal = a.NORMAL == null ? null : access(a.NORMAL).slice()
+    return evaluator(v, w, ix, indices, morphs, normal)
+  }
+  parts.doc = doc
+  return parts
 }
-export function surface(v, w, ix, indices, morphs) {
+
+export function evaluator(v, w, ix, indices, morphs, normal) {
   const qr = Q(),
     qd = Q(),
     p = V()
@@ -83,5 +107,5 @@ export function surface(v, w, ix, indices, morphs) {
     for (let i = 0; i < v.length / 3; i++) if (fn(p.fromArray(v, 3 * i), names[ix[i * 4]], i)) result.push(i)
     return result
   }
-  return { v, w, ix, indices, vertex, filter }
+  return { v, w, ix, indices, vertex, filter, morphs, normal }
 }

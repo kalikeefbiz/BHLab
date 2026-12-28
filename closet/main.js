@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { adapt } from '../hero/deform.js'
 import { Pose } from '../hero/pose.js'
-import { Motion } from '../character/3/motion.js'
+import { StreetMotion as Motion, streetPace } from '../character/3/motion.js'
 import { names, V } from '../character/3/rig.js'
 import { Closet } from '../wardrobe/wear.js'
 import { ITEMS } from '../wardrobe/items.js'
@@ -76,7 +76,7 @@ function step(dt) {
   pose.restore(m.rig)
   if (mode) m.world.radius = m.bound = 1e6
   time += dt
-  m.tick(dt, { move: V(0, 0, +!!mode), speed: mode === 2 ? 4.25 : 1.36, look: mode ? 0 : 0.105 * Math.sin(time * 0.9) })
+  m.tick(dt, { move: V(0, 0, +!!mode), speed: mode === 2 ? streetPace.run : streetPace.walk, look: mode ? 0 : 0.105 * Math.sin(time * 0.9) })
   hair()
 }
 function paint(dt) {

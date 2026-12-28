@@ -90,7 +90,7 @@ export class Motion {
     this.yaw = yaw
     this.floor = this.world.height(x, z)
     this.lastCeiling = null
-    this.gait = new Gait(this.pos)
+    this.gait = new Gait(this.pos, this.world.footwear !== 'field')
     this.gait.height = this.floor
     for (const f of this.gait.feet) {
       f.p.sub(this.pos).applyQuaternion(this.facing).add(this.pos)
@@ -658,7 +658,19 @@ export class Motion {
       0.035 * power +
       0.024 * power * cos(2 * cycle - 2.3) +
       0.002 * breath
-    let rootZ = (heavy ? -0.012 - 0.016 * this.squat : 0) + -0.135 * this.squat - 0.079 * this.landing - 0.036 * this.stance
+    const lane = g.lane * carryOver * (1 - leap)
+    const pace = smooth(0.44, 1.59, this.speed)
+    // High point over a straight walking leg, low point when its heel
+    // partner accepts weight. Running inverts the timing at mid-stance.
+    const over = mix(0.35, (g.recovery - 1) * 0.5, run)
+    const pendulum = cos(2 * cycle - TAU * over)
+    const cruising = 0.934 - (0.024 + 0.016 * run) * pace + (0.024 + 0.011 * run) * pace * pendulum
+    h = mix(h, g.height + this.air + cruising - crouch + 0.0017 * breath, lane)
+    let rootZ =
+      (heavy ? -0.012 - 0.016 * this.squat : 0) +
+      -0.135 * this.squat -
+      0.079 * this.landing -
+      0.036 * this.stance
     let tilt = 0,
       roll = 0,
       lean =
@@ -675,6 +687,9 @@ export class Motion {
         0.135 * jab
     let twist = step * 0.16 - 0.48 * jab + 0.32 * kick + 0.41 * this.stance + this.look * 0.74 * this.ready
     let hipTurn = -0.115 * step + 0.13 * this.stance - 0.12 * jab
+    lean -= lane * (0.052 * power + 0.069 * run)
+    hipTurn += lane * step * (0.235 + 0.015 * run)
+    twist -= lane * step * (0.413 + 0.075 * run)
     if (this.world.id === 4) lean += 0.174 * pulse(this.grip, 0.03, 0.63, 0.802, 1)
     const bank = -clamp(localAcc.x * 0.018, -0.16, 0.16) - this.turn * 0.014
     const u = a ? a.t - (a.approach || 0) : 0
@@ -759,7 +774,7 @@ export class Motion {
         )
         const d2 = (sw.goal.x - projected.x) ** 2 + (sw.goal.z - projected.z) ** 2
         const ceiling = sw.goal.y + Math.sqrt(max(0.38, 0.852 ** 2 - d2)) - 0.004
-        const preview = smooth(0.293, 0, remain)
+        const preview = smooth(0.293, 0, remain) * (1 - lane)
         h = mix(h, min(h, max(h - 0.2, ceiling)), preview)
       }
       if (dt > 0 && this.lastCeiling != null)
@@ -866,6 +881,8 @@ export class Motion {
       // stays put while the ankle leaves the floor.
       const hip = along(centre, V(s * hipWidth, 0, 0), rootQ)
       if (!this.action && this.air <= 0 && (f.lock || f.rollAngle)) {
+        const footprint = p.clone(),
+          orientation = r.clone()
         const stretch = hip.distanceTo(p) - 0.844
         const behind = V()
           .subVectors(hip, p)
@@ -882,11 +899,31 @@ export class Motion {
           toe = -angle
           p.add(before).sub(pivot.applyQuaternion(r))
         }
+        if (lane > 0 && f.lock) {
+          f.support(hip, run, this.speed)
+          const rollToe = f.applySupport(footprint, orientation, f.yaw)
+          p.lerp(footprint, lane)
+          r.slerp(orientation, lane)
+          toe = mix(toe, rollToe, lane)
+        } else if (lane > 0) {
+          p.lerp(footprint, lane)
+          r.slerp(orientation, lane)
+          toe = mix(toe, f.toe, lane)
+        }
       }
       if (this.canMove && this.air <= 0 && f.lock && !(s < 0 && chamber)) {
         const d2 = (hip.x - p.x) ** 2 + (hip.z - p.z) ** 2
         const ceiling = p.y + Math.sqrt(max(0.35, 0.852 ** 2 - d2)) - (hip.y - centre.y)
         centre.y = min(centre.y, max(h - 0.198, ceiling))
+      }
+      if (f.swing && lane > 0 && this.canMove && this.air <= 0 && !chamber) {
+        const dx = hip.x - p.x,
+          dz = hip.z - p.z
+        const t = f.swing.age / f.swing.time
+        const soft = 0.85 - 0.007 * pulse(t, 0, 0.23, 0.43, 0.96)
+        const floor = hip.y - Math.sqrt(max(0.04, soft * soft - dx * dx - dz * dz))
+        const clearance = p.y - floor
+        p.y += lane * (Math.sqrt(clearance * clearance + 0.000054) - clearance) * 0.5
       }
       return { p, r, toe }
     })
@@ -1021,7 +1058,9 @@ export class Motion {
       const hold = V(
         shape.span ? 0 : -0.295,
         y - 1.35,
-        (heavy && range ? 0.535 - 0.105 * this.aim : shape.span ? 0.43 : 0.39) + 0.11 * this.aim - this.recoil * 0.36,
+        (heavy && range ? 0.535 - 0.105 * this.aim : shape.span ? 0.43 : 0.39) +
+          0.11 * this.aim -
+          this.recoil * 0.36,
       )
       o.p
         .copy(centre)
@@ -1051,9 +1090,20 @@ export class Motion {
       const shoulder = rig.update(rig.b['upperArm' + side])
       const rest = rot(0, 0, (-s * PI) / 6)
       const swingAngle =
-        0.117 + 0.06 * power + 0.18 * run - (0.34 + 0.37 * run) * swing + 0.025 * sin(1.5 * t + s)
-      const elbowAngle = 0.41 + 0.14 * power + 0.89 * run + 0.13 * swing
-      const humerus = q.clone().multiply(rot(swingAngle, -s * 0.07, s * ((heavy ? 0.182 : 0.116) + 0.064 * run + 0.018 * s)))
+        mix(
+          0.117 + 0.06 * power + 0.18 * run - (0.34 + 0.37 * run) * swing,
+          0.109 + 0.259 * run - (0.243 + 0.58 * run) * swing - 0.102 * run * smooth(0.25, 1, swing),
+          lane,
+        ) +
+        0.018 * sin(1.5 * t + s)
+      const elbowAngle = mix(
+        0.41 + 0.14 * power + 0.89 * run + 0.13 * swing,
+        0.23 + 0.076 * swing + run * (1.245 + 0.142 * swing),
+        lane,
+      )
+      const humerus = q
+        .clone()
+        .multiply(rot(swingAngle, -s * 0.07, s * ((heavy ? 0.182 : 0.116) + 0.064 * run + 0.018 * s)))
       const lower = humerus.clone().multiply(rot(-elbowAngle, -s * (0.12 + 0.19 * run), 0))
       let wrist = along(shoulder.p, V(0, -0.309, 0), humerus).add(forward(lower, 0, -0.269, 0))
       if (heavy) {
@@ -1064,7 +1114,9 @@ export class Motion {
       }
       let orientation = lower
         .clone()
-        .multiply(rot(0.119, -s * 0.034, -s * 0.075))
+        .multiply(
+          rot(0.119 + lane * (0.071 - 0.17 * run), -s * (0.034 + 0.22 * lane), -s * (0.075 + 0.044 * lane)),
+        )
         .multiply(rest)
       let spread = 0.15 + 0.022 * sin(t * 1.75 + s) + 0.38 * effort
       let flat = 0
@@ -1095,11 +1147,20 @@ export class Motion {
       }
       target(0.488 * s, 0.359, 0.24, leap, -1.59)
       target(0.485 * s, 0.352, 0.24, this.stagger, -1.37)
-      target(stanceWidth * s, 0.517, (heavy ? 0.31 : 0.269) + 0.068 * s, smooth(0, 1, this.stance), -2.63, -s * 0.26, 0.25 * s)
+      target(
+        stanceWidth * s,
+        0.517,
+        (heavy ? 0.31 : 0.269) + 0.068 * s,
+        smooth(0, 1, this.stance),
+        -2.63,
+        -s * 0.26,
+        0.25 * s,
+      )
       target(0.122 * s, 0.616, 0.305, block, -3.09)
       if (s < 0) target(-0.127, 0.483, 0.631, jab, -1.57, 0.04, 1.38)
       target((heavy ? 0.51 : 0.34) * s, 0.368, -s * 0.131, kick, -2.04)
       spread = mix(spread, 0.92, max(this.stance, curl))
+      spread = mix(spread, 0.487 + 0.194 * run + 0.032 * swing, lane * (1 - carry))
       const grip = s < 0 || shape.span ? smooth(0, 1, carry) : 0
       if (grip > 0) {
         // Lead with the heel of the palm above the stand and leave
@@ -1282,3 +1343,13 @@ export class Motion {
     }
   }
 }
+
+// City and wardrobe builds use low tops. Built-in lab environments mark
+// the narrower anatomical foot explicitly. External stages can set
+// environment.footwear to 'field' to use that profile.
+export class StreetMotion extends Motion {
+  constructor(id = 0, environment = world(id)) {
+    super(id, { ...environment, footwear: 'lowTops' })
+  }
+}
+export const streetPace = { walk: 1.6, run: 4.2 }

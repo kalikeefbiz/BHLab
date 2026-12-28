@@ -2,7 +2,7 @@ import {adapt} from './deform.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {Motion} from '../character/3/motion.js'
+import { ReviewMotion as Motion, route, startMode } from './player.js'
 import {names,V} from '../character/3/rig.js'
 import {Pose} from './pose.js'
 import {Closet} from '../wardrobe/wear.js'
@@ -30,14 +30,16 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=n
 renderer.setPixelRatio(Math.min(2,devicePixelRatio))
 const orbit=new OrbitControls(camera,renderer.domElement)
 orbit.minDistance=.4;orbit.maxDistance=10;orbit.maxPolarAngle=2.1
-let close=false,paused=false,mode=0,m=new Motion(),time=0
+let close=false,paused=false,mode=0,m=new Motion(),strideView=false
 const pose=new Pose()
 function frame(){
  camera.aspect=innerWidth/innerHeight
  renderer.setSize(innerWidth,innerHeight)
  const detail=close&&mode===4
  orbit.target.set((detail?-.25:0)*size,(detail?1.11:close?1.665:.85)*size,(detail?.48:0)*size)
- camera.position.set(orbit.target.x,orbit.target.y+.06,orbit.target.z+(detail?.73:close?.63:2.59)/.407*Math.max(1,.48/camera.aspect))
+ const side=strideView&&!close&&mode!==4
+ const d=(detail?.73:close?.63:2.59)/.407*Math.max(1,(side?.61:.48)/camera.aspect)
+ camera.position.set(orbit.target.x-(side?d:0),orbit.target.y+.06,orbit.target.z+(side?0:d))
  camera.updateProjectionMatrix();orbit.update()
 }
 window.onresize=frame;frame()
@@ -65,12 +67,12 @@ let slow=false
 function secondary(){
  const b=m.rig.b.head
  const tie=V(0,.095,-.114).applyQuaternion(b.q).add(b.p).sub(m.pos)
- if(time<.025) { previous.copy(tie);follow.set(0,0);velocity.set(0,0) }
- const drift=previous.clone().sub(tie).multiplyScalar(90).applyQuaternion(b.q.clone().invert())
+ if(m.time<.025) { previous.copy(tie);follow.set(0,0);velocity.set(0,0) }
+ const drift=previous.clone().sub(tie).multiplyScalar(60).applyQuaternion(b.q.clone().invert())
  previous.copy(tie)
  const desired=new T.Vector2(drift.x*.38,-drift.z*.24+drift.y*.12).clampLength(0,.19)
- velocity.addScaledVector(desired.sub(follow),180/90).multiplyScalar(.82)
- follow.addScaledVector(velocity,1/90)
+ velocity.addScaledVector(desired.sub(follow),180/60).multiplyScalar(.743)
+ follow.addScaledVector(velocity,1/60)
 }
 const skins=[]
 model.traverse(node=>{if(node.isSkinnedMesh)skins.push(node)})
@@ -96,7 +98,10 @@ document.querySelectorAll('#moves button').forEach((b,i)=>b.onclick=()=>{
  pose.saved=null
  if(paused)$('#pause').click()
  if(i===4&&mode===4){m.do('grasp');return}
- mode=i;m=new Motion(i===4?4:0);time=0
+ if(i>2||mode>2)m=new Motion(i===4?4:0)
+ const changeSet=(mode===4)!==(i===4)
+ mode=i
+ if(changeSet)frame()
  $('#size').hidden=i!==4
  $('#focus').textContent=close?'Full body':i===4?'Hand':'Portrait'
  $('#size').textContent='Wide grip'
@@ -104,30 +109,37 @@ document.querySelectorAll('#moves button').forEach((b,i)=>b.onclick=()=>{
  if(i===3)m.do('guard')
  if(i===4)m.do('grasp')
 })
-let last=performance.now(),debt=0
+const contacts=['.L','.R'].map(side=>{
+ const patch=shadow.clone()
+ patch.material=shadow.material.clone()
+ scene.add(patch)
+ return {side,patch}
+})
+let last=performance.now()
 renderer.setAnimationLoop(now=>{
  const dt=Math.max(0,Math.min(.08,(now-last)/1000));last=now
- if(!paused)debt+=dt*(slow?.25:1)
- if(debt>=1/90)pose.restore(m.rig)
- while(debt>=1/90){
-  time+=1/90;debt-=1/90
-  const move=mode===1||mode===2
-  if(move)m.world.radius=m.bound=1e6
-  m.tick(1/90,{move:V(0,0,+move),speed:mode===2?4.25:1.36,look:mode===0?.105*Math.sin(time*.9):0})
-  secondary()
+ const elapsed=paused?0:dt*(slow?.25:1)
+ const {rig,at,time,object}=m.present(mode,elapsed,secondary)
+ pose.apply(rig,elapsed,time,(mode===0&&m.speed<.18)||mode===3)
+ pose.saved=null
+ const palette=rig.skin()
+ model.position.copy(at).negate()
+ if(!paused)closet.tick(elapsed,rig)
+ for(const {side,patch} of contacts){
+   const ankle=rig.b['foot'+side].p,toe=rig.b['toe'+side].p
+   const h=Math.max(0,Math.min(ankle.y-.084,toe.y-.028))
+   patch.position.lerpVectors(ankle,toe,.51).sub(at).multiplyScalar(size);patch.position.y=.0001
+   patch.scale.set(.205+Math.min(.13,h),.59+Math.min(.2,h),1).multiplyScalar(size)
+   patch.material.opacity=.82*Math.exp(-h*12)
  }
- if(!pose.saved)pose.apply(m.rig,paused?0:dt*(slow?.25:1),time,mode===0||mode===3)
- const palette=m.rig.skin()
- model.position.copy(m.pos).negate()
- if(!paused)closet.tick(dt*(slow?.25:1),m.rig)
  shared.image.data=palette; shared.needsUpdate=true
  for(const mesh of [...surfaces,...closet.meshes]){
   const u=mesh.userData
-  u.weights.value.set(m.rig.morph)
+  u.weights.value.set(rig.morph)
  }
  prop.visible=stand.visible=mode===4
  prop.scale.set(...(m.prop===1?[32/19,17/27,32/19]:[1,1,1]))
- prop.position.copy(m.object.p);prop.quaternion.copy(m.object.q)
+ prop.position.copy(object.p);prop.quaternion.copy(object.q)
  orbit.update(dt);renderer.render(scene,camera)
 })
 // The first button takes the outer layer off: the outfit's own, or the base hoodie.
@@ -201,6 +213,7 @@ toggle('#daylight',v=>{
  document.body.style.background=v?'linear-gradient(#c2d4e0,#ebe7df)':''
 })
 $('#home').onclick=()=>{
+ strideView=false
  panel.querySelectorAll('[aria-pressed=true]').forEach(el=>el.click())
  if(orbit.autoRotate)$('#turn').click()
  close=false;$('#focus').textContent=mode===4?'Hand':'Portrait';frame();menu(false)
@@ -227,3 +240,18 @@ document.querySelectorAll('#arms button').forEach((b,i)=>b.onclick=()=>{
 })
 const start=stances.indexOf(new URLSearchParams(location.search).get('gun'))
 if(start>0)document.querySelectorAll('#arms button')[start].click()
+
+
+// Keep the head profile inspection intact. The full-body view gives
+// the trailing foot and the forward reach room on a portrait screen.
+const side=document.createElement('button')
+side.textContent='Full-body side view'
+$('#profile').before(side)
+side.onclick=()=>{
+ close=false;strideView=true;orbit.autoRotate=false
+ $('#turn').textContent='Rotate';$('#focus').textContent='Portrait'
+ frame();menu(false)
+}
+if(startMode>0)document.querySelectorAll('#moves button')[startMode].click()
+if(route.get('view')==='side')side.click()
+if(route.has('slow'))$('#quarter').click()

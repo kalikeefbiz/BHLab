@@ -4,14 +4,14 @@ import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { adapt } from '../hero/deform.js'
-import { Motion } from '../character/3/motion.js'
+import { StreetMotion as Motion, streetPace } from '../character/3/motion.js'
 import { names, V } from '../character/3/rig.js'
 import { BodyRig } from '../bodies/fit.js'
 import { Body, loadBase } from '../bodies/crew.js'
 import { Clip, ClipLayer } from './clip.js'
 
 const STEP = 1 / 90
-const SPEED = { walk: 1.36, run: 4.25 }
+const SPEED = streetPace
 
 export class Stage {
   id = null

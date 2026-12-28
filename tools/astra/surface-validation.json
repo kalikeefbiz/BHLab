@@ -3,59 +3,63 @@
   "tests": {
     "Walk": {
       "frames": 353,
-      "depthMm": 2.43,
-      "interiorDepthMm": 2.43,
+      "depthMm": 1.32,
+      "interiorDepthMm": 1.32,
       "worstSample": [
-        6,
+        5,
         "toe.R"
       ],
-      "peakHipDeltaMm": 9.53,
-      "maxGapMm": 0,
-      "maxLockedFootGapMm": 0,
-      "maxBallDriftMm": 0,
-      "p95BallDriftMm": 0
+      "peakHipDeltaMm": 11.35,
+      "maxGapMm": 0.16,
+      "maxLockedFootGapMm": 0.25,
+      "maxHorizontalPivotDriftMm": 0.02,
+      "maxBallDriftMm": 11.15,
+      "p95BallDriftMm": 10.54
     },
     "Jog": {
       "frames": 182,
-      "depthMm": 2.43,
-      "interiorDepthMm": 2.43,
+      "depthMm": 1.32,
+      "interiorDepthMm": 1.32,
       "worstSample": [
-        6,
+        5,
         "toe.R"
       ],
-      "peakHipDeltaMm": 19.32,
-      "maxGapMm": 0,
-      "maxLockedFootGapMm": 0,
-      "maxBallDriftMm": 0,
-      "p95BallDriftMm": 0
+      "peakHipDeltaMm": 44.82,
+      "maxGapMm": 0.32,
+      "maxLockedFootGapMm": 0.32,
+      "maxHorizontalPivotDriftMm": 0.02,
+      "maxBallDriftMm": 12.61,
+      "p95BallDriftMm": 12.23
     },
     "Run": {
       "frames": 113,
-      "depthMm": 2.43,
-      "interiorDepthMm": 2.43,
+      "depthMm": 1.32,
+      "interiorDepthMm": 1.32,
       "worstSample": [
-        6,
+        5,
         "toe.R"
       ],
-      "peakHipDeltaMm": 13.36,
-      "maxGapMm": 0,
-      "maxLockedFootGapMm": 0,
-      "maxBallDriftMm": 0,
-      "p95BallDriftMm": 0
+      "peakHipDeltaMm": 34.6,
+      "maxGapMm": 0.31,
+      "maxLockedFootGapMm": 0.31,
+      "maxHorizontalPivotDriftMm": 0.02,
+      "maxBallDriftMm": 13.65,
+      "p95BallDriftMm": 13.65
     },
     "Sprint": {
       "frames": 73,
-      "depthMm": 2.43,
-      "interiorDepthMm": 2.43,
+      "depthMm": 1.32,
+      "interiorDepthMm": 1.32,
       "worstSample": [
-        6,
+        5,
         "toe.R"
       ],
-      "peakHipDeltaMm": 12.22,
-      "maxGapMm": 0,
-      "maxLockedFootGapMm": 0,
-      "maxBallDriftMm": 0,
-      "p95BallDriftMm": 0
+      "peakHipDeltaMm": 36.28,
+      "maxGapMm": 0.31,
+      "maxLockedFootGapMm": 0.31,
+      "maxHorizontalPivotDriftMm": 0.02,
+      "maxBallDriftMm": 13.65,
+      "p95BallDriftMm": 12.62
     },
     "Stairs to ramp": {
       "frames": 535,
@@ -68,6 +72,7 @@
       "peakHipDeltaMm": 24.11,
       "maxGapMm": 3.17,
       "maxLockedFootGapMm": 3.17,
+      "maxHorizontalPivotDriftMm": 0,
       "maxBallDriftMm": 0,
       "p95BallDriftMm": 0
     },
@@ -82,6 +87,7 @@
       "peakHipDeltaMm": 27.36,
       "maxGapMm": 0,
       "maxLockedFootGapMm": 0,
+      "maxHorizontalPivotDriftMm": 0,
       "maxBallDriftMm": 0,
       "p95BallDriftMm": 0
     },
@@ -96,6 +102,7 @@
       "peakHipDeltaMm": 22,
       "maxGapMm": 0,
       "maxLockedFootGapMm": 0,
+      "maxHorizontalPivotDriftMm": 0,
       "maxBallDriftMm": 0,
       "p95BallDriftMm": 0
     },
@@ -110,6 +117,7 @@
       "peakHipDeltaMm": 22,
       "maxGapMm": 0.09,
       "maxLockedFootGapMm": 0.09,
+      "maxHorizontalPivotDriftMm": 0,
       "maxBallDriftMm": 0,
       "p95BallDriftMm": 0
     },
@@ -124,6 +132,7 @@
       "peakHipDeltaMm": 22,
       "maxGapMm": 0,
       "maxLockedFootGapMm": 0,
+      "maxHorizontalPivotDriftMm": 0,
       "maxBallDriftMm": 0,
       "p95BallDriftMm": 0
     },
@@ -138,22 +147,24 @@
       "peakHipDeltaMm": 22,
       "maxGapMm": 0,
       "maxLockedFootGapMm": 0,
+      "maxHorizontalPivotDriftMm": 0,
       "maxBallDriftMm": 0,
       "p95BallDriftMm": 0
     },
     "Sprint reversal": {
       "frames": 220,
-      "depthMm": 2.86,
-      "interiorDepthMm": 2.86,
+      "depthMm": 2.83,
+      "interiorDepthMm": 2.83,
       "worstSample": [
-        199,
+        181,
         "toe.R"
       ],
-      "peakHipDeltaMm": 30.25,
-      "maxGapMm": 0,
-      "maxLockedFootGapMm": 0,
-      "maxBallDriftMm": 0,
-      "p95BallDriftMm": 0
+      "peakHipDeltaMm": 146.52,
+      "maxGapMm": 0.31,
+      "maxLockedFootGapMm": 0.31,
+      "maxHorizontalPivotDriftMm": 28.39,
+      "maxBallDriftMm": 13.65,
+      "p95BallDriftMm": 11.37
     },
     "Forward fall": {
       "frames": 196,
@@ -336,7 +347,7 @@
         129,
         "spine"
       ],
-      "peakHipDeltaMm": 82.45,
+      "peakHipDeltaMm": 77.88,
       "minHeadClearanceMm": 93.32,
       "maxRollGapMm": 27.53
     }
@@ -443,7 +454,7 @@
     "field Drum": {
       "frames": 165,
       "maxHandleDepthMm": 0.04,
-      "worstFrame": 95,
+      "worstFrame": 116,
       "standDepthMm": 0,
       "maxHeldGapMm": 0,
       "maxHeldWristErrorMm": 0
@@ -451,7 +462,7 @@
     "field Case": {
       "frames": 165,
       "maxHandleDepthMm": 0.57,
-      "worstFrame": 115,
+      "worstFrame": 123,
       "standDepthMm": 0,
       "maxHeldGapMm": 0,
       "maxHeldWristErrorMm": 0
@@ -475,7 +486,7 @@
     "study Drum": {
       "frames": 165,
       "maxHandleDepthMm": 0.29,
-      "worstFrame": 112,
+      "worstFrame": 116,
       "standDepthMm": 0,
       "maxHeldGapMm": 0,
       "maxHeldWristErrorMm": 0

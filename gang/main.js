@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { adapt } from '../hero/deform.js'
 import { Pose, STOUT, TRIM } from '../hero/pose.js'
-import { Motion } from '../character/3/motion.js'
+import { StreetMotion as Motion, streetPace } from '../character/3/motion.js'
 import { names, V } from '../character/3/rig.js'
 import { BodyRig } from '../bodies/fit.js'
 import { typeOf } from '../bodies/types.js'
@@ -122,7 +122,7 @@ $('#turn').onclick = () => { orbit.autoRotate = flip('#turn', !orbit.autoRotate)
 function step() {
   if (mode) m.world.radius = m.bound = 1e6
   time += STEP
-  m.tick(STEP, { move: V(0, 0, +!!mode), speed: mode === 2 ? 4.25 : 1.36, look: mode ? 0 : 0.105 * Math.sin(time * 0.9) })
+  m.tick(STEP, { move: V(0, 0, +!!mode), speed: mode === 2 ? streetPace.run : streetPace.walk, look: mode ? 0 : 0.105 * Math.sin(time * 0.9) })
 }
 function paint(dt) { him?.follow(dt); orbit.update(); renderer.render(scene, camera) }
 renderer.setAnimationLoop(now => {
