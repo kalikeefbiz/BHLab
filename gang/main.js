@@ -49,7 +49,7 @@ size(); stage.append(renderer.domElement); new ResizeObserver(size).observe(stag
 
 // ---- one member
 async function member(id) {
-  const type = typeOf(id), model = (await new GLTFLoader().loadAsync(files[`./people/${id}.glb`])).scene
+  const type = typeOf(id), model = (await new GLTFLoader().loadAsync(files[`./people/${PEOPLE[id].model || id}.glb`])).scene
   const rig = new BodyRig(type), pose = new Pose(type.stout ? STOUT : TRIM), root = new T.Group(), still = new T.Vector2()
   const palette = new T.DataTexture(rig.palette, 2 * names.length, 1, T.RGBAFormat, T.FloatType)
   const skins = []

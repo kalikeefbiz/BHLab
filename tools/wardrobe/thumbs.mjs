@@ -18,7 +18,7 @@ const made = await page.evaluate(async only => {
     const slot = ITEMS[id].slot, legs = slot === 'waist' ? Object.keys(RACK).find(i => RACK[i].loops) : plain.legs
     await w.wear({ ...plain, legs, [slot]: id })
     w.at(0, 0.5)
-    if (ITEMS[id].make === 'cap') await new Promise(done => setTimeout(done, 1500))      // its print loads after it
+    if (slot === 'head') await new Promise(done => setTimeout(done, 1500))      // its print loads after it
     const mine = ITEMS[id].own ? closet.base.filter(b => b.keys.some(k => ITEMS[id].own.includes(k))).map(b => b.mesh) : closet.worn.get(id)
     for (const m of [...surfaces, ...closet.meshes]) m.visible = mine.includes(m)
     const box = new T.Box3()

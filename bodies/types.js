@@ -133,6 +133,11 @@ export const FIGURES = {
   'tre-court': { type: 'male-lean', height: 1.86, neck: 1 },
   smoke: { type: 'male-short', neck: 1.05 },
   'dre-towers': { type: 'male-athletic', height: 1.79, neck: 1 },
+  // Stixx City Police: a trim patrolman, a big man for tactical, an ordinary one for narcotics, and a woman for detective
+  'police-patrol': { type: 'male-athletic', height: 1.83, girth: limbs(0.95, 0.97, 1, 1, 1) },
+  'police-tactical': { type: 'male-athletic', height: 1.86, shoulder: 0.006, torso: [[0.86, 1.03, 1.03], [1.0, 1.05, 1.04], [1.1, 1.05, 1.04], [1.3, 1.05, 1.05]], girth: limbs(1.13, 1.09, 1.03, 1.06, 1.04) },
+  'police-narcotics': { type: 'male-average', height: 1.78 },
+  'police-detective': { type: 'female-average', height: 1.71, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.03, neck: 1 } },
   keisha: { type: 'female-young', height: 1.65, shoulder: -0.05, arms: -3, head: 1.03, neck: 1, girth: limbs(0.82, 0.88, 0.93, 0.9, 0.9), build: { slope: 0.35, chest: 0, collar: 0.6 }, female: { head: 1, neck: 0.94, breast: 0.046, hips: 0.11 } },
 }
 

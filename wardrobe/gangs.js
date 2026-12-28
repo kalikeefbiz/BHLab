@@ -80,6 +80,11 @@ export const PEOPLE = {
   smoke: { name: 'Smoke', gang: null, who: 'Back Street Liquor', look: wear('mc-tee:grey', 'mc-hoodie:black', 'canon-cargos:olive', 'canon-shoes') },
   nique: { name: 'Nique', gang: null, who: 'The Lot', look: wear('luck-tee', 'varsity-jacket:forest', 'star-flares', 'ground-lows') },
   'dre-towers': { name: 'Dre', gang: null, who: 'The Towers', look: wear('mc-tee', 'mc-hoodie', 'mc-jeans', 'mega-shoes') },
+  // Stixx City Police. model: whose file in gang/people they borrow until their own head is there
+  'police-patrol': { name: 'Patrol', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('patrol-shirt', null, 'patrol-trousers', 'patrol-shoes', { waist: 'patrol-belt', head: 'patrol-cap' }) },
+  'police-tactical': { name: 'Tactical', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('tactical-shirt', 'tactical-vest', 'tactical-cargos', 'police-boots', { waist: 'tactical-belt' }) },
+  'police-narcotics': { name: 'Narcotics', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('mc-tee', 'narcotics-jacket', 'narcotics-jeans', 'police-boots', { waist: 'narcotics-holster', neck: 'badge-chain' }) },
+  'police-detective': { name: 'Detective', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('detective-shirt', 'detective-coat', 'detective-slacks', 'detective-shoes', { neck: 'badge-chain-short' }) },
 }
 
 /** A member's look in their hood's colour, ready for pieces() in rack.js. */

@@ -131,9 +131,9 @@ def hang(name, m, cut, pin, soft=1e-4, gap=.006, grav=2., seconds=(1.2, .2), wea
     return kept(name, make)
 
 
-def dressed(name, hung, paint, casters=(), thick=.004, size=2048, reach=.14, shade=(.46, .40, .38), dark=.8, **mat):
+def dressed(name, hung, paint, casters=(), thick=.004, size=2048, reach=.14, shade=(.46, .40, .38), dark=.8, lit=0., **mat):
     """paint(R, N, at) gets places in the cut, so seams and prints stay on the cloth however it folds; at['open'] is the
-    shadow. Returns (mesh, material)."""
+    shadow. lit: no place is darker than this, for thin layers that lie on each other. Returns (mesh, material)."""
     m, fine, X = hung
     m = m.copy()
     high = Mesh(fine.T, P=X, N=X * 0).smooth_normals()
@@ -150,7 +150,7 @@ def dressed(name, hung, paint, casters=(), thick=.004, size=2048, reach=.14, sha
         d, i = at_.query(place(a['R'], a['K']), k=4)
         w = 1 / np.maximum(d, 1e-5) ** 2
         w /= w.sum(1, keepdims=True)
-        real, open_ = unit((high.N[i] * w[..., None]).sum(1)), (lift[i] * w).sum(1)
+        real, open_ = unit((high.N[i] * w[..., None]).sum(1)), np.maximum((lift[i] * w).sum(1), lit)
         a = dict(a, open=open_)
         out = paint(a['R'], N, a)
         s = (ramp(1.0, .20, open_) ** dark)[:, None]

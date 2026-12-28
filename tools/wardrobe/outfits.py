@@ -280,12 +280,12 @@ def on_foot(m):
     m.a.update(blend(dict(J=m.J, W=m.W), near(m.P * [1, .8, 1] + [0, .03, 0], SKIN, 6), sock))
 
 
-def sneakers(name, tones, make=None, **k):
+def sneakers(name, tones, make=None, rough=.5, **k):
     m = shoe.build(over=k.get('over'), **(make or {}))
     ground = (np.array([[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1.]]), np.array([[0, 1, 2], [0, 2, 3]]))
     m.a['A'] = openness(m.P, m.N, [(m.P, m.T), ground], reach=.05)
     on_foot(m)
-    m, mat = painted(m, shoe.paint(tones, **k), 2048, rough=.5)
+    m, mat = painted(m, shoe.paint(tones, **k), 2048, rough=rough)
     mat['color'] = mat['color'].resize((1024, 1024), 1)
     r = m.copy()                                           # the right shoe is the left one mirrored, and shares its picture
     r.a['P'][:, 0] *= -1

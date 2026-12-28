@@ -10,12 +10,12 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { names } from '../character/3/rig.js'
 import { ITEMS, SLOTS } from './items.js'
-import { chain, watch, cap, set, sway } from './makers.js'
+import { chain, watch, cap, peaked, set, sway } from './makers.js'
 import { gold } from './metal.js'
 import { cloth, opening } from './cloth.js'
 
 /** Pieces built in code: name -> (spec, surfaces, closet) => SkinnedMesh-like list ({geometry, material, name}). */
-export const MAKERS = { chain, watch, cap, set }
+export const MAKERS = { chain, watch, cap, peaked, set }
 // A part may also have finish(mesh), called once it is adapted. The list may have tick(dt, rig) for things that
 // swing, and undo() for changes it made to the wearer (a cap flattens hair).
 
@@ -276,7 +276,7 @@ export class Closet {
   }
   #settle(slot, fresh = false) {
     this.#show()
-    const outer = this.inSlot('outer'), rows = outer && !this.off.has(outer) ? opening(this.#drawn(outer), ITEMS[outer].crop) : null
+    const outer = this.inSlot('outer'), rows = outer && !this.off.has(outer) && !ITEMS[outer].vest ? opening(this.#drawn(outer), ITEMS[outer].crop) : null
     // the tee under a jacket: a piece, or for somebody in fixed clothes the one that came with the model
     if (!this.swap) {
       const tee = this.base.filter(b => b.keys.includes('Crewneck')).map(b => b.mesh)

@@ -26,11 +26,11 @@ export const PLACES = {
 // colours  others it can be dyed: id -> [name, colour]. `dye` says what takes it:
 //          on: these materials (all, if left out); key: only cloth of about this colour, so belts and soles keep theirs
 //          (reach: how far off that colour still counts, 0.2)
-// bare     the skin that shows with it: 'bare-arms' for sleeveless, 'bare-forearms' for any other top
+// bare     the skin that shows with it: 'bare-arms' for sleeveless, 'bare-forearms' for any other top, 'long-sleeves' for none
 // covered  the skin that shows instead with a jacket over it
 // thick    a top too bulky to go under a jacket
 // loops    trousers with a belt, which a bandana can hang from
-// for      'women': cut for them, so it is not on the main character's rack
+// for      'women': cut for them; 'police': part of a uniform. Not on the main character's rack
 // tucks    a top that goes inside trousers with a belt, and hangs over any others ('always': inside all of them)
 const DARKS = { black: ['Black', '#1c1a1a'], navy: ['Navy', '#26324d'], olive: ['Olive', '#4c4f33'], burgundy: ['Burgundy', '#5c1f28'] }
 export const RACK = {
@@ -93,6 +93,26 @@ export const RACK = {
   'sand-highs': { name: 'Sand high tops', colour: ['Sand and black', '#ba9c7a'] },
   'white-courts': { name: 'Chunky courts', colour: ['White', '#efeeec'] },
   'skate-lows': { name: 'Skate lows', colour: ['Black and cream', '#242324'] },
+  // Stixx City Police
+  'patrol-cap': { name: 'Patrol cap', for: 'police', colour: ['Ivory and oxblood', '#dcd0b6'] },
+  'patrol-shirt': { name: 'Patrol shirt and tie', for: 'police', tucks: 'always', bare: 'long-sleeves', colour: ['Ivory', '#d6c7aa'] },
+  'patrol-trousers': { name: 'Patrol trousers', for: 'police', colour: ['Forest', '#2d3428'] },
+  'patrol-belt': { name: 'Patrol duty belt', for: 'police', colour: ['Brown', '#4a2e1e'] },
+  'patrol-shoes': { name: 'Patrol shoes', for: 'police', colour: ['Dark brown', '#3a2118'] },
+  'tactical-shirt': { name: 'Tactical shirt', for: 'police', tucks: 'always', bare: 'bare-forearms', colour: ['Olive', '#524e34'] },
+  'tactical-vest': { name: 'Plate carrier', for: 'police', colour: ['Black', '#242423'] },
+  'tactical-cargos': { name: 'Tactical cargos', for: 'police', colour: ['Forest', '#303427'] },
+  'tactical-belt': { name: 'Tactical duty belt', for: 'police', colour: ['Dark brown', '#32241d'] },
+  'police-boots': { name: 'Service boots', for: 'police', colour: ['Brown', '#5e402c'] },
+  'narcotics-jacket': { name: 'Field jacket', for: 'police', colour: ['Olive', '#4b492f'] },
+  'narcotics-jeans': { name: 'Crackle wash jeans', for: 'police', colour: ['Washed black', '#2f2c2b'] },
+  'narcotics-holster': { name: 'Hip holster', for: 'police', colour: ['Black', '#212021'] },
+  'detective-shirt': { name: 'Detective shirt', for: 'police', tucks: 'always', bare: 'long-sleeves', colour: ['Forest', '#2b3326'] },
+  'detective-coat': { name: 'Leather coat', for: 'police', colour: ['Brown', '#58321f'] },
+  'detective-slacks': { name: 'Pinstripe slacks', for: 'police', colour: ['Espresso', '#322925'] },
+  'detective-shoes': { name: 'Detective shoes', for: 'police', colour: ['Oxblood', '#421918'] },
+  'badge-chain': { name: 'Badge on a chain', for: 'police', colour: ['Gold', '#dfae3e'] },
+  'badge-chain-short': { name: 'Badge on a chain, short', for: 'police', colour: ['Gold', '#dfae3e'] },
   'joker-bandana': { name: 'Hanging bandana', colour: ['Yellow', '#e29c12'], dye: { key: '#e29c12' }, colours: { red: ['Red', '#a51f24'], blue: ['Blue', '#234a9e'], black: ['Black', '#222225'] } },
 }
 

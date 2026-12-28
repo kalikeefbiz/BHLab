@@ -20,7 +20,8 @@ function wrap(mesh, name, change) { // add to a material that hero/deform.js has
     mat.customProgramCacheKey = () => name + (mat === mesh.material)
   }
 }
-const jewels = (parts, metal, finish) => Object.entries(parts).map(([k, geometry]) => ({ name: 'Jewel_' + k, geometry, material: k === 'ice' ? ice() : gold(metal), finish: m => { finish?.(m); if (k === 'ice') wrap(m, 'ice' + !!finish, (s, colour) => colour && glint(s)) } }))
+const leather = () => Object.assign(new T.MeshStandardMaterial({ color: '#1d1a19', roughness: 0.55 }), { name: 'jewel-dark' })
+const jewels = (parts, metal, finish) => Object.entries(parts).map(([k, geometry]) => ({ name: 'Jewel_' + k, geometry, material: k === 'ice' ? ice() : k === 'dark' ? leather() : gold(metal), finish: m => { finish?.(m); if (k === 'ice') wrap(m, 'ice' + !!finish, (s, colour) => colour && glint(s)) } }))
 
 /** What a chain rests on: the shirt and the neck. An open jacket hangs outside it; a closed one (item.closed) is under it. */
 function chest(meshes) {
@@ -143,13 +144,10 @@ export function watch(spec, meshes) {
 const print = new Map()
 const printed = name => { if (!print.has(name)) { const t = new T.TextureLoader().load(prints[`./prints/${name}.jpg`]); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; print.set(name, t) } return print.get(name) }
 
-/**
- * A fitted baseball cap. It finds the nose and the crown on whatever head is worn, sizes its band to the skull,
- * and presses the hair above the band inside, so it goes on a new or resized head without changes.
- */
-export function cap(spec, meshes) {
+/** Where a hat sits: the skull's outline at the brow, whoever's head it is. line(z): the height of the band there; ring(angle): how far out. */
+function skullOf(spec, meshes) {
   const heads = meshes.filter(m => isHead(m) && !m.userData.piece), skull = heads.filter(m => isSkin(m) || /Scalp/.test(nameOf(m)))
-  if (!skull.length) return []
+  if (!skull.length) return null
   const each = (list, f) => { for (const m of list) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) f(p.getX(i), p.getY(i), p.getZ(i)) } }
   let top = 0, nose = [0, -9]; each(skull, (x, y, z) => { if (y > top) top = y }); each(skull, (x, y, z) => { if (Math.abs(x) < 0.012 && y > top - 0.2 && z + 0.35 * y > nose[1] + 0.35 * nose[0]) nose = [y, z] }) // the bias keeps lips and beards from passing for a nose
  
@@ -161,6 +159,33 @@ export function cap(spec, meshes) {
   for (let i = 0; i < K; i++) if (!R[i]) R[i] = Math.max(R[(i + 1) % K], R[(i + K - 1) % K], 0.08)
   const band = [...R].map((_, i) => { let s = 0, w = 0; for (let k = -4; k <= 4; k++) { const q = 5 - Math.abs(k); s += (R[(i + k + K) % K] + R[(K - i + k + K) % K]) / 2 * q; w += q } return s / w + ease })
   const ring = a => { const x = (a / 2 / Math.PI * K + 2 * K) % K, i = Math.floor(x); return band[i % K] * (1 - x + i) + band[(i + 1) % K] * (x - i) }
+  return { heads, top, zc, line, ring }
+}
+/** Press the hair (and anything else) above the band inside a hat. room(angle, how high 0..1, distance out) => how far out it may be. Returns the undo. */
+function press({ heads, zc, line }, high, room) {
+  const undo = []
+  for (const m of heads) {
+    const p = m.geometry.attributes.position, was = p.array.slice(); let moved = 0
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), h = y - line(z); if (h < -0.03) continue
+      const a = Math.atan2(x, z - zc), r = Math.hypot(x, z - zc), k = Math.min(1, Math.max(0, (h + 0.018) / 0.018)), lim = high - 0.006
+      const most = room(a, Math.min(1, Math.max(0, h / high)))
+      let q = r, y2 = y; if (r > most) q = r + (most - r) * k; if (h > lim * 0.9) y2 = line(z) + lim * 0.9
+      if (q !== r || y2 !== y) { moved++; p.setXYZ(i, x * q / r, y2, zc + (z - zc) * q / r) }
+    }
+    if (moved) { p.needsUpdate = true; undo.push(() => { p.array.set(was); p.needsUpdate = true }) }
+  }
+  return () => undo.forEach(f => f())
+}
+
+/**
+ * A fitted baseball cap. It finds the nose and the crown on whatever head is worn, sizes its band to the skull,
+ * and presses the hair above the band inside, so it goes on a new or resized head without changes.
+ */
+export function cap(spec, meshes) {
+  const on = skullOf(spec, meshes)
+  if (!on) return []
+  const { top, zc, line, ring } = on, K = 48
   const high = (top - line(zc)) + 0.012 + (spec.crown ?? 0.005), ROWS = 12, cx = 0
   // the crown: straight sides that round over; the front panels stand up
   const point = (a, v, out = 0) => { const f = Math.max(0, Math.cos(a)), e = 2.5 + 0.7 * f, r = Math.cos(v * Math.PI / 2) ** (2 / e), h = Math.sin(v * Math.PI / 2) ** (2 / e), q = (ring(a) + 0.003 * Math.sin(Math.PI * Math.min(1, v * 2)) + out) * r, z = zc + q * Math.cos(a); return [cx + q * Math.sin(a), line(z * 0.999) + (high + out) * h, z] }
@@ -177,20 +202,57 @@ export function cap(spec, meshes) {
   const nn = g.attributes.normal, seam = (a, b) => { const v = [0, 1, 2].map(k => nn.getComponent(a, k) + nn.getComponent(b, k)), l = Math.hypot(...v) || 1; for (const i of [a, b]) nn.setXYZ(i, v[0] / l, v[1] / l, v[2] / l) }
   for (let j = 0; j < ROWS; j++) seam(j * (K + 1), j * (K + 1) + K); for (let i = 0; i <= K; i++) nn.setXYZ(ROWS * (K + 1) + i, 0, 1, 0)
   const n = pos.length / 3, head = names.indexOf('head'); g.setAttribute('skinIndex', new T.Uint16BufferAttribute(Array.from({ length: 4 * n }, (_, i) => i % 4 ? 0 : head), 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(Array.from({ length: 4 * n }, (_, i) => +!(i % 4)), 4))
-  // press the hair (and anything else) above the band inside the crown
-  const undo = []
-  for (const m of heads) {
-    const p = m.geometry.attributes.position, was = p.array.slice(); let moved = 0
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), h = y - line(z); if (h < -0.03) continue
-      const a = Math.atan2(x, z - zc), r = Math.hypot(x, z - zc), k = Math.min(1, Math.max(0, (h + 0.018) / 0.018)), up = Math.min(1, Math.max(0, h / high)), e = 2.5 + 0.7 * Math.max(0, Math.cos(a))
-      const room = Math.max(0.004, (ring(a) - 0.004) * Math.max(0, 1 - Math.min(0.98, up) ** e) ** (1 / e)), lim = high - 0.006
-      let q = r, y2 = y; if (r > room) q = r + (room - r) * k; if (h > lim * 0.9) y2 = line(z) + lim * 0.9
-      if (q !== r || y2 !== y) { moved++; p.setXYZ(i, x * q / r, y2, zc + (z - zc) * q / r) }
-    }
-    if (moved) { p.needsUpdate = true; undo.push(() => { p.array.set(was); p.needsUpdate = true }) }
-  }
+  // the hair goes inside the crown
+  const undo = press(on, high, (a, up) => { const e = 2.5 + 0.7 * Math.max(0, Math.cos(a)); return Math.max(0.004, (ring(a) - 0.004) * Math.max(0, 1 - Math.min(0.98, up) ** e) ** (1 / e)) })
   const parts = [{ name: 'Cap', geometry: g, material: Object.assign(new T.MeshStandardMaterial({ map: printed(spec.print), roughness: 0.72 }), { name: 'cap' }) }]
-  parts.undo = () => undo.forEach(f => f())
+  parts.undo = () => { undo(); printed(spec.print).dispose() }     // off the phone's graphics memory; it goes back on if anyone still wears it
+  return parts
+}
+
+/**
+ * A police officer's peaked cap: a lettered band, a crown that spreads wider than the head and stands up in front, a short
+ * steep peak, a gold cord and a round badge. Sized like cap(), so it fits any head. The picture: tools/wardrobe/police_art.py
+ */
+export function peaked(spec, meshes) {
+  const on = skullOf({ brow: 0.56, tilt: 0.10, ease: 0.005, ...spec }, meshes)
+  if (!on) return []
+  const { top, zc, line, ring } = on, K = 56, BAND = 0.040, high = Math.max(top - line(zc) + 0.010, 0.088)
+  const pos = [], uv = [], idx = [], loops = []
+  const grid = (cols, rows, f, { flip = false, round = false } = {}) => {
+    const o = pos.length / 3
+    for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) { const [p, t] = f(i / cols, j / rows, j); pos.push(...p); uv.push(...t) }
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const a = o + j * (cols + 1) + i, b = a + 1, c = a + cols + 1, d = c + 1; flip ? idx.push(a, c, b, b, c, d) : idx.push(a, b, c, b, d, c) }
+    if (round) for (let j = 0; j <= rows; j++) loops.push([o + j * (cols + 1), o + j * (cols + 1) + cols])
+  }
+  // out: metres outside the band; k: share of the radius left, for the top of the crown
+  const at = (a, out, h, k = 1) => { const r = (ring(a) + out) * k, z = zc + r * Math.cos(a); return [r * Math.sin(a), line(zc + ring(a) * Math.cos(a) * k) + h, z] }
+  const turn = u => (u - 0.5) * 2 * Math.PI, stand = a => 0.016 * Math.cos(a)
+  grid(K, 3, (u, v) => [at(turn(u), 0.0015 + 0.0012 * Math.sin(Math.PI * v), BAND * v), [u, 0.707 + 0.293 * v]], { round: true })
+  // how far out, how high (0 the band, 1 the rim), radius left, place on the picture
+  const rim = high - 0.004, SIDE = [[-0.0010, 0, 1], [0.0050, 0.02, 1], [0.0165, 0.34, 1], [0.0270, 0.70, 1], [0.0310, 0.90, 1], [0.0300, 1.02, 1], [0.0270, 1.09, 0.985], [0.0270, 1.12, 0.92], [0.0270, 1.13, 0.75], [0.0270, 1.12, 0.5], [0.0270, 1.12, 0.25], [0.0270, 1.12, 0.001]]
+  const crown = (a, j) => { const [out, h, k] = SIDE[j]; return at(a, out * (1 - 0.12 * Math.cos(a) ** 2), BAND + (rim - BAND + stand(a) * k) * h, k) }
+  grid(K, SIDE.length - 1, (u, v, j) => [crown(turn(u), j), [u, 0.700 - 0.375 * v]], { round: true })
+  grid(K, 1, (u, v) => { const a = turn(u); return [at(a, 0.001 - 0.006 * v, -0.0005 + 0.02 * v), [0.51 + 0.01 * u, 0.02]] }, { flip: true })
+  // the peak: short, and turned well down
+  const half = 1.16, reach = spec.brim ?? 0.050
+  const peak = (u, v, under) => { const a = (u - 0.5) * 2 * half, p = at(a, 0.001, 0.003), k = Math.max(0, Math.cos((u - 0.5) * Math.PI)) ** 0.6; return [p[0] * (1 + 0.06 * v * k), p[1] - under - reach * k * v * (0.52 + 0.16 * v) - 1.2 * p[0] * p[0] * v, p[2] - 0.002 + reach * k * v * 0.86] }
+  grid(28, 7, (u, v) => [peak(u, v, 0), [0.02 + 0.46 * u, 0.30 - 0.28 * v]], { flip: true })
+  grid(28, 7, (u, v) => [peak(u, v, 0.0032), [0.51 + 0.01 * u, 0.02]])
+  grid(28, 1, (u, v) => [peak(u, 1, 0.0032 * v), [0.51 + 0.01 * u, 0.02]], { flip: true })
+  // the cord over the peak, and a button at each end
+  const cord = 1.22
+  grid(36, 6, (u, v) => { const a = (u - 0.5) * 2 * cord, g = v * 2 * Math.PI, p = at(a, 0.0052 + 0.0024 * Math.cos(g), 0.0085 + 0.0024 * Math.sin(g) + 0.0007 * Math.sin(u * 180 + g)); return [p, [0.86 + 0.1 * u, 0.1 + 0.1 * v]] })
+  for (const s of [-1, 1]) grid(12, 3, (u, v) => { const g = u * 2 * Math.PI, r = 0.0062 * Math.sin(v * Math.PI / 2 + 0.001), a = s * cord + r * Math.cos(g) / 0.09; return [at(a, 0.004 + 0.0055 * Math.cos(v * Math.PI / 2), 0.0085 + r * Math.sin(g)), [0.9, 0.12]] }, { flip: true })
+  // the badge, lying on the front of the crown
+  const low = crown(0, 1), up = crown(0, 5), e = unit(sub(up, low)), n = unit([0, -e[2], e[1]]), mid = low.map((v, k) => v + (up[k] - v) * 0.52), R = 0.0195
+  grid(32, 5, (u, v) => { const g = u * 2 * Math.PI, r = R * Math.min(1, v * 1.25), z = v > 0.8 ? 0.0002 : 0.0062 - 0.0022 * v; return [[r * Math.cos(g), mid[1] + e[1] * r * Math.sin(g) + n[1] * z, mid[2] + e[2] * r * Math.sin(g) + n[2] * z], [0.586 + 0.0715 * r / R * Math.cos(g), 0.158 + 0.143 * r / R * Math.sin(g)]] }, { flip: true })
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals()
+  const nn = g.attributes.normal
+  for (const [a, b] of loops) { const v = unit([0, 1, 2].map(k => nn.getComponent(a, k) + nn.getComponent(b, k))); for (const i of [a, b]) nn.setXYZ(i, ...v) }
+  const count = pos.length / 3, head = names.indexOf('head')
+  g.setAttribute('skinIndex', new T.Uint16BufferAttribute(Array.from({ length: 4 * count }, (_, i) => i % 4 ? 0 : head), 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(Array.from({ length: 4 * count }, (_, i) => +!(i % 4)), 4))
+  const undo = press(on, high, (a, h) => ring(a) - 0.004 + (h > 0.5 ? 0.012 : 0))
+  const parts = [{ name: 'Cap', geometry: g, material: Object.assign(new T.MeshStandardMaterial({ map: printed(spec.print), roughness: 0.62, side: T.DoubleSide }), { name: 'cap' }) }]
+  parts.undo = () => { undo(); printed(spec.print).dispose() }     // off the phone's graphics memory; it goes back on if anyone still wears it
   return parts
 }
