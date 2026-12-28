@@ -53,7 +53,7 @@ The importer knows Mixamo, Hood Hero's older skeleton, Meshy's and Rigify's. For
 The vault, climb and jumps are written in Hood-Hero-Lab (`src/strip/player/moves.ts`), because in the game they adjust to each fence. The library holds one take of each. Refresh them after they change there:
 
 ```sh
-node --experimental-strip-types tools/library/bake-city.mjs ../Hood-Hero-Lab
+node --experimental-transform-types tools/library/bake-city.mjs ../Hood-Hero-Lab
 ```
 
 A take that comes out different goes back in review.
