@@ -3,7 +3,15 @@ import { take } from './take.js'
 
 const $ = (q) => document.querySelector(q)
 const query = new URLSearchParams(location.search)
-const revision = ['01', '02'].includes(query.get('take')) ? query.get('take') : '03'
+const revision = ['01', '02', '03'].includes(query.get('take')) ? query.get('take') : '04'
+const baseline = revision === '04' && query.get('base') === '03' ? '03' : '00'
+if (baseline === '03') {
+  $('#old .serial').textContent = baseline
+  $('#old strong').textContent = 'Vesper'
+  $('[data-show="old"]').textContent = 'Prior'
+  $('thead th:nth-child(2)').textContent = 'Vesper 03'
+  $('thead th:nth-child(3)').textContent = 'Vesper 04'
+}
 const mm = matchMedia('(min-width:760px), (orientation:landscape) and (min-width:640px)')
 const panel = $('#report')
 const slider = $('#time')
@@ -60,6 +68,7 @@ function view(a) {
 }
 function updateURL() {
   const params = new URLSearchParams({ motion, show, take: revision })
+  if (baseline !== '00') params.set('base', baseline)
   if (angle !== 'Side') params.set('view', angle.toLowerCase())
   if (rate === 0.25) params.set('slow', '')
   history.replaceState(null, '', '?' + params.toString())
@@ -111,7 +120,7 @@ function table() {
   $('#condition').textContent = (motion === 'walk' ? 'Walking' : 'Running') + ' at ' + pace
   $('#old .mono').textContent = loaded[0].stats.stepsPerSecond.toFixed(2) + ' steps/s'
   $('#new .serial').textContent = revision
-  const alternate = { '03': '02', '02': '01', '01': '03' }[revision]
+  const alternate = { '04': '03', '03': '02', '02': '01', '01': '04' }[revision]
   $('#switch').href = '?' + new URLSearchParams({ motion, show, take: alternate })
   $('#switch').textContent = 'Compare with Vesper ' + alternate + ' instead'
   $('#new .mono').textContent = loaded[1].stats.stepsPerSecond.toFixed(2) + ' steps/s'
@@ -123,7 +132,7 @@ async function choose(m) {
   press('motion', m)
   $('#loading').hidden = false
   $('#loading').textContent = player ? 'Loading take…' : 'Loading MC 03…'
-  const [scene, a, b] = await Promise.all([page, take('00', m), take(revision, m)])
+  const [scene, a, b] = await Promise.all([page, take(baseline, m), take(revision, m)])
   if (request !== version) return
   motion = m
   loaded = [a, b]

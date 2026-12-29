@@ -26,6 +26,8 @@ function straight(hz, speed) {
     drift = 0,
     front = 0,
     rear = 0,
+    fold = 0,
+    carry = 0,
     yaw = 0,
     tilt = 0
   for (let i = -2 * hz; i < 4 * hz; ++i) {
@@ -41,6 +43,10 @@ function straight(hz, speed) {
         knee = b['shin' + side].p,
         ankle = b['foot' + side]
       const thigh = rad * Math.atan2(knee.z - hip.z, hip.y - knee.y)
+      if (foot.swing) {
+        fold = Math.max(fold, rad * knee.clone().sub(hip).angleTo(ankle.p.clone().sub(knee)))
+        if (thigh > 45) carry = Math.max(carry, ankle.p.y)
+      }
       front = Math.max(front, thigh)
       rear = Math.max(rear, -thigh)
       const ray = V(0, 0, 1).applyQuaternion(ankle.q)
@@ -81,7 +87,9 @@ function straight(hz, speed) {
     within('running cadence', cadence, 3.42, 3.62)
     within('flight', air / (4 * hz), 0.24, 0.5)
     within('rear extension', rear, 27, 38)
-    within('forward thigh', front, 32, 51)
+    within('forward thigh', front, 54, 64)
+    within('recovery knee bend', fold, 124, 137)
+    within('ankle height during knee drive', carry, 0.42, 0.60)
     within('chest incline', tilt / (4 * hz), 5, 11)
   }
 }

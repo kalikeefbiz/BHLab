@@ -71,3 +71,11 @@ The city owns vault and climb. With both projects installed, run `node tools/str
 Keith described 02 as a slow hobble. At the same city speed of 4.2 m/s, 03 takes 3.53 steps per second, up from 2.84. The shorter recovery keeps the ankle behind the pelvis early, followed by a quicker return. The torso leans 9.8° and the pelvis drops less during loading. Peak rear thigh extension reaches 27.9°. Flight occupies 29.8% of the sampled time. The walk keeps its previous measured cadence and joint angles. The city controller still sets travel speed.
 
 The 02 garment and grip report covers that version. A new cadence can change the phases at which the hands pass the body. Physical iPhone performance and visual approval of 03 remain open.
+
+## 04 · Sprint recovery
+
+[Compare 03 and 04 at quarter speed](https://kalikeefbiz.github.io/BHLab/stride/?motion=run&base=03&take=04&show=both&slow)
+
+The side view in Keith’s clip shows the ankle staying high behind the knee as the thigh comes through. Take 04 adds a smooth rise during the middle of the forward swing. The effect blends in between 2.15 and 4.2 m/s and fades out before contact. The existing leg solver handles the knee. The clip guides the pose and timing within the step. The cadence remains that of take 03.
+
+At 60 Hz on level ground, peak swing knee flexion increases from about 101° to 130° and peak forward thigh angle from 41.7° to 57.8°. Both takes run at 4.2 m/s and 3.53 steps/s. The 1.6 m/s walk recordings match byte for byte. These are controller measurements on MC 03. Device performance and clipping across the full wardrobe still need separate checks.

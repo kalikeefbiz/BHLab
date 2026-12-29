@@ -171,11 +171,15 @@ class Foot {
           sw.departure * push +
           active * (0.186 + 0.388 * run) * tuck(t, 0, 0.188, 0.264, 0.674) +
           heel * sweep
+        // Carry the heel through knee drive, then unfold the shin before
+        // heel strike. Leave the push-off and contact anchors untouched.
+        const recovery = run * smooth(2.15, 4.2, speed) * tuck(t, 0.21, 0.49, 0.505, 0.88)
         const ankle =
           0.084 +
           offset(this.s, sw.departure, this.shoe).y * rise +
           offset(this.s, heel, this.shoe).y * sweep +
           (0.056 + 0.212 * run) * lift * active +
+          0.203 * recovery +
           (0.019 + 0.033 * run) * arc
         const ball = 0.056 * Math.cos(pitch) + 0.131 * Math.sin(pitch)
         const toes = ball + 0.028 * Math.cos(pitch + toe) + Math.max(0, 0.077 * Math.sin(pitch + toe))
