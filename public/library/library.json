@@ -1290,9 +1290,9 @@
     {
       "id": "run",
       "name": "Run",
-      "status": "needs-changes",
+      "status": "in-review",
       "live": true,
-      "note": "Keith, December 28: \"It looks like an injured hobble now\", and \"considerably slower than the previous\". Wants \"a faster more athletic sprint\". Waiting for Astra to finish before anyone changes it."
+      "note": "Astra remade it on December 28, after Keith called the last one an injured hobble and too slow. The steps are quicker now; the speed over the ground is the same. Keith is using it for now, and has yet to judge it."
     },
     {
       "id": "guard",
@@ -1374,58 +1374,38 @@
     {
       "id": "vault",
       "name": "Vault a yard fence",
-      "status": "approved",
+      "status": "in-review",
       "file": "public/library/moves/vault.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 06664a6, src/strip/player/moves.ts)",
       "inCity": "player",
-      "approval": {
-        "by": "Keith",
-        "date": "2026-12-22",
-        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
-        "hash": "sha256:161c67df1c5aaeec22d22804aa0efb5017c5b62256387966cefa446a5fdb5b28"
-      }
+      "note": "Keith approved the earlier version on December 22, open to fine-tuning. It changed in the city on December 29: hands sit properly on the fence and the wrists turn more smoothly."
     },
     {
       "id": "climb",
       "name": "Climb a tall fence",
-      "status": "approved",
+      "status": "in-review",
       "file": "public/library/moves/climb.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 5ddfed7, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 06664a6, src/strip/player/moves.ts)",
       "inCity": "player",
-      "approval": {
-        "by": "Keith",
-        "date": "2026-12-22",
-        "note": "I'd say approve if we can go back and fine tune later. (The elbow on the drop was fixed after he looked.)",
-        "hash": "sha256:67036394bb011b3c81b23acad8b561d8aeb5f49664c5279b878c37b396a9b0f6"
-      }
+      "note": "Keith approved the earlier version on December 22, open to fine-tuning. It changed in the city on December 29: hands sit properly on the fence, and the ankles and wrists turn more smoothly."
     },
     {
       "id": "jump",
       "name": "Jump on the spot",
-      "status": "approved",
+      "status": "in-review",
       "file": "public/library/moves/jump.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 06664a6, src/strip/player/moves.ts)",
       "inCity": "player",
-      "approval": {
-        "by": "Keith",
-        "date": "2026-12-22",
-        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
-        "hash": "sha256:33d6395ca64ff3b5019fa20a656b72e67edb005792dbe52cc7f4df0d11a9dc7d"
-      }
+      "note": "Keith approved the earlier version on December 22, open to fine-tuning. It changed in the city on December 29: the legs and ankles bend more smoothly, and the feet no longer dip into the ground."
     },
     {
       "id": "running-jump",
       "name": "Running jump",
-      "status": "approved",
+      "status": "in-review",
       "file": "public/library/moves/running-jump.json",
-      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 45c8ada, src/strip/player/moves.ts)",
+      "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 06664a6, src/strip/player/moves.ts)",
       "inCity": "player",
-      "approval": {
-        "by": "Keith",
-        "date": "2026-12-22",
-        "note": "I'd say approve if we can go back and fine tune later. (He looked through them all; precise notes to follow.)",
-        "hash": "sha256:dab44b01b9816d7fcc982327fb6d8ea212118eb3dccfe2eddca974a21829acdc"
-      }
+      "note": "Keith approved the earlier version on December 22, open to fine-tuning. It changed in the city on December 29: the legs and ankles bend more smoothly, and the feet no longer dip into the ground."
     }
   ],
   "places": [
