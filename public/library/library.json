@@ -210,20 +210,25 @@
       "id": "flacco",
       "name": "Flacco",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "needs-changes",
       "file": "flacco/Flacco.glb",
       "page": "flacco/",
-      "note": "Keith, December 28: his face looks cheap next to the newer ones. Waiting for a new head."
+      "note": "Keith, December 28: \"a cheap face compared to the new faces\". He needs a new head: his only scan is of his whole body, with too little of the face in it."
     },
     {
       "id": "dizzy",
       "name": "Dizzy",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "dizzy/Dizzy.glb",
       "page": "dizzy/",
-      "note": "The loose flaps and the color line at the neck are fixed. Waiting for Keith to look.",
-      "inCity": true
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked which of the eight still in review were ready: \"Only characters approved: dizzy, Mr Lewis.\"",
+        "hash": "sha256:94f7c055b55f9af6904914bddf2e75561d4599ea4c9d6798f012d619175d5a5f"
+      }
     },
     {
       "id": "mega",
@@ -232,7 +237,7 @@
       "status": "in-review",
       "file": "mega/Mega.glb",
       "page": "mega/",
-      "note": "Keith, December 28: \"his body and likeness are good\", but he stood in an A pose. He has a relaxed stand now, waiting for Keith to look.",
+      "note": "Keith, December 28: \"his body and likeness are good\", but he stood in an A pose. He has a relaxed stand now, waiting for Keith to look. The city still has the older one.",
       "inCity": true
     },
     {
@@ -257,17 +262,22 @@
       "status": "in-review",
       "file": "baby-canon/BabyCanon.glb",
       "page": "baby-canon/",
-      "note": "The bandana now covers his mouth and goes all the way round his neck, December 28. Waiting for Keith to look.",
+      "note": "The bandana now covers his mouth and goes all the way round his neck, December 28. Waiting for Keith to look. The city still has the older one.",
       "inCity": true
     },
     {
       "id": "mr-lewis",
       "name": "Mr. Lewis",
       "body": "male-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "mr-lewis/MrLewis.glb",
       "page": "mr-lewis/",
-      "note": "Borrowed clothes until his own are made. The city still has his older model."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked which of the eight still in review were ready: \"Only characters approved: dizzy, Mr Lewis.\"",
+        "hash": "sha256:873de015a3e366310c5c267a5db147fee7b401e6e2d2bf687f49b0b27f5efdbc"
+      }
     },
     {
       "id": "tone",
@@ -1205,9 +1215,9 @@
     {
       "id": "run",
       "name": "Run",
-      "status": "in-review",
+      "status": "needs-changes",
       "live": true,
-      "note": "Remade by Astra on December 28 after Keith said the walk looked labored. Waiting for him to look at the new version."
+      "note": "Keith, December 28: \"It looks like an injured hobble now\", and \"considerably slower than the previous\". Wants \"a faster more athletic sprint\". Waiting for Astra to finish before anyone changes it."
     },
     {
       "id": "guard",
