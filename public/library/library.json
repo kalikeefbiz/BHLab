@@ -183,28 +183,43 @@
       "id": "mookie",
       "name": "Mookie",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/mookie.glb",
       "page": "gang/#mookie",
-      "note": "Rebuilt from his own scan with the newer method, December 28. Waiting for Keith to look."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked about the five characters fixed that day: \"All approved.\"",
+        "hash": "sha256:d33878fcdd3d342493d53140e2079ae5877ee50db702b6dbd050e37222602db6"
+      }
     },
     {
       "id": "lil-deuce",
       "name": "Lil Deuce",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/lil-deuce.glb",
       "page": "gang/#lil-deuce",
-      "note": "Rebuilt from his own scan with the newer method, December 28. Waiting for Keith to look."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked about the five characters fixed that day: \"All approved.\"",
+        "hash": "sha256:54d4dd3b7723f19b9f4e8262b6c2057307aaebb6e01475d9e4dd29da7cb3328e"
+      }
     },
     {
       "id": "justice",
       "name": "Justice",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/justice.glb",
       "page": "gang/#justice",
-      "note": "New neck and hairline at the back, December 28. Waiting for Keith to look."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked about the five characters fixed that day: \"All approved.\"",
+        "hash": "sha256:2c0906ad524b7b7f2472f2afd4614aeb45547cd72e1e1de1d510d9e5418ead9b"
+      }
     },
     {
       "id": "flacco",
@@ -213,7 +228,7 @@
       "status": "needs-changes",
       "file": "flacco/Flacco.glb",
       "page": "flacco/",
-      "note": "Keith, December 28: \"a cheap face compared to the new faces\". He needs a new head: his only scan is of his whole body, with too little of the face in it."
+      "note": "Keith, December 28: \"a cheap face compared to the new faces\". On hold until there are new pictures for his head: his only scan is of his whole body, with too little of the face in it."
     },
     {
       "id": "dizzy",
@@ -234,11 +249,16 @@
       "id": "mega",
       "name": "Mega",
       "body": "male-heavy",
-      "status": "in-review",
+      "status": "approved",
       "file": "mega/Mega.glb",
       "page": "mega/",
-      "note": "Keith, December 28: \"his body and likeness are good\", but he stood in an A pose. He has a relaxed stand now, waiting for Keith to look. The city still has the older one.",
-      "inCity": true
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked about the five characters fixed that day: \"All approved.\"",
+        "hash": "sha256:883371d9548ba9988befce68b0c1695c053fbf45f2d307e76fc6792bbba86097"
+      }
     },
     {
       "id": "joker",
@@ -259,11 +279,16 @@
       "id": "baby-canon",
       "name": "Baby Canon",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "baby-canon/BabyCanon.glb",
       "page": "baby-canon/",
-      "note": "The bandana now covers his mouth and goes all the way round his neck, December 28. Waiting for Keith to look. The city still has the older one.",
-      "inCity": true
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked about the five characters fixed that day: \"All approved.\"",
+        "hash": "sha256:3db48959793f514ca7258acec4d2bda3e6a0104063dd7c5abaf911fd57a58db1"
+      }
     },
     {
       "id": "mr-lewis",
@@ -1106,91 +1131,141 @@
       "id": "police-patrol",
       "name": "Carter",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-patrol.glb",
       "page": "gang/#police-patrol",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:4c868696aa930241806bdbc84cddb0c718a836e6eddb2a2378d80b983e6870dc"
+      }
     },
     {
       "id": "police-patrol-2",
       "name": "Reyes",
       "body": "female-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-patrol-2.glb",
       "page": "gang/#police-patrol-2",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:d122ca9edfd94e6ca29c869e88a1f82c7a1b4a6abb73083341acacd577ea39a4"
+      }
     },
     {
       "id": "police-patrol-3",
       "name": "Novak",
       "body": "male-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-patrol-3.glb",
       "page": "gang/#police-patrol-3",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:75aca782cfb3687d0bfc348e03020104807b9b76a5c548b1465e634ac8b75c0a"
+      }
     },
     {
       "id": "police-patrol-4",
       "name": "Okafor",
       "body": "female-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-patrol-4.glb",
       "page": "gang/#police-patrol-4",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:ef495754b42ad0dc44973f7d3127cd393007e92b1c71f410848d99bf9bc5877b"
+      }
     },
     {
       "id": "police-tactical",
       "name": "Bishop",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-tactical.glb",
       "page": "gang/#police-tactical",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:a287b5f007176c9b71db3a58eefa84caecbfb69cd6e9e7e4cbf22cc6cd4575ed"
+      }
     },
     {
       "id": "police-tactical-2",
       "name": "Kerr",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-tactical-2.glb",
       "page": "gang/#police-tactical-2",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:891f353cf3291780fbc8902f855b9cede1e6686554a6ed66863808bbb4e7444e"
+      }
     },
     {
       "id": "police-narcotics",
       "name": "Vega",
       "body": "male-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-narcotics.glb",
       "page": "gang/#police-narcotics",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:dd7323eb010f58b60cce1749b590fad8f8a250fd2cc67202be59cf6859eecce8"
+      }
     },
     {
       "id": "police-narcotics-2",
       "name": "Tibbs",
       "body": "male-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-narcotics-2.glb",
       "page": "gang/#police-narcotics-2",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:a740937b32a43c13f9963c7477b88d242815b241fdd1d80113f2bc45964e50e3"
+      }
     },
     {
       "id": "police-detective",
       "name": "Santos",
       "body": "female-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-detective.glb",
       "page": "gang/#police-detective",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:223fb452ffb656869d91d61b61ca05d0d2e0bae24ffa23ab774c450431ca9b60"
+      }
     },
     {
       "id": "police-detective-2",
       "name": "Whitlock",
       "body": "male-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "gang/people/police-detective-2.glb",
       "page": "gang/#police-detective-2",
-      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked whether the ten officers can go in the city: \"All approved.\" Earlier that day: \"The uniforms look solid\". The badge is still to be redrawn.",
+        "hash": "sha256:569933d9243a31ac0671a46974ca579a0f8c7e141859d8a95f318f9a4e751ccb"
+      }
     }
   ],
   "moves": [
