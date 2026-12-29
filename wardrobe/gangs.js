@@ -46,6 +46,8 @@ export const PEOPLE = {
   'baby-reek': { name: 'Baby Reek', gang: 'blocks', look: wear('mc-tee:black', null, 'joker-cargos:cream', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'rope-gold' }) },
   'tay-savage': { name: 'Tay Savage', gang: 'blocks', look: wear('joker-tank:black', 'mc-hoodie:hood', 'dizzy-jeans:blue', 'mega-shoes', { neck: 'cuban-silver' }) },
   k3: { name: 'K3', gang: 'blocks', look: wear('yard-hoodie:black', null, 'painter-jeans', 'joker-shoes:hood') },
+  mookie: { name: 'Mookie', gang: 'blocks', look: wear('canon-hoodie', null, 'canon-cargos', 'joker-shoes:hood') },
+  'lil-deuce': { name: 'Lil Deuce', gang: 'blocks', look: wear('mc-tee', 'mc-hoodie', 'dizzy-jeans:blue', 'joker-shoes:hood', { neck: 'tennis' }) },
   // Gabriel's Angels
   pablo: { name: 'Pablo', gang: 'angels', look: wear('mc-tee:black', 'dizzy-jacket:hood', 'mc-jeans:black', 'ground-lows', { wrist: 'iced-watch' }) },
   loco: { name: 'Loco', gang: 'angels', look: wear('joker-tank', null, 'joker-cargos', 'joker-shoes:hood', { waist: 'joker-bandana:hood', neck: 'cuban-gold' }) },
@@ -67,6 +69,7 @@ export const PEOPLE = {
   'muds-banks': { name: 'Banks', gang: 'muds', look: wear('mc-tee:black', 'mc-hoodie:hood', 'mc-jeans:black', 'mega-shoes', { wrist: 'iced-watch' }) },
   'muds-sway': { name: 'Sway', gang: 'muds', look: wear('mc-tee:black', 'varsity-jacket:hood', 'painter-jeans', 'ground-lows') },
   // Back Street
+  justice: { name: 'Justice', gang: 'backstreet', look: wear('mc-tee:black', 'dizzy-jacket:hood', 'dizzy-jeans', 'joker-shoes:hood', { neck: 'cuban-silver', wrist: 'iced-watch' }) },
   panic: { name: 'Panic', gang: 'backstreet', look: wear('joker-tank:black', 'mc-hoodie:hood', 'canon-cargos', 'joker-shoes:hood', { neck: 'cuban-gold' }) },
   'lil-vell': { name: 'Lil Vell', gang: 'backstreet', look: wear('yard-hoodie:hood', null, 'mc-jeans:black', 'joker-shoes:hood') },
   peso: { name: 'Peso', gang: 'backstreet', look: wear('mc-tee', 'varsity-jacket:hood', 'dagger-jeans', 'carbon-runners:hood', { neck: 'tennis' }) },

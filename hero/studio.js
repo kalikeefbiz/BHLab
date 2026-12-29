@@ -17,7 +17,7 @@ import {FIGURES,typeOf} from '../bodies/types.js'
 const cast=document.querySelector('meta[name=model]')?.content
 const files={scan:new URL('./MC-scan.glb',import.meta.url),mc03:new URL('./MC-03-original.glb',import.meta.url),cards:new URL('./MC.glb',import.meta.url),
  flacco:new URL('../flacco/Flacco.glb',import.meta.url),quanny:new URL('../quanny/Quanny.glb',import.meta.url),
- mookie:new URL('../mookie/Mookie.glb',import.meta.url),lildeuce:new URL('../lil-deuce/LilDeuce.glb',import.meta.url),justice:new URL('../justice/Justice.glb',import.meta.url),mega:new URL('../mega/Mega.glb',import.meta.url),
+ mega:new URL('../mega/Mega.glb',import.meta.url),
  dizzy:new URL('../dizzy/Dizzy.glb',import.meta.url),joker:new URL('../joker/Joker.glb',import.meta.url),mrlewis:new URL('../mr-lewis/MrLewis.glb',import.meta.url),babycanon:new URL('../baby-canon/BabyCanon.glb',import.meta.url),
  female:new URL('../female/F01.glb',import.meta.url),femalebody:new URL('../female/F01-body.glb',import.meta.url)}
 // A cast page may offer extra looks by hash (female/#body loads femalebody).
@@ -132,6 +132,7 @@ renderer.setAnimationLoop(now=>{
  const dt=Math.max(0,Math.min(.08,(now-last)/1000));last=now
  const elapsed=paused?0:dt*(slow?.25:1)
  const {rig,at,time,object}=m.present(mode,elapsed,secondary)
+ pose.rest=mode===0&&cast==='mega'
  pose.apply(rig,elapsed,time,(mode===0&&m.speed<.18)||mode===3)
  pose.saved=null
  const palette=rig.skin()

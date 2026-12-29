@@ -184,24 +184,27 @@
       "name": "Mookie",
       "body": "male-athletic",
       "status": "in-review",
-      "file": "mookie/Mookie.glb",
-      "page": "mookie/"
+      "file": "gang/people/mookie.glb",
+      "page": "gang/#mookie",
+      "note": "Rebuilt from his own scan with the newer method, December 28. Waiting for Keith to look."
     },
     {
       "id": "lil-deuce",
       "name": "Lil Deuce",
       "body": "male-athletic",
       "status": "in-review",
-      "file": "lil-deuce/LilDeuce.glb",
-      "page": "lil-deuce/"
+      "file": "gang/people/lil-deuce.glb",
+      "page": "gang/#lil-deuce",
+      "note": "Rebuilt from his own scan with the newer method, December 28. Waiting for Keith to look."
     },
     {
       "id": "justice",
       "name": "Justice",
       "body": "male-athletic",
       "status": "in-review",
-      "file": "justice/Justice.glb",
-      "page": "justice/"
+      "file": "gang/people/justice.glb",
+      "page": "gang/#justice",
+      "note": "New neck and hairline at the back, December 28. Waiting for Keith to look."
     },
     {
       "id": "flacco",
@@ -209,7 +212,8 @@
       "body": "male-athletic",
       "status": "in-review",
       "file": "flacco/Flacco.glb",
-      "page": "flacco/"
+      "page": "flacco/",
+      "note": "Keith, December 28: his face looks cheap next to the newer ones. Waiting for a new head."
     },
     {
       "id": "dizzy",
@@ -228,7 +232,7 @@
       "status": "in-review",
       "file": "mega/Mega.glb",
       "page": "mega/",
-      "note": "Keith, December 22: \"this version of mega can go in game\". His head and neck were fixed again later that day, so this version still needs a yes.",
+      "note": "Keith, December 28: \"his body and likeness are good\", but he stood in an A pose. He has a relaxed stand now, waiting for Keith to look.",
       "inCity": true
     },
     {
@@ -253,7 +257,7 @@
       "status": "in-review",
       "file": "baby-canon/BabyCanon.glb",
       "page": "baby-canon/",
-      "note": "The bandana Keith turned down on December 21 is fixed. Waiting for Keith to look.",
+      "note": "The bandana now covers his mouth and goes all the way round his neck, December 28. Waiting for Keith to look.",
       "inCity": true
     },
     {
