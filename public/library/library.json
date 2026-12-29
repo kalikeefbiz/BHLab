@@ -183,52 +183,61 @@
       "id": "mookie",
       "name": "Mookie",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "needs-changes",
       "file": "mookie/Mookie.glb",
-      "page": "mookie/"
+      "page": "mookie/",
+      "note": "Keith, December 28: decent, but looks cheap next to the newer heads. \"Too obviously different.\""
     },
     {
       "id": "lil-deuce",
       "name": "Lil Deuce",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "needs-changes",
       "file": "lil-deuce/LilDeuce.glb",
-      "page": "lil-deuce/"
+      "page": "lil-deuce/",
+      "note": "Keith, December 28: decent, but looks cheap next to the newer heads. \"Too obviously different.\""
     },
     {
       "id": "justice",
       "name": "Justice",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "needs-changes",
       "file": "justice/Justice.glb",
-      "page": "justice/"
+      "page": "justice/",
+      "note": "Keith, December 28: fix the back of the neck and he is finished. \"His hairline sits to high up in the back and the neck looks unnatural back there, not uniform.\""
     },
     {
       "id": "flacco",
       "name": "Flacco",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "needs-changes",
       "file": "flacco/Flacco.glb",
-      "page": "flacco/"
+      "page": "flacco/",
+      "note": "Keith, December 28: \"a cheap face compared to the new faces\". He needs a new head, or another way to bring his up to their level."
     },
     {
       "id": "dizzy",
       "name": "Dizzy",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "approved",
       "file": "dizzy/Dizzy.glb",
       "page": "dizzy/",
-      "note": "The loose flaps and the color line at the neck are fixed. Waiting for Keith to look.",
-      "inCity": true
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked which of the eight still in review were ready: \"Only characters approved: dizzy, Mr Lewis.\"",
+        "hash": "sha256:94f7c055b55f9af6904914bddf2e75561d4599ea4c9d6798f012d619175d5a5f"
+      }
     },
     {
       "id": "mega",
       "name": "Mega",
       "body": "male-heavy",
-      "status": "in-review",
+      "status": "needs-changes",
       "file": "mega/Mega.glb",
       "page": "mega/",
-      "note": "Keith, December 22: \"this version of mega can go in game\". His head and neck were fixed again later that day, so this version still needs a yes.",
+      "note": "Keith, December 28: \"his body and likeness are good\", but he still stands in an A-pose. \"He needs a natural idle.\"",
       "inCity": true
     },
     {
@@ -250,20 +259,25 @@
       "id": "baby-canon",
       "name": "Baby Canon",
       "body": "male-athletic",
-      "status": "in-review",
+      "status": "needs-changes",
       "file": "baby-canon/BabyCanon.glb",
       "page": "baby-canon/",
-      "note": "The bandana Keith turned down on December 21 is fixed. Waiting for Keith to look.",
+      "note": "Keith, December 28: the bandana mask \"still looks bad, neck still bad\".",
       "inCity": true
     },
     {
       "id": "mr-lewis",
       "name": "Mr. Lewis",
       "body": "male-average",
-      "status": "in-review",
+      "status": "approved",
       "file": "mr-lewis/MrLewis.glb",
       "page": "mr-lewis/",
-      "note": "Borrowed clothes until his own are made. The city still has his older model."
+      "approval": {
+        "by": "Keith",
+        "date": "2026-12-28",
+        "note": "Asked which of the eight still in review were ready: \"Only characters approved: dizzy, Mr Lewis.\"",
+        "hash": "sha256:873de015a3e366310c5c267a5db147fee7b401e6e2d2bf687f49b0b27f5efdbc"
+      }
     },
     {
       "id": "tone",
