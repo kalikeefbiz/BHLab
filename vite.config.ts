@@ -30,6 +30,7 @@ export default defineConfig({
         third: "character/3/index.html",
         somatic: "character/somatic/index.html",
         protagonist: "hero/index.html",
+        stride: "stride/index.html",
         flacco: "flacco/index.html",
         quanny: "quanny/index.html",
         mookie: "mookie/index.html",

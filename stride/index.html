@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <title>Stride study · Hood Hero / Black House Lab</title>
+    <meta
+      name="description"
+      content="Compare two measured takes of MC 03 walking and running. Orbit, step through heel strikes and inspect the live character."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m7 4 9 8-9 8" /></symbol>
+      <symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v18h17M9 15V9m5 6V4m5 11v-4" /></symbol>
+      <symbol id="orb" viewBox="0 0 24 24">
+        <path
+          d="M17 8c3 .8 5 2.4 5 4 0 2.6-4.5 5-10 5S2 14.6 2 12c0-1.6 2-3.2 5-4M6 4l1 4-4 2M11 5h2v6h-2z"
+        />
+      </symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" /></symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path d="M7 4v16l13-8z" fill="currentColor" stroke-width="1" />
+      </symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M4 6v5h5M4 11a8 8 0 1 1 3 8" /></symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <span>HOOD HERO</span>
+        <div>Stride study</div>
+      </div>
+      <nav id="motion" class="pills" aria-label="Movement">
+        <button data-motion="walk">Walk</button>
+        <button data-motion="run">Run</button>
+      </nav>
+      <div class="links">
+        <a id="live" href="../hero/?motion=walk&view=side#scan"
+          >Live MC <svg><use href="#go" /></svg
+        ></a>
+        <a id="cast" href="../bodies/?motion=walk"
+          >All bodies <svg><use href="#go" /></svg
+        ></a>
+        <button id="stats" title="Measurements" aria-label="Measurements">
+          <svg><use href="#chart" /></svg><span>Measurements</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="bar" aria-label="Review tools">
+        <div id="pace" class="mono"></div>
+        <nav id="takes" class="pills" aria-label="Recording">
+          <button data-show="old">Original</button>
+          <button data-show="both">Both</button>
+          <button data-show="new">Vesper</button>
+        </nav>
+        <button id="angle" title="Change viewpoint">
+          <svg><use href="#orb" /></svg><span>Side</span>
+        </button>
+      </section>
+      <section id="stage" aria-label="3D stride comparison. Drag to orbit, pinch or scroll to zoom.">
+        <canvas id="screen" tabindex="0"></canvas>
+        <div id="captions">
+          <div id="old">
+            <span class="serial">00</span>
+            <div>
+              <strong>Original</strong>
+              <div class="mono"></div>
+            </div>
+          </div>
+          <div id="new">
+            <span class="serial">01</span>
+            <div>
+              <strong>Vesper</strong>
+              <div class="mono"></div>
+            </div>
+          </div>
+        </div>
+        <div id="loading" role="status">Loading MC 03…</div>
+      </section>
+      <section id="transport" aria-label="Playback">
+        <button id="play" aria-label="Pause" title="Pause (space)">
+          <svg><use href="#stop" /></svg>
+        </button>
+        <button
+          id="restart"
+          aria-label="Align both right heel strikes"
+          title="Align right heel strikes (Home)"
+        >
+          <svg><use href="#again" /></svg>
+        </button>
+        <button id="prev" aria-label="Previous frame" title="Previous frame (left arrow)">
+          <svg><use href="#arrow" /></svg>
+        </button>
+        <button id="next" aria-label="Next frame" title="Next frame (right arrow)">
+          <svg><use href="#arrow" /></svg>
+        </button>
+        <div class="scrub">
+          <input
+            type="range"
+            min="0"
+            max="350"
+            step="1"
+            value="0"
+            id="time"
+            aria-label="Recording frame"
+          />
+          <div class="mono"><span id="clock"></span><span id="duration"></span></div>
+        </div>
+        <nav id="speed" class="pills" aria-label="Playback speed">
+          <button data-rate=".25">¼×</button><button data-rate=".5">½×</button
+          ><button data-rate="1">1×</button>
+        </nav>
+      </section>
+    </main>
+    <dialog id="report">
+      <div class="heading">
+        <b class="mono">BLACK HOUSE LAB &nbsp;/&nbsp; MC 03</b
+        ><button id="close" aria-label="Close measurements">×</button>
+      </div>
+      <h1>Measurements</h1>
+      <div id="condition"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Level ground</th>
+            <th>Original</th>
+            <th>Vesper</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p>
+        Each take starts on the right heel and plays at its recorded cadence. Use
+        <svg><use href="#again" /></svg> to realign both heels. Drag to orbit and pinch to zoom. Step one
+        frame at a time to inspect contact.
+      </p>
+      <p>
+        Measured over seven seconds at 60 Hz on the shared controller. The city's extra run layer is
+        excluded. Figures describe motion, not device performance.
+      </p>
+      <div class="links">
+        <a id="mcLink"
+          >Live MC <svg><use href="#go" /></svg></a
+        ><a id="castLink"
+          >All bodies <svg><use href="#go" /></svg></a
+        ><a href="https://github.com/kalikeefbiz/BHLab/blob/main/docs/VESPER-MOTION.md"
+          >Test notes <svg><use href="#go" /></svg
+        ></a>
+      </div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

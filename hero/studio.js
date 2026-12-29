@@ -101,6 +101,7 @@ document.querySelectorAll('#moves button').forEach((b,i)=>b.onclick=()=>{
  if(i>2||mode>2)m=new Motion(i===4?4:0)
  const changeSet=(mode===4)!==(i===4)
  mode=i
+ if($('#compare'))$('#compare').href='../stride/?motion='+(i===2?'run':'walk')
  if(changeSet)frame()
  $('#size').hidden=i!==4
  $('#focus').textContent=close?'Full body':i===4?'Hand':'Portrait'

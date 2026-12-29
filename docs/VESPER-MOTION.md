@@ -1,5 +1,9 @@
 # Vesper · MC 03 street motion
 
+[Compare the walk](https://kalikeefbiz.github.io/BHLab/stride/?motion=walk&show=both) · [Compare the run](https://kalikeefbiz.github.io/BHLab/stride/?motion=run&show=both)
+
+The comparison replays both recordings on the same character and camera. Use the round arrow to line up the right heel strikes. The two takes loop independently at recorded speed. With both visible the timeline follows Vesper. Choose a single take for its full timeline. Drag to orbit, pinch to zoom and use the arrows to move one recorded tick at a time. The chart opens the measurements and links to the live character. The hero page links back via Inspect → Compare strides.
+
 ## 01 · Forward stride
 
 [Walk at 1.6 m/s](https://kalikeefbiz.github.io/BHLab/hero/?motion=walk&view=side#scan) · [Run at 4.2 m/s](https://kalikeefbiz.github.io/BHLab/hero/?motion=run&view=side#scan) · [Walk the cast](https://kalikeefbiz.github.io/BHLab/bodies/?motion=walk) · [Inspect one body](https://kalikeefbiz.github.io/BHLab/bodies/?motion=run&view=side#male-heavy)
@@ -24,7 +28,7 @@ The controller chooses a longer beat on clear forward ground. It keeps a world-s
 
 ### Measurement and replay
 
-- Take 00 uses the shared controller at `bb85374`. Both takes exclude the separate city overlay. Replaying the run in the city also requires retiring its overlapping additive run pose.
+- Take 00 uses the shared controller at `bb85374`. Both takes exclude the separate city overlay. City commit `8cd38ec` synced 01, removed the overlapping additive run pose and eased the jump transition.
 - Each test advances for two seconds, samples seven more at 60 Hz and saves only complete cycles from right heel contact to right heel contact. The metrics in each index cover the seven-second window. Landing, departure and track width are medians at contact events. Passing flexion is the median while the loaded ankle is within 46 mm longitudinally of its hip.
 - `public/stride/takes/NN` holds immutable Float32 recordings in little-endian order. Each sample has the packed pose (root recentered in X and Z, local quaternions, correctives), followed by controller travel in metres and right and left minimum shoe heights in metres. The camera can move independently. Cadence is never rescaled.
 - The maximum loaded low-top gap for 01 was 0.49 mm walking and 0.58 mm running in this test. Horizontal drift of the active support point rounded to 0.00 mm between consecutive ticks on the same pivot. This excludes the heel to forefoot changeover. The raised forefoot necessarily moves while the heel is bearing weight.
