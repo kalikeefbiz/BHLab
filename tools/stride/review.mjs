@@ -56,7 +56,7 @@ try {
   await tap('[data-motion=run]')
   await p.waitForFunction(() => document.querySelector('#pace').textContent.startsWith('4.2'))
   await tap('#stats')
-  assert.equal(await p.locator('tbody tr:first-child td:last-child').textContent(), '2.84')
+  assert.equal(await p.locator('tbody tr:first-child td:last-child').textContent(), '3.53')
   await p.screenshot({ path: out + '/numbers.jpg', quality: 93 })
   await tap('#close')
   await tap('[data-rate=".25"]')

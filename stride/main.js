@@ -3,7 +3,7 @@ import { take } from './take.js'
 
 const $ = (q) => document.querySelector(q)
 const query = new URLSearchParams(location.search)
-const revision = query.get('take') === '01' ? '01' : '02'
+const revision = ['01', '02'].includes(query.get('take')) ? query.get('take') : '03'
 const mm = matchMedia('(min-width:760px), (orientation:landscape) and (min-width:640px)')
 const panel = $('#report')
 const slider = $('#time')
@@ -111,7 +111,7 @@ function table() {
   $('#condition').textContent = (motion === 'walk' ? 'Walking' : 'Running') + ' at ' + pace
   $('#old .mono').textContent = loaded[0].stats.stepsPerSecond.toFixed(2) + ' steps/s'
   $('#new .serial').textContent = revision
-  const alternate = revision === '01' ? '02' : '01'
+  const alternate = { '03': '02', '02': '01', '01': '03' }[revision]
   $('#switch').href = '?' + new URLSearchParams({ motion, show, take: alternate })
   $('#switch').textContent = 'Compare with Vesper ' + alternate + ' instead'
   $('#new .mono').textContent = loaded[1].stats.stepsPerSecond.toFixed(2) + ' steps/s'

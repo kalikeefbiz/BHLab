@@ -63,3 +63,11 @@ Run `node tools/stride/cast.mjs /tmp/contacts.json` from the repository root to 
 Pull this revision of BHLab. From the city checkout use `node scripts/sync-astra.mjs ../BHLab`. Relative to city `8cd38ec` the expected runtime changes are `src/astra/motion.js`, `src/astra/pose.js` and `src/astra/bodies/fit.js`. Keep the duplicate run styling disabled. No controller speed changes are required.
 
 The city owns vault and climb. With both projects installed, run `node tools/stride/traversal.mjs ../Hood-Hero-Lab /tmp/crossings.json` here to exercise the city's actual authored layer against all 13 fitted skeletons. It tests seven moves at full layer weight. It also reports scaled shoe and palm samples. A checkout with the separate city patch is identified by `fittedCrossing`. The tool leaves the city checkout untouched.
+
+## 03 · Sprint revision
+
+[Run side by side](https://kalikeefbiz.github.io/BHLab/stride/?motion=run&show=both&take=03) · [Previous take](https://kalikeefbiz.github.io/BHLab/stride/?motion=run&show=both&take=02)
+
+Keith described 02 as a slow hobble. At the same city speed of 4.2 m/s, 03 takes 3.53 steps per second, up from 2.84. The shorter recovery keeps the ankle behind the pelvis early, followed by a quicker return. The torso leans 9.8° and the pelvis drops less during loading. Peak rear thigh extension reaches 28.6°. Flight occupies 29.8% of the sampled time. The walk keeps its previous measured cadence and joint angles. The city controller still sets travel speed.
+
+The 02 garment and grip report covers that version. A new cadence can change the phases at which the hands pass the body. Physical iPhone performance and visual approval of 03 remain open.

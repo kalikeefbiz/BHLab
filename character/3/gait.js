@@ -159,7 +159,7 @@ class Foot {
       if (lane > 0 && t < 1) {
         const start = sw.from.clone().add(offset(this.s, sw.departure, this.shoe).applyAxisAngle(Y, sw.yaw))
         const end = goal.clone().add(offset(this.s, heel, this.shoe).applyAxisAngle(Y, sw.angle))
-        const delay = mix(0.86, 1.04 - 0.49 * smooth(0.25, 0.61, t), run) * t * t * (1 - t) * (1 - t)
+        const delay = mix(0.86, mix(1.04 - 0.49 * smooth(0.25, 0.61, t), 2.38 - 1.83 * smooth(0.18, 0.53, t), smooth(2.15, 4.2, speed)), run) * t * t * (1 - t) * (1 - t)
         const mid = start.clone().lerp(end, u - delay)
         const lift = tuck(t, -0.013, 0.219 + 0.09 * run, 0.253 + 0.067 * run, 0.705 + 0.042 * run)
         const push = 1 - smooth(0.071, 0.63, t)
@@ -299,7 +299,8 @@ export class Gait {
       ? Math.max(1.62, speed / 0.44)
       : mix(1.66 + forecast * 0.32, 2.6 + forecast * 0.245, smooth(1.45, 3.3, forecast))
     const walkRate = 1.407 + 0.406 * forecast
-    const runRate = 1.66 + 0.28 * forecast + 0.052 * Math.max(0, forecast - 4.2)
+    // Increase turnover into the sprint while keeping the street speed and support distance.
+    const runRate = 1.66 + 0.28 * forecast + 0.694 * smooth(2.15, 4.2, forecast)
     const freq = mix(shortRate, mix(walkRate, runRate, smooth(1.72, 3.8, forecast)), lane)
     const beat = 1 / freq
     const old = beat * mix(0.81, 1.47, smooth(1.5, 4.5, forecast))

@@ -664,7 +664,8 @@ export class Motion {
     // partner accepts weight. Running inverts the timing at mid-stance.
     const over = mix(0.35, (g.recovery - 1) * 0.5, run)
     const pendulum = cos(2 * cycle - TAU * over)
-    const cruising = 0.934 - (0.024 + 0.016 * run) * pace + (0.024 + 0.011 * run) * pace * pendulum
+    const sprint = smooth(2.15, 4.2, this.speed) * run
+    const cruising = 0.934 - (0.024 + 0.016 * run - 0.014 * sprint) * pace + (0.024 + 0.011 * run - 0.008 * sprint) * pace * pendulum
     h = mix(h, g.height + this.air + cruising - crouch + 0.0017 * breath, lane)
     let rootZ =
       (heavy ? -0.012 - 0.016 * this.squat : 0) +
@@ -687,7 +688,7 @@ export class Motion {
         0.135 * jab
     let twist = step * 0.16 - 0.48 * jab + 0.32 * kick + 0.41 * this.stance + this.look * 0.74 * this.ready
     let hipTurn = -0.115 * step + 0.13 * this.stance - 0.12 * jab
-    lean -= lane * (0.052 * power + 0.069 * run)
+    lean -= lane * (0.052 * power + 0.069 * run - 0.031 * sprint)
     hipTurn += lane * step * (0.235 + 0.015 * run)
     twist -= lane * step * (0.413 + 0.075 * run)
     if (this.world.id === 4) lean += 0.174 * pulse(this.grip, 0.03, 0.63, 0.802, 1)

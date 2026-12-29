@@ -81,7 +81,7 @@ for (const type of TYPES) {
       layer.apply(
         rig,
         { at: hips, yaw: 0, speed: 0, time: t, crouch: 0, cover: null, empty: true },
-        { pose: p, origin: V(), yaw: 0, hips, weight: 1 },
+        { pose: p, origin: V(), yaw: 0, hips, weight: 1, depth: depth / type.scale },
       )
       ++samples
       rig.skin()

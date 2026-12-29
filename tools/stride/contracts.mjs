@@ -78,7 +78,7 @@ function straight(hz, speed) {
     within('walking cadence', cadence, speed === 1.6 ? 1.99 : 1.68, speed === 1.6 ? 2.13 : 2.08)
     within('toe departure', median(roll), speed === 1.6 ? 31 : 16, 48)
   } else {
-    within('running cadence', cadence, 2.68, 2.98)
+    within('running cadence', cadence, 3.42, 3.62)
     within('flight', air / (4 * hz), 0.24, 0.5)
     within('rear extension', rear, 27, 38)
     within('forward thigh', front, 32, 51)
