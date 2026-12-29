@@ -146,7 +146,8 @@ const printed = name => { if (!print.has(name)) { const t = new T.TextureLoader(
 
 /** Where a hat sits: the skull's outline at the brow, whoever's head it is. line(z): the height of the band there; ring(angle): how far out. */
 function skullOf(spec, meshes) {
-  const heads = meshes.filter(m => isHead(m) && !m.userData.piece), skull = heads.filter(m => isSkin(m) || /Scalp/.test(nameOf(m)))
+  // a head with a scalp of its own under the hair is measured there; a scanned one has only its hair to measure
+  const heads = meshes.filter(m => isHead(m) && !m.userData.piece), scalp = heads.some(m => /Scalp/.test(nameOf(m))), skull = heads.filter(m => !scalp || isSkin(m) || /Scalp/.test(nameOf(m)))
   if (!skull.length) return null
   const each = (list, f) => { for (const m of list) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) f(p.getX(i), p.getY(i), p.getZ(i)) } }
   let top = 0, nose = [0, -9]; each(skull, (x, y, z) => { if (y > top) top = y }); each(skull, (x, y, z) => { if (Math.abs(x) < 0.012 && y > top - 0.2 && z + 0.35 * y > nose[1] + 0.35 * nose[0]) nose = [y, z] }) // the bias keeps lips and beards from passing for a nose
@@ -214,7 +215,7 @@ export function cap(spec, meshes) {
  * steep peak, a gold cord and a round badge. Sized like cap(), so it fits any head. The picture: tools/wardrobe/police_art.py
  */
 export function peaked(spec, meshes) {
-  const on = skullOf({ brow: 0.56, tilt: 0.10, ease: 0.005, ...spec }, meshes)
+  const on = skullOf({ brow: 0.58, tilt: 0.10, ease: 0.005, ...spec }, meshes)
   if (!on) return []
   const { top, zc, line, ring } = on, K = 56, BAND = 0.040, high = Math.max(top - line(zc) + 0.010, 0.088)
   const pos = [], uv = [], idx = [], loops = []

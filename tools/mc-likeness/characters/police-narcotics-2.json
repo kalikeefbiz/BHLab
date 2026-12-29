@@ -1,0 +1,84 @@
+{
+  "_about": "A Stixx City narcotics, out of the bald police-m-01 scan (remix.py, hair.py)",
+  "name": "Tibbs",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/police-m-01/meshy/head.glb",
+  "S": 0.16,
+  "X": 0,
+  "Y": -0.014,
+  "Z": 1.669,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.03,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      132,
+      80,
+      53
+    ]
+  },
+  "HEM": 0.05,
+  "NAPE": 0.03,
+  "SPECKS": 1,
+  "SKIN_BLUE": 1.08,
+  "REMIX": {
+    "face": {
+      "eye": 1.7025,
+      "nose": 1.665,
+      "mouth": 1.622,
+      "chin": 1.583,
+      "eyeX": 0.0356,
+      "front": -0.1364,
+      "ear": [
+        -0.016,
+        0.033,
+        1.711
+      ]
+    },
+    "hair": {
+      "cut": "grown",
+      "style": "curls",
+      "top": 0.022,
+      "side": 0.012,
+      "colour": [
+        0.075,
+        0.062,
+        0.056
+      ]
+    },
+    "beard": {
+      "cut": "stubble",
+      "length": 0
+    },
+    "tone": [
+      1.16,
+      1.18,
+      1.2
+    ],
+    "shape": {
+      "jaw": 0.92,
+      "cheeks": 0.94,
+      "nose": 0.92,
+      "lips": 0.95,
+      "eyes": 1.05,
+      "long": 0.004
+    },
+    "marks": 30,
+    "seed": 27
+  },
+  "SPECK_DARK": 0.85,
+  "HAIR_OWN": 0.72
+}

@@ -107,7 +107,7 @@ export const RACK = {
   'narcotics-jacket': { name: 'Field jacket', for: 'police', colour: ['Olive', '#4b492f'] },
   'narcotics-jeans': { name: 'Crackle wash jeans', for: 'police', colour: ['Washed black', '#2f2c2b'] },
   'narcotics-holster': { name: 'Hip holster', for: 'police', colour: ['Black', '#212021'] },
-  'detective-shirt': { name: 'Detective shirt', for: 'police', tucks: 'always', bare: 'long-sleeves', colour: ['Forest', '#2b3326'] },
+  'detective-shirt': { name: 'Detective shirt', for: 'police', tucks: 'always', bare: 'bare-chest', colour: ['Forest', '#2b3326'] },
   'detective-coat': { name: 'Leather coat', for: 'police', colour: ['Brown', '#58321f'] },
   'detective-slacks': { name: 'Pinstripe slacks', for: 'police', colour: ['Espresso', '#322925'] },
   'detective-shoes': { name: 'Detective shoes', for: 'police', colour: ['Oxblood', '#421918'] },

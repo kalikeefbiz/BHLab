@@ -71,6 +71,16 @@ def emblem(d, x0, y0, w, h, field, metal=GOLD):
     d.polygon([(cx - w * .05, cy - h * .13), (cx + w * .05, cy - h * .13), (cx, cy - h * .06)], fill=metal)
 
 
+def badge(im, d, x0, y0, w, h):
+    """The badge: prints/police-badge-art.png if somebody drew one (a cut-out PNG, upright), or the emblem in code."""
+    art = f'{HERE}/police-badge-art.png'
+    if not os.path.exists(art):
+        return emblem(d, x0, y0, w, h, DARK)
+    a = Image.open(art).convert('RGBA'); a = a.crop(a.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
+    k = min(w / a.width, h / a.height); a = a.resize((round(a.width * k), round(a.height * k)), Image.LANCZOS)
+    im.alpha_composite(a, (int(x0 + (w - a.width) / 2), int(y0 + (h - a.height) / 2)))
+
+
 def wheel(d, cx, cy, r, field, metal=GOLD):
     """The cap's round badge: rays out of the middle."""
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=metal)
@@ -144,23 +154,23 @@ if __name__ == '__main__':
     words('narcotics', [('STIXX', 150), ('POLICE', 128), ('NARCOTICS', 74)], IVORY, True)
     words('detective', [('STIXX', 150), ('POLICE', 128), ('DETECTIVE', 74)], IVORY, True)
     im, d = sheet(256, 320)                                       # badge
-    emblem(d, 4 * BIG, 4 * BIG, 248 * BIG, 312 * BIG, DARK)
+    badge(im, d, 4 * BIG, 4 * BIG, 248 * BIG, 312 * BIG)
     save('badge', im)
     im, d = sheet(320, 440)                                       # shoulder patch
     d.polygon(shield(4 * BIG, 4 * BIG, 312 * BIG, 432 * BIG), fill=GOLD)
     d.polygon(shield(4 * BIG, 4 * BIG, 312 * BIG, 432 * BIG, .085), fill=OXBLOOD)
     write(d, 'STIXX', 46 * BIG, 42 * BIG, 228 * BIG, 74 * BIG, IVORY, .17)
     write(d, 'POLICE', 46 * BIG, 122 * BIG, 228 * BIG, 66 * BIG, IVORY, .17)
-    emblem(d, 92 * BIG, 204 * BIG, 136 * BIG, 178 * BIG, DARK)
+    badge(im, d, 92 * BIG, 204 * BIG, 136 * BIG, 178 * BIG)
     save('patch', im)
     im, d = sheet(420, 250)                                       # the ivory plate on the patrol sash
     d.rounded_rectangle([4 * BIG, 4 * BIG, 416 * BIG, 246 * BIG], 14 * BIG, fill=IVORY)
     write(d, 'STIXX', 30 * BIG, 26 * BIG, 360 * BIG, 100 * BIG, OXBLOOD, .18)
     write(d, 'POLICE', 30 * BIG, 134 * BIG, 360 * BIG, 88 * BIG, OXBLOOD, .18)
     save('plate', im)
-    im, d = sheet(420, 100)                                       # name tag
+    im, d = sheet(420, 100)                                       # name tag: many officers share the shirt, so it says the job
     d.rounded_rectangle([3 * BIG, 3 * BIG, 417 * BIG, 97 * BIG], 6 * BIG, fill=GOLD)
     d.rounded_rectangle([10 * BIG, 10 * BIG, 410 * BIG, 90 * BIG], 4 * BIG, fill=DARK)
-    write(d, 'M.CARTER', 34 * BIG, 24 * BIG, 352 * BIG, 54 * BIG, IVORY, .17)
+    write(d, 'PATROL', 34 * BIG, 24 * BIG, 352 * BIG, 54 * BIG, IVORY, .17)
     save('name', im)
     cap_sheet()

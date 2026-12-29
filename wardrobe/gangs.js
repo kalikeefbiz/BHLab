@@ -17,6 +17,10 @@ export const HOODS = {
 }
 export const KIT = { hoodies: ['mc-hoodie', 'canon-hoodie', 'yard-hoodie'], shoes: ['joker-shoes', 'carbon-runners'], bandana: ['joker-bandana'] }
 
+const POLICE = 'Stixx City Police'
+const PATROL = ['patrol-shirt', null, 'patrol-trousers', 'patrol-shoes'], TACTICAL = ['tactical-shirt', 'tactical-vest', 'tactical-cargos', 'police-boots']
+const NARCOTICS = ['mc-tee', 'narcotics-jacket', 'narcotics-jeans', 'police-boots'], DETECTIVE = ['detective-shirt', 'detective-coat', 'detective-slacks', 'detective-shoes']
+
 const wear = (top, outer, legs, feet, more = {}) => ({ top, outer, legs, feet, ...more })
 export const PEOPLE = {
   tone: { name: 'Tone', gang: null, who: 'Neighbor', look: wear('mc-tee:grey', null, 'mc-jeans:black', 'mega-shoes') },
@@ -80,11 +84,17 @@ export const PEOPLE = {
   smoke: { name: 'Smoke', gang: null, who: 'Back Street Liquor', look: wear('mc-tee:grey', 'mc-hoodie:black', 'canon-cargos:olive', 'canon-shoes') },
   nique: { name: 'Nique', gang: null, who: 'The Lot', look: wear('luck-tee', 'varsity-jacket:forest', 'star-flares', 'ground-lows') },
   'dre-towers': { name: 'Dre', gang: null, who: 'The Towers', look: wear('mc-tee', 'mc-hoodie', 'mc-jeans', 'mega-shoes') },
-  // Stixx City Police. model: whose file in gang/people they borrow until their own head is there
-  'police-patrol': { name: 'Patrol', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('patrol-shirt', null, 'patrol-trousers', 'patrol-shoes', { waist: 'patrol-belt', head: 'patrol-cap' }) },
-  'police-tactical': { name: 'Tactical', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('tactical-shirt', 'tactical-vest', 'tactical-cargos', 'police-boots', { waist: 'tactical-belt' }) },
-  'police-narcotics': { name: 'Narcotics', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('mc-tee', 'narcotics-jacket', 'narcotics-jeans', 'police-boots', { waist: 'narcotics-holster', neck: 'badge-chain' }) },
-  'police-detective': { name: 'Detective', gang: null, who: 'Stixx City Police', model: 'mannequin', look: wear('detective-shirt', 'detective-coat', 'detective-slacks', 'detective-shoes', { neck: 'badge-chain-short' }) },
+  // Stixx City Police: one uniform per job, several officers in each
+  'police-patrol': { name: 'Carter', gang: null, who: POLICE, look: wear(...PATROL, { waist: 'patrol-belt', head: 'patrol-cap' }) },
+  'police-patrol-2': { name: 'Reyes', gang: null, who: POLICE, look: wear(...PATROL, { waist: 'patrol-belt', head: 'patrol-cap' }) },
+  'police-patrol-3': { name: 'Novak', gang: null, who: POLICE, look: wear(...PATROL, { waist: 'patrol-belt' }) },
+  'police-patrol-4': { name: 'Okafor', gang: null, who: POLICE, look: wear(...PATROL, { waist: 'patrol-belt' }) },
+  'police-tactical': { name: 'Bishop', gang: null, who: POLICE, look: wear(...TACTICAL, { waist: 'tactical-belt' }) },
+  'police-tactical-2': { name: 'Kerr', gang: null, who: POLICE, look: wear(...TACTICAL, { waist: 'tactical-belt' }) },
+  'police-narcotics': { name: 'Vega', gang: null, who: POLICE, look: wear(...NARCOTICS, { waist: 'narcotics-holster', neck: 'badge-chain' }) },
+  'police-narcotics-2': { name: 'Tibbs', gang: null, who: POLICE, look: wear(...NARCOTICS, { waist: 'narcotics-holster', neck: 'badge-chain' }) },
+  'police-detective': { name: 'Santos', gang: null, who: POLICE, look: wear(...DETECTIVE, { neck: 'badge-chain-short' }) },
+  'police-detective-2': { name: 'Whitlock', gang: null, who: POLICE, look: wear(...DETECTIVE, { neck: 'badge-chain-short' }) },
 }
 
 /** A member's look in their hood's colour, ready for pieces() in rack.js. */

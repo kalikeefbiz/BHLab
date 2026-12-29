@@ -127,6 +127,10 @@ city's own made-up police shield and lettering are the one exception to "no bran
 draws them into `prints/`. `kit.py` holds the hard things on a belt or vest: pouches, holster, radio, torch, camera, buckles.
 In `wardrobe/rack.js` the pieces are `for: 'police'`, so the main character's closet doesn't offer them.
 
-Until the officers have heads, `gang/people/mannequin.glb` (`python3 mannequin.py`) wears the uniforms on the `gang/` page.
-When a head arrives, build it as `gang/people/police-patrol.glb` (or the other id) and remove `model: 'mannequin'` from that
-person in `wardrobe/gangs.js`.
+Ten officers wear them (`police-*` in `wardrobe/gangs.js`), all out of three bald scans: `tools/mc-likeness/characters/police-*.json`.
+For one more, copy a file there, give it other hair, skin and shape, and add a line in `gangs.js` and `bodies/types.js`.
+`gang/people/mannequin.glb` (`python3 mannequin.py`) can still stand in for somebody whose head isn't made: `model: 'mannequin'`.
+
+A new badge: save it as `prints/police-badge-art.png` (cut out, upright), run `python3 police_art.py`, then rebuild `patrol-shirt`,
+`tactical-shirt`, `tactical-vest` and `narcotics-jacket` with `police.py`. The badge on a chain is `wardrobe/pendants/badge.json`
+(`charms.py`), and the cap's is `wheel()` in `police_art.py`.

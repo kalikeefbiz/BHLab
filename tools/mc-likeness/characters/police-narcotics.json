@@ -1,0 +1,98 @@
+{
+  "_about": "A Stixx City narcotics, out of the bald police-m-02 scan (remix.py, hair.py)",
+  "name": "Vega",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/police-m-02/meshy/head.glb",
+  "S": 0.165,
+  "X": 0,
+  "Y": -0.014,
+  "Z": 1.664,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.03,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      141,
+      98,
+      73
+    ]
+  },
+  "HEM": 0.05,
+  "NAPE": 0.03,
+  "SPECKS": 1,
+  "SKIN_BLUE": 1.08,
+  "REMIX": {
+    "face": {
+      "eye": 1.704,
+      "nose": 1.666,
+      "mouth": 1.624,
+      "chin": 1.583,
+      "eyeX": 0.0356,
+      "front": -0.134,
+      "ear": [
+        -0.0133,
+        0.0325,
+        1.709
+      ]
+    },
+    "hair": {
+      "cut": "grown",
+      "style": "back",
+      "top": 0.015,
+      "side": 0.008,
+      "colour": [
+        0.075,
+        0.062,
+        0.056
+      ],
+      "line": 0.005,
+      "corners": 0.016
+    },
+    "beard": {
+      "cut": "goatee",
+      "length": 0.004,
+      "colour": [
+        0.07,
+        0.06,
+        0.055
+      ]
+    },
+    "brows": [
+      0.1,
+      0.08,
+      0.07
+    ],
+    "iris": [
+      0.2,
+      0.12,
+      0.07
+    ],
+    "tone": [
+      0.8,
+      0.74,
+      0.69
+    ],
+    "shape": {
+      "jaw": 0.96,
+      "cheeks": 1.05,
+      "nose": 1.1,
+      "lips": 1.1
+    },
+    "seed": 26
+  },
+  "SPECK_DARK": 0.85,
+  "HAIR_OWN": 0.72
+}

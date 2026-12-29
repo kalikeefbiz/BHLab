@@ -137,7 +137,13 @@ export const FIGURES = {
   'police-patrol': { type: 'male-athletic', height: 1.83, girth: limbs(0.95, 0.97, 1, 1, 1) },
   'police-tactical': { type: 'male-athletic', height: 1.86, shoulder: 0.006, torso: [[0.86, 1.03, 1.03], [1.0, 1.05, 1.04], [1.1, 1.05, 1.04], [1.3, 1.05, 1.05]], girth: limbs(1.13, 1.09, 1.03, 1.06, 1.04) },
   'police-narcotics': { type: 'male-average', height: 1.78 },
-  'police-detective': { type: 'female-average', height: 1.71, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.03, neck: 1 } },
+  'police-detective': { type: 'female-average', height: 1.71, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.06, neck: 1 } },
+  'police-patrol-2': { type: 'female-average', height: 1.68, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.06, neck: 1 } },
+  'police-patrol-3': { type: 'male-average', height: 1.79 },
+  'police-patrol-4': { type: 'female-average', height: 1.73, shoulder: -0.04, hip: 0.004, arms: -2, girth: limbs(1.2, 1.12, 1.04, 1.12, 1.2), torso: [[0.86, 1.07, 1.06], [1.0, 1.06, 1.06], [1.1, 1.0, 1.03], [1.3, 0.94, 0.97]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.06, neck: 1 } },
+  'police-tactical-2': { type: 'male-athletic', height: 1.8, torso: [[0.86, 1.02, 1.02], [1.0, 1.03, 1.03], [1.1, 1.03, 1.03], [1.3, 1.03, 1.03]], girth: limbs(1.07, 1.05, 1.02, 1.04, 1.03) },
+  'police-narcotics-2': { type: 'male-average', height: 1.84, girth: limbs(0.94, 0.95, 1, 0.97, 1) },
+  'police-detective-2': { type: 'male-average', height: 1.8, torso: [[0.86, 1.07, 1.08], [1.0, 1.1, 1.12], [1.1, 1.09, 1.1], [1.3, 1.06, 1.06]], girth: limbs(1.12, 1.08, 1.03, 1.06, 1.04) },
   keisha: { type: 'female-young', height: 1.65, shoulder: -0.05, arms: -3, head: 1.03, neck: 1, girth: limbs(0.82, 0.88, 0.93, 0.9, 0.9), build: { slope: 0.35, chest: 0, collar: 0.6 }, female: { head: 1, neck: 0.94, breast: 0.046, hips: 0.11 } },
 }
 

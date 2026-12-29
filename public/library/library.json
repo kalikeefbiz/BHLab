@@ -1090,39 +1090,93 @@
     },
     {
       "id": "police-patrol",
-      "name": "Patrol",
+      "name": "Carter",
       "body": "male-athletic",
       "status": "in-review",
-      "file": "gang/people/mannequin.glb",
+      "file": "gang/people/police-patrol.glb",
       "page": "gang/#police-patrol",
-      "note": "Uniform on a mannequin, until this officer has a head."
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+    },
+    {
+      "id": "police-patrol-2",
+      "name": "Reyes",
+      "body": "female-average",
+      "status": "in-review",
+      "file": "gang/people/police-patrol-2.glb",
+      "page": "gang/#police-patrol-2",
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+    },
+    {
+      "id": "police-patrol-3",
+      "name": "Novak",
+      "body": "male-average",
+      "status": "in-review",
+      "file": "gang/people/police-patrol-3.glb",
+      "page": "gang/#police-patrol-3",
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+    },
+    {
+      "id": "police-patrol-4",
+      "name": "Okafor",
+      "body": "female-average",
+      "status": "in-review",
+      "file": "gang/people/police-patrol-4.glb",
+      "page": "gang/#police-patrol-4",
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
     },
     {
       "id": "police-tactical",
-      "name": "Tactical",
+      "name": "Bishop",
       "body": "male-athletic",
       "status": "in-review",
-      "file": "gang/people/mannequin.glb",
+      "file": "gang/people/police-tactical.glb",
       "page": "gang/#police-tactical",
-      "note": "Uniform on a mannequin, until this officer has a head."
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+    },
+    {
+      "id": "police-tactical-2",
+      "name": "Kerr",
+      "body": "male-athletic",
+      "status": "in-review",
+      "file": "gang/people/police-tactical-2.glb",
+      "page": "gang/#police-tactical-2",
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
     },
     {
       "id": "police-narcotics",
-      "name": "Narcotics",
+      "name": "Vega",
       "body": "male-average",
       "status": "in-review",
-      "file": "gang/people/mannequin.glb",
+      "file": "gang/people/police-narcotics.glb",
       "page": "gang/#police-narcotics",
-      "note": "Uniform on a mannequin, until this officer has a head."
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+    },
+    {
+      "id": "police-narcotics-2",
+      "name": "Tibbs",
+      "body": "male-average",
+      "status": "in-review",
+      "file": "gang/people/police-narcotics-2.glb",
+      "page": "gang/#police-narcotics-2",
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
     },
     {
       "id": "police-detective",
-      "name": "Detective",
+      "name": "Santos",
       "body": "female-average",
       "status": "in-review",
-      "file": "gang/people/mannequin.glb",
+      "file": "gang/people/police-detective.glb",
       "page": "gang/#police-detective",
-      "note": "Uniform on a mannequin, until this officer has a head."
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
+    },
+    {
+      "id": "police-detective-2",
+      "name": "Whitlock",
+      "body": "male-average",
+      "status": "in-review",
+      "file": "gang/people/police-detective-2.glb",
+      "page": "gang/#police-detective-2",
+      "note": "The uniform: \"The uniforms look solid\" (Keith, 2026-12-28). The badge is to be redrawn. Head and hair wait for Keith."
     }
   ],
   "moves": [
