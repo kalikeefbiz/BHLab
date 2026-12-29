@@ -19,21 +19,53 @@ export const ONE_HAND = {pelvis: 34, lumbar: 12, spine: 12, chest: 10, lean: 11,
   // feet in the facing frame (x: character's left, z: forward), metres; toe turn in degrees; pelvis drop
   feet: {R: [-0.2, 0.19, 18], L: [0.25, -0.2, 52]}, drop2: 0.06}
 
-// H01 (heavy) adjustments: the chest and belly are deeper and the arms thicker, so the free fist
-// sits further forward and the elbows further out to clear the torso, and the warped neck tips the
-// head back, so it is pitched down to keep the eyes on the aim line.
+// Retain the old fist values for clients that read the exported profiles.
+// The actual off-hand targets below use the fitted rib and palm dimensions.
+// The heavier figure needs extra head pitch and a wider elbow plane.
 export const STOUT = {fist: 0.27, fistDrop: -0.16, fistIn: 0.07, elbowOut: 1.1, look: 0.28, look2: 0.07, guard: 0.12, drop: 0.025, wide: 0.8}
 export const TRIM = {fist: 0.15, fistDrop: -0.10, fistIn: 0, elbowOut: 0.4, look: 0, look2: 0, guard: 0, drop: ONE_HAND.drop2, wide: 1}
 export const HEAVY = heavy ? STOUT : TRIM
 
 export const GRIP = {along: 0.085, palm: 0.02, up: 0.008, rake: 0.3, radius: 0.017}
 
+// Calibrated on the sculpted hand surfaces. Columns are hand scale,
+// wrist XYZ in millimetres in the prop frame, hand direction (inward,
+// down), palm slope, and the independent index through little finger
+// flexions plus thumb opposition. A support palm cups the underside of
+// the other hand. Its thumb stays outside the opposing knuckles.
+const support = [
+  [.855, 73.79,-64,1.66,.478,.378,1.913,.329,.360,.542,.638,0],
+  [.900, 73.63,-64,.16,.468,.376,1.940,.320,.332,.530,.625,0],
+  [1,78.36,-68.65,-5.72,.565,.382,2.300,.304,.409,.476,.632,0],
+  [1.08,75.61,-71.84,-6.85,.460,.296,1.752,.239,.253,.467,.550,.028],
+]
+function handFit(type) {
+  const size = (type?.girth?.hand ?? 1) * (type?.base === 'F01' ? 0.9 : 1)
+  let i = 1
+  while (i < support.length - 1 && support[i][0] < size) i++
+  const a = support[i-1], b = support[i]
+  const t = clamp((size - a[0]) / (b[0] - a[0]))
+  return a.map((value,k) => mix(value,b[k],t))
+}
+
+// Reserve the longer of the two shoulder-to-wrist reaches. Pull both
+// targets back together, so the support hand cannot slip when the chest
+// twists away from the prop on a running stride.
+function reachLimit(rig, side, target, f) {
+  const delta = target.clone().sub(rig.b['upperArm' + side].p)
+  const arm = rig.b['forearm' + side].length + rig.b['twist' + side].length + rig.b['hand' + side].length - 0.007
+  const d = delta.dot(f)
+  return Math.max(0, d - Math.sqrt(Math.max(0, arm * arm - delta.lengthSq() + d * d)))
+}
+
 export class Pose {
   // fit: STOUT or TRIM for this character; by default the page's own body (profile.js)
   constructor(fit = HEAVY) {
     this.fit = fit
     this.kind = 'off'        // stance asked for
-    this.from = 'off'        // stance being left
+    this.source = {low:0,one:0,two:0}
+    this.duration = .35
+    this.dip = 0
     this.u = 1               // 0..1 progress of the change
     this.saved = null
     this.gun = gun()
@@ -41,25 +73,39 @@ export class Pose {
   }
   set(kind) {
     if (kind === this.kind) return
-    this.from = this.u < 0.5 ? this.from : this.kind
+    // Restart from the actual mixture, including interrupted raises.
+    // A change of support passes through low carry only while switching
+    // between two different raised stances.
+    this.source = this.weights(0)
+    const { low, one, two } = this.source
+    const opposite = kind === 'one' ? two : kind === 'two' ? one : 0
+    this.dip = opposite > .001 ? .46 * Math.sqrt(opposite) : 0
+    this.duration = this.dip ? .38 / (1 - this.dip)
+      : kind === 'off' || low + one + two < .995 ? .35 : .48
     this.kind = kind
     this.u = 0
   }
-  // weight of a stance at the current moment: raises go through the low carry
   weights(dt) {
-    const time = this.kind === 'off' || this.from === 'off' ? 0.35 : 0.55
-    this.u = Math.min(1, this.u + dt / time)
-    const e = smooth(0, 1, this.u)
-    const w = {low: 0, one: 0, two: 0}
-    const add = (k, v) => { if (k !== 'off') w[k] += v }
-    if (this.from === 'off' || this.kind === 'off' || this.from === 'low' || this.kind === 'low') {
-      add(this.from, 1 - e); add(this.kind, e)
-    } else {
-      // aim to aim: down to the carry and back up
-      const dip = Math.sin(PI * e)
-      add(this.from, (1 - e) * (1 - dip)); add(this.kind, e * (1 - dip)); w.low += dip
+    this.u = Math.min(1, this.u + dt / this.duration)
+    const orig = this.source
+    const first = this.u < this.dip
+    const start = this.dip && !first ? {low:1,one:0,two:0} : orig
+    const goal = first ? 'low' : this.kind
+    const e = first ? smooth(0,this.dip,this.u) : smooth(this.dip,1,this.u)
+    return {
+      low: mix(start.low, +(goal === 'low'), e),
+      one: mix(start.one, +(goal === 'one'), e),
+      two: mix(start.two, +(goal === 'two'), e),
     }
-    return w
+  }
+  // Blend each phalanx from the underlying authored or walking pose.
+  handLayer(rig, side, weight) {
+    if (weight >= 1) return
+    for (let i = 0; i < rig.list.length; i++) {
+      const b = rig.list[i]
+      if (b.name.endsWith(side) && /^(thumb|index|middle|ring|little)/.test(b.name))
+        b.local.slerp(this.saved[i], 1 - weight)
+    }
   }
   apply(rig, dt, t, still = true) {
     const w = this.weights(dt)
@@ -89,6 +135,8 @@ export class Pose {
     add('spine', rot(0, turn * 0.5, 0))
     add('spine', rot(0.04 * k2, ONE_HAND.spine * D * k, 0))
     add('chest', rot((-ONE_HAND.back * D) * k + 0.05 * k2, ONE_HAND.chest * D * k, -ONE_HAND.lean * D * k))
+    // The free shoulder comes forward with a cross-body reach.
+    add('clavicle.L', rot(0, -.128 * k, .016 * k))
     add('neck', rot(0.05 * k2, ONE_HAND.neck * D * k, 0.10 * k))
     add('head', rot((0.08 + this.fit.look2) * k2 + (0.03 + this.fit.look) * k, ONE_HAND.head * D * k, 0.08 * k))
     rig.fk()
@@ -127,6 +175,16 @@ export class Pose {
       along: f.clone().addScaledVector(Y, -0.42).normalize(),
       out: right.clone().addScaledVector(Y, 0.55).normalize(),
     }
+    const type = rig.type || this.build
+    if (this.lastType !== type || !this.cup) {
+      this.lastType = type
+      this.cup = handFit(type)
+    }
+    const [, dx, dy, dz, across, dip, tilt, index, middle, ring, little, thumb] = this.cup
+    if (k2 > 0) {
+      const other = two.p.clone().addScaledVector(right, -dx * .001).addScaledVector(Y, dy * .001).addScaledVector(f, dz * .001)
+      two.p.addScaledVector(f, -Math.max(reachLimit(rig, '.R', two.p, f), reachLimit(rig, '.L', other, f)))
+    }
     const blend = (key) => {
       const v = V()
       for (const [n, g] of [['low', low], ['one', one], ['two', two]]) v.addScaledVector(g[key], w[n] / armed)
@@ -152,23 +210,45 @@ export class Pose {
     const hand = rig.b['hand.R']
     this.gun.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(side, up, muzzle.clone().negate()))
     this.gun.position.copy(hand.p).addScaledVector(along, GRIP.along).addScaledVector(side, -GRIP.palm).addScaledVector(up, GRIP.up)
-    // free arm
-    const L2 = rig.b['upperArm.L']
+    // Aim the *elbow* around the ribs. An offset to the fist alone
+    // leaves the forearm cutting a chord through the sweatshirt.
     if (w.one > 0) {
-      const target = rig.b['upperArm.R'].p.clone().addScaledVector(V(0, 0, 1).applyQuaternion(rig.b.chest.q), this.fit.fist)
-        .addScaledVector(Y, this.fit.fistDrop).addScaledVector(V(1, 0, 0).applyQuaternion(rig.b.chest.q), this.fit.fistIn)
-      const elbowDown = V(0, -1, 0).addScaledVector(V(1, 0, 0).applyQuaternion(rig.b.chest.q), this.fit.elbowOut)
-      const across = target.clone().sub(L2.p).normalize()
-      this.arm(rig, 1, target, palm(1, across.clone().addScaledVector(Y, 0.9).normalize(), V(0, 0, 1).applyQuaternion(rig.b.chest.q)),
-        elbowDown, face.clone().multiply(rot(0, 0, -PI / 6)), w.one)
-      fingers(rig, 1, {curl: mix(0.2, 1, w.one), grip: 0, radius: 0.017, time: t, opposition: w.one})
+      const chest = rig.b.chest
+      const full = this.fit.guard > 0
+      const female = type?.base === 'F01'
+      const depth = type?.torso?.at(-1)?.[2] ?? 1
+      const front = full ? (female ? .388 : .345) : (female ? .30 : .229) + .226 * (depth - 1)
+      const x = full ? (female ? .048 : -.049) : -.092
+      const y = full ? (female ? .012 : -.046) : -.022
+      const target = V(x,y,front).applyQuaternion(chest.q).add(chest.p)
+      const pole = V(full ? (female ? 1.05 : .53) : .34, -1, full ? 1.65 : female ? 1.42 : 1.05).applyQuaternion(chest.q)
+      const line = V(-1,.57,.01).applyQuaternion(chest.q)
+      this.arm(rig, 1, target, palm(1,line,V(0,0,1).applyQuaternion(chest.q)),
+        pole, chest.q.clone().multiply(rot(0,0,-PI/6)), w.one)
+      fingers(rig, 1, {curl:mix(.24,.91,w.one),grip:0,radius:.017,time:t,opposition:w.one})
     }
     if (w.two > 0) {
-      const gh = rig.b['hand.R']
-      const target = gh.p.clone().addScaledVector(side, -0.045).addScaledVector(up, -0.032).addScaledVector(muzzle, -0.005)
-      this.arm(rig, 1, target, palm(1, along.clone().addScaledVector(side, 0.35).addScaledVector(up, -0.2).normalize(), side.clone().negate().addScaledVector(up, -0.75).normalize()),
-        V(-right.x * (1 + 4 * this.fit.guard), -1, -right.z * (1 + 4 * this.fit.guard)), face.clone().multiply(rot(-PI / 2)).multiply(rot(0, 0, -PI / 6)), w.two)
-      fingers(rig, 1, {curl: 1, grip: w.two, radius: 0.026, time: t, opposition: w.two})
+      const target = hand.p.clone().addScaledVector(side,-dx*.001).addScaledVector(up,dy*.001).addScaledVector(muzzle,dz*.001)
+      const line = muzzle.clone().addScaledVector(side,across).addScaledVector(up,-dip)
+      const outward = side.clone().negate().addScaledVector(up,-tilt)
+      this.arm(rig, 1, target, palm(1,line,outward),
+        V(-right.x*(1+4*this.fit.guard),-1,-right.z*(1+4*this.fit.guard)), face.clone().multiply(rot(-PI/2)).multiply(rot(0,0,-PI/6)),w.two)
+      const individual = [index,middle,ring,little,thumb].map((v,i)=>mix(i===4?.08:.24,v,w.two))
+      fingers(rig,1,{curl:0,grip:0,radius:.026,time:t,individual})
+    }
+    this.handLayer(rig, '.R', armed)
+    if (k+k2 > 0) this.handLayer(rig, '.L', k+k2)
+    // Carry the elbow around the outside of the ribs on the way
+    // between rest and the support contacts. Zero at both endpoints.
+    const raisedLeft = k + k2
+    if (raisedLeft > 0 && raisedLeft < 1) {
+      const arc = smooth(0, .215, raisedLeft) * (1 - smooth(.52, .96, raisedLeft))
+      const arm = rig.b['upperArm.L']
+      const shoulder = arm.par.q
+      const lift = shoulder.clone().invert().multiply(rig.b.chest.q)
+      const extra = this.fit.guard > 0 ? .13 : 0
+      const bend = rot(-(.36 + extra) * arc, 0, (.37 + extra) * arc)
+      arm.local.premultiply(lift.clone().multiply(bend).multiply(lift.invert()))
     }
     rig.fk()
   }

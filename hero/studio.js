@@ -8,7 +8,7 @@ import {Pose} from './pose.js'
 import {Closet} from '../wardrobe/wear.js'
 import {OUTFITS,ITEMS} from '../wardrobe/items.js'
 import {fitTo,ownShape} from '../wardrobe/fit.js'
-import {FIGURES} from '../bodies/types.js'
+import {FIGURES,typeOf} from '../bodies/types.js'
 // Head and hair versions, chosen by the page's hash:
 //   (none)  likeness head with MC 03's curl cards refitted
 //   #scan   likeness head with its own scanned curls
@@ -30,11 +30,20 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(23,1,.01,40),renderer=n
 renderer.setPixelRatio(Math.min(2,devicePixelRatio))
 const orbit=new OrbitControls(camera,renderer.domElement)
 orbit.minDistance=.4;orbit.maxDistance=10;orbit.maxPolarAngle=2.1
-let close=false,paused=false,mode=0,m=new Motion(),strideView=false
+let close=false,paused=false,mode=0,m=new Motion(),strideView=false,armsView=false
 const pose=new Pose()
 function frame(){
  camera.aspect=innerWidth/innerHeight
  renderer.setSize(innerWidth,innerHeight)
+ if (armsView) {
+   const both=pose.kind==='two'
+   const range=(both ? .54 : 1.18)/.407*Math.max(1,(both ? .79 : 1.15)/camera.aspect)
+   const angle=both?1.14:1.36
+   orbit.target.set(.04,both?1.39:1.17,both?.55:.2).multiplyScalar(size)
+   camera.position.copy(orbit.target).add(V(Math.sin(angle),both?-.23:.15,Math.cos(angle)).multiplyScalar(range*size))
+   camera.updateProjectionMatrix();orbit.update()
+   return
+ }
  const detail=close&&mode===4
  orbit.target.set((detail?-.25:0)*size,(detail?1.11:close?1.665:.85)*size,(detail?.48:0)*size)
  const side=strideView&&!close&&mode!==4
@@ -78,6 +87,7 @@ const skins=[]
 model.traverse(node=>{if(node.isSkinnedMesh)skins.push(node)})
 // The body this character is drawn on (bodies/types.js): their own figure, the page's <meta name="body">, or the athletic man.
 const figure=FIGURES[cast]?cast:document.querySelector('meta[name=body]')?.content||'A01'
+pose.build=typeOf(cast==='female'?'F01':figure)
 if(cast!=='female'&&look!=='mc03')skins.forEach(ownShape(figure))
 const surfaces=skins.map(skin=>{
  const mesh=adapt(skin,m.rig,shared,follow)
@@ -90,13 +100,14 @@ const surfaces=skins.map(skin=>{
 const closet=new Closet(model,skin=>adapt(skin,m.rig,shared,follow),{fit:fitTo(figure)})
 if(!new URLSearchParams(location.search).has('base'))await closet.outfit(OUTFITS[cast]).catch(e=>console.error('outfit',e))
 $('#status').remove()
-$('#focus').onclick=e=>{close=!close;e.target.textContent=close?'Full body':mode===4?'Hand':'Portrait';frame()}
+$('#focus').onclick=e=>{armsView=false;close=!close;e.target.textContent=close?'Full body':mode===4?'Hand':'Portrait';frame()}
 $('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'}
 $('#turn').onclick=e=>{orbit.autoRotate=!orbit.autoRotate;e.target.textContent=orbit.autoRotate?'Stop':'Rotate'}
 document.querySelectorAll('#moves button').forEach((b,i)=>b.onclick=()=>{
  $('#moves .active').classList.remove('active');b.classList.add('active')
  pose.saved=null
  if(paused)$('#pause').click()
+ if(i===4&&armsView){armsView=close=false}
  if(i===4&&mode===4){m.do('grasp');return}
  if(i>2||mode>2)m=new Motion(i===4?4:0)
  const changeSet=(mode===4)!==(i===4)
@@ -125,6 +136,13 @@ renderer.setAnimationLoop(now=>{
  pose.saved=null
  const palette=rig.skin()
  model.position.copy(at).negate()
+ if (armsView) {
+   const both=pose.kind==='two'
+   const aim=both?pose.gun.position:rig.b.chest.p
+   const offset=aim.clone().sub(at).add(both?V(.012,-.097,.022):V(.032,-.24,.33)).multiplyScalar(size)
+   camera.position.add(offset.clone().sub(orbit.target))
+   orbit.target.copy(offset)
+ }
  if(!paused)closet.tick(elapsed,rig)
  for(const {side,patch} of contacts){
    const ankle=rig.b['foot'+side].p,toe=rig.b['toe'+side].p
@@ -184,6 +202,7 @@ $('#photo').onclick=()=>{
  ref.hidden=false;menu(false)
 }
 function turnTo(angle){
+ armsView=false
  close=true
  orbit.autoRotate=false
  $('#turn').textContent='Rotate'
@@ -214,7 +233,7 @@ toggle('#daylight',v=>{
  document.body.style.background=v?'linear-gradient(#c2d4e0,#ebe7df)':''
 })
 $('#home').onclick=()=>{
- strideView=false
+ strideView=false;armsView=false
  panel.querySelectorAll('[aria-pressed=true]').forEach(el=>el.click())
  if(orbit.autoRotate)$('#turn').click()
  close=false;$('#focus').textContent=mode===4?'Hand':'Portrait';frame();menu(false)
@@ -237,6 +256,10 @@ const stances=['off','low','one','two']
 document.querySelectorAll('#arms button').forEach((b,i)=>b.onclick=()=>{
  $('#arms .active').classList.remove('active');b.classList.add('active')
  pose.set(stances[i])
+ if(armsView){
+   if(i<2){armsView=close=false;$('#focus').textContent='Portrait'}
+   frame()
+ }
  if(paused)$('#pause').click()
 })
 const start=stances.indexOf(new URLSearchParams(location.search).get('gun'))
@@ -249,10 +272,20 @@ const side=document.createElement('button')
 side.textContent='Full-body side view'
 $('#profile').before(side)
 side.onclick=()=>{
- close=false;strideView=true;orbit.autoRotate=false
+ armsView=false;close=false;strideView=true;orbit.autoRotate=false
  $('#turn').textContent='Rotate';$('#focus').textContent='Portrait'
+ frame();menu(false)
+}
+const inspectArms=document.createElement('button')
+inspectArms.textContent='Inspect arm contact'
+$('#profile').before(inspectArms)
+inspectArms.onclick=()=>{
+ if(!['one','two'].includes(pose.kind))document.querySelectorAll('#arms button')[2].click()
+ close=armsView=true;orbit.autoRotate=false;strideView=false
+ $('#turn').textContent='Rotate';$('#focus').textContent='Full body'
  frame();menu(false)
 }
 if(startMode>0)document.querySelectorAll('#moves button')[startMode].click()
 if(route.get('view')==='side')side.click()
+if(route.get('view')==='arms')inspectArms.click()
 if(route.has('slow'))$('#quarter').click()

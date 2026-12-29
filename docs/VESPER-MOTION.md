@@ -38,3 +38,28 @@ The controller chooses a longer beat on clear forward ground. It keeps a world-s
 ### Open at this milestone
 
 The walking thigh still comes a few degrees above a conservative 30° target at the player's brisk pace. Ground tests here represent the MC shoes on a flat surface. The fitted cast, close contacts during aim, direction changes under acceleration, traversal and the city overlay need separate validation. A physical iPhone 13 run remains outstanding.
+
+## 02 · Arm contact and fitted shoulders
+
+[Inspect one hand](https://kalikeefbiz.github.io/BHLab/hero/?gun=one&view=arms#scan) · [Inspect two hands](https://kalikeefbiz.github.io/BHLab/hero/?gun=two&view=arms#scan) · [See the heavy build](https://kalikeefbiz.github.io/BHLab/bodies/?gun=one#male-heavy) · [Replay 01](https://kalikeefbiz.github.io/BHLab/stride/?take=01&show=both)
+
+The comparison defaults to 02. Open Measurements to switch revisions. The MC's cadence, foot placement and lower-body angles match 01. The sleeve has more room to pass the ribs and the arm crosses inward later during the run. The live hero's Inspect arm contact view follows the hand or chest. Tap Full body to return, or orbit and zoom to inspect from another angle.
+
+The left forearm takes an outward path around the ribs during a raise. The shoulder comes forward as the fist crosses in front of the body. The support hand cups the underside of the prop hand with different flexion for each digit. Its thumb stays outside the opposing fingers. Both wrist targets draw back together if either shoulder would exceed reach. Switching stances starts from the actual blended pose.
+
+The cast already had a per-body shoulder width. Narrow frames now bring the upper-arm joint centres another 3–10.64 mm inwards per side under the shoulder cap in rig space, with slight forward and downward travel. Link lengths from shoulder to wrist are unchanged. Skinning uses the original bind positions, so this pass requires no mesh bake.
+
+### Validation
+
+Run `node tools/stride/cast.mjs /tmp/contacts.json` from the repository root to reproduce [the measurements](../tools/stride/contact-report.json). The offline pass reshapes the actual garment and hand meshes, projects the corrective displacements to signed micrometres, evaluates the joint palette and checks crossing triangles.
+
+- The scanned MC plus 13 fitted bodies supplied 2,940 samples at idle, 1.6 m/s and 4.2 m/s. At each speed the test samples ten poses each for unarmed movement, one hand and two hands, and twenty consecutive simulation steps during each raise. The selected regions had no triangle crossings in this run.
+- The one-hand test covers the left hand and the forearm portions of the base skin and sleeve against the trunk, hoodie and tee. The two-hand test compares the sculpted hands, nails and opposite cuffs. Both checks run during the raise. With both hands in place, the nearest sampled thumb vertex to the other hand was 0.80–2.56 mm away across the set. This is vertex-to-triangle distance, with a separate triangle crossing test.
+- A separate 230-tick sequence interrupts the raise, changes support, lowers and re-raises. Peak local rotation per 60 Hz tick was 23.07°. Live tests also check that changing the requested pose without advancing time introduces no jump.
+- The regions exclude shared seams and coplanar triangles. These measurements do not cover every custom garment, named character, prop contact, turn or frame. The browser checks are emulated. Physical iPhone performance remains unverified.
+
+### City handoff
+
+Pull this revision of BHLab. From the city checkout use `node scripts/sync-astra.mjs ../BHLab`. Relative to city `8cd38ec` the expected runtime changes are `src/astra/motion.js`, `src/astra/pose.js` and `src/astra/bodies/fit.js`. Keep the duplicate run styling disabled. No controller speed changes are required.
+
+The city owns vault and climb. With both projects installed, run `node tools/stride/traversal.mjs ../Hood-Hero-Lab /tmp/crossings.json` here to exercise the city's actual authored layer against all 13 fitted skeletons. It tests seven moves at full layer weight. It also reports scaled shoe and palm samples. A checkout with the separate city patch is identified by `fittedCrossing`. The tool leaves the city checkout untouched.

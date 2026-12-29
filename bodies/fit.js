@@ -23,6 +23,16 @@ export class BodyRig extends Rig {
     super()
     if (heavy) throw Error('BodyRig needs the A01 motion rig: remove the page-wide H01 setting')
     this.type = type
+    // In the fitted pose a narrow frame can bring the shoulder centres
+    // in under the shaped caps. Keep all rest coordinates intact for
+    // existing clothes and skin weights. Only the clavicle's distal end
+    // moves. Both upper and lower arm lengths are unchanged.
+    // Clearance includes the dropped sleeve and the garment's ease at
+    // the waist. Forearm contact is broader than the knuckles.
+    this.sleeve = .114 + .032 * ((type.girth?.forearm ?? 1) - 1) +
+      .025 * clamp(((type.torso?.at(-1)?.[2] ?? 1) - 1) / .12) +
+      (type.stout ? type.base === 'F01' ? .008 : .055 : 0)
+    this.inset = clamp(-type.shoulder * 0.38, 0, 0.011)
     this.upright = 0 // 0..1: straightens a stoop, for aiming
     this.rest = Object.fromEntries(names.map(n => [n, bind[n].clone().add(V(shift(type, n)))]))
     for (const b of this.list) {
@@ -49,6 +59,15 @@ export class BodyRig extends Rig {
       this.b['upperArm' + side].local.premultiply(rot(0, 0, s * arms * D))
       this.b['forearm' + side].local.premultiply(rot(0, 0, -s * arms * 0.5 * D))
     }
+    if (this.inset) for (const [s, side] of sides) {
+      const arm = this.b['upperArm' + side]
+      const slide = this.inset
+      arm.offset.subVectors(this.rest[arm.name], this.rest['clavicle'+side])
+      arm.offset.x -= s * slide
+      arm.offset.y -= slide * .58
+      arm.offset.z += slide * .36
+      arm.length = arm.offset.length()
+    }
     this.fk()
     for (const [s, side] of sides) this.clear(s, side)
     return this
@@ -59,7 +78,7 @@ export class BodyRig extends Rig {
     const back = pelvis.q.clone().invert(), top = arm.p.y
     for (let pass = 0; pass < 3; pass++) {
       let turn = 0
-      for (const [bone, thick] of [['hand', 0.045], ['middle1', 0.045], ['middle3', 0.036], ['thumb3', 0.02], ['twist', 0.05]]) {
+      for (const [bone, thick] of [['hand', 0.045], ['middle1', 0.045], ['middle3', 0.036], ['thumb3', 0.02], ['twist', this.sleeve*.8], ['forearm', this.sleeve]]) {
         const p = tmp.copy(this.b[bone + side].p).sub(pelvis.p).applyQuaternion(back)
         const row = clamp((p.y + 0.937 - 0.7) * 10, 0, OUTLINE.length - 1), i = Math.min(OUTLINE.length - 2, Math.floor(row))
         const wide = this.outline[i] + (this.outline[i + 1] - this.outline[i]) * (row - i)

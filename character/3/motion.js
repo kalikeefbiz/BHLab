@@ -1101,10 +1101,14 @@ export class Motion {
         0.23 + 0.076 * swing + run * (1.245 + 0.142 * swing),
         lane,
       )
-      const humerus = q
-        .clone()
-        .multiply(rot(swingAngle, -s * 0.07, s * ((heavy ? 0.182 : 0.116) + 0.064 * run + 0.018 * s)))
-      const lower = humerus.clone().multiply(rot(-elbowAngle, -s * (0.12 + 0.19 * run), 0))
+      // The loose sleeve is wider than the anatomical arm. Let the
+      // elbow pass beside the waist, and bring the fist across only
+      // after it has cleared the front of the torso.
+      const room = this.world.footwear === 'field' || a ? 0 : 1 - clamp(this.stance + carry + raised)
+      const lateral = (heavy ? .182 : .116) + .064 * run + .018 * s + room * (.049 + .037 * run)
+      const humerus = q.clone().multiply(rot(swingAngle, -s * .07, s * lateral))
+      const cross = .12 + .19 * run - room * run * .232 * (1 - smooth(-.20,.57,swing))
+      const lower = humerus.clone().multiply(rot(-elbowAngle, -s * cross, 0))
       let wrist = along(shoulder.p, V(0, -0.309, 0), humerus).add(forward(lower, 0, -0.269, 0))
       if (heavy) {
         // Limit inward swing relative to the torso even in a sharp turn.

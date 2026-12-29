@@ -1,0 +1,394 @@
+{
+  "summary": {
+    "subjects": 14,
+    "simulationHz": 60,
+    "speeds": [
+      0,
+      1.6,
+      4.2
+    ],
+    "measured": 2940,
+    "overlaps": 0,
+    "maxLocalDelta": 23.07
+  },
+  "tracks": [
+    {
+      "id": "MC-scan",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 22.97,
+        "sleeveMM": 36.01,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.15,
+        "fingerMM": 1.19
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    },
+    {
+      "id": "male-athletic",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 22.97,
+        "sleeveMM": 36.01,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.15,
+        "fingerMM": 1.19
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    },
+    {
+      "id": "male-average",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 25.79,
+        "sleeveMM": 35.85,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 2.1,
+        "fingerMM": 0.98
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    },
+    {
+      "id": "male-lean",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 5.98,
+        "sleeveMM": 15.01,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.38,
+        "fingerMM": 0.89
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    },
+    {
+      "id": "male-young",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 12.99,
+        "sleeveMM": 21.49,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 2.33,
+        "fingerMM": 1.01
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.65
+    },
+    {
+      "id": "male-short",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 19.17,
+        "sleeveMM": 26.81,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 0.8,
+        "fingerMM": 1.08
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    },
+    {
+      "id": "male-heavy",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 61.45,
+        "sleeveMM": 30.23,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.19,
+        "fingerMM": 1.17
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 22.54
+    },
+    {
+      "id": "male-older",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 25.5,
+        "sleeveMM": 33.15,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.77,
+        "fingerMM": 1
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    },
+    {
+      "id": "male-older-heavy",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 58.93,
+        "sleeveMM": 32.99,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.13,
+        "fingerMM": 1.11
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 22.41
+    },
+    {
+      "id": "female-average",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 46.57,
+        "sleeveMM": 36.68,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.28,
+        "fingerMM": 0.83
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    },
+    {
+      "id": "female-young",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 47.77,
+        "sleeveMM": 51.73,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.62,
+        "fingerMM": 0.82
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.55
+    },
+    {
+      "id": "female-short",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 35.43,
+        "sleeveMM": 23.38,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.16,
+        "fingerMM": 0.75
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.42
+    },
+    {
+      "id": "female-heavy",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 74.7,
+        "sleeveMM": 20.61,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 2.56,
+        "fingerMM": 0.91
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 23.07
+    },
+    {
+      "id": "female-older",
+      "standing": {
+        "palm": 0,
+        "sleeve": 0,
+        "palmMM": 44.73,
+        "sleeveMM": 37.41,
+        "thumb": 0,
+        "rest": 0,
+        "cuffs": 0,
+        "thumbMM": 1.19,
+        "fingerMM": 0.77
+      },
+      "samples": {
+        "neutral": 30,
+        "one": 30,
+        "two": 30,
+        "raising": 120
+      },
+      "intersections": {
+        "neutral": 0,
+        "one": 0,
+        "two": 0,
+        "raising": 0
+      },
+      "maxDeltaDeg": 21.28
+    }
+  ]
+}

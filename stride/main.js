@@ -3,6 +3,7 @@ import { take } from './take.js'
 
 const $ = (q) => document.querySelector(q)
 const query = new URLSearchParams(location.search)
+const revision = query.get('take') === '01' ? '01' : '02'
 const mm = matchMedia('(min-width:760px), (orientation:landscape) and (min-width:640px)')
 const panel = $('#report')
 const slider = $('#time')
@@ -58,7 +59,7 @@ function view(a) {
   dirty = true
 }
 function updateURL() {
-  const params = new URLSearchParams({ motion, show })
+  const params = new URLSearchParams({ motion, show, take: revision })
   if (angle !== 'Side') params.set('view', angle.toLowerCase())
   if (rate === 0.25) params.set('slow', '')
   history.replaceState(null, '', '?' + params.toString())
@@ -109,6 +110,10 @@ function table() {
   $('#pace').textContent = pace
   $('#condition').textContent = (motion === 'walk' ? 'Walking' : 'Running') + ' at ' + pace
   $('#old .mono').textContent = loaded[0].stats.stepsPerSecond.toFixed(2) + ' steps/s'
+  $('#new .serial').textContent = revision
+  const alternate = revision === '01' ? '02' : '01'
+  $('#switch').href = '?' + new URLSearchParams({ motion, show, take: alternate })
+  $('#switch').textContent = 'Compare with Vesper ' + alternate + ' instead'
   $('#new .mono').textContent = loaded[1].stats.stepsPerSecond.toFixed(2) + ' steps/s'
   $('#mcLink').href = $('#live').href = '../hero/?motion=' + motion + '&view=side#scan'
   $('#castLink').href = $('#cast').href = '../bodies/?motion=' + motion
@@ -118,7 +123,7 @@ async function choose(m) {
   press('motion', m)
   $('#loading').hidden = false
   $('#loading').textContent = player ? 'Loading take…' : 'Loading MC 03…'
-  const [scene, a, b] = await Promise.all([page, take('00', m), take('01', m)])
+  const [scene, a, b] = await Promise.all([page, take('00', m), take(revision, m)])
   if (request !== version) return
   motion = m
   loaded = [a, b]

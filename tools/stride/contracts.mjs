@@ -4,6 +4,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { V } from '../../character/3/rig.js'
 import { StreetMotion } from '../../character/3/motion.js'
+import { Pose, STOUT, TRIM } from '../../hero/pose.js'
+import { TYPES } from '../../bodies/types.js'
+import { BodyRig } from '../../bodies/fit.js'
+import { Rig } from '../../character/3/rig.js'
 
 const rad = 180 / Math.PI
 function within(label, value, lo, hi) {
@@ -87,3 +91,45 @@ for (const hz of [60, 90]) {
     test('Street motion at ' + speed + ' m/s, ' + hz + ' Hz', () => straight(hz, speed))
   }
 }
+
+test('Fitted shoulders are repeatable without changing bind coordinates or arm lengths', () => {
+  const source = new StreetMotion()
+  for (const type of TYPES) {
+    const fitted = new BodyRig(type)
+    const rest = fitted.rest['upperArm.L'].clone()
+    fitted.follow(source.rig)
+    const first = fitted.b['upperArm.L'].p.clone()
+    for (let i = 0; i < 5; i++) fitted.follow(source.rig)
+    assert.ok(first.distanceTo(fitted.b['upperArm.L'].p) < 1e-9)
+    assert.ok(rest.equals(fitted.rest['upperArm.L']))
+    for (const name of ['forearm.L', 'twist.L', 'hand.L']) {
+      within(
+        type.id + ' link length error',
+        Math.abs(fitted.b[name].length - source.rig.b[name].length),
+        0,
+        1e-8,
+      )
+    }
+    if (type.shoulder < 0) assert.ok(fitted.b['upperArm.L'].offset.x < rest.x - fitted.rest['clavicle.L'].x)
+  }
+})
+
+test('Switching between raised arms starts at the actual pose even partway through a draw', () => {
+  const original = new StreetMotion()
+  const previous = new Rig()
+  for (const type of TYPES) {
+    const pose = new Pose(type.stout ? STOUT : TRIM)
+    const rig = new BodyRig(type)
+    rig.follow(original.rig)
+    for (const kind of ['one', 'two', 'off', 'low', 'two', 'one', 'off']) {
+      pose.apply(rig, 0.123, 2, true)
+      previous.copy(rig)
+      pose.restore(rig)
+      pose.set(kind)
+      pose.apply(rig, 0, 2, true)
+      for (const bone of rig.list)
+        within(type.id + ' ' + bone.name, previous.b[bone.name].local.angleTo(bone.local), 0, 0.0001)
+      pose.restore(rig)
+    }
+  }
+})
