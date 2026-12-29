@@ -118,6 +118,9 @@ export const FIGURES = {
   'muds-sway': { type: 'male-athletic', height: 1.86, neck: 1 },
   imani: { type: 'female-average', height: 1.67, shoulder: -0.046, hip: 0.003, arms: -2, girth: limbs(1.12, 1.04, 0.98, 1.08, 1.18), torso: [[0.86, 1.04, 1.03], [1.0, 1.02, 1.02], [1.1, 0.95, 0.98], [1.3, 0.91, 0.95]], build: { slope: 0.3, chest: 0, collar: 0.6 }, female: { head: 1.03, neck: 0.97 } },
   // Back Street
+  justice: { type: 'male-athletic', height: 1.85, neck: 1.05 },
+  mookie: { type: 'male-athletic', height: 1.8, neck: 1.02 },
+  'lil-deuce': { type: 'male-athletic', height: 1.76, neck: 1 },
   panic: { type: 'male-athletic', height: 1.83, neck: 1.03 },
   'lil-vell': { type: 'male-young', height: 1.77, neck: 1, head: 1 },
   peso: { type: 'male-lean', height: 1.81, neck: 0.97 },

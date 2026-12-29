@@ -119,3 +119,11 @@ Run on `hero/MC-scan.glb` after a rebuild, in this order (each reads the file on
    hand since 2026-12-26: `hand.py --all file.glb ...` changes files in place, keeps each person's own skin tone and brings the
    plain tee's forearm to the hand's outline. A new character built from an old source file needs it run once at the end.
    `hero/MC-03-original.glb` keeps Astra's hand, because the script measures everyone against it.
+
+## A scan in a hoodie, or cut off at the hairline: skirt.py
+
+`bust.py` needs bare skin down to the collarbones. When a scan wears a hoodie (Mookie, Lil Deuce, Baby Canon) or stops
+under the hairline (Justice), set `"SKIRT": 1`. `skirt.py` then runs first: it cuts the neck along its lowest skin,
+drops the hoodie and grows skin from there down onto the body. No new scan needed. `SKIRT_INK` carries neck tattoos on
+past the edge; `SKIRT_SCARF`, `SKIRT_HOOD` and `SKIRT_WRAP` are for a bandana that stays on (Baby Canon). Options are at
+the top of the file. Use it instead of `prep_head.py` + `graft2.py`, which cut the hair straight across the back.

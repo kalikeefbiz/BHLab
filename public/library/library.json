@@ -183,28 +183,28 @@
       "id": "mookie",
       "name": "Mookie",
       "body": "male-athletic",
-      "status": "needs-changes",
-      "file": "mookie/Mookie.glb",
-      "page": "mookie/",
-      "note": "Keith, December 28: decent, but looks cheap next to the newer heads. \"Too obviously different.\""
+      "status": "in-review",
+      "file": "gang/people/mookie.glb",
+      "page": "gang/#mookie",
+      "note": "Rebuilt from his own scan with the newer method, December 28. Waiting for Keith to look."
     },
     {
       "id": "lil-deuce",
       "name": "Lil Deuce",
       "body": "male-athletic",
-      "status": "needs-changes",
-      "file": "lil-deuce/LilDeuce.glb",
-      "page": "lil-deuce/",
-      "note": "Keith, December 28: decent, but looks cheap next to the newer heads. \"Too obviously different.\""
+      "status": "in-review",
+      "file": "gang/people/lil-deuce.glb",
+      "page": "gang/#lil-deuce",
+      "note": "Rebuilt from his own scan with the newer method, December 28. Waiting for Keith to look."
     },
     {
       "id": "justice",
       "name": "Justice",
       "body": "male-athletic",
-      "status": "needs-changes",
-      "file": "justice/Justice.glb",
-      "page": "justice/",
-      "note": "Keith, December 28: fix the back of the neck and he is finished. \"His hairline sits to high up in the back and the neck looks unnatural back there, not uniform.\""
+      "status": "in-review",
+      "file": "gang/people/justice.glb",
+      "page": "gang/#justice",
+      "note": "New neck and hairline at the back, December 28. Waiting for Keith to look."
     },
     {
       "id": "flacco",
@@ -213,7 +213,7 @@
       "status": "needs-changes",
       "file": "flacco/Flacco.glb",
       "page": "flacco/",
-      "note": "Keith, December 28: \"a cheap face compared to the new faces\". He needs a new head, or another way to bring his up to their level."
+      "note": "Keith, December 28: \"a cheap face compared to the new faces\". He needs a new head: his only scan is of his whole body, with too little of the face in it."
     },
     {
       "id": "dizzy",
@@ -234,10 +234,10 @@
       "id": "mega",
       "name": "Mega",
       "body": "male-heavy",
-      "status": "needs-changes",
+      "status": "in-review",
       "file": "mega/Mega.glb",
       "page": "mega/",
-      "note": "Keith, December 28: \"his body and likeness are good\", but he still stands in an A-pose. \"He needs a natural idle.\"",
+      "note": "Keith, December 28: \"his body and likeness are good\", but he stood in an A pose. He has a relaxed stand now, waiting for Keith to look. The city still has the older one.",
       "inCity": true
     },
     {
@@ -259,10 +259,10 @@
       "id": "baby-canon",
       "name": "Baby Canon",
       "body": "male-athletic",
-      "status": "needs-changes",
+      "status": "in-review",
       "file": "baby-canon/BabyCanon.glb",
       "page": "baby-canon/",
-      "note": "Keith, December 28: the bandana mask \"still looks bad, neck still bad\".",
+      "note": "The bandana now covers his mouth and goes all the way round his neck, December 28. Waiting for Keith to look. The city still has the older one.",
       "inCity": true
     },
     {

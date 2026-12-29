@@ -68,6 +68,8 @@ export class Pose {
     this.dip = 0
     this.u = 1               // 0..1 progress of the change
     this.saved = null
+    this.rest = false        // true: a relaxed stand when there is no gun out (relax), instead of arms held off a wide body
+    this.calm = 0            // 0..1 how far into it
     this.gun = gun()
     this.gun.visible = false
   }
@@ -111,9 +113,12 @@ export class Pose {
     const w = this.weights(dt)
     const armed = w.low + w.one + w.two
     this.gun.visible = armed > 0.02 || this.kind !== 'off'
-    if (armed < 1e-4) { this.saved = null; return }
-    this.saved = rig.list.map(b => b.local.clone())
-    this.savedRoot = rig.root.clone()
+    this.calm = clamp(this.calm + (this.rest && still && armed < .02 ? dt : -2 * dt) / .7)
+    this.saved = null
+    if (this.calm > 0) this.relax(rig, t, smooth(0, 1, this.calm))
+    if (armed < 1e-4) return
+    this.saved ||= rig.list.map(b => b.local.clone())   // a gun comes up out of the relaxed stand as that fades
+    if (!this.calm) this.savedRoot = rig.root.clone()
     const root = rig.b.root
     const f = V(0, 0, 1).applyQuaternion(root.q); f.y = 0; f.normalize()
     const yaw = Math.atan2(f.x, f.z), face = rot(0, yaw, 0)
@@ -252,6 +257,40 @@ export class Pose {
     }
     rig.fk()
   }
+  // Standing easy: weight on one leg and slowly over to the other, shoulders down, elbows a little bent, the
+  // forearms resting in front of the hips with the backs of the hands turned forward. Feet stay where they are.
+  relax(rig, t, w) {
+    this.saved = rig.list.map(b => b.local.clone())
+    this.savedRoot = rig.root.clone()
+    const f = V(0, 0, 1).applyQuaternion(rig.b.root.q); f.y = 0; f.normalize()
+    const left = V(f.z, 0, -f.x), face = rot(0, Math.atan2(f.x, f.z), 0)
+    const feet = {}
+    for (const sd of ['.L', '.R']) feet[sd] = { p: rig.b['foot' + sd].p.clone(), q: rig.b['foot' + sd].q.clone() }
+    const over = Math.sin(t * .42), lean = (.55 + .45 * Math.tanh(2.2 * over)) * w      // rests on one side, then drifts across
+    const add = (name, q) => rig.b[name].local.multiply(q)
+    rig.root.addScaledVector(left, .034 * lean - .006 * w); rig.root.y -= .006 * w
+    add('pelvis', rot(0, .05 * lean, -.045 * lean))
+    add('lumbar', rot(0, 0, .03 * lean)); add('chest', rot(.025 * w, -.03 * lean, .03 * lean))
+    add('neck', rot(.02 * w, 0, -.015 * lean)); add('head', rot(-.02 * w, .07 * Math.sin(t * .31 + 1) * w, -.02 * lean))
+    for (const [s, sd] of [[1, '.L'], [-1, '.R']]) add('clavicle' + sd, rot(0, 0, -s * .05 * w))
+    rig.fk()
+    for (const [s, sd] of [[1, '.L'], [-1, '.R']]) {
+      const heading = feet[sd].q, knee = V(0, 0, 1).applyQuaternion(face).addScaledVector(left, s * .25)
+      rig.solve('thigh' + sd, 'shin' + sd, 'foot' + sd, feet[sd].p, knee, face.clone().multiply(rot(0, s * .2, 0)), 2.5, 0)
+      rig.world('foot' + sd, heading)
+    }
+    rig.fk()
+    for (const [s, sd] of [[1, '.L'], [-1, '.R']]) {
+      const b = rig.b, sh = b['upperArm' + sd].p, out = left.clone().multiplyScalar(s), breath = .004 * Math.sin(t * 1.37 + s)
+      const reach = b['forearm' + sd].length + b['twist' + sd].length + b['hand' + sd].length, [side, fore, bend] = this.easy[sd]
+      const goal = sh.clone().add(V().addScaledVector(out, side).addScaledVector(Y, -1).addScaledVector(f, fore + breath).normalize().multiplyScalar(reach * bend))
+      const along = Y.clone().negate().addScaledVector(out, -.16).addScaledVector(f, .2).normalize()
+      this.arm(rig, s, sh.clone().add(goal.sub(sh)), palm(s, along, out.clone().addScaledVector(f, .75).normalize()), out.clone().multiplyScalar(.55).addScaledVector(f, -1), face, w)
+      fingers(rig, s, { curl: .3, grip: 0, radius: GRIP.radius, time: t })
+    }
+    rig.fk()
+  }
+  easy = { '.L': [.075, .34, .95], '.R': [.10, .27, .965] }   // out, forward (for 1 down), and how straight the arm hangs
   // place one arm: wrist goal, hand orientation, elbow pole, twist reference, weight
   arm(rig, s, goal, orientation, pole, reference, weight) {
     const side = s < 0 ? '.R' : '.L'
