@@ -1,0 +1,84 @@
+{
+  "_about": "A Stixx City patrol officer, out of the bald police-m-02 scan (remix.py, hair.py)",
+  "name": "Novak",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/police-m-02/meshy/head.glb",
+  "S": 0.165,
+  "X": 0,
+  "Y": -0.014,
+  "Z": 1.664,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.03,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      176,
+      133,
+      106
+    ]
+  },
+  "HEM": 0.05,
+  "NAPE": 0.03,
+  "SPECKS": 1,
+  "SKIN_BLUE": 1.08,
+  "REMIX": {
+    "face": {
+      "eye": 1.704,
+      "nose": 1.666,
+      "mouth": 1.624,
+      "chin": 1.583,
+      "eyeX": 0.0356,
+      "front": -0.134,
+      "ear": [
+        -0.0133,
+        0.0325,
+        1.709
+      ]
+    },
+    "hair": {
+      "cut": "grown",
+      "style": "crop",
+      "top": 0.011,
+      "side": 0.003,
+      "line": 0.004,
+      "corners": 0.01,
+      "fade": [
+        -0.02,
+        0.05
+      ],
+      "colour": [
+        0.52,
+        0.42,
+        0.3
+      ]
+    },
+    "brows": [
+      0.42,
+      0.32,
+      0.22
+    ],
+    "shape": {
+      "jaw": 0.94,
+      "cheeks": 0.96,
+      "nose": 0.92,
+      "skull": 0.98
+    },
+    "marks": 60,
+    "seed": 23
+  },
+  "SPECK_DARK": 0.85,
+  "HAIR_OWN": 0.72
+}

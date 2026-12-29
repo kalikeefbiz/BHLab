@@ -1,0 +1,74 @@
+{
+  "_about": "A Stixx City patrol officer, out of the bald police-m-01 scan (remix.py, hair.py)",
+  "name": "Carter",
+  "BASE": "tools/mc-likeness/base/MC03-dressed.glb",
+  "SRC": "$HOOD_HERO_LAB/art/incoming/police-m-01/meshy/head.glb",
+  "S": 0.16,
+  "X": 0,
+  "Y": -0.014,
+  "Z": 1.669,
+  "EASE_TOP": 1.565,
+  "EASE_LOW": 1.51,
+  "STRETCH": 0.03,
+  "LOW": 1.415,
+  "WIDE": 0.155,
+  "DROP": [
+    "Hoodie",
+    "Chain",
+    "Crewneck",
+    "Denim",
+    "LowTops"
+  ],
+  "FACES": 50000,
+  "NECK_AXIS_Z": -0.0093,
+  "COLLAR_GAP": 0.004,
+  "BASECUT": 1.43,
+  "WARDROBE": {
+    "skin": [
+      114,
+      68,
+      44
+    ]
+  },
+  "HEM": 0.05,
+  "NAPE": 0.03,
+  "SPECKS": 1,
+  "SKIN_BLUE": 1.08,
+  "REMIX": {
+    "face": {
+      "eye": 1.7025,
+      "nose": 1.665,
+      "mouth": 1.622,
+      "chin": 1.583,
+      "eyeX": 0.0356,
+      "front": -0.1364,
+      "ear": [
+        -0.016,
+        0.033,
+        1.711
+      ]
+    },
+    "hair": {
+      "cut": "grown",
+      "style": "waves",
+      "top": 0.004,
+      "side": 0.002,
+      "fade": [
+        0.0,
+        0.045
+      ],
+      "colour": [
+        0.075,
+        0.062,
+        0.056
+      ]
+    },
+    "beard": {
+      "cut": "moustache",
+      "length": 0.0015
+    },
+    "seed": 21
+  },
+  "SPECK_DARK": 0.85,
+  "HAIR_OWN": 0.72
+}
