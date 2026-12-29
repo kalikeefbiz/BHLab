@@ -68,6 +68,6 @@ The city owns vault and climb. With both projects installed, run `node tools/str
 
 [Run side by side](https://kalikeefbiz.github.io/BHLab/stride/?motion=run&show=both&take=03) · [Previous take](https://kalikeefbiz.github.io/BHLab/stride/?motion=run&show=both&take=02)
 
-Keith described 02 as a slow hobble. At the same city speed of 4.2 m/s, 03 takes 3.53 steps per second, up from 2.84. The shorter recovery keeps the ankle behind the pelvis early, followed by a quicker return. The torso leans 9.8° and the pelvis drops less during loading. Peak rear thigh extension reaches 28.6°. Flight occupies 29.8% of the sampled time. The walk keeps its previous measured cadence and joint angles. The city controller still sets travel speed.
+Keith described 02 as a slow hobble. At the same city speed of 4.2 m/s, 03 takes 3.53 steps per second, up from 2.84. The shorter recovery keeps the ankle behind the pelvis early, followed by a quicker return. The torso leans 9.8° and the pelvis drops less during loading. Peak rear thigh extension reaches 27.9°. Flight occupies 29.8% of the sampled time. The walk keeps its previous measured cadence and joint angles. The city controller still sets travel speed.
 
 The 02 garment and grip report covers that version. A new cadence can change the phases at which the hands pass the body. Physical iPhone performance and visual approval of 03 remain open.

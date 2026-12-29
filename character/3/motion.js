@@ -665,7 +665,7 @@ export class Motion {
     const over = mix(0.35, (g.recovery - 1) * 0.5, run)
     const pendulum = cos(2 * cycle - TAU * over)
     const sprint = smooth(2.15, 4.2, this.speed) * run
-    const cruising = 0.934 - (0.024 + 0.016 * run - 0.014 * sprint) * pace + (0.024 + 0.011 * run - 0.008 * sprint) * pace * pendulum
+    const cruising = 0.934 - (0.024 + 0.016 * run - 0.007 * sprint) * pace + (0.024 + 0.011 * run - 0.008 * sprint) * pace * pendulum
     h = mix(h, g.height + this.air + cruising - crouch + 0.0017 * breath, lane)
     let rootZ =
       (heavy ? -0.012 - 0.016 * this.squat : 0) +
