@@ -1201,9 +1201,9 @@
     {
       "id": "run",
       "name": "Run",
-      "status": "in-review",
+      "status": "needs-changes",
       "live": true,
-      "note": "Remade by Astra on December 28 after Keith said the walk looked labored. Waiting for him to look at the new version."
+      "note": "Keith, December 28: \"It looks like an injured hobble now\", and \"considerably slower than the previous\". Wants \"a faster more athletic sprint\". Waiting for Astra to finish before anyone changes it."
     },
     {
       "id": "guard",
