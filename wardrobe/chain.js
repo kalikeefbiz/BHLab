@@ -183,12 +183,18 @@ function hangPendant(out, surface, spec, link, path) {
   let off = -9
   for (const [x, y] of spots) off = Math.max(off, depthAt(x, y0 + b[1] * y) - b[2] * y)
   const p = [0, y0, off + 0.0025], w = surface.weights([0, y0 + tall * 0.35, off], 0.03), f = { p, t, b, n }
-  const { body, top: stones } = plate(shape, width, depth)
-  if (shape.case) {                   // a badge: its gold stands on a black leather holder
-    out.add('dark', plate({ plate: shape.case, face: [] }, width, depth).body, f, w, 1)
-    body.pos.forEach((v, i) => { if (i % 3 === 2) body.pos[i] = v * 0.4 + depth })
+  if (shape.case) {
+    // The badge and leather backing share one print. Map the front face upright.
+    const holder = plate({ plate: shape.case, face: [] }, width, depth).body
+    holder.uv = []
+    for (let i = 0; i < holder.pos.length; i += 3)
+      holder.uv.push(0.5 + holder.pos[i] / width, 0.5 + holder.pos[i + 1] / tall)
+    out.add('dark', holder, f, w, 1)
+  } else {
+    const { body, top: stones } = plate(shape, width, depth)
+    out.add('gold', body, f, w, 1)
+    if (shape.face.length) out.add('ice', stones, f, w, 1)
   }
-  out.add('gold', body, f, w, 1); if (shape.face.length) out.add('ice', stones, f, w, 1)
   const loop = bail(spec.width, wide, ring, link.thick * 2 + 0.012), up = [low[0], low[1] - ring * 0.26, low[2] + 0.001]
   const g = { p: up, t, b, n }
   for (const kind of ['gold', 'ice']) out.add(kind, loop[kind], g, w, 0.35)

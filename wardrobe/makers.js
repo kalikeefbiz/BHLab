@@ -20,7 +20,7 @@ function wrap(mesh, name, change) { // add to a material that hero/deform.js has
     mat.customProgramCacheKey = () => name + (mat === mesh.material)
   }
 }
-const leather = () => Object.assign(new T.MeshStandardMaterial({ color: '#1d1a19', roughness: 0.55 }), { name: 'jewel-dark' })
+const leather = () => Object.assign(new T.MeshStandardMaterial({ map: printed('police-badge'), roughness: 0.46 }), { name: 'jewel-dark' })
 const jewels = (parts, metal, finish) => Object.entries(parts).map(([k, geometry]) => ({ name: 'Jewel_' + k, geometry, material: k === 'ice' ? ice() : k === 'dark' ? leather() : gold(metal), finish: m => { finish?.(m); if (k === 'ice') wrap(m, 'ice' + !!finish, (s, colour) => colour && glint(s)) } }))
 
 /** What a chain rests on: the shirt and the neck. An open jacket hangs outside it; a closed one (item.closed) is under it. */

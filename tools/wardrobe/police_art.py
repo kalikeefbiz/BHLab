@@ -1,7 +1,4 @@
-"""The Stixx City Police marks, drawn in code: python3 police_art.py  -> prints/police-*.png and wardrobe/prints/patrol-cap.jpg
-
-The department is made up, and so are its shield, its crossed emblem and its lettering (Keith's picture of 2026-12-28).
-"""
+"""Build the uniform, cap and leather pendant prints from the official SCPD badge."""
 import os
 import numpy as np
 from PIL import Image, ImageDraw
@@ -55,42 +52,12 @@ def shield(x0, y0, w, h, inset=0.):
     return [tuple(np.array([x0, y0]) + (c + (np.array(p) - c) * (1 - inset * np.array([1, w / h]))) * [w, h]) for p in q]
 
 
-def emblem(d, x0, y0, w, h, field, metal=GOLD):
-    """The crossed bars in their shield."""
-    d.polygon(shield(x0, y0, w, h), fill=metal)
-    d.polygon(shield(x0, y0, w, h, .20), fill=field)
-    cx, cy = x0 + w * .5, y0 + h * .42
-
-    def ray(dx, dy, a, b):
-        n = np.array([-dy, dx]) / np.hypot(dx, dy)
-        p, q = np.array([cx, cy]), np.array([cx + dx * w, cy + dy * h])
-        d.polygon([tuple(v) for v in (p + n * a * w, q + n * b * w, q - n * b * w, p - n * a * w)], fill=metal)
-    for dx, dy in ((-.36, -.30), (.36, -.30), (-.34, .24), (.34, .24)):
-        ray(dx, dy, .040, .085)
-    d.rectangle([cx - w * .052, cy + h * .13, cx + w * .052, cy + h * .47], fill=metal)
-    d.polygon([(cx - w * .05, cy - h * .13), (cx + w * .05, cy - h * .13), (cx, cy - h * .06)], fill=metal)
-
-
-def badge(im, d, x0, y0, w, h):
-    """The badge: prints/police-badge-art.png if somebody drew one (a cut-out PNG, upright), or the emblem in code."""
+def badge(im, x0, y0, w, h):
+    """Fit the master inside the garment print without stretching the crest."""
     art = f'{HERE}/police-badge-art.png'
-    if not os.path.exists(art):
-        return emblem(d, x0, y0, w, h, DARK)
     a = Image.open(art).convert('RGBA'); a = a.crop(a.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
     k = min(w / a.width, h / a.height); a = a.resize((round(a.width * k), round(a.height * k)), Image.LANCZOS)
     im.alpha_composite(a, (int(x0 + (w - a.width) / 2), int(y0 + (h - a.height) / 2)))
-
-
-def wheel(d, cx, cy, r, field, metal=GOLD):
-    """The cap's round badge: rays out of the middle."""
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=metal)
-    d.ellipse([cx - r * .84, cy - r * .84, cx + r * .84, cy + r * .84], fill=field)
-    for k in range(12):
-        a = k * np.pi / 6
-        u, n = np.array([np.sin(a), -np.cos(a)]), np.array([np.cos(a), np.sin(a)])
-        wide = .085 if k % 2 == 0 else .05
-        d.polygon([tuple(np.array([cx, cy]) + v * r) for v in (n * .03, u * .88 + n * wide, u * .88 - n * wide, -n * .03)], fill=metal)
-    d.ellipse([cx - r * .15, cy - r * .15, cx + r * .15, cy + r * .15], fill=metal)
 
 
 def sheet(w, h):
@@ -134,7 +101,9 @@ def cap_sheet():
     im.paste(IVORY, (int(W - 620), 76 * 2), word.resize((1240, 296), Image.LANCZOS))
     d.rectangle([0, 700 * 2, 1024 * 2, H * 2], fill=(38, 26, 22))           # peak
     d.rectangle([1024 * 2, 700 * 2, W * 2, H * 2], fill=(30, 24, 22))       # lining and edge
-    wheel(d, 1200 * 2, 862 * 2, 150 * 2, DARK)
+    mark = Image.new("RGBA", (480, 550))
+    badge(mark, 0, 0, 480, 550)
+    im.paste(mark, (2160, 1449), mark)
     d.rectangle([1700 * 2, 720 * 2, 2040 * 2, 1010 * 2], fill=(214, 164, 92))   # cord
     a = np.asarray(im.resize((W, H), Image.LANCZOS), np.float32)
     rng = np.random.default_rng(4)
@@ -154,14 +123,17 @@ if __name__ == '__main__':
     words('narcotics', [('STIXX', 150), ('POLICE', 128), ('NARCOTICS', 74)], IVORY, True)
     words('detective', [('STIXX', 150), ('POLICE', 128), ('DETECTIVE', 74)], IVORY, True)
     im, d = sheet(256, 320)                                       # badge
-    badge(im, d, 4 * BIG, 4 * BIG, 248 * BIG, 312 * BIG)
+    badge(im, 4 * BIG, 4 * BIG, 248 * BIG, 312 * BIG)
     save('badge', im)
+    holder = Image.new('RGBA', (480, 512), '#1d1a19')
+    badge(holder, 22, 12, 436, 488)
+    holder.convert('RGB').save(os.path.join(HERE, '../../../wardrobe/prints/police-badge.jpg'), quality=95)
     im, d = sheet(320, 440)                                       # shoulder patch
     d.polygon(shield(4 * BIG, 4 * BIG, 312 * BIG, 432 * BIG), fill=GOLD)
     d.polygon(shield(4 * BIG, 4 * BIG, 312 * BIG, 432 * BIG, .085), fill=OXBLOOD)
     write(d, 'STIXX', 46 * BIG, 42 * BIG, 228 * BIG, 74 * BIG, IVORY, .17)
     write(d, 'POLICE', 46 * BIG, 122 * BIG, 228 * BIG, 66 * BIG, IVORY, .17)
-    badge(im, d, 92 * BIG, 204 * BIG, 136 * BIG, 178 * BIG)
+    badge(im, 92 * BIG, 204 * BIG, 136 * BIG, 178 * BIG)
     save('patch', im)
     im, d = sheet(420, 250)                                       # the ivory plate on the patrol sash
     d.rounded_rectangle([4 * BIG, 4 * BIG, 416 * BIG, 246 * BIG], 14 * BIG, fill=IVORY)
