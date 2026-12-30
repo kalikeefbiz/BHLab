@@ -282,7 +282,8 @@ def on_foot(m):
 
 def sneakers(name, tones, make=None, rough=.5, **k):
     m = shoe.build(over=k.get('over'), **(make or {}))
-    ground = (np.array([[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1.]]), np.array([[0, 1, 2], [0, 2, 3]]))
+    y = min(m.P[:, 1].min(), 0)                            # a platform goes on down
+    ground = (np.array([[-1, y, -1], [1, y, -1], [1, y, 1], [-1, y, 1.]]), np.array([[0, 1, 2], [0, 2, 3]]))
     m.a['A'] = openness(m.P, m.N, [(m.P, m.T), ground], reach=.05)
     on_foot(m)
     m, mat = painted(m, shoe.paint(tones, **k), 2048, rough=rough)

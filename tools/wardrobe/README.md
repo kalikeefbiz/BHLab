@@ -13,6 +13,7 @@ piece can come off, and a new head never touches an outfit.
 | `tools/wardrobe/mc.py` | Builds the main character's tee, zip hoodie and jeans, with the same builders |
 | `tools/wardrobe/drop01.py` | Builds Vesper's Drop 01: graphic tees, jeans, hoodies, varsity, velour set |
 | `tools/wardrobe/drop02.py` | Builds Vesper's Drop 02: angel tee, puffer, pullovers, letterman jacket, five trousers, five sneakers |
+| `tools/wardrobe/drop03.py` | Builds Vesper's Drop 03, for the people of the city: 15 pieces for men and 15 for women |
 | `tools/wardrobe/prints.py` | Lifts prints, patches and stones off a clothing sheet (`prints/*.png`), and lays them on cloth |
 | `tools/wardrobe/pieces.py` | Tattooed skin, and what the builders share |
 | `tools/wardrobe/cloth.py` | Mesh tools: cut, weld, skinning transfer, unwrap, bake, write |
@@ -55,6 +56,13 @@ DIZZY_JEANS = dict(
 A sneaker with its own panels, sole or cords is a few functions in `drop01_shoes.py`: `web` and `panels` draw raised strands
 from a side view, `chunky` makes a sculpted sole, `lashing` runs a cord over the upper. Keep the heel under 53 mm and the
 pull loop close, or they come through the back of long trousers. Under 24,000 triangles.
+
+A flatform is `sole=tower(drop)` in `drop03.py`, with the same figure as `raise` in `items.js`. `shearling_boots` there is a boot
+without laces. Drop 03's long trousers have `clear=.024`, enough for any boot or high-top we have.
+
+A jacket shorter than the shirt under it needs `crop` in `items.js` (the height of its hem), or only a tab of the shirt shows below
+the zip. `Cut(tall=None)` leaves a jacket's neck bare for `police.fold_collar`. On women, open a closed tee's neckline
+(`tee_hang(wide=, low=)`): cut for the man's neck, it rides up theirs.
 
 A high-top is `make=dict(high=True, rows=24)` with `holes=(.175, 8)` (see `mono-highs` in `drop02.py`). Its collar reaches 150 mm, so
 trousers worn with it need `clear` of .014 to .020, or the eyelets come through the hem.

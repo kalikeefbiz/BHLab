@@ -33,13 +33,24 @@ SINGLES = {
     'varsity-b': ('M13', (178, 99, 236, 176), 'solid', .42),
     'uprising': ('M14', (84, 98, 242, 300), 'light', (.20, .42)),
 }
+# Drop 03, the same way
+THIRD = {
+    'butterfly': ('W11-front', (82, 78, 212, 184), 'blue', (-.075, -.005)),
+    'dice-line': ('W13-front', (174, 88, 238, 152), 'light', (.70, .84)),
+    'north-star': ('W14-front', (92, 66, 188, 162), 'light', (.24, .44)),
+    'skull': ('M26-front', (72, 80, 232, 292), 'all', None),
+    'moon': ('M29-front', (106, 84, 238, 208), 'light', (.36, .52)),
+}
 ramp = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
 
 def cut(folder):
     os.makedirs(HERE, exist_ok=True)
     grid = {n: (sheet, [box[i] + 418 * cell[i % 2] for i in range(4)], how, k) for n, (sheet, cell, box, how, k) in CUTS.items()}
-    if not os.path.exists(f'{folder}/women.png'):
+    if os.path.exists(f'{folder}/M25-front.png'):
+        grid = THIRD
+        numbers()
+    elif not os.path.exists(f'{folder}/women.png'):
         lettering()
         grid = SINGLES
     for name, (sheet, box, how, k) in grid.items():
@@ -54,8 +65,8 @@ def cut(folder):
             y, x = np.mgrid[:h, :w]
             edge = np.minimum(np.minimum(x, w - 1 - x), y)
             a = ramp(0, 40, edge) * np.maximum(ramp(60, 260, edge), ramp(.06, .22, gaussian_filter(far, 2)))
-        elif how in ('far', 'light', 'pink'):
-            a = ramp(*k, dict(far=far, light=lum, pink=c[..., 0] - c[..., 1])[how])
+        elif how in ('far', 'light', 'pink', 'blue'):
+            a = ramp(*k, dict(far=far, light=lum, pink=c[..., 0] - c[..., 1], blue=c[..., 2] - c[..., 0])[how])
         elif how == 'ink':
             a = ramp(*k, lum)
             h, w = lum.shape
@@ -101,6 +112,21 @@ def lettering(word='DUSK', big=8):
     deep = distance_transform_edt(a) / (big / 2)
     shade = .11 + .20 * np.exp(-((deep - 3.2) / .8) ** 2)
     Image.fromarray((np.dstack([shade] * 3 + [gaussian_filter(a * 1., 1.2)]) * 255).round().astype(np.uint8), 'RGBA').save(f'{HERE}/{word.lower()}.png')
+
+
+def numbers(big=6):
+    """The numbers of Drop 03: square block sevens for the jersey, and the racing jacket's cut-cornered 08."""
+    seven = [(0, 0), (60, 0), (60, 20), (36, 82), (48, 82), (48, 100), (6, 100), (6, 82), (15, 82), (37, 22), (17, 22), (17, 33), (0, 33)]
+    box = lambda x, y, w, h, c: [(x + c, y), (x + w - c, y), (x + w, y + c), (x + w, y + h - c), (x + w - c, y + h), (x + c, y + h), (x, y + h - c), (x, y + c)]
+    for name, wide, rings in (('77', 132, [[(x + 3 + 66 * k, y + 3) for x, y in seven] for k in (0, 1)]),
+                              ('08', 134, [box(3, 3, 60, 100, 13), box(23, 21, 20, 64, 5), box(70, 3, 60, 100, 13), box(90, 20, 20, 24, 4), box(90, 61, 20, 24, 4)])):
+        im = Image.new('L', (wide * big, 106 * big), 0)
+        d = ImageDraw.Draw(im)
+        for r in rings:
+            inside = im.getpixel((int(sum(x for x, _ in r) / len(r) * big), int(sum(y for _, y in r) / len(r) * big))) > 0
+            d.polygon([(x * big, y * big) for x, y in r], fill=0 if inside and name == '08' else 255)
+        a = gaussian_filter(np.asarray(im) / 255., 1.2)
+        Image.fromarray((np.dstack([np.ones_like(a)] * 3 + [a]) * 255).round().astype(np.uint8), 'RGBA').save(f'{HERE}/{name}.png')
 
 
 @lru_cache(None)
