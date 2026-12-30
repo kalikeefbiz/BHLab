@@ -33,6 +33,7 @@ export const PLACES = {
 // for      'women': cut for them; 'police': part of a uniform. Not on the main character's rack
 // tucks    a top that goes inside trousers with a belt, and hangs over any others ('always': inside all of them)
 const DARKS = { black: ['Black', '#1c1a1a'], navy: ['Navy', '#26324d'], olive: ['Olive', '#4c4f33'], burgundy: ['Burgundy', '#5c1f28'] }
+const TEAM = { black: ['Black', '#252427'], navy: DARKS.navy, burgundy: DARKS.burgundy, forest: ['Forest', '#24402f'], stone: ['Stone', '#cfc6b6'], pink: ['Pale pink', '#dcb4be'] }
 export const RACK = {
   'mc-tee': { name: 'Plain tee', bare: 'bare-forearms', colour: ['White', '#e9e7e6'], dye: {}, colours: { ...DARKS, grey: ['Grey', '#8b8781'], red: ['Red', '#a3262a'] } },
   'joker-tank': { name: 'Ribbed tank', bare: 'bare-arms', covered: 'bare-chest', tucks: true, colour: ['White', '#dedad4'], dye: {}, colours: { black: DARKS.black, grey: ['Grey', '#8b8781'], navy: DARKS.navy } },
@@ -93,6 +94,37 @@ export const RACK = {
   'sand-highs': { name: 'Sand high tops', colour: ['Sand and black', '#ba9c7a'] },
   'white-courts': { name: 'Chunky courts', colour: ['White', '#efeeec'] },
   'skate-lows': { name: 'Skate lows', colour: ['Black and cream', '#242324'] },
+  // Drop 03
+  'field-jersey': { name: 'Field jersey', bare: 'bare-forearms', colour: ['Forest', '#224832'], dye: { key: '#224832', reach: 0.24 }, colours: { black: TEAM.black, navy: TEAM.navy, burgundy: TEAM.burgundy, pink: TEAM.pink } },
+  'cobalt-trackjacket': { name: 'Track jacket, panelled', colour: ['Cobalt', '#223c9e'], dye: { key: '#223c9e', reach: 0.34 }, colours: { ...TEAM } },
+  'sand-workjacket': { name: 'Canvas work jacket', colour: ['Sand', '#ac8e68'] },
+  'baggy-shorts': { name: 'Baggy denim shorts', colour: ['Blue', '#3a5272'], dye: { on: ['Trousers'] }, colours: { black: ['Washed black', '#38383b'], light: ['Light wash', '#8a9fb4'] } },
+  'cobalt-trackpants': { name: 'Track pants, piped', colour: ['Cobalt', '#223c9e'], dye: { key: '#223c9e', reach: 0.34 }, colours: { ...TEAM } },
+  'stacked-sweats': { name: 'Stacked sweatpants', colour: ['Heather grey', '#a0a0a3'], dye: {}, colours: { ...TEAM } },
+  'wheat-boots': { name: 'Wheat work boots', colour: ['Wheat', '#ba7e3a'] },
+  'butterfly-tee': { name: 'Butterfly baby tee', for: 'women', tucks: 'always', bare: 'bare-forearms', colour: ['Cream', '#e4d6c0'] },
+  'shearling-bomber': { name: 'Shearling bomber', for: 'women', colour: ['Brown', '#4c3024'] },
+  'dice-ziphoodie': { name: 'Dice zip hoodie', for: 'women', colour: ['Lavender', '#9270b6'], dye: { on: ['ZipHoodie', 'Cords'], key: '#9270b6', reach: 0.17 }, colours: { ...TEAM } },
+  'red-stitch-jeans': { name: 'Red stitch wide jeans', for: 'women', colour: ['Black', '#222125'] },
+  'cream-carpenters': { name: 'Cream carpenters', for: 'women', colour: ['Cream', '#ccba9e'] },
+  'velour-flares': { name: 'Velour flares', for: 'women', colour: ['Lavender', '#9270b6'], dye: { key: '#9270b6', reach: 0.17 }, colours: { ...TEAM } },
+  'skull-tee': { name: 'Skull tee', bare: 'bare-forearms', colour: ['Washed black', '#343335'] },
+  'moon-hoodie': { name: 'Moon hoodie', bare: 'bare-forearms', thick: true, colour: ['Plum', '#42264a'] },
+  'woodland-cargos': { name: 'Woodland cargos', colour: ['Woodland', '#5c5438'] },
+  'charcoal-carpenters': { name: 'Charcoal carpenters', colour: ['Charcoal', '#343233'] },
+  'forest-lows': { name: 'Forest court lows', colour: ['Forest and cream', '#203e34'] },
+  'cobalt-runners': { name: 'Cobalt runners', colour: ['Silver and cobalt', '#264698'] },
+  'cocoa-skates': { name: 'Cocoa skate lows', colour: ['Brown', '#4a3026'] },
+  'plum-highs': { name: 'Plum high tops', colour: ['Plum and black', '#4c2a58'] },
+  'racing-jacket': { name: 'Racing jacket', for: 'women', colour: ['Cherry and cream', '#961824'] },
+  'star-mockneck': { name: 'North star mockneck', for: 'women', tucks: 'always', bare: 'bare-shoulder', colour: ['Black', '#242325'] },
+  'charm-skirt': { name: 'Charm chain skirt', for: 'women', colour: ['Light wash', '#6a88a6'] },
+  'parachute-pants': { name: 'Parachute pants', for: 'women', colour: ['Camo', '#605c44'] },
+  'cherry-racers': { name: 'Cherry racers', for: 'women', colour: ['Cherry and cream', '#941a26'] },
+  'lace-platforms': { name: 'Blue lace platforms', for: 'women', colour: ['White and blue', '#e6e4e0'] },
+  'shearling-boots': { name: 'Shearling ankle boots', for: 'women', colour: ['Chestnut', '#92562e'] },
+  'lilac-runners': { name: 'Lilac runners', for: 'women', colour: ['Silver and lilac', '#b094d0'] },
+  'black-combats': { name: 'Combat boots', for: 'women', colour: ['Black', '#222123'] },
   // Stixx City Police
   'patrol-cap': { name: 'Patrol cap', for: 'police', colour: ['Ivory and oxblood', '#dcd0b6'] },
   'patrol-shirt': { name: 'Patrol shirt and tie', for: 'police', tucks: 'always', bare: 'long-sleeves', colour: ['Ivory', '#d6c7aa'] },

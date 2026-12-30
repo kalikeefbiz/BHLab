@@ -136,9 +136,9 @@ def ride(P, hung):
     return {k: m.a[k][i].copy() for k in 'JWC'}
 
 
-def fold_collar(hung, stand=.030, fall=.050, point=.074, spread=.55, end=2.98, lean=-.014, gap=.0050, cols=64, low=1.44, kind=5., width=.012):
+def fold_collar(hung, stand=.030, fall=.050, point=.074, spread=.55, end=2.98, lean=-.014, gap=.0050, cols=64, low=1.44, kind=5., width=.012, flat=0.):
     """A collar that stands round the neck and folds down over itself. fall, point: how long it is behind and at its tips;
-    spread: how far the tips lean apart; end: how far round it goes (pi meets in front)."""
+    spread: how far the tips lean apart; flat: how much wider than steep it falls; end: how far round it goes (pi meets in front)."""
     m, fine, X = hung
     i = np.nonzero(m.rim() & (m.R[:, 1] > low) & (np.abs(m.R[:, 0]) < .105) & (m.K < .5))[0]
     a = np.arctan2(X[i, 0], -(X[i, 2] + .008))
@@ -165,7 +165,7 @@ def fold_collar(hung, stand=.030, fall=.050, point=.074, spread=.55, end=2.98, l
     rows.append(top + out * .0035 + [0, .0022, 0]), V.append(stand + .004)
     rows.append(top + out * .0070 + [0, .0004, 0]), V.append(stand + .008)
     long = fall + (point - fall) * f
-    way = unit(out * (.24 - .07 * f)[:, None] + np.c_[side * spread * f, -.80 - .25 * f, .10 * f])
+    way = unit(out * (.24 + flat - .07 * f)[:, None] + np.c_[side * spread * f, -.80 - .25 * f, .10 * f])
     p, n, cloth_ = rows[-1], 9, surface(hung)
     for k in range(n):
         p = p + way * (long / n)[:, None]

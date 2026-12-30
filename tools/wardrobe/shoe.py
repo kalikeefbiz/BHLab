@@ -94,6 +94,14 @@ def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15, high=Fals
     up.a['P'] = P + N * (proud * (over or overlay)(f, t, P)[0] + .0016 * ramp(.86, .95, t) * (1 - ramp(.24, .30, f) * ramp(.76, .70, f)))[:, None]
     top = up.P[-nf:]
     lin = np.concatenate([top, top - [0, .006, 0] + (np.array([0, 0, 0]) - top) * [.10, 0, .02], top - [0, .034 if high else .024, 0] + (np.array([0, 0, 0]) - top) * [.16 if high else .08, 0, .02]])
+    if high:                                               # an ankle narrows, so its lining follows the wall itself
+        lin = [top]
+        for k, off in ((.93, .0035), (.80, .0045)):
+            q = _sheet(upper(f, t), len(T), nf, True, 0, f=f, t=t)
+            j = np.argmin(np.abs(T - k))
+            n_ = up.N[j * nf:(j + 1) * nf]
+            lin.append(q.P[j * nf:(j + 1) * nf] - n_ * off)
+        lin = np.concatenate(lin)
     lf, lt = np.tile(F, 3), np.repeat([0, .5, 1], nf)
     lining = _outward(_sheet(lin, 3, nf, True, 5, f=lf, t=lt), mid)
     lining.T, lining.a['N'] = lining.T[:, ::-1], -lining.N
@@ -151,6 +159,16 @@ def build(nf=88, over=None, proud=.0016, sole=None, cords=(), rows=15, high=Fals
     sy = np.linspace(.055, .178 if high else .150, 6)
     g = np.arange(24) / 24 * TAU
     p = np.concatenate([np.c_[np.cos(g) * r, 0 * g + y, z + np.sin(g) * r * 1.2] for y, r, z in zip(sy, np.interp(sy, [.055, .11, .14, .178], [.024, .025, .034, .040]) if high else np.linspace(.0335, .037, 6), np.linspace(-.004, -.006, 6))])
+    if high:                                               # and its sock fits the leg inside it
+        from pieces import SKIN
+        leg = SKIN.P[(SKIN.P[:, 0] > 0) & (SKIN.P[:, 1] < .3)] - [CX, 0, 0]
+        p = p.reshape(6, 24, 3)
+        for j in np.nonzero(sy > .12)[0]:
+            q = leg[np.abs(leg[:, 1] - sy[j]) < .016]
+            mid_ = (q.max(0) + q.min(0)) / 2
+            r = np.array([np.max((q - mid_) @ [np.cos(a), 0, np.sin(a)]) for a in g]) + .0060
+            p[j] = np.c_[mid_[0] + np.cos(g) * r, 0 * g + sy[j], mid_[2] + np.sin(g) * r]
+        p = p.reshape(-1, 3)
     sock = _outward(_sheet(p, 6, 24, True, 4, f=np.tile(g / TAU, 6), t=np.repeat(np.linspace(0, 1, 6), 24)), np.array([0, .1, -.005]))
     keep = [up, lining, base, tongue, *laces, sock, *(tube(*c) for c in cords)]
     m = join(*keep)

@@ -160,7 +160,8 @@ def die(c, size, turn):
     return body, pips
 
 
-def skirt():
+def skirt(name='dice-skirt', cloth_=rgb(52, 52, 55), worn=rgb(112, 111, 112), sewn=rgb(150, 148, 146), dark=.32, extra=None, hang_on=None):
+    """extra(x, y, z, s, colour, height) paints more on it; hang_on(cloth, front) -> what hangs from it, instead of the chains and dice."""
     P, F, y, f = skirt_grid()
     r, c = P.shape[:2]
     m = Mesh(grid_faces(r, c + 1), P=np.concatenate([P, P[:, :1]], 1).reshape(-1, 3), N=np.zeros((r * (c + 1), 3)))
@@ -187,9 +188,9 @@ def skirt():
         crisp = ramp(YOKE + .002, YOKE - .010, y)
         valley = np.exp(-(k % 1) / .16) * crisp
         weave = 1 + .06 * (twill - .5) + .09 * grain
-        c = tint(rgb(52, 52, 55), weave * (1 - .55 * valley))
+        c = tint(cloth_, weave * (1 - .55 * valley))
         old = np.clip(line((1 - k % 1) / PLEATS * 1.15 - .004, .0022) * crisp * .9 + line(y - HEM, .007) * .8 + line(y - TOP, .004) * .6 + .12 * ramp(.1, .7, grain), 0, 1)
-        c = mix(c, tint(rgb(112, 111, 112), weave), old * .7)
+        c = mix(c, tint(worn, weave), old * .7)
         h = .0001 * twill
         thread = 0 * y
         for d, on in ((y - (TOP - .034), y < 9), (y - YOKE, y < 9), (y - (HEM + .016), y < 9)):
@@ -205,9 +206,11 @@ def skirt():
         scoop = np.hypot((np.abs(x) - .165) / .062, (y - (TOP - .032)) / .040) - 1
         thread = thread + front * (y < TOP - .034) * (line(scoop, .02) + line(scoop - .14, .02)) * dash(s + y)
         c = c * (1 - .45 * front * (y < TOP - .034) * line(scoop + .06, .03))[:, None]
-        c = mix(c, tint(rgb(150, 148, 146), 1 + 0 * y), np.clip(thread, 0, 1) * .6)
+        c = mix(c, tint(sewn, 1 + 0 * y), np.clip(thread, 0, 1) * .6)
+        if extra:
+            c, h = extra(x, y, z, s, c, h)
         d = (ramp(1.0, .2, a['A']) ** .85)[:, None]
-        return dict(color=c * (1 - d + d * .32), height=h + .0003 * np.clip(thread, 0, 1))
+        return dict(color=c * (1 - d + d * dark), height=h + .0003 * np.clip(thread, 0, 1))
     # hardware: a button, two ring bolts, two chains between them and a pair of dice
     hold = cKDTree(cloth.P)
     front = lambda x, h: cloth.P[[np.argmin(np.abs(cloth.P[:, 0] - q) + 2 * np.abs(cloth.P[:, 1] - v) + 9 * (cloth.P[:, 2] < 0)) for q, v in zip(np.atleast_1d(x), np.atleast_1d(h))]]
@@ -221,9 +224,9 @@ def skirt():
         q[:, 2] = gaussian_filter1d(cloth.P[cloth.P[:, 2] > 0][i][:, :, 2].max(1), 2) + .0045
         return q
     tail = np.stack([ends[1] + [.004, 0, .002], ends[1] + [.006, -.075, .020]])
-    steel = links(swag(.055)) + links(swag(.095)) + links(tail)
+    steel = hang_on(cloth, front) if hang_on else links(swag(.055)) + links(swag(.095)) + links(tail)
     black = []
-    for e, (off, turn) in enumerate((((0, -.086, .024), .3), ((.008, -.110, .030), -.5))):
+    for e, (off, turn) in enumerate(() if hang_on else (((0, -.086, .024), .3), ((.008, -.110, .030), -.5))):
         b, p = die(ends[1] + off, .019, turn)
         steel += b
         black += p
@@ -231,17 +234,19 @@ def skirt():
     btn = front(0, TOP - .017)[0] + [0, 0, .003]
     disc = Mesh(np.array([[0, 1 + z, 1 + (z + 1) % 14] for z in range(14)]), P=np.r_[[btn + [0, 0, .003]], btn + np.c_[np.cos(g), np.sin(g), 0 * g] * .0085], N=np.repeat([[0, 0, 1.]], 15, 0))
     disc.a['N'][1:] = unit(np.c_[np.cos(g), np.sin(g), 0 * g + .6])
-    metal, pips = join(*steel, disc), join(*black)
+    metal, pips = join(*steel, disc), join(*black) if black else None
     ref = Mesh(cloth.T, P=cloth.P, N=cloth.N, J=cloth.J, W=cloth.W, C=cloth.C)
-    for q in (metal, pips):
+    for q in (metal, pips) if black else (metal,):
         root = q.P.copy()
         low = root[:, 1] < .86                                    # what dangles hangs from its ring
-        root[low & (root[:, 0] > .09)] = ends[1]
+        if not hang_on:
+            root[low & (root[:, 0] > .09)] = ends[1]
         q.a.update(near(root, ref, 6))
     m, mat = painted(m, paint, 1024 if os.environ.get('DRAFT') else 2048, rough=.86)
     for q in 'SA':
         m.a.pop(q)
-    finish('dice-skirt', [('Skirt', m, mat), ('Hardware', metal, dict(name='jewel-steel', factor=STEEL, metal=1, rough=.28)), ('Pips', pips, dict(name='pips', factor=rgb(20, 20, 22), rough=.5)), *legs(.93, .745)])
+    more = [('Pips', pips, dict(name='pips', factor=rgb(20, 20, 22), rough=.5))] if black else []
+    finish(name, [('Skirt', m, mat), ('Hardware', metal, dict(name='jewel-steel', factor=STEEL, metal=1, rough=.28)), *more, *legs(.93, .745)])
 
 
 # ---- W08: platform boots --------------------------------------------------------------------------------------

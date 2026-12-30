@@ -97,6 +97,37 @@ export const ITEMS = {
   'sand-highs': { slot: 'feet', file: 'sand-highs.glb', body: 'A01', hides: ['LowTops'] }, // M22
   'white-courts': { slot: 'feet', file: 'white-courts.glb', body: 'A01', hides: ['LowTops'] }, // M23
   'skate-lows': { slot: 'feet', file: 'skate-lows.glb', body: 'A01', hides: ['LowTops'] }, // M24
+  // Drop 03, drawn by Vesper for the people of the city (tools/wardrobe/drop03.py)
+  'field-jersey': { slot: 'top', file: 'field-jersey.glb', body: 'A01', hides: ['Crewneck'] }, // M25
+  'cobalt-trackjacket': { slot: 'outer', file: 'cobalt-trackjacket.glb', body: 'A01', crop: 0.94, closed: true, hides: ['Hoodie'] }, // M27
+  'sand-workjacket': { slot: 'outer', file: 'sand-workjacket.glb', body: 'A01', crop: 0.94, closed: true, hides: ['Hoodie'] }, // M28
+  'baggy-shorts': { slot: 'legs', file: 'baggy-shorts.glb', body: 'A01', hides: ['Denim'] }, // M30, with bare legs
+  'cobalt-trackpants': { slot: 'legs', file: 'cobalt-trackpants.glb', body: 'A01', hides: ['Denim'] }, // M32
+  'stacked-sweats': { slot: 'legs', file: 'stacked-sweats.glb', body: 'A01', hides: ['Denim'] }, // M34
+  'wheat-boots': { slot: 'feet', file: 'wheat-boots.glb', body: 'A01', hides: ['LowTops'] }, // M36
+  'butterfly-tee': { slot: 'top', file: 'butterfly-tee.glb', body: 'A01', hides: ['Crewneck'] }, // W11
+  'shearling-bomber': { slot: 'outer', file: 'shearling-bomber.glb', body: 'A01', crop: 1.02, closed: true, hides: ['Hoodie'] }, // W12
+  'dice-ziphoodie': { slot: 'outer', file: 'dice-ziphoodie.glb', body: 'A01', crop: 1.02, closed: true, hides: ['Hoodie'] }, // W13
+  'red-stitch-jeans': { slot: 'legs', file: 'red-stitch-jeans.glb', body: 'A01', hides: ['Denim'] }, // W15
+  'cream-carpenters': { slot: 'legs', file: 'cream-carpenters.glb', body: 'A01', hides: ['Denim'] }, // W17
+  'velour-flares': { slot: 'legs', file: 'velour-flares.glb', body: 'A01', hides: ['Denim'] }, // W18
+  'skull-tee': { slot: 'top', file: 'skull-tee.glb', body: 'A01', hides: ['Crewneck'] }, // M26
+  'moon-hoodie': { slot: 'top', file: 'moon-hoodie.glb', body: 'A01', hides: ['Hoodie', 'Crewneck', 'Chain', 'Base/thread'] }, // M29
+  'woodland-cargos': { slot: 'legs', file: 'woodland-cargos.glb', body: 'A01', hides: ['Denim'] }, // M31
+  'charcoal-carpenters': { slot: 'legs', file: 'charcoal-carpenters.glb', body: 'A01', hides: ['Denim'] }, // M33
+  'forest-lows': { slot: 'feet', file: 'forest-lows.glb', body: 'A01', hides: ['LowTops'] }, // M35
+  'cobalt-runners': { slot: 'feet', file: 'cobalt-runners.glb', body: 'A01', hides: ['LowTops'] }, // M37
+  'cocoa-skates': { slot: 'feet', file: 'cocoa-skates.glb', body: 'A01', hides: ['LowTops'] }, // M38
+  'plum-highs': { slot: 'feet', file: 'plum-highs.glb', body: 'A01', hides: ['LowTops'] }, // M39
+  'racing-jacket': { slot: 'outer', file: 'racing-jacket.glb', body: 'A01', crop: 1.02, closed: true, hides: ['Hoodie'] }, // W10
+  'star-mockneck': { slot: 'top', file: 'star-mockneck.glb', body: 'A01', hides: ['Crewneck'] }, // W14
+  'charm-skirt': { slot: 'legs', file: 'charm-skirt.glb', body: 'A01', hides: ['Denim'] }, // W16, with bare legs and shorts under it
+  'parachute-pants': { slot: 'legs', file: 'parachute-pants.glb', body: 'A01', hides: ['Denim'] }, // W19
+  'cherry-racers': { slot: 'feet', file: 'cherry-racers.glb', body: 'A01', hides: ['LowTops'] }, // W20
+  'lace-platforms': { slot: 'feet', file: 'lace-platforms.glb', body: 'A01', raise: 0.03, hides: ['LowTops'] }, // W21
+  'shearling-boots': { slot: 'feet', file: 'shearling-boots.glb', body: 'A01', hides: ['LowTops'] }, // W22
+  'lilac-runners': { slot: 'feet', file: 'lilac-runners.glb', body: 'A01', hides: ['LowTops'] }, // W23
+  'black-combats': { slot: 'feet', file: 'black-combats.glb', body: 'A01', hides: ['LowTops'] }, // W24
   // Stixx City Police (tools/wardrobe/police.py). boots: patrol wears shoes, tactical and narcotics share the boots
   'patrol-cap': { slot: 'head', make: 'peaked', spec: { print: 'patrol-cap' } },
   'patrol-shirt': { slot: 'top', file: 'patrol-shirt.glb', body: 'A01', hides: ['Crewneck'] }, // with its tie and cross strap
