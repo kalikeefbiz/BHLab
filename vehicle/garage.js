@@ -60,6 +60,12 @@ export class Garage {
       if (part === model) triangles += (o.geometry.index ?? o.geometry.attributes.position).count / 3
       o.castShadow = !o.material.transparent
       o.receiveShadow = true
+      // The gold lettering is cut out hard in the file, which eats letters away at a distance. Blend it.
+      if (o.material.alphaTest > 0 && o.material.map) {
+        Object.assign(o.material, { alphaTest: 0.02, transparent: true, depthWrite: false })
+        o.material.map.anisotropy = 8
+        o.castShadow = false
+      }
       const lamp = LAMPS[o.material.name]
       if (lamp) { o.material.emissive.setHex(lamp); o.material.emissiveIntensity = 0; (this.lamps[o.material.name] ??= new Set()).add(o.material) }
     })
