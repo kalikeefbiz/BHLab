@@ -87,7 +87,7 @@ export class Garage {
     const beat = Math.floor(t * 12) % 8
     for (const [name, set] of Object.entries(this.lamps)) {
       const b = name === 'SCPDRed' ? beat : (beat + 4) % 8
-      for (const m of set) m.emissiveIntensity = this.flashing && (b === 0 || b === 2) ? 9 : 0
+      for (const m of set) m.emissiveIntensity = this.flashing && (b === 0 || b === 2) ? 2.5 : 0
     }
     this.orbit.update()
     this.renderer.render(this.scene, this.camera)
