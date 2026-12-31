@@ -25,7 +25,7 @@ export const MODULES: LabModule[] = [
     precedent: "Hood Hero's Character Validation Lab: its eleven-test production gate is this lab's suite.",
   },
   {
-    id: "vehicle", name: "Vehicle Lab", status: "planned", icon: "vehicle",
+    id: "vehicle", name: "Vehicle Lab", status: "active", path: "vehicle/", icon: "vehicle",
     scope: "Modular vehicles, mechanical components and physical behaviour.",
     precedent: "HellMaw's modular tank showcase (assembled model, animated tracks, orbit camera).",
   },
