@@ -1,0 +1,6 @@
+/* The Vehicle Lab uses the library's layout; these are its own buttons. */
+.veh-controls { display: grid; gap: var(--bh-3); padding: var(--bh-3) var(--bh-4); }
+.veh-controls[hidden] { display: none; }
+.veh-row { display: flex; flex-wrap: wrap; gap: var(--bh-2); }
+.veh-row button { flex: 1 1 auto; min-height: 44px; padding: 0 var(--bh-3); border: 1px solid var(--bh-line-strong); border-radius: 8px; background: var(--bh-surface-2); color: var(--bh-text); font: 500 var(--bh-fs-md) var(--bh-font); cursor: pointer; }
+.veh-row button[aria-pressed="true"] { border-color: var(--bh-brass); background: var(--bh-brass-wash); color: var(--bh-brass-strong); }

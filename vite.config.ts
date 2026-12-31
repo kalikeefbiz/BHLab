@@ -22,6 +22,7 @@ export default defineConfig({
       input: {
         home: "index.html",
         library: "library/index.html",
+        vehicle: "vehicle/index.html",
         closet: "closet/index.html",
         gang: "gang/index.html",
         heartwell: "heartwell/index.html",

@@ -22,7 +22,8 @@ subjects to it through the same manifest interface.
 
 Laboratories:
 - **Character:** active.
-- **Vehicle, World, Simulation, Performance, Experimental:** planned, as architectural direction only.
+- **Vehicle:** active. One page to inspect the vehicles in the library (`vehicle/`).
+- **World, Simulation, Performance, Experimental:** planned, as architectural direction only.
 
 Hood Hero's characters are the first test subjects. They load from Hood Hero's published assets, pinned to a commit.
 
