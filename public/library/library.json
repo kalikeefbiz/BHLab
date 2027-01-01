@@ -1408,6 +1408,16 @@
       "note": "Keith approved the earlier version on December 22, open to fine-tuning. It changed in the city on December 29: the legs and ankles bend more smoothly, and the feet no longer dip into the ground."
     }
   ],
+  "vehicles": [
+    {
+      "id": "police-cruiser",
+      "name": "Stixx City police cruiser",
+      "status": "in-review",
+      "file": "public/vehicle/police-cruiser.glb",
+      "page": "vehicle/?v=police-cruiser",
+      "note": "Olive and gold SUV, unit 214, the file Keith sent on December 30. Full quality, not reduced."
+    }
+  ],
   "places": [
     {
       "id": "lil-bit-lane",

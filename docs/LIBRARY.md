@@ -2,7 +2,7 @@
 
 **Live:** https://kalikeefbiz.github.io/BHLab/library/
 
-BH Lab's one list of approved assets: bodies, characters, animations and places. If it isn't approved here, don't build on it as if it were. The page also plays any animation on any character, so a new one can be judged on every body at once.
+BH Lab's one list of approved assets: bodies, characters, animations, vehicles and places. If it isn't approved here, don't build on it as if it were. The page also plays any animation on any character, so a new one can be judged on every body at once.
 
 | File | What it is |
 | --- | --- |
@@ -62,6 +62,10 @@ A take that comes out different goes back in review.
 ## Adding a character or a body
 
 Add a row to `library.json` in the same pull request, with status `in-review`. A character names its model file and the body it stands on, and its head must pass [the head check](handoff/gemini-head-qa.md) first. `npm test` fails if anyone in `wardrobe/gangs.js` has no row. Approval covers the model file, not the clothes worn over it, so changing an outfit doesn't put anyone back in review. A body is defined in `bodies/types.js` ([guide](../bodies/README.md)); its row here only holds the status, and `npm test` fails if the two lists differ.
+
+## Adding a vehicle
+
+Put the full quality file in `public/vehicle/`, facing -X with +Y up, and add a row to `vehicles` in `library.json` with status `in-review`. Send Keith `vehicle/?v=<id>`. A second scene in the file is an optional roof kit, fitted to the empty node whose name ends in `RoofSocket`.
 
 ## Using an animation in a game
 

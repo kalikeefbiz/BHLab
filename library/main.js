@@ -8,7 +8,7 @@ import { typeOf } from '../bodies/types.js'
 import { GROUPS, buildOf, clothesOf, groupOf, whoIs } from './people.js'
 import './library.css'
 
-const TABS = [['characters', 'Characters'], ['bodies', 'Bodies'], ['moves', 'Animations'], ['places', 'Places']]
+const TABS = [['characters', 'Characters'], ['bodies', 'Bodies'], ['moves', 'Animations'], ['vehicles', 'Vehicles'], ['places', 'Places']]
 const STATUS = { approved: 'Approved', 'in-review': 'In review', 'needs-changes': 'Needs changes' }
 const ORDER = Object.keys(STATUS)
 // Character files sit beside their own pages; the build gives each one its published address.

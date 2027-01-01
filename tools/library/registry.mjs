@@ -6,7 +6,7 @@ import { PEOPLE } from '../../wardrobe/gangs.js'
 
 export const ROOT = new URL('../../', import.meta.url)
 const FILE = new URL('public/library/library.json', ROOT)
-export const KINDS = ['bodies', 'characters', 'moves', 'places']
+export const KINDS = ['bodies', 'characters', 'moves', 'vehicles', 'places']
 export const STATUSES = ['approved', 'in-review', 'needs-changes']
 
 export const load = () => JSON.parse(readFileSync(FILE, 'utf8'))

@@ -32,7 +32,7 @@ const library = el("a", {class:"home-motion", href: BASE + "library/"},
 );
 
 const labs = el("section", { class: "home-section", "aria-labelledby": "labs-h" },
-  el("div", { class: "home-section-h" }, el("h2", { id: "labs-h" }, "Laboratories"), el("p", { class: "bh-prose" }, "Two active laboratories. The others set the architectural direction and share its shell, viewport and validation model.")));
+  el("div", { class: "home-section-h" }, el("h2", { id: "labs-h" }, "Laboratories"), el("p", { class: "bh-prose" }, "Three active laboratories. The others set the architectural direction and share its shell, viewport and validation model.")));
 const grid = el("div", { class: "home-labs" });
 for (const m of MODULES) {
   const active = m.status === "active" && m.path;

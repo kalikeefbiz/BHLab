@@ -60,7 +60,7 @@ describe("registered projects", () => {
 
 describe("laboratories", () => {
   it("active labs have build entries", () => {
-    expect(MODULES.filter((m) => m.status === "active").map((m) => m.id)).toEqual(["character", "experimental"]);
+    expect(MODULES.filter((m) => m.status === "active").map((m) => m.id)).toEqual(["character", "vehicle", "experimental"]);
     const config = readFileSync(new URL("../../vite.config.ts", import.meta.url), "utf8");
     for (const m of MODULES.filter((x) => x.status === "active")) {
       expect(existsSync(new URL(`../../${m.path}index.html`, import.meta.url))).toBe(true);

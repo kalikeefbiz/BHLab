@@ -53,7 +53,7 @@ The dependency rule runs one way: `labs → engine, providers, platform`; `engin
 | Lab | Status | Scope |
 | --- | --- | --- |
 | Character | **Active** | Anatomy, rigging, skinning, deformation, clothing, animation |
-| Vehicle | Planned | Modular vehicles, mechanical components, physical behaviour. Precedent: HellMaw's modular tank showcase |
+| Vehicle | Active, inspection only | `vehicle/` shows the vehicles listed in the library at full quality. Mechanical components and physical behaviour are still to come. Precedent: HellMaw's modular tank showcase |
 | World | Planned | Environments, lighting, weather, environmental rendering |
 | Simulation | Planned | Autonomous agents, population behaviour, world simulation |
 | Performance | Planned | Rendering efficiency, optimisation, device benchmarking |
@@ -75,11 +75,9 @@ What it adds:
 - its tests and readouts;
 - its own tool controls, built from the shared components.
 
-Adding the Vehicle Lab means:
+The Vehicle Lab began as one inspection page on the library's layout. Growing it into a full lab means:
 1. Add `labs/vehicle/` with a subject type, a loader and its tests.
-2. Add `vehicle/index.html`, registered in `vite.config.ts`.
-3. Set the module to `active` with a `path`.
-4. Register at least one project manifest with `discipline: "vehicle"`.
+2. Register at least one project manifest with `discipline: "vehicle"`.
 
 No shell, viewport or design-system change is needed.
 
