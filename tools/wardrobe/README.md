@@ -139,6 +139,6 @@ Ten officers wear them (`police-*` in `wardrobe/gangs.js`), all out of three bal
 For one more, copy a file there, give it other hair, skin and shape, and add a line in `gangs.js` and `bodies/types.js`.
 `gang/people/mannequin.glb` (`python3 mannequin.py`) can still stand in for somebody whose head isn't made: `model: 'mannequin'`.
 
-A new badge: save it as `prints/police-badge-art.png` (cut out, upright), run `python3 police_art.py`, then rebuild `patrol-shirt`,
-`tactical-shirt`, `tactical-vest` and `narcotics-jacket` with `police.py`. The badge on a chain is `wardrobe/pendants/badge.json`
-(`charms.py`), and the cap's is `wheel()` in `police_art.py`.
+To update the badge, save it as `prints/police-badge-art.png` (cut out, upright), run `python3 police_art.py`, then rebuild `patrol-shirt`,
+`tactical-shirt`, `tactical-vest` and `narcotics-jacket` with `police.py`. The same master supplies the peaked cap and
+both badge chains. `police_art.py` writes their prints into `wardrobe/prints`. The leather holder in `wardrobe/pendants/badge.json` comes from `charms.py`.
