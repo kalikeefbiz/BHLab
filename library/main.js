@@ -46,7 +46,7 @@ function describe() {
   if (a.approval) lines.push(`${a.approval.by}, ${new Date(a.approval.date + 'T12:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}: ${a.approval.note}`)
   if (a.note) lines.push(a.note)
   if (lib.characters.includes(a)) lines.push(`${whoIs(a.id) ? whoIs(a.id) + '. ' : ''}Body: ${bodyOf(a).name}, ${buildOf(a).height.toFixed(2)} m.${a.inCity ? ' In the city.' : ''}`)
-  if (lib.moves.includes(a)) lines.push(a.live ? 'Generated live by the body itself, on everyone.' : `Works on every body here. ${a.inCity === 'player' ? 'In the city for the player only.' : 'Not in the city yet.'}`)
+  if (lib.moves.includes(a)) lines.push(a.live ? 'Generated live by the body itself, on everyone.' : `Works on every body here. ${a.inCity === 'player' ? 'In the city for the player only.' : a.inCity ? 'In the city, for everybody.' : 'Not in the city yet.'}`)
   if (a.credit) lines.push(a.credit)
   if (a.page) links.push(link(BASE + a.page, 'Open its page'))
   if (a.url) links.push(link(a.url, 'Open in the city'))

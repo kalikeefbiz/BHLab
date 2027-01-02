@@ -47,7 +47,7 @@ Every body has the same 68 joints, with the same names, order and rest pose. So 
 4. **Look at it** on the page, on a skinny, a heavy, a short and a female body. `node tools/female/check-types.mjs <id>` measures hands sinking into hips and feet leaving the floor on all 13 (run `npm install --prefix tools/female` once).
 5. **Open a pull request and send Keith the link:** `library/?m=lean-wall&tab=moves`. Record what he says.
 
-The importer knows Mixamo, Hood Hero's older skeleton, Meshy's and Rigify's. For another one, add its joint names to `toolkit/profiles/humanoid/aliases/`.
+The importer knows our own 68 joints (a file posed in Blender on one of our characters comes through as posed), Mixamo, Hood Hero's older skeleton, Meshy's and Rigify's. For another one, add its joint names to `toolkit/profiles/humanoid/aliases/`.
 
 ### The player's moves
 
@@ -79,4 +79,4 @@ body.follow(rig)                      // BodyRig, bodies/fit.js: fits it to this
 
 Start one with `layer.play(new Clip(json))`. It eases in, and a one-shot eases out by itself.
 
-**Not done yet:** Hood Hero's city doesn't read the library. Its Astra characters use the same skeleton, so it needs `library/clip.js`, `bodies/`, the approved files and something to say when each one plays.
+**In the city:** Hood Hero's `scripts/sync-astra.mjs` copies `library/clip.js`, `bodies/` and the library files the city plays. The first is `gun-draw`, which everybody uses to pull a gun (`src/strip/player/gunDraw.ts` there). To add another, name its file in that script and give it something that plays it.

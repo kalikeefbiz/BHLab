@@ -117,3 +117,18 @@ test('a clip survives being saved, and the layer hands the live motion back unto
   for (let i = 0; i < 90; i++) { layer.restore(m.rig); layer.apply(m.rig, 1 / 60, V(0, 0, 0)) }
   assert.equal(layer.playing, false, 'a one-shot leaves by itself')
 })
+
+test('a file posed on our own skeleton comes through unchanged', () => {
+  const rig = new Rig(), bones = []
+  for (const n of names) {
+    const b = Object.assign(new Bone(), { name: n.replace('.', '') }), up = rig.b[n].par
+    if (up) bones[names.indexOf(up.name)].add(b)
+    b.position.copy(rig.b[n].offset); bones.push(b)
+  }
+  const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 0.6, 0.8), 0.9)
+  const at = (q) => () => { bones[names.indexOf('forearm.L')].quaternion.copy(q); bones[0].updateMatrixWorld(true) }
+  const { frames, alias } = retarget({ bones, rest: at(new Quaternion()), pose: at(turn), duration: 0.5 })
+  assert.equal(alias, 'astra-68')
+  assert.ok(frames.at(-1).q[names.indexOf('forearm.L')].angleTo(turn) < 1e-3)
+  assert.ok(frames.at(-1).q.every((q, i) => names[i] === 'forearm.L' || q.angleTo(new Quaternion()) < 1e-3))
+})
