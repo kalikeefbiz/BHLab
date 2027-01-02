@@ -41,11 +41,37 @@ export function mapSkeleton(bones) {
   throw Error('This skeleton is not one we know. Add its joint names to toolkit/profiles/humanoid/aliases/.')
 }
 
+/** A file made on our own 68 joints (a GLB of ours posed in Blender): joint by name, or null when it isn't one. */
+function ownSkeleton(bones) {
+  const byName = new Map(bones.map((b) => [clean(b.name), b])), list = names.map((n) => byName.get(clean(n)))
+  return list.every(Boolean) ? list : null
+}
+/** Nothing to translate: every joint keeps exactly the turn it was given. */
+function sameSkeleton(list, { rest, pose, duration }, { fps, inPlace, facing }) {
+  const face = Q().setFromAxisAngle(V(0, 1), facing), unface = face.clone().invert()
+  const turned = (b) => face.clone().multiply(b.getWorldQuaternion(Q())).multiply(unface)
+  const hip = list[names.indexOf('pelvis')], where = () => hip.getWorldPosition(V()).applyQuaternion(face)
+  rest()
+  const still = list.map((b) => turned(b).invert()), start = where(), scale = PELVIS / start.y
+  const rig = new Rig(), frames = [], count = Math.max(2, Math.round(duration * fps) + 1)
+  for (let i = 0; i < count; i++) {
+    pose((i / (count - 1)) * duration)
+    const at = where().sub(start)
+    if (inPlace) at.x = at.z = 0
+    list.forEach((b, j) => rig.world(names[j], turned(b).multiply(still[j])))
+    frames.push({ hips: V(at.x * scale, PELVIS + at.y * scale, at.z * scale), q: rig.list.map((b) => b.local.clone()) })
+  }
+  ground(frames)
+  return { frames, fps: (count - 1) / duration, alias: 'astra-68', missing: [] }
+}
+
 /**
  * `pose(t)` must put the source skeleton in its pose at t seconds (world matrices updated) and `rest()` in its
  * rest pose. Returns frames ready for encode(), and what the feet do.
  */
 export function retarget({ bones, rest, pose, duration }, { fps = 30, inPlace = false, facing = 0 } = {}) {
+  const own = ownSkeleton(bones)
+  if (own) return sameSkeleton(own, { rest, pose, duration }, { fps, inPlace, facing })
   const { alias, map, back, missing } = mapSkeleton(bones)
   const face = Q().setFromAxisAngle(V(0, 1), facing), unface = face.clone().invert()
   const where = (b) => b.getWorldPosition(V()).applyQuaternion(face)

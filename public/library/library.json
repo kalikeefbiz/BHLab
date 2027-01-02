@@ -1406,6 +1406,20 @@
       "source": "Made by Claude for Hood Hero (Hood-Hero-Lab 06664a6, src/strip/player/moves.ts)",
       "inCity": "player",
       "note": "Keith approved the earlier version on December 22, open to fine-tuning. It changed in the city on December 29: the legs and ankles bend more smoothly, and the feet no longer dip into the ground."
+    },
+    {
+      "id": "gun-draw",
+      "name": "Pull a gun from the waist",
+      "status": "approved",
+      "file": "public/library/moves/gun-draw.json",
+      "source": "Started by Keith in Blender (Skydive), finished by Claude from Keith's stills, 2027-01-01",
+      "inCity": true,
+      "approval": {
+        "by": "Keith",
+        "date": "2027-01-01",
+        "note": "approved as universal gun equip animation",
+        "hash": "sha256:9bd6368fc09b43e8cca35567fd4f996bed27303a3400c6f0903e4858e7014b85"
+      }
     }
   ],
   "vehicles": [
